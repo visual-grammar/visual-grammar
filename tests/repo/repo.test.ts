@@ -2,7 +2,7 @@
 import { existsSync, readFileSync } from 'node:fs';
 import { dirname, join } from 'node:path';
 import { describe, expect, it } from 'vitest';
-import { NOT_OURS, ROOT, drift, read, walk } from '../helpers/repo.ts';
+import { NOT_OURS, ROOT, drift, read, trackedLinks, walk } from '../helpers/repo.ts';
 
 const everything = walk('.', NOT_OURS);
 const docs = everything.filter(f => f.endsWith('.md'));
@@ -96,6 +96,10 @@ describe('the inputs', () => {
 });
 
 describe('what is never in the repository', () => {
+  it('a link, which the build would publish the target of (SEC-006)', () => {
+    expect(trackedLinks(ROOT)).toEqual([]);
+  });
+
   const scan = (pattern: RegExp, allow: (hit: string, file: string) => boolean = () => false): string[] => {
     const hits: string[] = [];
     for (const f of texts) {

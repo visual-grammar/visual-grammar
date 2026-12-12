@@ -58,5 +58,14 @@ export function drift(root: string, dir: string): Drift {
   return { shallow, checked, changed, missing };
 }
 
+/** What git tracks as a link (mode 120000) in the repository at `root`. A link is
+    checked out as a plain file where links are off, as on many Windows set-ups,
+    so the build alone would not see it (security.md SEC-006). */
+export function trackedLinks(root: string): string[] {
+  return git(root, 'ls-files', '--stage').split('\n')
+    .filter(line => line.startsWith('120000 '))
+    .map(line => line.slice(line.indexOf('\t') + 1));
+}
+
 /** Folders no test reads: other people's work, and what tools write. */
 export const NOT_OURS = ['node_modules', 'dist', 'coverage', 'topics-research', 'playwright-report', 'test-results', '.git'];

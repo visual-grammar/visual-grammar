@@ -1,10 +1,11 @@
-import { mkdtempSync, mkdirSync, readFileSync, readdirSync, rmSync, writeFileSync } from 'node:fs';
+import { mkdtempSync, mkdirSync, readFileSync, readdirSync, rmSync, symlinkSync, writeFileSync } from 'node:fs';
+import { request } from 'node:http';
 import type { AddressInfo } from 'node:net';
 import { tmpdir } from 'node:os';
 import { join, resolve } from 'node:path';
 import { afterAll, beforeAll, describe, expect, it } from 'vitest';
 import { cacheName, listFiles, offlineFiles, pageEntries } from '../../tools/build.ts';
-import { LOCAL, TYPES, createStaticServer, listenLocal, resolvePath } from '../../tools/serve.ts';
+import { LOCAL, TYPES, createStaticServer, hostAllowed, listenLocal, resolvePath, staysInside } from '../../tools/serve.ts';
 import { ROOT } from '../helpers/repo.ts';
 
 const dir = mkdtempSync(join(tmpdir(), 'vg-tools-'));
@@ -18,9 +19,36 @@ beforeAll(() => {
 });
 afterAll(() => { rmSync(dir, { recursive: true, force: true }); });
 
+/* Links, in folders of their own (SEC-006): a file outside every root, and a root
+   that holds a link to that file and a link to the folder it is in. A folder link
+   is made as a junction, which Windows allows without any right; elsewhere the
+   kind is ignored and it is a plain link. */
+const outside = mkdtempSync(join(tmpdir(), 'vg-outside-'));
+const linkRoot = (kind: 'file' | 'folder'): string => {
+  const root = mkdtempSync(join(tmpdir(), `vg-link-${kind}-`));
+  writeFileSync(join(root, 'index.html'), '<p>home</p>');
+  if (kind === 'file') symlinkSync(join(outside, 'secret.txt'), join(root, 'leak.txt'), 'file');
+  else symlinkSync(outside, join(root, 'out'), 'junction');
+  return root;
+};
+let fileLinked = '', folderLinked = '';
+beforeAll(() => {
+  writeFileSync(join(outside, 'secret.txt'), 'secret');
+  fileLinked = linkRoot('file');
+  folderLinked = linkRoot('folder');
+});
+afterAll(() => {
+  for (const d of [fileLinked, folderLinked, outside]) rmSync(d, { recursive: true, force: true });
+});
+
 describe('the build\'s rules', () => {
   it('lists files sorted, with forward slashes, without what is never published', async () => {
     expect(await listFiles(dir)).toEqual(['index.html', 'sub/data.bin', 'sub/index.html', 'sub/page.js']);
+  });
+
+  it('stops at a link to a file or to a folder, which would publish what it points at', async () => {
+    await expect(listFiles(fileLinked)).rejects.toThrow(/^leak\.txt is not a plain file or folder/);
+    await expect(listFiles(folderLinked)).rejects.toThrow(/^out is not a plain file or folder/);
   });
 
   it('takes a .ts beside an .html of the same name for that page\'s script', () => {
@@ -60,6 +88,21 @@ describe('the preview server', () => {
     expect(resolvePath(dir, '/%E0%A4%A')).toBeNull();
   });
 
+  it('tells a path that stays inside its folder from one a link takes out', async () => {
+    expect(await staysInside(dir, join(dir, 'sub', 'page.js'))).toBe(true);
+    expect(await staysInside(dir, dir)).toBe(true);
+    expect(await staysInside(fileLinked, join(fileLinked, 'leak.txt'))).toBe(false);
+    expect(await staysInside(folderLinked, join(folderLinked, 'out', 'secret.txt'))).toBe(false);
+  });
+
+  it('answers only a request that names this server itself', () => {
+    expect(hostAllowed('127.0.0.1:8765', 8765)).toBe(true);
+    expect(hostAllowed('localhost:8765', 8765)).toBe(true);
+    for (const host of ['evil.example:8765', 'evil.example', '127.0.0.1', '127.0.0.1:8766', 'localhost', '127.0.0.1:8765.evil.example', '', undefined]) {
+      expect(hostAllowed(host, 8765), String(host)).toBe(false);
+    }
+  });
+
   describe('over HTTP', () => {
     const server = createStaticServer(dir);
     let base = '';
@@ -96,6 +139,37 @@ describe('the preview server', () => {
       expect((await fetch(base + '/nothing.html')).status).toBe(404);
       expect((await fetch(base + '/sub')).status).toBe(404);
       expect((await fetch(base + '/index.html', { method: 'POST' })).status).toBe(404);
+    });
+
+    it('refuses a request for another host, as a page that points its own name here sends (SEC-013)', async () => {
+      const port = (server.address() as AddressInfo).port;
+      /* fetch will not send a Host of its choosing; a plain request will */
+      const status = (host: string): Promise<number> => new Promise((done, fail) => {
+        request({ host: LOCAL, port, path: '/index.html', headers: { host } }, res => {
+          res.resume();
+          done(res.statusCode ?? 0);
+        }).on('error', fail).end();
+      });
+      expect(await status(`evil.example:${port}`)).toBe(403);
+      expect(await status('evil.example')).toBe(403);
+      expect(await status(`127.0.0.1:${port}`)).toBe(200);
+      expect(await status(`localhost:${port}`)).toBe(200);
+    });
+
+    it('serves nothing a link takes out of its folder (SEC-006)', async () => {
+      for (const [root, path] of [[fileLinked, '/leak.txt'], [folderLinked, '/out/secret.txt']] as const) {
+        const other = createStaticServer(root);
+        await new Promise<void>(r => { listenLocal(other, 0, r); });
+        const at = `http://127.0.0.1:${(other.address() as AddressInfo).port}`;
+        try {
+          expect((await fetch(at + '/index.html')).status, root).toBe(200);
+          const res = await fetch(at + path);
+          expect(res.status, path).toBe(404);
+          expect(await res.text(), path).not.toContain('secret');
+        } finally {
+          await new Promise<void>(r => other.close(() => { r(); }));
+        }
+      }
     });
 
     it('listens on this machine only', () => {

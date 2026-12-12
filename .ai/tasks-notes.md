@@ -562,6 +562,42 @@ Told to the owner and kept out of the repository (principle 9): a
 registry token in the user's npm settings on this PC, which any tool
 run here can read.
 
+### 0.42 The build and the preview refuse links and other hosts
+
+2026-12-12, on the owner's word ("let's do this fix before the CI").
+The build stops at any entry under `src/` that is neither a plain
+file nor a folder, naming it (`tools/build.ts`, `listFiles`). The
+preview server compares real paths and serves nothing a link takes
+out of its folder, and answers 403 to a request whose `Host` is not
+`127.0.0.1` or `localhost` with its own port (`tools/serve.ts`,
+`staysInside`, `hostAllowed`). A repository test holds that git
+tracks no link (`trackedLinks`, `tests/helpers/repo.ts`), tried on a
+throwaway repository with the link written into git's index
+(`tests/repo/links.test.ts`), so it needs no right to make links.
+
+Evidence:
+
+- Five new unit tests in `tests/unit/tools.test.ts`: a file link and
+  a folder junction stop the build; `staysInside`; `hostAllowed`;
+  over HTTP, a forged `Host` gets 403 and both links get 404 without
+  the secret's text. With each fix undone by hand, all five failed;
+  restored, all passed.
+- `npm test`, exit 0: types and lint clean; Vitest 19 files, 637
+  passed, coverage 95.01/94.75/96.06/94.14; Playwright 269 passed, 33
+  skipped by design, 0 failed. The real site builds: no link under
+  `src/`.
+- The `security` agent tried the fix in a scratch folder outside the
+  repository (short names, letter case, `\\?\` paths, `dist/` as a
+  junction, a link in a parent folder; `LOCALHOST`, `[::1]`, `127.1`,
+  no `Host`) and closed SEC-006 and SEC-013 in
+  [security.md](security.md); principle 12 now holds.
+
+Left: a file swapped for a link between the check and the read was
+served once in 740 tries, by someone who can already write `dist/`;
+the CI checkout without kept credentials (0.14, SEC-015). Found on
+the way: SEC-016 (the bundler can read a file outside `src/`; 0.44,
+before 0.15) and SEC-017 (submodules; with 0.14).
+
 ### 0.34 The inputs held to their first commit
 
 2026-12-12. `drift` in `tests/helpers/repo.ts` asks git which commit

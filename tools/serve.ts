@@ -2,7 +2,7 @@
 
    Run: node tools/serve.ts [--port 8765] [--build] */
 import { createServer, type Server } from 'node:http';
-import { readFile, stat } from 'node:fs/promises';
+import { readFile, realpath, stat } from 'node:fs/promises';
 import { extname, join, normalize, resolve, sep } from 'node:path';
 import { fileURLToPath } from 'node:url';
 import { build, DIST } from './build.ts';
@@ -38,12 +38,29 @@ export function listenLocal(server: Server, port: number, ready?: () => void): S
   return server.listen(port, LOCAL, ready);
 }
 
+/** Whether `file`, with every link along its path followed, still lies inside `root` (SEC-006). */
+export async function staysInside(root: string, file: string): Promise<boolean> {
+  const [r, f] = await Promise.all([realpath(root), realpath(file)]);
+  return f === r || f.startsWith(r + sep);
+}
+
+/** Whether a request names this server itself. A page elsewhere that points its own
+    name at this machine (DNS rebinding) sends its own name, and is refused (SEC-013). */
+export function hostAllowed(host: string | undefined, port: number): boolean {
+  return host === `${LOCAL}:${port}` || host === `localhost:${port}`;
+}
+
 export function createStaticServer(root: string = DIST): Server {
   return createServer((req, res) => {
     void (async () => {
+      if (!hostAllowed(req.headers.host, req.socket.localPort ?? 0)) {
+        res.writeHead(403, { 'content-type': 'text/plain; charset=utf-8' });
+        res.end('Not this host');
+        return;
+      }
       const file = req.method === 'GET' || req.method === 'HEAD' ? resolvePath(root, req.url ?? '/') : null;
       try {
-        if (!file || !(await stat(file)).isFile()) throw new Error('not a file');
+        if (!file || !(await staysInside(root, file)) || !(await stat(file)).isFile()) throw new Error('not a file');
         const body = await readFile(file);
         res.writeHead(200, {
           'content-type': TYPES[extname(file)] ?? 'application/octet-stream',

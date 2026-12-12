@@ -53,7 +53,9 @@ dist/                         the built site; never committed
 ([design-decisions.md](design-decisions.md) #18):
 
 1. Every file under `src/` that is not TypeScript is copied as it is.
-   A folder named `topics-research` is never copied.
+   A folder named `topics-research` is never copied. Only plain files
+   and folders are read: a link, or anything else, stops the build,
+   since a link would publish whatever it points at (0.42).
 2. `src/shell/main.ts` is bundled into `assets/shell.js`.
 3. A `.ts` file beside an `.html` file of the same name is that
    page's script: `english/tenses.ts` becomes `english/tenses.js`.

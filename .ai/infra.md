@@ -31,6 +31,14 @@ built the site all the same.
 Python is no longer used: the preview server and the icon tool are
 Node scripts under `tools/`.
 
+The build stops at a link under `src/`, and git may track none: a
+link would publish whatever it points at, on this PC or on CI's
+runner (0.42). The preview server listens on this machine only,
+serves nothing whose real path leaves `dist/`, and answers only a
+request that names it (`127.0.0.1` or `localhost`, with its port),
+so a web page that points its own name at this machine reads
+nothing (0.42).
+
 `.nojekyll` is kept in `src/` and copied into `dist/`; it tells
 GitHub Pages to serve the files as they are.
 
@@ -103,7 +111,9 @@ A check that cannot run is reported as not run, never as passed.
 
 **(planned, 0.14)** One workflow, on every push to `main` and every
 pull request: check out with the whole history (`fetch-depth: 0`;
-the inputs test refuses a shallow clone), `npm ci`, `npm test`.
+the inputs test refuses a shallow clone) and without keeping the
+job's token (`persist-credentials: false`; security.md SEC-006),
+`npm ci`, `npm test`.
 Read-only permissions,
 no secret, actions pinned by commit ([security.md](security.md),
 principle 5). A pull request from a fork gets the same and nothing

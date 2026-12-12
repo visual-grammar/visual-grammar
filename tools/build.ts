@@ -23,7 +23,9 @@ export const NOT_PUBLISHED = ['topics-research'];
 
 const posix = (p: string): string => p.split(sep).join('/');
 
-/** Every file under `dir`, as paths relative to it with forward slashes, sorted. */
+/** Every file under `dir`, as paths relative to it with forward slashes, sorted.
+    Only plain files and folders: a link, or anything else, stops the build, since
+    a link would publish whatever it points at (security.md SEC-006). */
 export async function listFiles(dir: string): Promise<string[]> {
   const out: string[] = [];
   const walk = async (d: string): Promise<void> => {
@@ -31,7 +33,8 @@ export async function listFiles(dir: string): Promise<string[]> {
       const p = join(d, e.name);
       if (e.isDirectory()) {
         if (!NOT_PUBLISHED.includes(e.name)) await walk(p);
-      } else out.push(posix(relative(dir, p)));
+      } else if (e.isFile()) out.push(posix(relative(dir, p)));
+      else throw new Error(`${posix(relative(dir, p))} is not a plain file or folder (a link?): only plain files are built (security.md SEC-006)`);
     }
   };
   await walk(dir);

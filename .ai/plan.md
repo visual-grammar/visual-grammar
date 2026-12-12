@@ -67,10 +67,13 @@ in the research folder, which its review must weigh for originality
 held to their first commit (0.34). The security review is done and
 the threat model agreed (0.12, #23); the repository will live in an
 organisation of the project's own (#21), and sessions will reach it
-with a token for it alone (#22). Next: the organisation (0.39, Q27)
-and the owner's fix to the ask rules (0.41); then, on the owner's
-word, the repository and the first push (0.13), the token (0.40),
-the build's refusal of links (0.42), CI (0.14) and publishing (0.15).
+with a token for it alone (#22). The build and the preview refuse
+links and other hosts (0.42). Every page will carry a content
+security policy (Q25, #24). Next: the policy (0.43) and the build's
+refusal of files outside `src/` (0.44); for the owner, the
+organisation (0.39, Q27) and the fix to the ask rules (0.41); then,
+on the owner's word, the repository and the first push (0.13), the
+token (0.40), CI (0.14) and publishing (0.15).
 
 ## The phases
 

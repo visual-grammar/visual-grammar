@@ -27,10 +27,12 @@ Everything that runs is strict TypeScript under `src/`, built into
 coverage floor and screenshots for Windows (#20). The licence files
 name Ramy Ezzat (0.25). The project is in a local git repository on
 `main` (0.10): **nothing is pushed or published and no CI has run.**
-The security review is done and the threat model agreed (0.12).
-Next: the owner creates the project's GitHub organisation (0.39) and
-extends the ask rules (0.41); then the repository and the first push,
-on the owner's word (0.13). See `.ai/plan.md`.
+The security review is done and the threat model agreed (0.12); the
+build and the preview refuse links and other hosts (0.42). Next: a
+content security policy in every page (0.43). For the owner: the
+project's GitHub organisation (0.39) and the ask rules (0.41); then
+the repository and the first push, on the owner's word (0.13). See
+`.ai/plan.md`.
 
 ## Read these before changing anything
 
