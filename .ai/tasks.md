@@ -39,12 +39,12 @@
 - [x] 0.39 The owner creates the project's GitHub organisation (Q22)
 - [x] 0.41 The owner extends the ask rules to every shell tool, to `.claude/` and to the other `gh` commands (SEC-008)
 - [x] 0.13 Create the GitHub repository and push
-- [ ] 0.40 A fine-grained token for this repository only, and sessions using it instead of the owner's login (Q23)
 - [x] 0.42 The build and the preview refuse links and other hosts; a repository test that git tracks no link (SEC-006, SEC-013)
 - [x] 0.43 A content security policy first in every page, held by a built-site test; every page still works under it (Q25, SEC-002)
 - [x] 0.44 The build refuses a page script that reads a file outside `src/` (SEC-016)
 - [ ] 0.14 CI: `npm ci` and `npm test` on every push and pull request; keep a set of screenshots for CI's own system
 - [ ] 0.15 Publish: a workflow builds `dist/` and deploys it to GitHub Pages; open every page at the public address
+- [ ] 0.40 A fine-grained token for this repository only, and sessions using it instead of the owner's login (Q23)
 - [ ] 0.16 Phase exit: the site is public and checked; the owner has looked
 
 ## Phase 1: English
@@ -100,6 +100,7 @@
 - [ ] 3.2 Write `CONTRIBUTING.md` for people, from `contributing.md` (Q12, Q13)
 - [ ] 3.3 Issue templates and a pull-request template
 - [ ] 3.4 Code of conduct (Q14)
+- [ ] 3.11 A pull request's own copy of the workflows: its green counts only when it changes no workflow, configuration or test of the rules; nobody opens its artifact before the safety step; the workflow tests as allow-lists (SEC-026, SEC-027, SEC-029)
 - [ ] 3.5 CI for a pull request from a fork: the check runs with no secret and no write access
 - [ ] 3.6 Extend the tests to everything a contributed page must keep: the contract in `architecture.md`
 - [ ] 3.7 Dry run: a fresh session adds a topic from `CONTRIBUTING.md` alone; fix what it trips on

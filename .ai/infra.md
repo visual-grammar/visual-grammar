@@ -114,25 +114,49 @@ A check that cannot run is reported as not run, never as passed.
 
 ## CI
 
-**(planned, 0.14)** One workflow, on every push to `main` and every
-pull request: check out with the whole history (`fetch-depth: 0`;
-the inputs test refuses a shallow clone) and without keeping the
-job's token (`persist-credentials: false`; security.md SEC-006),
-`npm ci`, `npm test`.
-Read-only permissions,
-no secret, actions pinned by commit ([security.md](security.md),
-principle 5). A pull request from a fork gets the same and nothing
-more (3.5). On `main`, after the tests, a second job builds and
-deploys `dist/` (0.15); it alone may publish.
+Written 2026-12-13 (0.14); **not yet run on GitHub** (to verify, with
+the owner's first push of it). `.github/workflows/ci.yml`, on every
+push to `main` and every pull request, on GitHub's Ubuntu 24.04:
 
-To settle when it is written: the browsers CI must install; a set of
-screenshots for CI's own operating system, since each draws text
-differently ([testing.md](testing.md) § Screenshots); whether install
-scripts can stay off there.
+1. Check out with the whole history (`fetch-depth: 0`; the inputs
+   test refuses a shallow clone), without keeping the job's token in
+   `.git/config` (`persist-credentials: false`; security.md SEC-006,
+   SEC-016) and without submodules (SEC-017).
+2. Node 26.15.0, the security release of 2026-12-09, with no cache;
+   the owner's PC still runs 26.14.0 and is to follow (SEC-028).
+   CI's npm is the one that comes with it, 11.21.3; the PC's is
+   12.0.2.
+3. `npm ci --ignore-scripts`: the tools from the lock file, none of
+   their install scripts run (SEC-011). On the PC the same holds:
+   esbuild builds without its script.
+4. `npx --no playwright install --with-deps chromium firefox webkit`:
+   the browsers, from Microsoft's servers, outside the lock file and
+   checked by their size alone (T10); `--with-deps` installs what they
+   need from Ubuntu's archives. `--no` keeps npx from fetching any
+   package the lock file does not hold.
+5. `npm test`. If it fails, the browsers' report and traces are kept
+   as an artifact for seven days.
+
+Read-only permissions, no secret, only GitHub's own actions, each
+pinned by commit (checkout 7.0.1, setup-node 7.2.0, upload-artifact
+7.0.2, read 2026-12-13), every `run:` one line naming no event text
+([security.md](security.md), principle 5). Repository tests hold
+these rules as text. A pull request from a fork gets the same and
+nothing more (3.5, Q26). On `main`, after the tests, a second job
+will build and deploy `dist/` **(planned, 0.15)**; it alone may
+publish.
+
+`.github/workflows/screenshots.yml` takes the screenshots for CI's
+own system, by hand only ("Run workflow"), and gives them back as an
+artifact; each is looked at before it is committed to
+`tests/e2e/__screenshots__/linux/` ([testing.md](testing.md)
+§ Screenshots). Until that set is committed, CI's screenshot tests
+fail.
 
 ## Agent sessions and GitHub
 
-`.claude/settings.json` asks before a push, a tag and any change to a
-GitHub repository, and denies a force push. Whether sessions get a
-token limited to this repository, as in Flint, is decided with the
-security review **(planned, 0.12; SEC-004)**.
+`.claude/settings.json` asks before a push, a tag, any `gh` command
+and any change to a GitHub repository, in both shell tools, and
+denies a force push (0.41). Sessions will reach GitHub with a
+fine-grained token for this repository only (#22) **(planned, 0.40,
+after CI: Q32)**; until then the owner pushes from their own login.

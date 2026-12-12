@@ -2,7 +2,7 @@
 import { existsSync, readFileSync } from 'node:fs';
 import { dirname, join } from 'node:path';
 import { describe, expect, it } from 'vitest';
-import { NOT_OURS, ROOT, drift, read, trackedLinks, walk } from '../helpers/repo.ts';
+import { NOT_OURS, ROOT, drift, read, trackedLinks, trackedSubmodules, walk } from '../helpers/repo.ts';
 
 const everything = walk('.', NOT_OURS);
 const docs = everything.filter(f => f.endsWith('.md'));
@@ -100,6 +100,11 @@ describe('what is never in the repository', () => {
     expect(trackedLinks(ROOT)).toEqual([]);
   });
 
+  it('a submodule, which a checkout could fill from another repository (SEC-017)', () => {
+    expect(trackedSubmodules(ROOT)).toEqual([]);
+    expect(existsSync(join(ROOT, '.gitmodules'))).toBe(false);
+  });
+
   const scan = (pattern: RegExp, allow: (hit: string, file: string) => boolean = () => false): string[] => {
     const hits: string[] = [];
     for (const f of texts) {
@@ -170,5 +175,69 @@ describe('the source', () => {
     expect(pkg.dependencies ?? {}).toEqual({});
     expect(pkg.private).toBe(true);
     for (const [name, v] of Object.entries(pkg.devDependencies)) expect(v, name).toMatch(/^\d+\.\d+\.\d+$/);
+  });
+});
+
+describe('the tools\' install scripts (security.md SEC-011)', () => {
+  it('are the two that were read, which CI and the set-up keep off', () => {
+    const lock = JSON.parse(read('package-lock.json')) as { packages: Record<string, { hasInstallScript?: boolean }> };
+    const withScripts = Object.entries(lock.packages).filter(([, p]) => p.hasInstallScript === true).map(([name]) => name);
+    expect(withScripts.sort()).toEqual(['node_modules/esbuild', 'node_modules/fsevents']);
+  });
+});
+
+/* A workflow runs with GitHub's rights, on code a pull request's author wrote
+   (security.md principle 5, SEC-015). Read as text: a rule written another way
+   passes these, so `security` reads every workflow too. */
+describe('the workflows', () => {
+  const workflows = everything.filter(f => f.startsWith('.github/workflows/'));
+  const text = (f: string): string => read(f);
+
+  it('exist, as YAML files, the checks among them', () => {
+    expect(workflows).toContain('.github/workflows/ci.yml');
+    for (const f of workflows) expect(f).toMatch(/\.yml$/);
+  });
+
+  it.each(workflows)('%s may only read, and holds no secret', f => {
+    expect(text(f)).toMatch(/^permissions:\n {2}contents: read\n/m);
+    expect(text(f)).not.toMatch(/:\s*write\b|write-all|secrets\./);
+  });
+
+  it.each(workflows)('%s starts on no event that runs a stranger\'s code with the repository\'s rights', f => {
+    expect(text(f)).not.toMatch(/pull_request_target|workflow_run/);
+  });
+
+  it.each(workflows)('%s uses only GitHub\'s own actions, each pinned by commit', f => {
+    const uses = [...text(f).matchAll(/^\s*(?:- )?uses:\s*(\S+)/gm)].map(m => m[1]!);
+    expect(uses.length).toBeGreaterThan(0);
+    for (const u of uses) expect(u).toMatch(/^actions\/[a-z-]+@[0-9a-f]{40}$/);
+  });
+
+  it.each(workflows)('%s checks out without keeping the job\'s token', f => {
+    const checkouts = text(f).match(/uses:\s*actions\/checkout@/g) ?? [];
+    expect(text(f).match(/persist-credentials: false/g) ?? []).toHaveLength(checkouts.length);
+    expect(text(f)).not.toMatch(/submodules:(?!\s*false\b)/);
+  });
+
+  it.each(workflows)('%s runs commands of one line each, naming no event text', f => {
+    const runs = text(f).split('\n').filter(l => /^\s*(?:- )?run:/.test(l));
+    for (const r of runs) {
+      expect(r).not.toMatch(/run:\s*[|>]/);
+      expect(r).not.toContain('${{');
+    }
+  });
+
+  it.each(workflows)('%s installs the tools from the lock file with their install scripts off', f => {
+    const installs = text(f).match(/\bnpm (?:ci|install|i)\b[^\n]*/g) ?? [];
+    for (const i of installs) expect(i).toBe('npm ci --ignore-scripts');
+  });
+
+  it.each(workflows)('%s runs only the tools of the lock file, never fetching one', f => {
+    for (const n of text(f).match(/\bnpx\b[^\n]*/g) ?? []) expect(n).toMatch(/^npx --no /);
+  });
+
+  it('runs the checks on the whole history, which the inputs test needs', () => {
+    expect(text('.github/workflows/ci.yml')).toMatch(/fetch-depth: 0/);
+    expect(text('.github/workflows/ci.yml')).toMatch(/run: npm test$/m);
   });
 });

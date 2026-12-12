@@ -29,7 +29,8 @@ Since the fifth input the site is built from TypeScript and tested
 (decisions #18 to #20), so a text editor and a browser are no longer
 enough. A contributor needs:
 
-- Node 24 or later, and `npm install` once in the repository;
+- Node 24 or later, and `npm ci --ignore-scripts` once in the
+  repository;
 - `npm run preview` to see the site, since the source no longer
   opens by itself;
 - for a page's script, TypeScript: the data the page shows, typed,

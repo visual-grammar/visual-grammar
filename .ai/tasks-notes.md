@@ -768,6 +768,50 @@ change to the project's own `tsconfig*.json` is obeyed, so review
 reads it; CI's checkout without kept credentials and a deploy of the
 tested `dist/` (SEC-015, 0.14 and 0.15).
 
+### 0.14 CI (open: written, not yet run)
+
+2026-12-13. The owner chose CI and publishing before the token, and
+to push them from their own login (Q32: "CI first, then the token
+tomorrow"). Written: `.github/workflows/ci.yml`, the whole of
+`npm test` on every push to `main` and every pull request, and
+`.github/workflows/screenshots.yml`, by hand only, which takes the
+Linux screenshots and gives them back as an artifact
+([infra.md](infra.md) § CI). The three actions are GitHub's own,
+pinned by commit; the commits were read from each action's tags with
+`git ls-remote`, and each one's `action.yml` was read for its inputs
+the same day.
+
+Evidence so far:
+
+- Repository tests hold the workflows as text (read-only, no secret,
+  no `pull_request_target`, pinned actions, no kept token, one-line
+  commands naming no event text, `npm ci --ignore-scripts`, the whole
+  history). With the token kept, an action pinned by tag and a
+  command naming a pull request's title, four failed; with
+  `contents: write`, one failed.
+- Also new: no submodule and no `.gitmodules` (SEC-017), tried on a
+  throwaway repository; the packages with install scripts are
+  esbuild and fsevents (SEC-011).
+- Both files parse as YAML. `npm test`, exit 0: Vitest 19 files, 671
+  passed, coverage 95.08/94.83/96.16/94.22; Playwright 281 passed, 33
+  skipped by design. After the reading below: types, lint and Vitest
+  again, 673 passed, coverage unchanged; the browser tests were not
+  run again, since nothing they read had changed.
+- The `security` agent read both workflows, the pinned actions'
+  `action.yml` and checkout's handling of its token at the pinned
+  commits: nothing to change before the push. Taken from its
+  recommendations: Node 26.15.0, the security release of 2026-12-09
+  (SEC-028); `npx --no`, so that npx fetches nothing (a test holds
+  it); the submodule test, which refused `submodules: false` too; the
+  set-up in the docs as `npm ci --ignore-scripts` (SEC-011). Left for
+  3.11, before 3.5: SEC-026, SEC-027, SEC-029. For the owner: D7
+  (Q33), the token's defaults seen in the organisation's settings.
+
+To close it: the owner pushes; CI's first run on GitHub (its
+screenshot tests fail until a Linux set exists); the owner runs
+"Screenshots for Linux"; each picture is looked at and committed;
+CI passes.
+
 ### 0.34 The inputs held to their first commit
 
 2026-12-12. `drift` in `tests/helpers/repo.ts` asks git which commit

@@ -62,10 +62,19 @@ export function drift(root: string, dir: string): Drift {
     checked out as a plain file where links are off, as on many Windows set-ups,
     so the build alone would not see it (security.md SEC-006). */
 export function trackedLinks(root: string): string[] {
-  return git(root, 'ls-files', '--stage').split('\n')
-    .filter(line => line.startsWith('120000 '))
-    .map(line => line.slice(line.indexOf('\t') + 1));
+  return tracked(root, '120000');
 }
+
+/** What git tracks as a submodule (mode 160000): a folder whose files come from another
+    repository, which review sees as one line naming a commit (security.md SEC-017). */
+export function trackedSubmodules(root: string): string[] {
+  return tracked(root, '160000');
+}
+
+const tracked = (root: string, mode: string): string[] =>
+  git(root, 'ls-files', '--stage').split('\n')
+    .filter(line => line.startsWith(mode + ' '))
+    .map(line => line.slice(line.indexOf('\t') + 1));
 
 /** Folders no test reads: other people's work, and what tools write. */
 export const NOT_OURS = ['node_modules', 'dist', 'coverage', 'topics-research', 'playwright-report', 'test-results', '.git'];

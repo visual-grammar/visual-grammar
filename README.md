@@ -28,7 +28,7 @@ plain files, with nothing loaded from anywhere else when it runs. It
 needs Node 24 or later. From this folder:
 
 ```
-npm install
+npm ci --ignore-scripts
 npm run preview
 ```
 

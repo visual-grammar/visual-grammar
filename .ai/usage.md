@@ -15,11 +15,13 @@ TypeScript, and neither has been followed again since
 Node 24 or later. From the repository's root:
 
 ```
-npm install
+npm ci --ignore-scripts
 npx playwright install chromium firefox webkit
 ```
 
-The first installs the tools ([infra.md](infra.md)). The second
+The first installs the tools, exactly as the lock file names them,
+running none of their install scripts, which npm 11 would otherwise
+run ([infra.md](infra.md), security.md SEC-011). The second
 downloads the browsers the browser tests drive; it is needed before
 the first `npm test` or `npm run test:e2e`, and not for a build or a
 preview.
@@ -164,6 +166,14 @@ what each part holds.
 
 After renewing screenshots, look at every picture that changed
 before keeping it.
+
+On GitHub, CI runs `npm test` on every push to `main` and every pull
+request ([infra.md](infra.md) § CI); its result is on the commit and
+under Actions. It compares screenshots with the Linux set in
+`tests/e2e/__screenshots__/linux/`. To renew that set: Actions,
+"Screenshots for Linux", "Run workflow"; download its artifact,
+`screenshots-linux`; look at every picture; copy those to keep into
+that folder and commit them.
 
 Still by hand, because no test judges it:
 
