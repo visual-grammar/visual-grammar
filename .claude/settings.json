@@ -4,20 +4,32 @@
       "Edit(/.ai/inputs/**)",
       "Edit(/.claude/**)",
       "Edit(/.github/**)",
+      "Edit(/.git/**)",
+      "Edit(~/.claude/**)",
 
       "Bash(git push*)",
       "Bash(git * push*)",
       "Bash(git tag*)",
       "Bash(git remote*)",
       "Bash(git config*)",
+      "Bash(git credential*)",
+      "Bash(git * credential*)",
+      "Bash(git send-email*)",
+      "Bash(*git.exe *)",
       "Bash(gh *)",
+      "Bash(*gh.exe *)",
 
       "PowerShell(git push*)",
       "PowerShell(git * push*)",
       "PowerShell(git tag*)",
       "PowerShell(git remote*)",
       "PowerShell(git config*)",
-      "PowerShell(gh *)"
+      "PowerShell(git credential*)",
+      "PowerShell(git * credential*)",
+      "PowerShell(git send-email*)",
+      "PowerShell(*git.exe *)",
+      "PowerShell(gh *)",
+      "PowerShell(*gh.exe *)"
     ],
     "deny": [
       "Bash(git push --force*)",

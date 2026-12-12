@@ -30,9 +30,9 @@ name Ramy Ezzat (0.25). The project is in a local git repository on
 The security review is done and the threat model agreed (0.12); the
 build and the preview refuse links and other hosts (0.42). Next: a
 content security policy in every page (0.43). The GitHub
-organisation `visual-grammar` exists (0.39). For the owner: the ask
-rules (0.41); then the repository and the first push, on the owner's
-word (0.13). See
+organisation `visual-grammar` exists (0.39) and the ask rules cover
+every shell tool (0.41). For the owner: the repository and the first
+push from the owner's own login (0.13, Q30). See
 `.ai/plan.md`.
 
 ## Read these before changing anything
