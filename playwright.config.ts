@@ -1,0 +1,45 @@
+/* The browser tests: the built site, served on this machine, opened in three
+   engines and at phone size. */
+import { defineConfig, devices } from '@playwright/test';
+
+const PORT = 4173;
+
+export default defineConfig({
+  testDir: 'tests/e2e',
+  fullyParallel: true,
+  forbidOnly: !!process.env.CI,
+  /* never retried into green, in CI or here: a test that sometimes fails is fixed */
+  retries: 0,
+  reporter: [['list'], ['html', { open: 'never' }]],
+  snapshotPathTemplate: 'tests/e2e/__screenshots__/{platform}/{arg}{ext}',
+  /* threshold is how far one pixel's colour may move before it counts as
+     changed. Playwright's 0.2 let a dark bar drawn across a dark card pass
+     unseen (0.36); 0.05 caught it and stayed steady over five runs. */
+  expect: { toHaveScreenshot: { maxDiffPixelRatio: 0.01, threshold: 0.05, animations: 'disabled' } },
+  use: {
+    baseURL: `http://127.0.0.1:${PORT}/`,
+    viewport: { width: 1700, height: 900 },
+    colorScheme: 'dark',
+    trace: 'retain-on-failure',
+  },
+  webServer: {
+    command: `node tools/serve.ts --build --port ${PORT}`,
+    url: `http://127.0.0.1:${PORT}/index.html`,
+    reuseExistingServer: !process.env.CI,
+  },
+  projects: [
+    { name: 'chromium', use: { ...devices['Desktop Chrome'], viewport: { width: 1700, height: 900 } } },
+    {
+      name: 'firefox',
+      use: { ...devices['Desktop Firefox'], viewport: { width: 1700, height: 900 } },
+      testIgnore: [/visual\.spec/, /offline\.spec/, /folder\.spec/],
+    },
+    {
+      name: 'webkit',
+      use: { ...devices['Desktop Safari'], viewport: { width: 1700, height: 900 } },
+      testIgnore: [/visual\.spec/, /offline\.spec/, /folder\.spec/],
+    },
+    { name: 'phone', use: { ...devices['Pixel 7'] }, testMatch: [/narrow\.spec/, /pages\.spec/, /a11y\.spec/] },
+    { name: 'iphone', use: { ...devices['iPhone 14'] }, testMatch: [/narrow\.spec/, /pages\.spec/] },
+  ],
+});

@@ -1,0 +1,36 @@
+{
+  "name": "visual-grammar",
+  "version": "0.0.0",
+  "private": true,
+  "description": "A graphical reference for the grammar of spoken languages.",
+  "type": "module",
+  "engines": {
+    "node": ">=24"
+  },
+  "scripts": {
+    "build": "node tools/build.ts",
+    "serve": "node tools/serve.ts",
+    "preview": "node tools/build.ts && node tools/serve.ts",
+    "dev": "node --watch-path=src tools/dev.ts",
+    "typecheck": "tsc -p tsconfig.json && tsc -p tsconfig.sw.json",
+    "lint": "eslint .",
+    "test:unit": "vitest run --coverage",
+    "test:e2e": "playwright test",
+    "test:visual:update": "playwright test --project=chromium tests/e2e/visual.spec.ts --update-snapshots",
+    "test": "npm run typecheck && npm run lint && npm run test:unit && npm run test:e2e"
+  },
+  "devDependencies": {
+    "@axe-core/playwright": "4.14.1",
+    "@eslint/js": "10.0.1",
+    "@playwright/test": "1.66.0",
+    "@types/node": "26.6.12",
+    "@vitest/coverage-v8": "5.1.2",
+    "esbuild": "0.28.2",
+    "eslint": "10.17.0",
+    "fast-check": "4.11.0",
+    "happy-dom": "21.0.4",
+    "typescript": "6.0.3",
+    "typescript-eslint": "8.75.0",
+    "vitest": "5.1.2"
+  }
+}

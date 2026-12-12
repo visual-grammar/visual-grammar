@@ -1,0 +1,673 @@
+# Tasks notes
+
+The evidence behind each tick in [tasks.md](tasks.md), by task number,
+and the session log. tasks.md stays a list of tasks; everything said
+about a task is said here.
+
+## Phase 0
+
+### 0.1 The first two requests recorded
+
+Done 2026-12-12. The owner's two messages were written verbatim to
+[inputs/input-001.md](inputs/input-001.md) and
+[inputs/input-002.md](inputs/input-002.md), each under a heading and a
+provenance line. The first was sent twice (the first turn was
+interrupted to change the model); it is recorded once, with the line
+breaks and indentation of the paste.
+
+### 0.2 The three shaping questions
+
+Done 2026-12-12. Asked directly, each with options and a
+recommendation. The answers:
+
+- Q1, where agents and skills live: "Same as flint (Recommended)".
+  Became decision #1.
+- Q2, the name: "Visual Grammar". Became #2.
+- Q3, the language of explanation: "English first (Recommended)".
+  Became #3.
+
+### 0.3 The shell
+
+Done 2026-12-12, in the same session that received the first input,
+before the plan existed.
+
+This is the first shell: one left pane with a "Topics" button on
+narrow screens. It was replaced the same day (0.19); what follows
+records what was seen then. For the rebuilt shell the tenses page
+also gained a mark on its own bar (`data-vg-standalone`) and one
+listener (`vg:navigate`).
+
+Written: `assets/site-data.js`, `assets/shell.js`, `assets/site.css`,
+`index.html`, `english/index.html`, `arabic/index.html`, `.nojekyll`.
+Changed: `english/english-tenses.html` gained three lines in `<head>`
+(a comment and the two script tags) and nothing else.
+
+Run: `node --check` on `assets/shell.js` and `assets/site-data.js`,
+both clean. The folder was served with `python -m http.server` on
+`127.0.0.1:8765` and opened in Chrome.
+
+Seen, at a 1700 px viewport:
+
+- Home: the heading, a card for English ("1 of 4 topics ready"), a
+  card for Arabic ("4 topics planned"), the "Add a language" card.
+- `english/index.html` and `arabic/index.html`: the pane on the left,
+  "Overview" current, four topic cards; in Arabic all four planned,
+  with their Arabic titles.
+- `english/english-tenses.html`: the pane at 264 px, `<body>` with a
+  264 px left margin, "Tenses" current, no sideways scroll, the
+  page's 50 drawings rendered, the carousel at its height.
+- The pane's links: home, both language pages, the tenses page, all
+  resolving under the served root.
+- Theme: the pane's button set `data-theme="light"`; after going to
+  another page the page was still light, read from `localStorage`.
+- Console: no error on any of the four pages.
+
+Seen in an 820 px frame (the window would not shrink, so the tenses
+page was loaded in an iframe of that width; media queries follow the
+frame): the pane off screen and `inert`, no body margin, the "Topics"
+button showing, no sideways scroll. The button opened the drawer and
+moved focus into it; Escape closed it and returned focus to the
+button. The Arabic page in a 390 px frame: one column, no sideways
+scroll.
+
+Not done: opening the site from `file://`; any browser but Chrome;
+a phone; a screen reader; printing; the right-to-left branch of the
+shell; the site under a `/<repository>/` path. Each is marked
+(to verify) where the docs mention it, with its task.
+
+Found: an Arabic run inside an English sentence, unmarked, wraps in a
+confusing order. The topic descriptions in the site map were put back
+to plain English and the rule went into
+[content.md](content.md) § Mixed directions. On a narrow screen the
+"Topics" button covers a small patch of the page at the bottom left.
+
+### 0.4 The doc set
+
+Done 2026-12-12. Written by the main session, not by the owning
+agents: the seventeen documents listed in [README.md](README.md).
+[security.md](security.md) is a first version and has not been
+through the security agent (0.12). The contrast of the tokens in
+[design.md](design.md) is not measured (1.3). Nothing in
+[languages/english.md](languages/english.md) or
+[languages/arabic.md](languages/arabic.md) has been checked by a
+linguist agent or confirmed by the owner (1.1, 2.1, 2.2). Every
+relative link in `.ai/`, in the agents, in the skills and in the two
+root documents was resolved by a script on 2026-12-12, after the
+changes for the third and fourth inputs.
+
+### 0.5 The agent team
+
+Done 2026-12-12. Eleven agents in `.claude/agents/`: project-manager,
+architect, designer, frontend, devops, security, reviewer,
+contributions, linguist, linguist-english, linguist-arabic. Written,
+not yet run: no agent has been given a task.
+
+### 0.6 The skills
+
+Done 2026-12-12. Eleven skills in `.claude/skills/`: new-input, plan,
+ask, land-task, docs-sync, commit, design, new-topic, new-language,
+language-review, contribution-review. Written, not yet run. `commit`
+cannot run until the repository exists (0.10).
+
+### 0.7 The root files
+
+Done 2026-12-12. `CLAUDE.md`, `README.md`, `.gitignore` (which keeps
+`topics-research/` out of git, pending Q6) and
+`.claude/settings.json` (asks before an edit under `.ai/inputs/`, to
+the settings themselves or under `.github/`, and before a push, a
+tag, a remote, a pull request or issue action, or a change to a
+GitHub repository; denies a force push and deleting a repository).
+The settings were written, not exercised: they take effect from the
+next session, and there is no repository yet for `.gitignore` to act
+on.
+
+### 0.18 The third and fourth requests recorded
+
+Done 2026-12-12. `inputs/input-003.md` and `inputs/input-004.md`
+hold the owner's words. The third is verbatim except one passage,
+which says where the colour tones come from: the owner said nothing
+about that device may enter the project, and chose to have the
+passage left out with its place marked (Q16).
+
+### 0.19 The shell rebuilt
+
+Done 2026-12-12. `assets/shell.js` rewritten; `assets/site.css`
+trimmed to the generated pages. Served by
+`python -m http.server 8765 --bind 127.0.0.1` and opened in Chrome on
+the owner's PC with the saved choices cleared first.
+
+- `node --check` passed for `assets/shell.js`, `assets/site-data.js`
+  and `sw.js`.
+- Tenses page at a 1700 px viewport: `<body>` margins 48 px top,
+  264 px left, 240 px right; the page's own bar not displayed; the
+  right pane listed 16 entries (4 sections, 12 tenses); no horizontal
+  scroll; no console error.
+- From settings: both panes set to compact gave margins of 56 px and
+  30 px; the right pane's button in the bar hid it (margin 0, pane
+  not displayed) and brought it back; each choice was in
+  `localStorage`.
+- With the page's own filter set to "past", the right pane's "Future
+  perfect" set the filter back to "all", moved the card under the
+  bar and set the address to `#future-perfect`.
+- The current entry: first seen wrong (of two cards side by side the
+  later one was marked). Fixed: of entries at the same height, the
+  one the address names, else the first. After the fix "Future
+  perfect", "Future perfect continuous", "The grid" and "Past simple"
+  were each marked when chosen.
+- In an 820 px frame: no side margins; both panes `inert` and off
+  screen; the left button opened the left drawer with focus on the
+  first language chip, labels shown; Escape closed it and returned
+  focus to the button; the right button opened the right drawer
+  (300 px); choosing an entry closed it and moved the page.
+- In a 390 px frame, a language page: one column, no horizontal
+  scroll, no right pane, the path hidden.
+
+Not checked: Firefox, Safari, a real phone, touch, a screen reader,
+print, `file://`, a `/<repository>/` path, right-to-left (2.4), the
+compact tick rail with a keyboard. No designer has reviewed it
+(0.23).
+
+### 0.20 The look
+
+Done 2026-12-12, same session. The theme button in the bar stepped
+Light, Dark, System, and `data-theme` followed. From settings, Aurora
+set `data-tone="aurora"` on `<html>` and on the shell, saved it, and
+set the browser's `theme-color` to `#0b0f19`; Slate teal with the
+light theme showed a dark teal bar and left pane around a white page.
+Seen by screenshot: Plain dark, Aurora dark, Slate teal light and
+dark. Nordic night, Ember, Forest and Graphite were seen only as
+swatches in settings. No contrast was measured (0.23).
+
+### 0.21 The home page, the search, the app
+
+Done 2026-12-12, same session.
+
+- Home shows the heading, the lead, "Why pictures" with its two
+  paragraphs, then the two languages and "Add a language".
+- Search: with `searchFrom` lowered to 1 the box appeared; "arab" and
+  "عرب" each left only Arabic; "zz" left no card and showed "No
+  language matches."; an empty box restored both cards. `searchFrom`
+  was put back to 9 and the box was then absent.
+- App: the page had its manifest link; a service worker was
+  registered; Chrome fired `beforeinstallprompt`, shown by the
+  "Install as an app" button appearing on the home page and in
+  settings; the cache `vg-v1` held `/`, the three index pages, the
+  tenses page, `site.css`, `site-data.js`, `shell.js`, the manifest
+  and the 192 px icon.
+
+Not checked: the install itself, on any device; reading with the
+network off; iOS; the manifest under a `/<repository>/` path (0.24,
+0.15). The service worker has had no security review (0.12,
+SEC-005).
+
+### 0.22 A reference, not a course
+
+Done 2026-12-12. Decision #11. Rewritten for it: the home page's
+copy, [overview.md](overview.md), [content.md](content.md), the two
+language files, the three linguist agents (describers of the
+language, not teachers; "complete within the scope" added), and the
+words "teaches" and "learner" in the other agents and docs. "Teaching
+model" remains where it names the twelve-tense grid, which is one.
+
+### 0.9 The repository settled
+
+Done 2026-12-12. Q4 to Q6 were asked together, each with its options
+and a recommendation, and the owner chose the recommendation each
+time: the repository is `visual-grammar`, public from its first push
+(#14); MIT for the code and CC BY-SA 4.0 for the text and drawings
+(#15); the research images stay on the PC, out of git (#16). Brought
+in line: the plan's Phase 0 and Phase 3 exits (the licence files now
+come before the first push, 0.25; 3.1 keeps only saying on the site
+which licence covers what), [infra.md](infra.md),
+[contributing.md](contributing.md), [content.md](content.md),
+[security.md](security.md) (T7, SEC-003), [overview.md](overview.md),
+`README.md`, `.gitignore`'s comment, the contributions agent and the
+contribution-review skill.
+
+Not done: the licence files themselves; they name a holder, which is
+the owner's to choose (Q17, 0.25). Nothing is created on GitHub.
+
+### 0.17 Topic file names
+
+Done 2026-12-12. Asked with 0.9's questions (Q7); the owner chose
+`<language>/<topic>.html` (#17). `english/english-tenses.html` was
+renamed `english/tenses.html` (no repository yet, so a plain move).
+Changed with it: the topic's `href` in `assets/site-data.js`, the
+`<noscript>` links in `index.html` and `english/index.html`,
+[architecture.md](architecture.md), [design.md](design.md),
+[languages/english.md](languages/english.md),
+[security.md](security.md) (SEC-001), the designer and frontend
+agents and the language-review skill. The input file and the
+evidence above under 0.3 keep the old name, as written then.
+
+Run: `node --check assets/site-data.js` clean. With the preview on
+`127.0.0.1:8765`, `english/tenses.html` answered 200 and
+`english/english-tenses.html` 404. The home page, served and from
+`file://`, linked to `english/tenses.html`; the page rendered with its
+shell, "Tenses" current in the left pane, no uncaught error. A
+search for `english-tenses` in every HTML, JS, JSON and manifest file
+found nothing.
+
+Not checked: the offline copy in the preview browser still holds the
+old address until its cache is cleared; harmless, since nothing links
+to it.
+
+### 0.8 The owner's look (in progress)
+
+2026-12-12, the folder part. `index.html`, `english/index.html`,
+`arabic/index.html` and the tenses page were each opened from
+`file://` in headless Edge at 1700 px: each rendered with the top bar
+and, on the language and topic pages, both panes; the tenses page
+showed its carousel and the right pane's 16 entries; no page logged
+an error. The shell names `index.html` in every link to a language
+or home, so the links hold without a server: the home page's links
+came out as `file:///…/english/index.html`, `…/arabic/index.html` and
+`…/english/tenses.html`. The service worker does not run from
+`file://`, as expected (decision #13).
+
+Not done: clicking through the panes by hand from `file://`; the
+owner's own look at the site and the plan, for which the preview was
+started on `127.0.0.1:8765` and opened in Chrome.
+
+### 0.26 The fifth request recorded
+
+2026-12-12. `inputs/input-005.md` holds the request verbatim and is
+indexed in [README.md](README.md). Two questions were put with
+options and a recommendation, and both answered with the
+recommendation: Q18 (built into `dist/`) and Q19 (TypeScript reaches
+every topic page). They are decisions #18 and #19; #20 records the
+kinds of test, and #4, #7 and #13 carry amendments.
+
+### 0.27 The source under `src/`, built into `dist/`
+
+2026-12-12. The pages, styles, icons and manifest were moved into
+`src/`. `tools/build.ts` writes `dist/`; `tools/serve.ts` serves it
+on this machine only; `package.json` holds the commands and twelve
+tools, each pinned to an exact version, none shipped. `dist/`,
+`coverage/` and the test reports are ignored by git.
+
+Evidence: `node tools/build.ts` builds 16 files in about 0.2 s. The
+tests of the tools (`tests/unit/tools.test.ts`) and of the built site
+(`tests/site/dist.test.ts`, 61 tests) pass: every page of the site
+map and no other, every link resolving, no other host named, the
+worker's list equal to the files. npm blocked esbuild's install
+script; esbuild works without it.
+
+### 0.28 The shell, the site map, the worker and the icon tool
+
+2026-12-12. `assets/shell.js`, `assets/site-data.js`, `sw.js` and
+`tools/make-icons.py` were rewritten as `src/shell/` (ten modules),
+`src/site-data.ts`, `src/sw.ts` with `src/sw-core.ts`, and
+`tools/make-icons.ts`; the old files were deleted. A page now loads
+one script. The icons were drawn again by the new tool: their pixels
+differ slightly from the old ones, and `icon-192.png` was looked at.
+
+Evidence: `npm run typecheck` (both projects) and `npm run lint`
+report nothing. The unit and DOM tests of these modules pass.
+
+### 0.29 The tenses page's script as typed modules
+
+2026-12-12. The inline script of `english/tenses.html` became
+`src/english/tenses.ts` and `src/english/tenses/` (`data`, `draw`,
+`markup`, `page`). The data lines were copied by script, not retyped.
+
+Evidence, from the agent that did it: the old script and the new
+bundle were run against the same page in a simulated document and
+compared after each of 65 steps (resizes, filters, links, the
+tooltip, the carousel, drags, the theme), with and without reduced
+motion, plain and minified: identical every time. Not compared in a
+real browser. Its notes on the original, kept as they were, are in
+the session log below.
+
+### 0.30 The Vitest suites
+
+2026-12-12, last full run (`npx vitest run --coverage`): 620 tests
+in 17 files, 615 passed, 5 failed.
+
+- Two were the documents: the evidence for 0.26 to 0.32, now written
+  here, and one line of testing.md wider than 80 columns, now
+  wrapped. `npx vitest run tests/repo`, run again afterwards: 88 of
+  88 passed.
+- Three were `tests/unit/icons.test.ts`, each timed out at 5 s while
+  drawing a 512 px icon under the coverage run. They had passed (11
+  of 11) when run alone. A slow test, not a wrong icon; it goes with
+  0.35.
+
+No coverage floor is set (0.37); the table of the last run was not
+read into this file.
+
+Closed 2026-12-12, fourth session: the three icon tests were given the
+time they need (0.35), the floor was set (0.37), and the suites passed
+inside `npm test` (0.38): 17 files, 620 tests, all passed. The
+server test was made real on the way (0.33).
+
+### 0.31 The browser tests
+
+2026-12-12. Eight files in `tests/e2e/`. The last run of all of them
+but the screenshots, in all five projects: 233 passed, 2 failed, 33
+skipped (tests that belong to one engine or one size). One failure
+was the tenses page's view switcher (fixed, 0.32). The other was
+"paint a colour tone…" in WebKit, over its 30 s limit.
+
+That test, repeated: alone in WebKit, one at a time, 10 of 10 passed
+in 43 s; ten in parallel, 10 of 10 passed, one taking 21.5 s; beside
+the rest of the suite it failed 2 of 4. It tries six tones in a row
+and is slow in WebKit under load; nothing was seen to be wrong with
+the page. To settle: 0.35.
+
+`visual.spec.ts` has never run and no screenshot is kept (0.36).
+After the last fixes only parts of the suite were run again, not the
+whole (0.38).
+
+Closed 2026-12-12, fourth session: the tone test split and the
+accessibility file given its time (0.35), the screenshots kept
+(0.36), and the whole suite passed inside `npm test` (0.38).
+
+### 0.32 What the tests found, fixed
+
+2026-12-12. Each was a failing test first.
+
+- **Offline, a page never kept** was answered with the home page's
+  markup at the wrong address, so its files did not load. The worker
+  now sends the reader to the home page itself
+  (`src/sw-core.ts`). Seen: the four offline tests pass in Chromium.
+- **The language chip in the compact left pane** had a spoken name
+  that did not contain its visible text. The name was removed; its
+  title remains.
+- **The tenses page's tooltip** had a tooltip role and no name while
+  empty. It is now hidden from every reader until it has content.
+- **Two tables on the tenses page** were wider than a 320 px screen.
+  Under 420 px their cells are tighter and their headings wrap; the
+  page was measured at 320 and at 300 px with no sideways scroll.
+- **The tenses page had no description** in its head. Added.
+- **The tenses page's view switcher** could jump back to the view it
+  was leaving when the move there paused for longer than 90 ms, so
+  the next press went to the wrong view. It now holds the view asked
+  for until it arrives or the reader takes hold of the track. Four
+  tests added; the tenses tests pass, 271 of 271.
+
+Seen after the first five: the full browser run above, in which the
+accessibility and narrow-screen tests passed in every project. Seen
+after the sixth: the shell and tenses files four times over in
+Chromium and WebKit, where no tenses test failed.
+
+### 0.33 The team and the docs
+
+2026-12-12. `.claude/agents/tester.md` and [testing.md](testing.md)
+are written. An agent brought security.md, infra.md, usage.md,
+conventions.md, contributing.md, overview.md, design.md, content.md,
+the two language files, the root README, the other agents and the
+skills in line; the main session did architecture.md,
+design-decisions.md, questions.md, plan.md, features.md, this file,
+the index and CLAUDE.md. Not ticked: nobody has read the result
+through, and three choices in it are not the owner's yet (session
+log).
+
+Closed 2026-12-12, fourth session. The `reviewer` agent read the
+docs, the agents and the skills through against `src/`, `tools/`,
+`tests/` and the configuration, and changed nothing. It found no stale
+file name, no missing command, no broken link and no prose line over
+80 columns. What it did find, each now corrected:
+
+- security.md said unit tests hold that the preview listens on this
+  machine only; the test checked the address it had chosen itself.
+  `tools/serve.ts` now has `listenLocal`, which `serve.ts` and
+  `dev.ts` both use, and `tests/unit/tools.test.ts` holds its
+  address and that no file in `tools/` calls `.listen(` anywhere
+  else. Seen failing with a direct call added to `dev.ts`, then
+  passing with it removed.
+- `playwright.config.ts` retried a failed test once in CI, against
+  the tester's and devops' rules. Now never; testing.md says so.
+- design.md, design-decisions.md (#12), features.md and testing.md
+  called the tones' contrast unmeasured, though
+  `tests/unit/tone-contrast.test.ts` works it out; each now names it.
+- usage.md, overview.md and README.md claimed a passing `npm test`
+  or an install before either was so; plan.md counted 0.33 as done;
+  features.md gave the licence files the wrong task; infra.md marked
+  as planned what settings.json already does; architecture.md said a
+  page loads one script and left files out of its tree; decision #5
+  rejected a build for a reason #18 has since removed; testing.md
+  missed a source scan, a screenshot, two budgets, and the time
+  limits; two skills pointed at sections CLAUDE.md does not have.
+
+The three choices: `tester` stays among the roles in contributing.md,
+since it owns the tests a contribution brings; `tsconfig*.json` and
+`eslint.config.js` go to `devops`, with the tools and the lock file,
+their strictness held by conventions.md § 8. Whether a contribution
+may run anywhere but CI before `security` has read it is the owner's
+(Q21, needed by 3.8); contributing.md marks it **(proposed)**.
+
+### 0.35 Nothing intermittent
+
+2026-12-12. The WebKit tone test did not stall: its trace showed
+about fifty calls to the browser in a row, each 150 to 1000 ms under
+load, 23 to 25 s in all against a 30 s limit, with no single step
+waiting. It is now one test per tone, each reading the five styles it
+judges in one call (`toneLook` in `tests/e2e/fixtures.ts`), plus one
+for a reload and Plain. The accessibility file was the next nearest
+the limit, 18 to 23 s a page in Firefox and WebKit, and has 60 s; the
+three 512 px icon tests, about 2 s each under coverage alone, have
+30 s. Why each has its time is written beside it and in testing.md.
+
+Run: the whole browser suite but the screenshots, three times over
+(`--repeat-each=3`, 7 min): 759 passed, 99 skipped, 0 failed, 0
+flaky. The tone tests were no longer among the slowest.
+
+### 0.36 The first screenshots
+
+2026-12-12. `npm run test:visual:update` wrote sixteen pictures to
+`tests/e2e/__screenshots__/win32/`; each was opened and looked at.
+The card of the present perfect had the shell's top bar drawn across
+it, under its heading, where the card ran past the top of the window
+for the picture. The shell is now hidden for that one picture and
+the card was taken again; the new picture shows its formula line.
+
+The test had passed against the wrong picture: a pixel counted as
+changed only past 0.2 on Playwright's scale, and a near-black bar on
+a dark grey card stays under it. At 0.05 the wrong picture fails
+(25,019 pixels, 4%) and at 0.1 it passes; the sixteen passed at 0.05
+five times over (80 of 80). `playwright.config.ts` now says 0.05.
+`--update-snapshots` keeps a picture that passes, so a wrong one is
+rewritten with `--update-snapshots=all`.
+
+Seen and left as they are: every tone on the dark theme only; the
+tenses lead still says "learners" (1.1).
+
+### 0.37 The coverage floor
+
+2026-12-12. From the full run: statements 94.96%, branches 94.81%,
+functions 96.01%, lines 94.07%. The floor in `vitest.config.ts` is
+each rounded down: 94, 94, 96, 94. Seen to bite: with a lines floor of
+99 given on the command line, the run printed that 94.07% does not
+meet 99% and exited 1, all 620 tests having passed.
+
+### 0.38 `npm test` from start to end
+
+2026-12-12, on the owner's PC. `npm test`, exit 0: the type checker
+and the linter, nothing; Vitest, 17 files, 620 tests passed, coverage
+over the floor; Playwright, 269 passed and 33 skipped in 3.5 min, 0
+failed. The skipped are those that belong to one engine or one size,
+each saying why. Changes after this run: the docs, the licence files,
+`retries: 0`, and `listenLocal` with its test; the parts they touch
+were run again (below, and 0.10).
+
+By hand, in Chrome on the owner's PC, `npm run preview` at
+`127.0.0.1:8765`, the old worker and cache of that address cleared
+first: home, with its install offer; "Open English"; the Tenses card;
+the Arrow sketch view; "Future perfect" in the right pane, which moved
+the page to its card, marked it current and set `#future-perfect`;
+the bar's theme button to light; settings, the Forest tone and a
+compact topics pane, after which the bar and the pane were green and
+the page still white; the Arabic page, which kept tone, theme and
+pane. The console showed no error on the tenses page or the home page
+when reloaded; the worker controlled the page and kept one cache. The
+saved choices were cleared afterwards.
+
+Not done by hand: Firefox, Safari, a phone, a screen reader, from a
+folder; the browser tests cover all but the screen reader, which is
+1.4.
+
+### 0.11 One command
+
+2026-12-12. `npm test` runs the type checker, the linter, the unit,
+DOM, built-site and repository tests with the coverage floor, and the
+browsers, in that order, stopping at the first that fails
+(`package.json`). Its first run from start to end is under 0.38.
+
+### 0.25 The licence files
+
+2026-12-12. The owner named the holder, "Ramy Ezzat" (Q17), and chose
+the layout (Q20). `LICENSE` is the MIT licence with that name and
+2026. `LICENSE-CONTENT` is a notice of what it covers, then the
+CC BY-SA 4.0 legal code as Creative Commons serves it
+(`creativecommons.org/licenses/by-sa/4.0/legalcode.txt`), whose
+SHA-256 in the file equals that of the download. README.md names
+both; decision #15 records the layout.
+
+### 0.10 The repository and its first commit
+
+2026-12-12, on the owner's word, given in this session's first
+message: once the tests passed, the licence files, then `git init`
+on `main` with the noreply address for this repository only, then
+the first commit of the TypeScript project. `git init -b main`; the
+repository's own `user.email` is the account's GitHub noreply
+address, read from `gh api user`; the name is git's global one.
+Before staging, `git status` listed 138 files and none of `dist/`,
+`coverage/`, `node_modules/`, the test reports or `topics-research/`.
+Just before it, `npm test` again, exit 0: types and lint, nothing;
+Vitest, 17 files, 621 tests passed, coverage 94.97, 94.81, 96.03 and
+94.08; Playwright, 269 passed, 33 skipped, 0 failed. The first commit
+is the one that holds this line. Nothing is pushed: there is no
+remote (0.13).
+
+## Session log
+
+### 2026-12-12
+
+Done: 0.1 to 0.7 and 0.18 to 0.22. The first shell was built and
+opened in Chrome before the second input arrived; the plan was then
+written around what exists. The third input replaced that shell the
+same day; the fourth changed how the site describes itself.
+
+Also checked: a search of every page, script and style for another
+host found none (the only addresses in the code are a comment's
+example and the test for `http:`); every relative link in the docs
+resolved.
+
+Not done: nothing is in git; nothing is published; no check is
+automated; no agent or skill has run.
+
+Carries over: the owner's look at the site and the plan (0.8); the
+design review of the rebuilt shell (0.23); installing the app (0.24);
+Q4 to Q7 before the repository; the language review of the tenses
+page (1.1), which was drawn before any brief. The browser used for
+the preview still holds the site's service worker and cache for the
+preview's address.
+
+### 2026-12-12, second session
+
+Done: 0.9 and 0.17, and the `file://` part of 0.8. The four
+repository questions (Q4 to Q7) were asked in one go and each answered
+with the recommendation; they became decisions #14 to #17. Q17 (the
+holder named in the licence files) was found and recorded, with task
+0.25 for the files.
+
+Also: the tenses page's lead still says "the places learners trip
+up", against decision #11, and its "Arrow sketch" view (added before
+the plan existed) follows the layout of a chart in
+`english/topics-research/`: time bands down the side, two by two
+boxes, arrows on a past-present-future line. Its drawings and
+sentences are the project's own, but the layout is close. Both are
+for the language review and the general review (1.1).
+
+Not done: the owner's look (0.8); the licence files (0.25); nothing
+is in git or published.
+
+Carries over: 0.8, then Q17 and 0.25, then 0.10 on the owner's word;
+0.23 and 0.24 can run alongside.
+
+### 2026-12-12, third session
+
+The owner gave the fifth input and, near the end, said that this
+session is for planning and the building goes on in another. A good
+part of the building had been done by then; this entry is the
+handover.
+
+Done: 0.26 to 0.29 and 0.32. In progress: 0.30, 0.31, 0.33. The
+evidence and the counts are above.
+
+What the next session does, in order:
+
+1. `npm install` is done and the three browsers are downloaded.
+   Start with `npm run typecheck` and `npm run lint` (both clean at
+   the end of this session) and `npm run test:unit`.
+2. 0.35: the slow tests. Split or mark as slow the WebKit tone test
+   in `tests/e2e/shell.spec.ts`; give the 512 px icon tests in
+   `tests/unit/icons.test.ts` the time they need or a smaller
+   drawing. Then repeat the browser suite until nothing is
+   intermittent.
+3. 0.36: `npm run test:visual:update`, and look at every picture.
+4. 0.37: read the coverage table and set the floor in
+   `vitest.config.ts`.
+5. 0.38: `npm test` from start to end, then open `npm run preview`
+   in a browser and go through the site by hand. Then tick 0.30,
+   0.31, 0.11.
+6. 0.33: read the changed docs through once, then tick it.
+
+Small things found and left:
+
+- The header comment of `src/site-data.ts` names
+  `tests/unit/site-data.test.ts`; the file is `site.test.ts`.
+- The browser tests keep their own list of pages, and the site-map
+  tests their own list of languages ([testing.md](testing.md)).
+- From the tenses conversion, kept as they were: the tense lookup is
+  a plain object, so an id such as `constructor` would be found; two
+  formulas have double spaces; the grid and the cards word three
+  formulas differently (for the linguist, 1.1); arrow keys anywhere
+  inside the carousel switch the view, also on a link inside it; the
+  tooltip is referenced by no row.
+
+For the owner, not yet asked (each needs `/ask` before it is built
+on):
+
+- A contribution's tests and script now run when `npm test` runs.
+  The docs agent wrote the review order so that only CI's run counts
+  until `security` has read the change. That is a change of process
+  nobody has confirmed (3.8).
+- `tester` was added to the roles in contributing.md.
+- Nobody owns `tsconfig*.json` and `eslint.config.js` yet.
+
+Not done: no screenshot kept; no coverage floor; `npm test` never
+green from start to end; the built site not opened by hand since the
+rewrite; no CI; no design review (0.23); no security review of the
+worker or of the tools (0.12); the app not installed on a device
+(0.24); nothing in git, nothing published.
+
+Carries over: the list above; then 0.8, Q17 and 0.25, and 0.10 on
+the owner's word.
+
+### 2026-12-12, fourth session
+
+The owner asked to start building, in this order once the tests
+pass: the licence files with their name, `git init` on `main` with
+the noreply address for this repository only, and the first commit.
+
+Done: 0.35 to 0.38, which let 0.30, 0.31 and 0.11 close; 0.33 after a
+read-through by the `reviewer` agent; 0.25 (Q17 and Q20 answered with
+the recommendation); 0.10. The header comment of `src/site-data.ts`
+now names `site.test.ts`.
+
+Found: the WebKit tone test was long, not stuck; a screenshot had
+the shell's bar across a card, and the comparison was too loose to
+see it; the preview's address test held nothing; CI would have
+retried a failing browser test. Each is fixed, with the evidence
+above.
+
+Not done: the owner's look (0.8); the design review (0.23); the app
+on a device (0.24); the security review (0.12); 0.34, which the
+repository now allows.
+
+Carries over: Q21 (where a contribution may run before `security`
+has read it), needed by 3.8. From the third session's list: the
+browser tests' own list of pages, the tenses conversion notes for
+1.1, and the tooltip that no row names.

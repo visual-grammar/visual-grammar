@@ -1,0 +1,137 @@
+# Testing
+
+What is tested, with what, and what no test here can show. Owned by
+`tester`. Status as of 2026-12-12: every kind of test in this file
+is written, and `npm test` passed from start to end on the owner's
+PC (0.38), with the screenshots for Windows kept (0.36) and the
+coverage floor set (0.37). The counts of each run are in
+[tasks-notes.md](tasks-notes.md) under 0.30, 0.31 and 0.35 to 0.38.
+Nothing has run in CI, which is **(planned, 0.14)**.
+
+The fifth input asks that the whole project be "covered with all kind
+of tests" and "tested as much as possible"
+([design-decisions.md](design-decisions.md) #20).
+
+## One command
+
+```
+npm test
+```
+
+runs, in this order, and stops at the first that fails:
+
+| Step | Command | Fails when |
+|---|---|---|
+| Types | `npm run typecheck` | Any file under `src/`, `tools/` or `tests/` has a type error. Strict, with unchecked index access and exact optional properties on |
+| Lint | `npm run lint` | A rule of ESLint or typescript-eslint (strict, type-checked) is broken; or code under `src/` uses `eval`, a cookie, `document.write`, or a way to make a request |
+| Unit, DOM, site, repository | `npm run test:unit` | A Vitest test fails, or coverage falls under its floor |
+| Browsers | `npm run test:e2e` | A Playwright test fails in any engine |
+
+## The kinds of test
+
+| Kind | Where | What it holds |
+|---|---|---|
+| Unit | `tests/unit/` | Every pure function: the site map's rules, the theme's modes, the tones, the panes' starting states, which sub-topic is current, the language search, the service worker's answers, the build's rules, the preview server and the one address it listens on, the icon tool, each topic page's data and drawing code, and the contrast of text on every colour tone's gradient and on the plain chrome in both themes (`tone-contrast.test.ts`) |
+| Property | inside `tests/unit/` | Rules stated for all inputs and tried on generated ones (fast-check): the current sub-topic is always one that is shown and has passed the line; the search finds any part of a name |
+| DOM | `tests/dom/` | The shell and each page's script, run against a simulated document (happy-dom): what is drawn, what a click does, what is stored, focus, `inert`, the install offer, and that text from the site map is never taken as markup |
+| Built site | `tests/site/` | `dist/` as a host would serve it: every page of the site map and no other; each a whole document; every link resolves; no inline script or handler; no other host named anywhere; no path of the building machine; the manifest and its icons; the worker's list equals the files; size budgets |
+| Repository | `tests/repo/` | The documents' links; `tasks.md` holding only tasks, each numbered once, each tick with its evidence; inputs numbered, formed and indexed; nothing private in any file (no private address, local machine name, personal path, e-mail or secret); source that is TypeScript only, with no suppressed error and no `any`; each file under `src/` read for a request (`XMLHttpRequest`, `WebSocket`, `EventSource`, `sendBeacon`, `importScripts`; `fetch` outside the worker), a cookie, `indexedDB`, `eval`, storage outside the shell's store, or the worker named outside the shell; tools pinned and none shipped |
+| Browser | `tests/e2e/` | The built site, served on this machine, in Chromium, Firefox and WebKit at desktop size and at the size of two phones: every page opens with no console error, no failed request and no request to another host; the panes in every state; settings; the look; the keyboard; print; scripts off; each topic page's own controls |
+| Offline | `tests/e2e/offline.spec.ts` | Chromium: one visit keeps the whole site; every page opens with the network off; a page never kept leads home; online, the newest page wins over the kept one |
+| From a folder | `tests/e2e/folder.spec.ts` | Chromium: `dist/` opened with no server draws and links |
+| Accessibility rules | `tests/e2e/a11y.spec.ts` | axe-core, WCAG 2.1 A and AA: every page in both themes, the chrome on every tone, settings open, a drawer open, panes compact. Contrast included, for text on a plain colour; text on a tone's gradient is worked out by `tone-contrast.test.ts` instead |
+| Screenshots | `tests/e2e/visual.spec.ts` | Chromium: pages, a tense card, settings, every tone, both panes compact on a tone, a phone with its drawer, compared with the pictures kept in `tests/e2e/__screenshots__/` |
+| Security rules | spread over the above | No request leaves the site (browser); no other host in the built files (site); no cookie, no storage beyond four keys (DOM, browser); the preview server serves nothing outside its folder (unit); the worker touches only this site's caches (unit) |
+| Weight | `tests/site/` | The shell under 40 kB, `site.css` under 8 kB, the worker under 3 kB, a topic page with its script under 160 kB |
+
+## Coverage
+
+`npm run test:unit` measures which lines of `src/` and `tools/` the
+Vitest tests run; the report is written to `coverage/`. The floor in
+`vitest.config.ts`, under which the run fails, was set on 2026-12-12
+from a full run (0.37): statements 94%, branches 94%, functions 96%,
+lines 94%, each the figure of that run rounded down (94.96, 94.81,
+96.01, 94.07). It is raised when coverage rises and never lowered to
+let a change in.
+
+The browser tests are not counted in it. What only they exercise:
+`src/sw.ts` and `src/shell/main.ts`, which are a few lines each.
+
+## What a new topic page brings with it
+
+Its script comes with its tests ([architecture.md](architecture.md),
+contract 10):
+
+1. `tests/unit/<topic>-data.test.ts`: the data is whole. Every item
+   has every field; ids are unique; every reference has its target;
+   every mark lies on its axis; the markup inside strings is the
+   small set the page uses, and closed.
+2. `tests/unit/<topic>-draw.test.ts`: the drawing code, as functions.
+3. `tests/dom/<topic>-page.test.ts`: the page, with its real HTML.
+4. A file in `tests/e2e/` for what a reader does on it.
+
+The built-site tests pick a new page up from the site map with no
+change. The browser tests do not yet: the page is added to `PAGES`
+in `tests/e2e/fixtures.ts`, and a new language to the lists in
+`tests/unit/site.test.ts`. Reading both from the site map, and
+naming a topic's test files by language as well as topic, is
+**(planned, 1.9)**.
+
+## Screenshots
+
+Kept per operating system, because each draws text differently, in
+`tests/e2e/__screenshots__/<system>/`. The first set, for Windows
+(`win32/`, sixteen pictures), was taken and each picture looked at
+on 2026-12-12 (0.36); a set for CI's Linux is **(planned, 0.14)**.
+After a change that is meant to be seen:
+`npm run test:visual:update`, then look at every picture that
+changed before keeping it. A changed picture is a claim about the
+look and is reviewed like one.
+
+A picture fails when more than 1% of its pixels changed, a pixel
+counting as changed when its colour moved by more than 0.05 on
+Playwright's scale (`playwright.config.ts`). Playwright's own 0.2
+let a near-black bar drawn across a dark card pass unseen; 0.05
+caught it. `--update-snapshots` rewrites only a picture that fails,
+so a picture kept wrong is rewritten with `--update-snapshots=all`.
+
+## Time limits and retries
+
+No test is retried, here or in CI: a test that sometimes fails is
+fixed (`playwright.config.ts`). A browser test has 30 s. Two kinds
+of test are given more, because their work is the point of them and
+they came near the limit under the whole suite's load (0.35): the
+accessibility rules, 60 s (`a11y.spec.ts`), since axe reads every
+node of the tenses page in 18 to 23 s in Firefox and WebKit; and the
+icon tests that draw at 512 px, 30 s (`icons.test.ts`), about 2 s
+each under coverage alone. The colour tones are one browser test
+each, since six in one test ran past 30 s in WebKit.
+
+## What no test here shows
+
+- **Whether the grammar is right.** A test can say that every tense
+  has three example forms; it cannot say that an example is natural
+  or a rule true. That is the linguist's review and the owner's
+  reading ([content.md](content.md), decision #10).
+- **Whether a drawing says what the rule says.** Same.
+- **Accessibility beyond the rules a machine can run.** No screen
+  reader has read the site (1.4).
+- **Real devices.** The phone sizes are emulated; Safari is
+  Playwright's WebKit build, not Safari. The app has not been
+  installed on any device (0.24).
+- **The public address.** Nothing is published; the `/<repository>/`
+  path is untried (0.15).
+- **The tests themselves.** No mutation testing yet (B.7).
+
+## Running parts
+
+```
+npx vitest run tests/unit/site.test.ts        one file
+npx vitest tests/dom                          watch a folder
+npx playwright test --project=chromium        one engine
+npx playwright test tests/e2e/a11y.spec.ts    one file, every engine
+npx playwright show-report                    the last browser run, with traces of failures
+```
+
+The first browser run needs the browsers:
+`npx playwright install chromium firefox webkit`.

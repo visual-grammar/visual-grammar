@@ -1,0 +1,114 @@
+/* Builds the site: src/ -> dist/.
+
+   - every file under src/ that is not TypeScript is copied as it is;
+   - src/shell/main.ts becomes assets/shell.js;
+   - a .ts file beside an .html file of the same name becomes that page's .js;
+   - src/sw.ts becomes sw.js, and is told the name of this build's cache and
+     the list of files to keep for reading offline.
+
+   Run: node tools/build.ts */
+import { createHash } from 'node:crypto';
+import { cp, mkdir, readdir, readFile, rm } from 'node:fs/promises';
+import { existsSync } from 'node:fs';
+import { dirname, join, relative, resolve, sep } from 'node:path';
+import { fileURLToPath } from 'node:url';
+import { build as esbuild } from 'esbuild';
+
+export const ROOT = resolve(dirname(fileURLToPath(import.meta.url)), '..');
+export const SRC = join(ROOT, 'src');
+export const DIST = join(ROOT, 'dist');
+
+/** Folders under src/ that never reach the site. */
+export const NOT_PUBLISHED = ['topics-research'];
+
+const posix = (p: string): string => p.split(sep).join('/');
+
+/** Every file under `dir`, as paths relative to it with forward slashes, sorted. */
+export async function listFiles(dir: string): Promise<string[]> {
+  const out: string[] = [];
+  const walk = async (d: string): Promise<void> => {
+    for (const e of await readdir(d, { withFileTypes: true })) {
+      const p = join(d, e.name);
+      if (e.isDirectory()) {
+        if (!NOT_PUBLISHED.includes(e.name)) await walk(p);
+      } else out.push(posix(relative(dir, p)));
+    }
+  };
+  await walk(dir);
+  return out.sort();
+}
+
+/** A page script: a .ts file with an .html file of the same name beside it. */
+export function pageEntries(files: readonly string[]): string[] {
+  const set = new Set(files);
+  return files.filter(f => f.endsWith('.ts') && set.has(f.slice(0, -3) + '.html'));
+}
+
+/** The name of a build's cache: changes whenever any published file changes. */
+export function cacheName(hashes: readonly string[]): string {
+  const h = createHash('sha256');
+  for (const x of hashes) h.update(x);
+  return 'vg-' + h.digest('hex').slice(0, 12);
+}
+
+/** What the service worker keeps for reading offline: every published file a
+    browser can ask for. Not source maps, not the worker itself, and not files
+    whose name starts with a dot, which a host may refuse to serve. */
+export function offlineFiles(files: readonly string[]): string[] {
+  return files.filter(f => !f.endsWith('.map') && f !== 'sw.js' && !f.split('/').some(part => part.startsWith('.')));
+}
+
+export interface BuildResult {
+  files: string[];
+  cache: string;
+}
+
+export async function build(): Promise<BuildResult> {
+  await rm(DIST, { recursive: true, force: true });
+  await mkdir(DIST, { recursive: true });
+
+  const src = await listFiles(SRC);
+  for (const f of src.filter(f => !f.endsWith('.ts'))) {
+    await mkdir(dirname(join(DIST, f)), { recursive: true });
+    await cp(join(SRC, f), join(DIST, f));
+  }
+
+  const common = {
+    bundle: true,
+    format: 'iife',
+    target: 'es2020',
+    minify: true,
+    sourcemap: 'linked',
+    sourcesContent: false,
+    legalComments: 'none',
+    logLevel: 'warning',
+    absWorkingDir: ROOT,
+  } as const;
+
+  const scripts: Record<string, string> = { 'assets/shell': join(SRC, 'shell', 'main.ts') };
+  for (const f of pageEntries(src)) scripts[f.slice(0, -3)] = join(SRC, f);
+  await esbuild({ ...common, entryPoints: scripts, outdir: DIST });
+
+  /* the service worker is built last: it carries the list of everything else */
+  const files = offlineFiles(await listFiles(DIST));
+  const hashes: string[] = [];
+  for (const f of files) {
+    hashes.push(f, createHash('sha256').update(await readFile(join(DIST, f))).digest('hex'));
+  }
+  const cache = cacheName(hashes);
+  if (existsSync(join(SRC, 'sw.ts'))) {
+    await esbuild({
+      ...common,
+      entryPoints: { sw: join(SRC, 'sw.ts') },
+      outdir: DIST,
+      define: { __CACHE__: JSON.stringify(cache), __PRECACHE__: JSON.stringify(files) },
+    });
+  }
+  return { files: await listFiles(DIST), cache };
+}
+
+if (process.argv[1] && resolve(process.argv[1]) === fileURLToPath(import.meta.url)) {
+  const t = Date.now();
+  const r = await build();
+  console.log(`built ${r.files.length} files into dist/ in ${Date.now() - t} ms (cache ${r.cache})`);
+}

@@ -1,0 +1,158 @@
+# Plan
+
+Derived from [inputs/input-001.md](inputs/input-001.md),
+[inputs/input-002.md](inputs/input-002.md),
+[inputs/input-003.md](inputs/input-003.md),
+[inputs/input-004.md](inputs/input-004.md),
+[inputs/input-005.md](inputs/input-005.md) and the owner's answers in
+[questions.md](questions.md). The tasks are in [tasks.md](tasks.md); a
+phase's number is the first part of its tasks' numbers.
+
+## Where things stand
+
+2026-12-12: **Phase 0** (foundation). Five inputs are recorded. The
+shaping, repository, TypeScript and licence questions are answered
+(Q1 to Q7, Q16 to Q20). The doc set, the agent team and the skills are
+written (0.4 to 0.7) and were read through against the TypeScript
+project and corrected (0.33).
+
+The site has its shell (0.19 to 0.21): a top bar with settings on
+every page; a left pane with a language's topics; on a topic page a
+right pane with the page's own sub-topics; both panes open, compact
+or, for the right one, hidden; a theme of system, light or dark; six
+colour tones for the top bar and left pane; a home page that states
+the aim and lists the languages, with a search that appears once
+there are nine; and a manifest and a service worker that make the
+site an installable app with an offline copy. The fourth input, a
+reference and not a course, is written into the docs and the
+language agents (0.22).
+
+For the fifth input the whole of it was rewritten the same day in
+strict TypeScript and is built from `src/` into `dist/` (0.26 to
+0.29, #18, #19): the shell as ten modules, the site map as typed
+data, the service worker, the tenses page's script as typed data,
+drawing code and wiring, and the tools. The tests of every kind are
+written (#20, [testing.md](testing.md)): the type checker, the
+linter, unit, property, DOM, built-site and repository tests, and
+browser tests in Chromium, Firefox and WebKit and at phone size,
+with the offline copy, accessibility rules and screenshots. They
+found faults that were fixed (0.32): the offline fallback, which
+served a page that could not load its files; a table wider than a
+small phone; a tooltip and a link without a proper name; a page
+without a description; a view switcher that could jump back while
+it moved.
+
+The tests pass (0.30, 0.31, 0.11, 0.35 to 0.38): `npm test` ran from
+start to end on 2026-12-12 with nothing failing; no browser test
+failed over three runs of the whole suite; the coverage floor is set
+from a full run; sixteen screenshots are kept for Windows, each
+looked at. The built site was gone through by hand in Chrome.
+
+The repository is settled (0.9): `visual-grammar`, public from its
+first push; MIT for the code and CC BY-SA 4.0 for the text and
+drawings; the research images kept on the PC (#14 to #16). The
+licence files, `LICENSE` and `LICENSE-CONTENT`, name Ramy Ezzat
+(0.25). Topic pages are named `<language>/<topic>.html` (0.17, #17).
+
+The project is in a local git repository on `main` from its first
+commit (0.10); nothing is pushed or published. The tests have run on
+the owner's PC only, not in CI (0.14). The rebuilt shell has had no
+design review (0.23), and the app has not been installed on any
+device (0.24). The service worker and the new tool dependencies have
+had no security review (0.12). No test says whether the grammar is
+right: the tenses page was drawn before this plan and no linguist has
+reviewed it; one of its three overview views was modelled on a chart
+in the research folder, which its review must weigh for originality
+(1.1). Next: the owner's look at the site (0.8); the test that no
+input changed since its first commit (0.34); the security review
+(0.12); then, on the owner's word, the GitHub repository and the
+first push (0.13), CI (0.14) and publishing (0.15).
+
+## The phases
+
+| Phase | Name | Exit |
+|---|---|---|
+| 0 | Foundation | The site is on GitHub Pages with its shell and the tenses page; the docs, the team and the tests exist; CI is green |
+| 1 | English | Four English topics published, each reviewed by the linguist and read by the owner |
+| 2 | Arabic | Four Arabic topics published, each reviewed by the linguist and read by the owner |
+| 3 | Open to contributors | A person who has never seen the repository can add a page from `CONTRIBUTING.md` alone, and it is checked and reviewed by the written process |
+| 4 | More languages | A third language has a reviewed page, and the process is corrected from what that showed |
+| B | Backlog | Ideas no phase has taken yet |
+
+## Phase 0: Foundation
+
+**Goal.** Everything a topic page needs around it, and a place to
+publish it. **Owners.** project-manager, architect, frontend, devops,
+security.
+
+**Exit.** The public address shows the home page, both language pages
+and the tenses page, each opened and working there, and the app
+installs from it and opens with no connection; the licence files
+are in the repository from its first push; `npm test`
+passes locally and in CI; the security agent has reviewed the shell
+and the hosting and no Critical or High finding is open; the owner has
+looked at the site and said so.
+
+Nothing in this phase is pushed, published or made public without the
+owner's word (0.13, 0.15).
+
+## Phase 1: English
+
+**Goal.** The four topics of the first input, in English, each as a
+reference page (decision #11): tenses, prepositions, quantity,
+conjunctions. **Owners.** linguist-english,
+designer, frontend, reviewer.
+
+Each topic goes the same way (the `new-topic` skill): a brief from the
+linguist, a drawing vocabulary from the designer, the page from
+frontend, then the language review and the general review. The tenses
+page exists already, so it starts at the review (1.1). After the
+second page, the architect decides what pages share and the template
+is written (1.9, Q8).
+
+**Exit.** Four topic pages published. Each has a brief, a recorded
+language review with no open finding, the owner's reading, and passes
+the checks. Every colour pair used has a measured contrast.
+
+## Phase 2: Arabic
+
+**Goal.** The same four topics in Arabic, explained in English (#3).
+**Owners.** linguist-arabic, designer, frontend, reviewer.
+
+Arabic does not divide its grammar the way English does, so the phase
+starts by settling the conventions (2.1, Q9, Q10) and mapping Arabic's
+own categories onto the four topics (2.2). Pages that mix two writing
+directions are designed before one is built (2.3, Q11), and the shell
+is run with right-to-left text (2.4).
+
+**Exit.** Four Arabic topic pages published, each with a brief, a
+recorded review, and the owner's reading as a native speaker.
+
+## Phase 3: Open to contributors
+
+**Goal.** Others can add a correction, a topic or a language, and the
+project can take it in safely. **Owners.** contributions, security,
+devops, project-manager.
+
+**Exit.** The site says which licence covers what (3.1). `CONTRIBUTING.md`,
+the issue and pull-request templates and the page template exist. CI
+checks a pull request from a fork without giving it any secret. A
+dry run by a fresh session, given only `CONTRIBUTING.md`, ends in a
+page that passes. The security agent has reviewed the path a
+contribution takes. Then the owner invites people (3.9).
+
+## Phase 4: More languages
+
+**Goal.** Take in languages the owner does not speak. **Owners.**
+contributions, linguist, the new language's linguist.
+
+**Exit.** One contributed language has a page marked reviewed under
+decision #10, and [contributing.md](contributing.md) is corrected from
+what the first contribution showed.
+
+## Backlog
+
+Not planned. Each needs an input or the owner's word before it becomes
+a phase: search across topics; pages explained in the language itself;
+the same topic in two languages side by side; a custom domain; print
+sheets; practice exercises.

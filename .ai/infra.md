@@ -1,0 +1,118 @@
+# Infrastructure
+
+The build, hosting, the checks and CI. Owned by `devops`. Status as
+of 2026-12-12: the site is a folder on the owner's PC, built and
+tested there, and a local git repository on `main` (0.10). There is
+no GitHub repository, no CI and no public address; each is
+**(planned)** with its task.
+
+## What there is to run
+
+The site is built ([design-decisions.md](design-decisions.md) #18):
+the source is under `src/`, and `npm run build` writes what a reader
+gets to `dist/`, which is never committed
+([architecture.md](architecture.md) § The build).
+
+| Needed | For |
+|---|---|
+| Node 24 or later | Everything: Node runs the tools, which are TypeScript, as they are |
+| `npm install`, once | The twelve tools in `package.json`, each at an exact version, with `package-lock.json` |
+| `npm run build` | `src/` to `dist/` |
+| `npx playwright install chromium firefox webkit`, once | The browsers of the browser tests |
+
+The tools are dev dependencies only: typescript, esbuild, vitest,
+@vitest/coverage-v8, happy-dom, fast-check, @playwright/test,
+@axe-core/playwright, eslint, @eslint/js, typescript-eslint and
+@types/node. None of their code reaches a reader's browser
+([security.md](security.md), principle 11). On the owner's PC
+(2026-12-12) npm did not run esbuild's install script, and esbuild
+built the site all the same.
+
+Python is no longer used: the preview server and the icon tool are
+Node scripts under `tools/`.
+
+`.nojekyll` is kept in `src/` and copied into `dist/`; it tells
+GitHub Pages to serve the files as they are.
+
+## Hosting
+
+**(planned, 0.13 and 0.15; decision #14)** GitHub Pages, from a
+GitHub Actions workflow and not from a branch: the workflow runs
+`npm ci`, `npm test` and `npm run build`, then deploys `dist/`. The
+repository holds the source; `dist/` is never in it.
+
+- The site will sit under `/visual-grammar/`. The shell builds every
+  link from its own script's address, so it should hold there
+  (to verify, 0.15: open every page at the public address).
+- GitHub Pages on a free account is understood to serve only public
+  repositories (to verify, 0.13).
+- How Pages takes a site from a workflow, and what that workflow must
+  be allowed to do, is to verify against GitHub's own documentation
+  when it is written (0.15).
+- No custom domain (B.4).
+
+## The app
+
+Built 2026-12-12 ([architecture.md](architecture.md) § The app).
+`manifest.webmanifest` and `sw.js` sit at the root of `dist/` so that
+the worker's scope is the whole site. The icons in
+`src/assets/icons/` are drawn by `node tools/make-icons.ts`, which
+has no dependency and is run by hand: it is a tool for whoever
+changes the icon, not a step of the build.
+
+The offline cache is named by the build: `vg-` and a hash of every
+published file, given to the worker when it is built. Nobody writes
+the name. A build that changes any file has a new name; the worker
+of the new build keeps its own copy of the whole site at install and
+drops the older `vg-` caches when it takes over. The worker asks the
+network first, so a reader who is online gets a published change
+with nothing else done.
+
+A browser that opened the preview keeps the worker for the preview's
+address until it is removed in the browser's site settings.
+
+## The checks
+
+`npm test` is the one command ([testing.md](testing.md), decision
+#20): the types, the linter, the unit, DOM, built-site and repository
+tests with their coverage floor, then the browser tests. It replaces
+the check script once planned as `tools/check.mjs` (0.11): every row
+that script was to have is now a test.
+
+| The planned check | Now |
+|---|---|
+| Scripts parse | The type checker and the build |
+| The site map is true | Unit tests of the map's rules, against the files that exist |
+| Pages load the shell | The built-site tests: each page loads the shell once |
+| No other host | The built-site tests and the browser tests |
+| The app | The built-site tests: the manifest, the icons, the worker's list and its cache name |
+| Docs | The repository tests: links, line width, `tasks.md` |
+| Inputs | In part: numbered, formed and indexed. Unchanged since their first commit: **(planned, 0.34)** |
+
+One check still needs a repository: that no input file differs from
+the commit that first added it. It cannot be written before
+`git init` (0.10); until then `.claude/settings.json` asks before
+any edit under `.ai/inputs/`, and a reviewer looks.
+
+A check that cannot run is reported as not run, never as passed.
+
+## CI
+
+**(planned, 0.14)** One workflow, on every push to `main` and every
+pull request: check out, `npm ci`, `npm test`. Read-only permissions,
+no secret, actions pinned by commit ([security.md](security.md),
+principle 5). A pull request from a fork gets the same and nothing
+more (3.5). On `main`, after the tests, a second job builds and
+deploys `dist/` (0.15); it alone may publish.
+
+To settle when it is written: the browsers CI must install; a set of
+screenshots for CI's own operating system, since each draws text
+differently ([testing.md](testing.md) § Screenshots); whether install
+scripts can stay off there.
+
+## Agent sessions and GitHub
+
+`.claude/settings.json` asks before a push, a tag and any change to a
+GitHub repository, and denies a force push. Whether sessions get a
+token limited to this repository, as in Flint, is decided with the
+security review **(planned, 0.12; SEC-004)**.

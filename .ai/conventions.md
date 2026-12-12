@@ -1,0 +1,189 @@
+# Conventions
+
+The working discipline every agent and every session follows. Where
+this file and a habit disagree, this file wins; where this file and an
+input disagree, the input wins. Carried from the owner's Flint
+repository and adapted
+([inputs/input-002.md](inputs/input-002.md)).
+
+## 0. Inputs lead, and uncertainty is asked about
+
+- The files in `.ai/inputs/` are the first source of truth. The plan,
+  the tasks, the architecture and the design are derived from them.
+- **Ask whenever there is a question, a doubt, or more than one viable
+  option.** Ask the owner directly, with the options side by side and
+  one recommended, and wait for the answer before building on it. The
+  question and its answer go in [questions.md](questions.md); the
+  answer becomes a decision. The `ask` skill is the routine.
+- A question that no task needs yet is written in questions.md with
+  its recommendation and asked when its task comes up.
+
+## 1. Inputs are immutable
+
+- `.ai/inputs/input-NNN.md` is a request **as given**: the owner's
+  words, spelling and order. It is not edited, reformatted or
+  corrected, not even a typo.
+- A new request is a new file with the next three-digit number. The
+  `new-input` skill records it and hands it to `plan`.
+- When an input is unclear, the question goes to the owner and the
+  answer is recorded in questions.md; it is never folded back into the
+  input.
+- When a newer input contradicts an older one, the newer wins and the
+  change is recorded as a decision. The older file still does not
+  change.
+- `.claude/settings.json` makes any edit under `.ai/inputs/` ask
+  first. Tests hold that the inputs are numbered without a gap, formed
+  alike and each listed in the index. A test that fails when an input
+  differs from the commit that first added it is **(planned, 0.34)**:
+  it needs the repository.
+
+## 2. The rest of `.ai/` tells the truth
+
+- A document describes what **is**. Anything not built is marked
+  **(planned)**; a decision no code depends on yet is **(proposed)**;
+  a claim about a browser, GitHub or a tool that has not been proved
+  here is **(to verify)** with the task that will prove it.
+- The same holds for a language: a rule or an example no linguist has
+  checked is **(unreviewed)**, and a page is "reviewed" only as
+  [content.md](content.md) defines it.
+- Every status is dated, absolutely (`2026-12-12`).
+- A change that alters behaviour updates its doc in the same commit.
+- Superseded decisions stay, with a **Superseded by** line.
+- Prose wraps at 80 columns; tables, code blocks, and the one-line
+  tasks in tasks.md, may run longer. Relative links must resolve.
+  `npx vitest run tests/repo` checks both.
+- [testing.md](testing.md) is one of these documents: a test that is
+  added, removed or changed in what it holds is recorded there.
+
+## 3. Tasks
+
+- **[tasks.md](tasks.md) holds only tasks.** A heading per phase and
+  one line per task: its mark, its number, what it is. No evidence, no
+  dates, no discussion, no legend.
+- Marks: `[ ]` open; `[x]` done, on evidence; `[~]` done here and
+  waiting on something outside the task, which tasks-notes names.
+- Numbers are `phase.task` (`2.4`; `B.3` in the backlog) and are never
+  reused. A new task takes the next free number in its phase.
+- A task is small enough to finish and prove in one sitting. If it is
+  not, it is split.
+- **Evidence goes in [tasks-notes.md](tasks-notes.md)**, under the
+  task's number: what was run, what was seen, what it proved and what
+  it did not. A box is ticked on evidence, never on belief. "Written",
+  "opened in a browser", "reviewed by the linguist", "read by the
+  owner" and "published" are different words.
+- The `land-task` skill ticks a task, writes its evidence, moves the
+  feature rows and the status lines, and commits.
+
+## 4. Root files
+
+- `CLAUDE.md` is the short version loaded every session: what the
+  project is, where it stands, the non-negotiables, the facts worth
+  not rediscovering. It stays short; detail lives in `.ai/`.
+- `README.md` is for a person opening the repo. `CONTRIBUTING.md`
+  **(planned, 3.2)** is for a person who wants to add to it.
+
+## 5. Commits
+
+Through the `commit` skill, once the repository exists (0.10).
+
+- Work on a branch; the very first commit goes on `main`.
+- Subject: imperative, under about 70 characters ("Add the English
+  prepositions page", "Close 1.1: tenses page reviewed").
+- Body: why; what was checked and how; what was not; what carries
+  over. Plain prose wrapped at 72. Last line `Checks: ...`.
+- One logical change per commit. Docs travel with their page.
+- Never commit secrets, `.env` files, anything under `.local/`, or the
+  research images under `topics-research/`.
+- Never commit what a tool writes: `dist/`, `coverage/`,
+  `node_modules/`, `playwright-report/`, `test-results/`. `.gitignore`
+  names them. The lock file and the screenshots kept under
+  `tests/e2e/__screenshots__/` are source and belong in a commit.
+- Never push, force-push, rewrite history or skip hooks unless the
+  owner asked. Commits end with the attribution trailer the session
+  provides.
+
+## 6. Checks
+
+A change is ready to commit when every check that applies passes.
+One command runs the automated ones, in order: `npm test` (decision
+#20). [testing.md](testing.md) says what each part holds and what no
+test can show. It has run on the owner's PC only; CI is
+**(planned, 0.14)** ([infra.md](infra.md)).
+
+| Check | Command | Applies to |
+|---|---|---|
+| Types | `npm run typecheck` | any change to a `.ts` file or to a `tsconfig` |
+| Lint | `npm run lint` | the same, and the lint configuration |
+| Unit, DOM and built-site tests, with the coverage floor | `npm run test:unit` | any change under `src/`, `tools/` or `tests/` |
+| The repository's rules: links, line width, `tasks.md`, the inputs, nothing private, tools pinned | `npx vitest run tests/repo` (a part of `npm run test:unit`) | every change, a change to documents included |
+| Browsers: behaviour, offline, from a folder, accessibility rules, screenshots | `npm run test:e2e` | any change a reader could meet: `src/`, the build, the worker |
+| All of the above | `npm test` | any change to code, a tool, a configuration or a tool's version |
+| Screenshots renewed, and every changed picture looked at | `npm run test:visual:update` | a change that is meant to be seen |
+| Seen by a person in a browser: wide and narrow, light and dark, on a tone, panes open and folded | by hand | a change to the look or to a drawing; no test judges either |
+| Language review, as [content.md](content.md) defines it | the `language-review` skill | any change to what a page says |
+| No input changed | by eye, until 0.34 | every commit |
+
+A change to documents alone needs the repository's rules and nothing
+else. A change to behaviour comes with its tests in the same change
+(section 8).
+
+A check that did not run is reported as not run, never as passed. No
+test is skipped, no rule switched off, no type error suppressed, no
+tolerance raised and no coverage floor lowered to let a change in.
+
+## 7. Agents
+
+The team is in `.claude/agents/`
+([design-decisions.md](design-decisions.md) #9); each agent owns the
+docs listed in [README.md](README.md). An agent that needs a change
+outside its area says so and hands off. Decisions that are expensive
+to reverse go through the architect and are written down before they
+are coded. `reviewer` and `security` report; they fix nothing. A
+linguist decides what a page says; `designer` decides how it is
+drawn; `frontend` builds it, with its tests. `tester` owns the tests
+and [testing.md](testing.md), and says what a green run does and does
+not show. No agent commits, pushes or ticks a task: the main session
+does, through the skills.
+
+## 8. The site's code
+
+- HTML, CSS, SVG and strict TypeScript, under `src/`, built into
+  `dist/` by `npm run build` (decisions #4, #18). No framework;
+  nothing a reader's browser runs comes from a package; no file
+  fetched from another host.
+- TypeScript is strict: no `any`, no suppressed error (no
+  `@ts-ignore`, `@ts-expect-error` or `eslint-disable`), and no
+  JavaScript file under `src/`, `tools/` or `tests/`. A test holds
+  this.
+- Every change to behaviour comes with its tests, in the same change
+  (decision #20). Logic is kept apart from the page so that a test
+  can reach it.
+- The tools are dev dependencies at exact versions. Adding one, or
+  changing a version, is a decision for the architect and a reading
+  for `security` ([security.md](security.md), principle 11).
+- A topic page keeps the contract in
+  [architecture.md](architecture.md) § The contract a topic page keeps.
+- Text that comes from data is put on the page as text, never as
+  markup, unless the data is a constant in the page's own script.
+- Colour is never the only carrier of a meaning; every picture has a
+  legend; both themes are checked ([design.md](design.md)).
+- Every run of text in another language carries its `lang`, and its
+  `dir` when the script runs the other way.
+
+## 9. Language
+
+- What a page says comes from a brief written by that language's
+  linguist, never from memory while coding
+  ([content.md](content.md)).
+- Nothing is copied: no sentence, table or drawing from a book, a
+  site or the research images. Sources are consulted and named.
+- A simplification is said to be one, on the page.
+
+## 10. Security
+
+The principles are in [security.md](security.md). In daily work: a
+contributed page is someone else's code running in every reader's
+browser, so it is read before it is merged; nothing loads from another
+host at run time; a tool is a party to trust and is added only by
+decision; no secret goes into the repository; a Critical finding is
+told to the owner at once and fixed at once.

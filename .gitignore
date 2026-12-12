@@ -1,0 +1,28 @@
+# Other people's charts, kept for looking at only (.ai/design-decisions.md #16)
+**/topics-research/
+
+# Secrets and local settings
+.env
+.env.*
+.local/
+.claude/settings.local.json
+
+# Editors and operating systems
+.vscode/
+.idea/
+*.swp
+*~
+.DS_Store
+Thumbs.db
+desktop.ini
+
+# Tools
+__pycache__/
+*.pyc
+node_modules/
+
+# Built and measured
+dist/
+coverage/
+playwright-report/
+test-results/

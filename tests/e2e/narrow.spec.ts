@@ -1,0 +1,90 @@
+/* Below 1280 px both panes are drawers. Runs at 820 px in the desktop
+   browsers and at the real size of two phones. */
+import { TOPIC, bodyMargins, expect, leftButton, open, rightButton, scrollsSideways, shell, test } from './fixtures.ts';
+
+test.beforeEach(async ({ page }) => {
+  const size = page.viewportSize();
+  if (size && size.width >= 1280) await page.setViewportSize({ width: 820, height: 900 });
+});
+
+const onScreen = async (page: import('@playwright/test').Page, sel: string): Promise<boolean> => {
+  const box = await shell(page).locator(sel).boundingBox();
+  const width = page.viewportSize()?.width ?? 0;
+  return !!box && box.x + box.width > 1 && box.x < width - 1;
+};
+
+test('the page has the whole width and only the bar above it', async ({ page }) => {
+  await open(page, TOPIC);
+  expect(await bodyMargins(page)).toEqual(['48px', '0px', '0px']);
+  expect(await onScreen(page, '.left')).toBe(false);
+  expect(await onScreen(page, '.right')).toBe(false);
+  expect(await scrollsSideways(page)).toBe(false);
+  await expect(leftButton(page)).toHaveAttribute('aria-label', 'Topics');
+});
+
+test('the topics open as a drawer over a dimmed page and close on Escape', async ({ page }) => {
+  await open(page, TOPIC);
+  await leftButton(page).click();
+  await expect(page.locator('#vg-shell')).toHaveAttribute('drawer', 'left');
+  await expect.poll(() => onScreen(page, '.left')).toBe(true);
+  await expect(shell(page).locator('.left .label').first()).toBeVisible();
+  await expect(shell(page).locator('.backdrop')).toBeVisible();
+  await expect(shell(page).locator('.langs a').first()).toBeFocused();
+  await page.keyboard.press('Escape');
+  await expect(page.locator('#vg-shell')).not.toHaveAttribute('drawer', /.*/);
+  await expect.poll(() => onScreen(page, '.left')).toBe(false);
+  await expect(leftButton(page)).toBeFocused();
+});
+
+test('a closed drawer cannot be reached with the keyboard', async ({ page }) => {
+  await open(page, TOPIC);
+  expect(await shell(page).locator('.left').evaluate(el => (el as HTMLElement).inert)).toBe(true);
+  expect(await shell(page).locator('.right').evaluate(el => (el as HTMLElement).inert)).toBe(true);
+});
+
+test('the sub-topics open as a drawer, and choosing one closes it and goes there', async ({ page }) => {
+  await open(page, TOPIC);
+  await rightButton(page).click();
+  await expect.poll(() => onScreen(page, '.right')).toBe(true);
+  await shell(page).locator('.toc a', { hasText: /^Exceptions and traps$/ }).click();
+  await expect(page.locator('#vg-shell')).not.toHaveAttribute('drawer', /.*/);
+  await expect(page).toHaveURL(/#exceptions$/);
+  await expect(page.locator('#exceptions h2')).toBeInViewport();
+});
+
+test('pressing the dimmed page closes the drawer', async ({ page }) => {
+  await open(page, TOPIC);
+  await leftButton(page).click();
+  await expect(shell(page).locator('.backdrop')).toBeVisible();
+  const size = page.viewportSize()!;
+  await page.mouse.click(size.width - 10, size.height - 10);
+  await expect(page.locator('#vg-shell')).not.toHaveAttribute('drawer', /.*/);
+});
+
+test('a topic in the drawer leads to its page', async ({ page }) => {
+  await open(page, 'english/index.html');
+  await leftButton(page).click();
+  await shell(page).locator('.left nav a.item', { hasText: 'Tenses' }).click();
+  await expect(page).toHaveURL(/english\/tenses\.html$/);
+});
+
+test('settings fit on the screen', async ({ page }) => {
+  await open(page, TOPIC);
+  await shell(page).locator('.bar [aria-controls="settings"]').click();
+  const box = await shell(page).locator('#settings').boundingBox();
+  const size = page.viewportSize()!;
+  expect(box!.x).toBeGreaterThanOrEqual(0);
+  expect(box!.x + box!.width).toBeLessThanOrEqual(size.width);
+  expect(await scrollsSideways(page)).toBe(false);
+});
+
+for (const width of [320, 390, 600, 768, 1024, 1279]) {
+  test(`no page scrolls sideways at ${width} px`, async ({ page }, info) => {
+    test.skip(info.project.name === 'phone' || info.project.name === 'iphone', 'a phone has one width');
+    await page.setViewportSize({ width, height: 800 });
+    for (const path of ['index.html', 'english/index.html', 'arabic/index.html', TOPIC]) {
+      await open(page, path);
+      expect(await scrollsSideways(page), `${path} at ${width}`).toBe(false);
+    }
+  });
+}

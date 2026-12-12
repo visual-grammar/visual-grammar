@@ -1,0 +1,5 @@
+# Text is kept with LF line endings, in the repository and in every
+# checkout, on every system: the tests read lines and the docs are
+# held to 80 columns. Pictures are never touched.
+* text=auto eol=lf
+*.png binary

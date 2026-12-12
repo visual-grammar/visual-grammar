@@ -1,0 +1,161 @@
+# Usage
+
+How to set up, preview the site, add a topic, add a language and
+check a change. Owned by `devops`. Status as of 2026-12-12: the
+set-up, the build and the preview were run on the owner's PC, and
+`npm test` passed there from start to end
+([tasks-notes.md](tasks-notes.md), 0.27 to 0.38). The two "add"
+routines are written from how the build and the shell work: each was
+done once by hand for English and Arabic before the move to
+TypeScript, and neither has been followed again since
+**(to verify, 1.7 and 4.1)**.
+
+## Set up, once
+
+Node 24 or later. From the repository's root:
+
+```
+npm install
+npx playwright install chromium firefox webkit
+```
+
+The first installs the tools ([infra.md](infra.md)). The second
+downloads the browsers the browser tests drive; it is needed before
+the first `npm test` or `npm run test:e2e`, and not for a build or a
+preview.
+
+## Preview
+
+```
+npm run preview
+```
+
+builds `src/` into `dist/` and serves `dist/` at
+`http://127.0.0.1:8765/`, on this machine only. Stop it with Ctrl+C.
+
+```
+npm run dev
+```
+
+does the same and builds again whenever a file under `src/` changes;
+reload the page to see the change. `npm run build` builds and serves
+nothing.
+
+`dist/index.html` opened straight from the folder also works: the
+pages draw and their links hold with no server (a browser test holds
+this in Chromium; the owner's own look is 0.8). The app's install and
+its offline copy need the server.
+
+The preview registers the site's service worker in the browser for
+that address. It asks the network first, so a rebuilt file shows on
+reload.
+
+## Add a topic
+
+The `new-topic` skill is the full routine: a brief, a design, the
+page, its tests, the reviews. The mechanical part, for English
+prepositions as the example:
+
+1. `src/english/prepositions.html`: the page's markup and style, with
+   no inline script and no inline handler. It keeps the contract in
+   [architecture.md](architecture.md).
+2. In its `<head>`, after its own style, the one line that loads the
+   shell (below). At the end of its `<body>`, the line that loads its
+   own built script.
+3. `src/english/prepositions.ts`: the page's script, in strict
+   TypeScript, with its modules in `src/english/prepositions/`: the
+   data it shows, typed; the code that draws it; the wiring to the
+   page. The build makes it `english/prepositions.js`.
+4. Its tests, four files ([testing.md](testing.md) § What a new topic
+   page brings with it): the data, the drawing code, the page, and
+   what a reader does on it.
+5. In `src/site-data.ts`, one line: give that topic its `href`,
+   `href: 'english/prepositions.html'`.
+6. In `tests/e2e/fixtures.ts`, add the page to `PAGES`, the list of
+   pages the browser tests open. As of 2026-12-12 that list is
+   written by hand; the unit and built-site tests take the page from
+   the site map.
+7. `npm test`.
+
+The two lines of step 2:
+
+```html
+<script src="../assets/shell.js" data-lang="en" data-topic="prepositions"></script>
+<script src="prepositions.js"></script>
+```
+
+The shell line is written exactly so, on one line, `data-lang` before
+`data-topic`: a test compares it with the site map. The page then
+appears in the left pane, on the language page and on the home page.
+`src/english/tenses.html`, `tenses.ts` and `tenses/` are the pattern
+until there is a template (1.9).
+
+## Add a language
+
+The `new-language` skill is the full routine. The mechanical part:
+
+1. Copy `src/english/index.html` to `src/<language>/index.html`;
+   change `data-lang`, the `<title>`, the description and the line
+   shown without JavaScript.
+2. In `src/site-data.ts`, add a block to `languages`: `code`, `name`,
+   `native`, `path`, `blurb`, and its `topics`, each without an
+   `href` until its page exists.
+3. Two tests name the languages and the pages by hand, as of
+   2026-12-12, and are changed with them: the list of languages in
+   `tests/unit/site.test.ts`, and `PAGES` in `tests/e2e/fixtures.ts`.
+4. `npm test`.
+
+Nothing is added for the offline copy: the build gives the worker the
+list of files.
+
+## Change the site's name
+
+`name` and `tagline` in `src/site-data.ts`, the `<title>` of
+`src/index.html` and of each language's `index.html`, and `name` and
+`short_name` in `src/manifest.webmanifest`. Then `npm test`: the
+screenshots show the name, so expect them to differ and renew them
+(below).
+
+## Change the app's icon
+
+Edit `tools/make-icons.ts` and run it:
+
+```
+node tools/make-icons.ts
+```
+
+It needs nothing installed and writes the four icons to
+`src/assets/icons/`. Then build.
+
+## Check
+
+```
+npm test
+```
+
+runs everything, in order, and stops at the first part that fails:
+the types, the linter, the unit, DOM, built-site and repository tests
+with coverage, then the browser tests. [testing.md](testing.md) says
+what each part holds.
+
+| Part alone | Command |
+|---|---|
+| Types | `npm run typecheck` |
+| Lint | `npm run lint` |
+| Unit, DOM, built site, repository, with coverage | `npm run test:unit` |
+| Only the repository's rules: links, line width, `tasks.md`, the inputs | `npx vitest run tests/repo` |
+| Browsers | `npm run test:e2e` |
+| Renew the screenshots, after a change that is meant to be seen | `npm run test:visual:update` |
+
+After renewing screenshots, look at every picture that changed
+before keeping it.
+
+Still by hand, because no test judges it:
+
+1. Open what changed in the preview and look at it: wide and narrow,
+   light and dark, on a tone, each pane open, compact and hidden. The
+   tests say that it works; they do not say that it looks right or
+   that a drawing says what the rule says.
+2. No input file changed (a test for this needs the repository,
+   0.34).
+3. Say what was not checked.
