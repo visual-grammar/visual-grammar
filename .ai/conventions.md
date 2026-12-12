@@ -33,9 +33,9 @@ repository and adapted
   change.
 - `.claude/settings.json` makes any edit under `.ai/inputs/` ask
   first. Tests hold that the inputs are numbered without a gap, formed
-  alike and each listed in the index. A test that fails when an input
-  differs from the commit that first added it is **(planned, 0.34)**:
-  it needs the repository.
+  alike and each listed in the index, and that each is as the commit
+  that first added it, with none gone (0.34; `drift` in
+  `tests/helpers/repo.ts`).
 
 ## 2. The rest of `.ai/` tells the truth
 
@@ -121,7 +121,7 @@ test can show. It has run on the owner's PC only; CI is
 | Screenshots renewed, and every changed picture looked at | `npm run test:visual:update` | a change that is meant to be seen |
 | Seen by a person in a browser: wide and narrow, light and dark, on a tone, panes open and folded | by hand | a change to the look or to a drawing; no test judges either |
 | Language review, as [content.md](content.md) defines it | the `language-review` skill | any change to what a page says |
-| No input changed | by eye, until 0.34 | every commit |
+| No input changed since the commit that first added it | `npx vitest run tests/repo` | every commit |
 
 A change to documents alone needs the repository's rules and nothing
 else. A change to behaviour comes with its tests in the same change

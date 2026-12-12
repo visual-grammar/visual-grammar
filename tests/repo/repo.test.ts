@@ -2,7 +2,7 @@
 import { existsSync, readFileSync } from 'node:fs';
 import { dirname, join } from 'node:path';
 import { describe, expect, it } from 'vitest';
-import { NOT_OURS, ROOT, read, walk } from '../helpers/repo.ts';
+import { NOT_OURS, ROOT, drift, read, walk } from '../helpers/repo.ts';
 
 const everything = walk('.', NOT_OURS);
 const docs = everything.filter(f => f.endsWith('.md'));
@@ -84,6 +84,14 @@ describe('the inputs', () => {
   it('are each listed in the index of .ai/README.md', () => {
     const index = read('.ai', 'README.md');
     for (const f of inputs) expect(index, f).toContain(`(inputs/${f.split('/').pop()!})`);
+  });
+
+  it('are each as the commit that first added it, and none is gone', () => {
+    /* a shallow clone (CI's default checkout) cannot tell: CI fetches the whole history (0.14) */
+    const d = drift(ROOT, '.ai/inputs');
+    expect(d.shallow, 'the history is cut short').toBe(false);
+    expect(d.checked.length).toBeGreaterThanOrEqual(5);
+    expect({ changed: d.changed, missing: d.missing }).toEqual({ changed: [], missing: [] });
   });
 });
 

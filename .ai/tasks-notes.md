@@ -252,7 +252,7 @@ Not checked: the offline copy in the preview browser still holds the
 old address until its cache is cleared; harmless, since nothing links
 to it.
 
-### 0.8 The owner's look (in progress)
+### 0.8 The owner's look
 
 2026-12-12, the folder part. `index.html`, `english/index.html`,
 `arabic/index.html` and the tenses page were each opened from
@@ -268,6 +268,11 @@ came out as `file:///…/english/index.html`, `…/arabic/index.html` and
 Not done: clicking through the panes by hand from `file://`; the
 owner's own look at the site and the plan, for which the preview was
 started on `127.0.0.1:8765` and opened in Chrome.
+
+2026-12-12, fourth session: the owner looked at the site in the
+preview (`npm run preview`, `127.0.0.1:8765`) and wrote "the
+preview approved", with no correction. Marked `[~]`: the approval
+named the preview, and the plan's reading is the owner's to confirm.
 
 ### 0.26 The fifth request recorded
 
@@ -523,6 +528,61 @@ CC BY-SA 4.0 legal code as Creative Commons serves it
 (`creativecommons.org/licenses/by-sa/4.0/legalcode.txt`), whose
 SHA-256 in the file equals that of the download. README.md names
 both; decision #15 records the layout.
+
+### 0.12 The security review, and the threat model agreed
+
+2026-12-12. The `security` agent read, line by line, the shell, the
+site map, the worker, the tenses page's script, the build and the
+tools, the lock file, the hosting plan and `.claude/settings.json`,
+ran `npm ls --all` and `npm audit` (no vulnerability known), tried
+one finding in a scratch folder, and rewrote [security.md](security.md)
+alone. Nothing Critical or High. Medium: SEC-002 (no content security
+policy), SEC-004 (sessions on the owner's login), SEC-006 (a link
+under `src/` is built and served: tried, the preview answered with a
+file outside its folder), SEC-007 (one origin for every Pages site of
+an account), SEC-008 (every ask rule names only the Bash tool),
+SEC-009 (a page can register a second worker). Low and Info: SEC-010
+to SEC-015. Closed: SEC-003, SEC-005. The main session checked the
+settings and that the owner's account has no Pages site.
+
+The owner answered, each with the recommendation: the threat model
+agreed for Phases 0 to 2 with three risks accepted by name (Q24,
+#23); the repository in an organisation of the project's own (Q22,
+#21); sessions on a token for this repository only (Q23, #22). Open:
+the organisation's name (Q27), a content security policy (Q25), a
+fork's workflow (Q26). The fixes are tasks: 0.39 to 0.42 before CI,
+SEC-011 and SEC-015 with 0.14, SEC-007's worker scope with 0.15,
+SEC-009 and SEC-010 with 3.6.
+
+Not checked by anyone: a browser against the findings, the tools'
+own code, what the PC's git and `gh` credentials can reach.
+
+Told to the owner and kept out of the repository (principle 9): a
+registry token in the user's npm settings on this PC, which any tool
+run here can read.
+
+### 0.34 The inputs held to their first commit
+
+2026-12-12. `drift` in `tests/helpers/repo.ts` asks git which commit
+first added each file under a folder (`--diff-filter=A`, renames
+counted as a delete and an add) and compares the file on disk, byte
+for byte, with what that commit added; it also lists the files added
+and gone, and says when the history is cut short. The repository
+test applies it to `.ai/inputs/` and fails on any change, committed
+or not, on any input gone, on a shallow clone, and if fewer than five
+inputs were checked.
+
+The check was seen to fail without an input being touched:
+`tests/repo/drift.test.ts` builds a repository in a temporary folder
+and finds, in turn, a change not committed, the same change
+committed, a new input held only once committed, an input deleted,
+an input renamed, and a shallow clone; and passes when the words are
+put back. Its commits carry their own name and address; no setting
+of the machine is read or changed.
+
+Run: `npx vitest run tests/repo`, 2 files, 96 tests passed; the type
+checker and the linter, nothing. CI must fetch the whole history
+(infra.md § CI, 0.14).
 
 ### 0.10 The repository and its first commit
 

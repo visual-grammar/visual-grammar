@@ -238,7 +238,8 @@ text below differs, this note holds)**
 
 - **Decision.** The repository is `visual-grammar` under the owner's
   GitHub account, public from the first push. Nothing is created or
-  pushed without the owner's word (0.13).
+  pushed without the owner's word (0.13). **Amended by #21:** its home
+  is the project's own organisation.
 - **Why.** The site is meant to be public and to take contributions,
   and GitHub Pages on a free account serves public repositories (to
   verify, 0.13).
@@ -371,6 +372,62 @@ are the main session's choice: proposed)**
   version.
 - **Revisit.** Mutation testing, to measure the tests themselves
   (B.7).
+
+## 21. The site's own GitHub organisation
+
+**(accepted, 2026-12-12, Q22)**
+
+- **Decision.** The repository lives in a GitHub organisation made
+  for the project, not under the owner's account, so that the site's
+  origin, `https://<organisation>.github.io`, is the project's alone.
+  The organisation's name is open (Q27). Amends #14: the repository
+  is still `visual-grammar`, public from its first push; its home is
+  the organisation.
+- **Why.** Every Pages site of one account shares one origin: what it
+  stores, the offline cache, the permissions a reader grants, and a
+  worker at its root ([security.md](security.md) SEC-007, T11).
+  Moving later strands installed apps, offline copies and saved
+  choices, which belong to an origin.
+- **Cost.** An organisation to create and guard, the owner's (0.39).
+- **Alternatives.** The owner's account, keeping no other Pages site
+  there that runs anyone else's script; a custom domain (B.4).
+
+## 22. Sessions reach GitHub with a token for this repository only
+
+**(accepted, 2026-12-12, Q23)**
+
+- **Decision.** Agent sessions reach GitHub with a fine-grained token
+  for this repository only: contents, pull requests and issues; no
+  workflows, administration, secrets or Pages; with an expiry. The
+  owner creates it and keeps it out of the repository; sessions do not
+  use the owner's own login for this project. How a session is given
+  it is settled with 0.40.
+- **Why.** The owner's login reaches every repository of the account,
+  with the right to delete them; the ask rules are not a wall
+  (SEC-008), and from Phase 3 sessions read strangers' text (T14).
+- **Cost.** A token to renew when it expires; workflows, settings and
+  Pages stay the owner's own to change.
+- **Alternatives.** No credential within a session's reach, the owner
+  pushing; the owner's login behind the ask rules.
+
+## 23. The threat model, agreed for Phases 0 to 2
+
+**(accepted, 2026-12-12, Q24)**
+
+- **Decision.** The assets, trust boundaries, principles and threats
+  in [security.md](security.md) hold for Phases 0 to 2 and are read
+  again at 3.8, before contributors are invited. Principles 12 and 13
+  stay proposed until SEC-006 is fixed and Q25 answered. Three risks
+  are accepted by name: the shell cannot protect itself from a page
+  it runs beside (SEC-014); other sites may show the pages in a
+  frame; the offline copy of a page fixed since keeps running until
+  the reader is online (T9).
+- **Why.** The review of 0.12 found nothing Critical or High; the
+  three risks come with any static site whose pages run beside a
+  shared script, on a host that sends no headers.
+- **Cost.** The accepted risks stay listed and are read again at 3.8.
+- **Alternatives.** Agreeing with some risks not accepted; reading
+  the model again before agreeing.
 
 ## A note on older entries
 

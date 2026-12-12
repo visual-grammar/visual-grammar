@@ -63,10 +63,14 @@ had no security review (0.12). No test says whether the grammar is
 right: the tenses page was drawn before this plan and no linguist has
 reviewed it; one of its three overview views was modelled on a chart
 in the research folder, which its review must weigh for originality
-(1.1). Next: the owner's look at the site (0.8); the test that no
-input changed since its first commit (0.34); the security review
-(0.12); then, on the owner's word, the GitHub repository and the
-first push (0.13), CI (0.14) and publishing (0.15).
+(1.1). The owner approved the site in the preview (0.8). Inputs are
+held to their first commit (0.34). The security review is done and
+the threat model agreed (0.12, #23); the repository will live in an
+organisation of the project's own (#21), and sessions will reach it
+with a token for it alone (#22). Next: the organisation (0.39, Q27)
+and the owner's fix to the ask rules (0.41); then, on the owner's
+word, the repository and the first push (0.13), the token (0.40),
+the build's refusal of links (0.42), CI (0.14) and publishing (0.15).
 
 ## The phases
 

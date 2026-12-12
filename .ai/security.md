@@ -1,21 +1,26 @@
 # Security
 
 Assets, trust boundaries, threats, principles and the findings
-register. Owned by `security`, which writes nothing else. Status as of
-2026-12-12: a **first version by the main session**, written from
-reading the code that exists, and brought in line the same day with
-the move to TypeScript, a build and tests (decisions #18 to #20). The
-security agent has not reviewed the site or this file (0.12), and the
-owner has not agreed the model.
+register. Owned by `security`, which writes nothing else.
+
+Status as of 2026-12-12: the main session wrote a first version, and
+the security review of 0.12 read the shell, the service worker, the
+tenses page, the build and its tools, the lock file, the hosting plan
+and the agents' guard rails the same day and rewrote this file. What
+was run and what was only read is at the end. **The threat model is
+agreed for Phases 0 to 2** (2026-12-12, Q24, decision #23), to be read
+again at 3.8; principles 12 and 13 stay proposed until SEC-006 is
+fixed and Q25 answered.
 
 ## What is protected
 
 | Asset | Why it matters |
 |---|---|
 | The readers | A page runs script in their browser. Some of them may be children |
-| The site's origin | Everything served from it can read and write what the origin stores, and speaks in the project's name |
+| The site's origin | Everything served from it can read and write what the origin stores, use the permissions a reader granted it, and speaks in the project's name. On GitHub Pages the origin is `https://<owner>.github.io`, shared by every Pages site of the account (SEC-007) |
 | The repository and its history | The site is built from it; a bad commit is a bad publication |
 | The build | What the tools write into `dist/` is what readers get; the tools run with the rights of whoever builds |
+| The machines that build | The owner's PC and CI's runners hold credentials (git, GitHub, the package registry) and files that every tool, test and install script run there can read |
 | The owner's GitHub account and tokens | They can change everything else |
 | The contributors' trust | Their work is credited and not altered silently |
 | The truth of what is shown | A reference that is wrong is harm of a quieter kind; [content.md](content.md) guards it |
@@ -24,23 +29,37 @@ owner has not agreed the model.
 
 1. **A contributed page is code from a stranger** that will run in
    every reader's browser on the site's origin, beside every other
-   page. This is the main boundary.
+   page. This is the main boundary. The shell is not a wall against
+   it: they share one document (SEC-014).
 2. **The site map** is data that the shell turns into the menus of
    every page.
 3. **Anything from another host**: a script, font, image, style or
    request would let a third party change or watch the site.
 4. **CI on a pull request** runs with whatever the workflow grants,
    on code the contributor controls.
-5. **An agent session** on the owner's PC can run commands and reach
-   GitHub with the owner's credentials.
+5. **An agent session** on the owner's PC can run commands, through
+   every shell tool it has, and reach GitHub with whatever credentials
+   the PC holds (SEC-004, SEC-008). From Phase 3 it will also read
+   strangers' text.
 6. **The service worker** sits between every page and the network for
-   the whole origin, and keeps copies that outlive a visit.
+   the whole site, and keeps copies that outlive a visit. So would any
+   other worker registered on the site (SEC-009).
 7. **The tools.** Twelve packages, and everything they depend on in
    turn, are installed from the npm registry to build and test the
    site (decision #18). Their code runs on the machine that builds,
    with that person's rights, and later in CI. One of them, the
    bundler, writes every script a reader runs. None of their own code
    is meant to reach a reader.
+8. **Other sites on the same origin.** A project site on GitHub Pages
+   lives at `https://<owner>.github.io/<repository>/`. Every Pages
+   site of that account shares the origin: its storage, its offline
+   caches, the permissions a reader granted; and the account's own
+   site can put a worker over all of them. Their code is not this
+   project's, and this project's pages can reach theirs (SEC-007).
+9. **A contribution's tests, configuration and tools** run with the
+   rights of whoever runs `npm test`: in CI, and on a reviewer's PC. A
+   configuration file (`eslint.config.js`, `vitest.config.ts`,
+   `playwright.config.ts`) is code as much as a test is (Q21).
 
 ## Principles
 
@@ -50,30 +69,52 @@ owner has not agreed the model.
    that build and test the site are another matter: they come from a
    registry onto the builder's machine and never into a reader's
    browser. Principle 11 is theirs.
-2. **Contributed script is read, line by line, before it is merged.**
-   It is read as source, the TypeScript under `src/`; the minified
-   file in `dist/` is not what is reviewed. A page needs script only
-   to draw and to switch views. Script that reads or writes
-   `localStorage`, registers a service worker, touches
-   `document.cookie`, builds a request, opens a window, or writes
-   outside its own page is refused.
+2. **Contributed script is read, line by line, before it is merged,
+   and so are its tests and any configuration it changes.** It is
+   read as source, the TypeScript under `src/`; the minified file in
+   `dist/` is not what is reviewed. A page needs script only to draw
+   and to switch views. Refused: script that reads or writes any
+   storage (`localStorage`, `sessionStorage`, `indexedDB`, `caches`,
+   cookies); registers a service worker or starts a worker; builds a
+   request or loads anything by address; opens a window, navigates,
+   or makes a form or a frame; asks for a permission (notifications,
+   location, camera); reaches outside its own page into `#vg-shell` or
+   another page's data; builds markup from anything but constants of
+   its own modules; or cannot be read.
 3. **Data is put on the page as text.** The shell sets the site map's
    strings with `textContent`; the only markup it builds from a
-   string is its own constant icons.
+   string is its own constant icons. A value read back from storage
+   is used only when it is one of the values the shell knows.
 4. **No secret is in the repository**, and the site needs none.
-5. **CI gives a pull request nothing**: read-only, no secret, no
-   `pull_request_target` on a contributor's code; actions pinned by
-   commit (planned, 0.14, 3.5). The job that deploys `dist/` is the
-   only one with the right to publish, and runs for `main` alone
-   (planned, 0.15).
+5. **CI gives a pull request nothing** (planned, 0.14, 0.15, 3.5):
+   - triggers: a push to `main`, and `pull_request`; never
+     `pull_request_target` or `workflow_run` on a contributor's code;
+   - the workflow's token reads only (`contents: read`); the deploy
+     job alone has `pages: write` and `id-token: write`, runs only for
+     a push to `main`, and deploys through the `github-pages`
+     environment, limited to `main`;
+   - every action pinned by its full commit;
+   - checkout with `persist-credentials: false`, and the whole
+     history (`fetch-depth: 0`), which the inputs test needs;
+   - `npm ci --ignore-scripts`, on a Node version written down;
+   - no cache restored in the job that deploys, and no text of an
+     issue or a pull request written into a `run:` line;
+   - in the repository's settings: workflows read-only by default and
+     unable to approve pull requests; a fork's workflow runs only
+     after approval (D5); `main` cannot be force-pushed or deleted.
 6. **The site keeps only display choices** on a reader's device:
    the theme, the tone and the state of the two panes, and an offline
-   copy of its own files. No cookie, no identifier, no form.
+   copy of its own files. No cookie, no identifier, no form, and no
+   permission asked of the reader.
 7. **Nothing outward without the owner's word**: no push, no
    publication, no change to a repository's settings.
 8. **Agents do not change their own guard rails.**
-   `.claude/settings.json` asks before a push and before an edit to
-   an input; changing it is the owner's.
+   `.claude/settings.json` asks before a push, a tag, a remote, any
+   change to a GitHub repository, and an edit to an input, to
+   `.github/` or to the settings themselves, and denies a force push;
+   changing it is the owner's. Its rules name the Bash tool only
+   (SEC-008), and no rule is a wall: what a session can do outward is
+   bounded by the credentials it can reach (SEC-004).
 9. **Nothing about the owner's own devices or network is written into
    the repository**: no host name, address, account or path outside
    it. The owner said so on 2026-12-12; one passage of the third
@@ -82,64 +123,191 @@ owner has not agreed the model.
     `src/sw.ts` and `src/sw-core.ts`, handles only the site's own
     `GET` requests, network first. It reads and writes only the cache
     of its own build, and deletes only older caches whose name starts
-    with `vg-`. No page registers another worker.
+    with `vg-`. No page registers another worker. (Proposed: it
+    answers only addresses under its own scope, SEC-007; it keeps a
+    copy only of the files on its list, SEC-012; the shell removes any
+    other worker registered under the site, SEC-009.)
 11. **Tools are few, pinned, and kept out of the site.** Every tool
     is a dev dependency at an exact version, with a lock file; the
     package has no run-time dependency. A new tool, or a new version
     of one, is a decision for the architect and a reading for
-    `security` before it is installed.
+    `security` before it is installed, as below. Install scripts stay
+    off (planned in CI, SEC-011).
+12. **(proposed, SEC-006) Only plain files are built and served.** A
+    symbolic link under `src/` fails the build, git tracks none, and
+    the preview server serves nothing whose real path leaves its
+    folder.
+13. **(proposed, SEC-002, D4) The browser holds principle 1 too.**
+    Every page carries the same content security policy as the first
+    element of its `<head>`, and a built-site test holds it.
+
+## How a change to a tool is read
+
+(proposed, 2026-12-12) For principle 11 and T10. Before a new tool or
+a new version is installed:
+
+1. The diff of `package-lock.json`: every package added, removed or
+   changed, its version, that it comes from the npm registry with an
+   integrity hash, and whether it has an install script.
+2. For each: who published that version and when. A version less than
+   seven days old waits; a taken-over release is usually found within
+   days.
+3. For esbuild, which writes what readers run, the package's own diff
+   between the two versions (`npm diff`), read for anything that
+   reaches the network, or the file system outside the build.
+4. `npm audit`.
+5. `dist/` built before and after: the same, or every difference
+   explained.
+
+What is found goes into the register below.
 
 ## What the tests hold
 
 Since 2026-12-12 several principles are held by tests, run by
-`npm test` ([testing.md](testing.md)). A passing run is not a review:
-0.12 stands.
+`npm test` ([testing.md](testing.md)). A passing run is not a review;
+what each check misses was read in 0.12 and is noted here.
 
 | Principle | Held by |
 |---|---|
-| 1, nothing from another host | The built-site tests: no file of `dist/` names another host. The browser tests: no page makes a request that leaves the site. The linter and a repository test: no `XMLHttpRequest`, `WebSocket`, `EventSource` or `sendBeacon` under `src/`, and no `fetch` outside the worker |
-| 2, what a page's script may do | In part. The linter and a repository test refuse `eval`, `document.cookie`, `document.write`, storage outside the shell's store and a worker registered outside the shell. The built-site tests refuse an inline script or handler. Reading the script stays a person's work |
-| 3, data as text | A DOM test: text from the site map is never taken as markup |
+| 1, nothing from another host | The built-site tests: no file of `dist/` names another host. The browser tests: no page makes a request that leaves the site. The linter and a repository test: no `XMLHttpRequest`, `WebSocket`, `EventSource` or `sendBeacon` under `src/`, and no `fetch` outside the worker. All three are lists of words and of hosts written as names: an address written as numbers, or built from pieces, passes them (SEC-010) |
+| 2, what a page's script may do | In part. The linter and a repository test refuse `eval`, `new Function`, `document.cookie`, `document.write`, `indexedDB`, storage outside the shell's store and the word `serviceWorker` outside the shell. The built-site tests refuse an inline script or handler in a page as written, not in markup a script adds later. Not held: `caches`, windows, navigation, workers, permissions, and any name reached by computing it (SEC-010). Reading the script stays a person's work |
+| 3, data as text | DOM tests: text from the site map, and hostile strings put in its place, are never taken as markup; a stored theme or tone that is not a known one is dropped |
 | 4, no secret | A repository test, by pattern: no key, token or written-out password. A pattern finds only what it knows |
-| 6, only display choices | DOM and browser tests: no cookie, and nothing in storage beyond the four keys |
+| 6, only display choices | DOM and browser tests: no cookie, and nothing in `localStorage` beyond the four keys. The offline caches and permissions are not checked |
 | 9, nothing of the owner's devices or network | A repository test: no private address, local machine name, personal path or e-mail in any file. A built-site test: no path of the building machine in `dist/` |
-| 10, one worker | Unit tests: the worker answers only this site's own `GET` requests, never serves from another site's cache, and drops only earlier `vg-` caches |
-| 11, the tools | A repository test: every tool at an exact version, no run-time dependency. The built-site tests: size budgets, so that code arriving unasked would show |
+| 10, one worker | Unit tests: the worker answers only this site's own `GET` requests, never serves from another site's cache, and drops only earlier `vg-` caches. "This site" is the origin, which on GitHub Pages is not this site's alone (SEC-007) |
+| 11, the tools | A repository test: every tool at an exact version, no run-time dependency. The built-site test of source maps: every bundled source lies under `src/`, so a package's code bundled into a page fails it. The built-site tests: size budgets, so that code arriving unasked would show |
 
 The preview server (`tools/serve.ts`) listens on the local address
-only and serves nothing outside `dist/`; unit tests hold both: the
-address `listenLocal` uses, that no tool starts a server another way,
-and every path that would lead outside the folder.
+only and serves nothing outside `dist/` by its path; unit tests hold
+both: the address `listenLocal` uses, that no tool starts a server
+another way, and every path that would lead outside the folder. A
+symbolic link inside the folder is followed (SEC-006).
 
 ## Threats
 
 | # | Threat | Today | Answer |
 |---|---|---|---|
-| T1 | A contributed page carries script that steals, tracks, mines or redirects | Not possible yet: no contributors | Principle 2; the review order in [contributing.md](contributing.md); the tests above, extended to the whole contract (3.6) |
-| T2 | A page loads a third-party resource that later changes | No page does: the built-site and browser tests hold it | Principle 1; the tests |
-| T3 | A string in the site map is rendered as markup | The shell uses `textContent`; a DOM test holds it | Principle 3; the test; review |
-| T4 | A workflow leaks a token or lets a fork write | No workflow exists | Principle 5 |
-| T5 | The owner's account or a token is taken | Outside the repository | The owner's: two-factor sign-in, a token limited to this repository for sessions (to decide, 0.12) |
+| T1 | A contributed page carries script that steals, tracks, mines, redirects, asks for permissions in the site's name, or plants a second worker | Not possible yet: no contributors. The shell cannot defend itself against a page (SEC-014); the word-list checks can be talked round (SEC-010); a planted worker could outlive the page (SEC-009) | Principle 2, every line read; the review order in [contributing.md](contributing.md); a policy the browser enforces (principle 13); the shell's sweep of other workers (SEC-009); the tests extended to the whole contract (3.6); the review of the path (3.8) |
+| T2 | A page loads a third-party resource that later changes | No page does: the built-site and browser tests hold it, for hosts written as names | Principles 1 and 13 |
+| T3 | A string in the site map is rendered as markup | The shell uses `textContent`; DOM tests hold it with hostile strings; the map's rules check every `href` and `repo` | Principle 3; the tests; review |
+| T4 | A workflow leaks a token, runs a stranger's code with write rights, or lets a fork publish | No workflow exists. The plan leaves out several settings (SEC-015) | Principle 5, as listed |
+| T5 | The owner's account or a token is taken, or used beyond what was meant | Outside the repository. Sessions reach GitHub with whatever the PC holds (SEC-004); the guard rails name one shell tool (SEC-008) | The owner's: two-factor sign-in; a session token limited to this repository (D3); rules for every shell tool |
 | T6 | A look-alike of the site is published elsewhere | Nothing is published | Out of reach; the licence and the name are the only handles |
 | T7 | A contribution copies protected material | The research images are other people's work | They stay out of git (#16) and out of `dist/` (the build skips them; a test holds it); originality is a review step |
-| T9 | A bad file, once cached, keeps being served | The worker asks the network first and serves a copy only when the network fails | Principle 10; every build has a new cache name, and the worker drops the older copies when it takes over |
 | T8 | A wrong rule is shown as fact | The tenses page is not reviewed | Decision #10; [content.md](content.md) |
-| T10 | A tool package, or one it depends on, is taken over or replaced: it changes the built site, or runs code on the builder's machine or in CI | Limited by: exact versions and a lock file; no dependency shipped to readers; the built site tested for other hosts and for its size; on the owner's PC npm did not run the packages' install scripts, and the build worked without them. Not limited: a tool still runs with the builder's rights whenever it is used, and nobody here has read the tools' code | Principle 11; `npm ci` in CI, which installs the lock file and nothing else (planned, 0.14); a reading of every change of version before it is installed (planned; 0.12 says how); whether CI can keep install scripts off (to verify, 0.14) |
+| T9 | A bad file, once cached, keeps being served | Network first: a reader who is online gets the newest file, once the host's own cache of it expires (about ten minutes on GitHub Pages: to verify, 0.15). Offline, the copy of a page fixed since still runs, with the origin's rights, until the reader is online. Any script of the origin, other Pages sites included, can write into the copy (SEC-007); copies grow with query strings (SEC-012) | Principle 10; a new cache name every build, the older ones dropped when the new worker takes over; the worker's scope and list (SEC-007, SEC-012) |
+| T10 | A tool package, or one it depends on, is taken over or replaced: it changes the built site, or runs code on the builder's machine or in CI | Limited by: exact versions and a lock file of 208 packages, all from the npm registry with an integrity hash; no dependency shipped to readers; the built site tested for other hosts, its sources and its size. Two packages have install scripts, kept off here by npm 12 and run by default by npm 11 (SEC-011). The test browsers are downloaded outside the lock file. Not limited: a tool still runs with the builder's rights whenever it is used, and nobody here has read the tools' code | Principle 11; the reading above; `npm ci --ignore-scripts` in CI (planned, 0.14) |
+| T11 | Another site on the same origin reads or changes what this site keeps, or this site's pages harm it | The origin will be `https://<owner>.github.io` unless D2 decides otherwise (SEC-007) | D2; the worker's scope; values from storage checked before use |
+| T12 | A file of the building machine or of CI's runner is published, or served by the preview | A symbolic link under `src/` does it today (SEC-006) | Principle 12; checkout without kept credentials |
+| T13 | A contribution's tests, configuration or tools run on a reviewer's PC, or in CI, before anyone has read them | Not possible yet | Q21: read before run, and CI only; approval before a fork's workflow runs (D5); no secret in CI |
+| T14 | Text in a contribution (a pull request, an issue, a comment in code) gives instructions to the agent session that reads it, which then acts with the owner's credentials | Not possible yet; the `contributions` agent will read strangers' text | Ask rules for every outward command in every shell tool (SEC-008); a session token limited to this repository (SEC-004, D3); the owner merges |
 
 ## Accepted risks
 
-None yet. The owner accepts a risk by name; it is then listed here
-with the date.
+The owner accepts a risk by name; it is then listed here with the
+date. Each is read again at 3.8.
+
+- 2026-12-12 (Q24): the shell cannot protect itself from a page it
+  runs beside (SEC-014).
+- 2026-12-12 (Q24): other sites may show the site's pages in a frame.
+- 2026-12-12 (Q24): the offline copy of a page fixed since keeps
+  running until the reader is online (T9).
 
 ## Findings
 
-Severity: Critical, High, Medium, Low, Info. A finding is never
-deleted; it is closed with the date and how.
+Severity: **Critical**, harm to readers or to the account is possible
+now, and the owner is told at once; **High**, to fix before anything
+more is published; **Medium**, to fix before the step named; **Low**,
+a defence in depth; **Info**, a fact to keep in view. A finding is
+never deleted; it is closed with the date and how.
 
 | # | Date | Severity | Finding | State |
 |---|---|---|---|---|
-| SEC-001 | 2026-12-12 | Info | The tenses page builds its markup with `innerHTML` from data constants of its own. Safe while the data is the page's; it becomes a way in if that data ever comes from outside. Since the move to TypeScript the same day the data is `src/english/tenses/data.ts`, the strings are built in `markup.ts` and set in `page.ts`, and a unit test holds the markup inside the data to a small closed set | Open; a rule for topic pages is due with the template (1.9) |
-| SEC-002 | 2026-12-12 | Low | No content security policy. GitHub Pages sets no headers; a `<meta>` policy could still forbid every other host. When found, pages used inline script and style, so it would not have stopped injected inline script. Since the same day no page carries an inline script or handler (a built-site test holds it), so a policy that refuses inline script has become possible; pages still carry inline style | Open; to weigh in 0.12 |
-| SEC-003 | 2026-12-12 | Low | `src/english/topics-research/` (first `english/topics-research/`) holds other people's images inside the folder that will become the repository | `.gitignore` excludes it since 2026-12-12; decision #16 keeps it on the PC; the build never copies it. Closes when the first commit shows git ignoring it (0.10) |
-| SEC-005 | 2026-12-12 | Low | The service worker and the offline copy were added without a security review. To check: what a cached copy of a since-fixed page can still do offline. Changed the same day, with the build: the shell no longer writes to the cache, so the earlier question of which addresses it copied is gone; the worker keeps the build's own list of files at install, reads only its own cache, deletes only older `vg-` caches, and answers a page it never kept, asked for offline, with a redirect to the home page. Still to check: that redirect, and the list the build gives the worker | Open; 0.12 |
-| SEC-004 | 2026-12-12 | Info | Agent sessions on this PC would reach GitHub with the owner's own credentials | Open; to decide in 0.12, before 0.13 |
+| SEC-001 | 2026-12-12 | Info | The tenses page builds its markup with `innerHTML` from data constants of its own. Safe while the data is the page's; it becomes a way in if that data ever comes from outside. Since the move to TypeScript the same day the data is `src/english/tenses/data.ts`, the strings are built in `markup.ts` and set in `page.ts`, and a unit test holds the markup inside the data to a small closed set. Re-checked 2026-12-12 (0.12): every value written into markup by `markup.ts` and `draw.ts` is a constant of `data.ts`, a number or a literal; `page.ts` sets `innerHTML` only from them (`page.ts:39-43, 56, 89, 118`) and looks up ids read from the page only through `tenseById`. `draw.ts:144` writes an inline `style` attribute, which a policy must allow (SEC-002) | Open; a rule for topic pages is due with the template (1.9) |
+| SEC-002 | 2026-12-12 | Medium | No content security policy. GitHub Pages sets no headers; a `<meta>` policy could still forbid every other host. When found, pages used inline script and style; since the same day no page carries an inline script or handler (a built-site test holds it). Weighed in 0.12, and raised from Low: the word-list checks can be talked round (SEC-010), and a policy is the one check every reader's browser makes, whatever a page's script looks like. Proposed, first in every `<head>`: `default-src 'self'; script-src 'self'; style-src 'self' 'unsafe-inline'; img-src 'self'; connect-src 'self'; worker-src 'self'; manifest-src 'self'; object-src 'none'; base-uri 'none'; form-action 'none'; frame-src 'none'`. Inline style stays allowed: the pages, the shell's shadow root and `draw.ts` use it. A `<meta>` policy cannot forbid framing or navigation. Whether a page opened from a folder still loads its scripts under `'self'`: to verify, by the folder test | Open; D4. Recommended before 0.15, with a built-site test |
+| SEC-003 | 2026-12-12 | Low | `src/english/topics-research/` (first `english/topics-research/`) holds other people's images inside the folder that will become the repository | Closed 2026-12-12 (0.12): the first commit tracks no file under it (`git ls-files`), `git check-ignore` names the `.gitignore` rule that keeps it out, and the build skips it (a built-site test holds it) |
+| SEC-004 | 2026-12-12 | Medium | Agent sessions on this PC would reach GitHub with the owner's own credentials. Raised from Info in 0.12: rules are not a wall (SEC-008), and from Phase 3 a session reads strangers' text that may carry instructions (T14); what such a session can do is whatever those credentials allow, across every repository of the account | Open; D3, before 0.13 |
+| SEC-005 | 2026-12-12 | Low | The service worker and the offline copy were added without a security review. To check: what a cached copy of a since-fixed page can still do offline. Changed the same day, with the build: the shell no longer writes to the cache; the worker keeps the build's own list of files at install, reads only its own cache, deletes only older `vg-` caches, and answers a page it never kept, asked for offline, with a redirect to the home page. Still to check: that redirect, and the list the build gives the worker | Closed 2026-12-12 (0.12): the redirect goes only to the home page of the worker's own scope, a constant no request can steer (`sw-core.ts:52`); the list is every file of `dist/` but source maps, the worker and names starting with a dot, and a built-site test holds it equal to the files (`build.ts:57-59`); the built `sw.js` matches its source. A cached page fixed since keeps running offline, with the origin's rights, until the reader is online (T9, proposed for acceptance in D6). What remains is SEC-007, SEC-009 and SEC-012 |
+| SEC-006 | 2026-12-12 | Medium | `tools/build.ts:29-34, 71-74`; `tools/serve.ts:44-47`. The build copies a symbolic link under `src/` into `dist/` as a link to its absolute target (`readdir` does not count it as a folder, and `cp` keeps links), and the preview server follows it. Tried in 0.12 in a scratch folder outside the repository, with Node 26: the copy was a link, and `createStaticServer` answered 200 with the contents of a file outside its folder. GitHub's `upload-pages-artifact` archives with `tar --dereference`, so in CI the target itself would be published. An attacker (1) adds, in a pull request, `src/english/notes.png` as a link to `../../.git/config`, where `actions/checkout` keeps the job's token unless told not to, or to any other file of the runner; (2) the link shows in review as a one-line file and is missed; (3) on merge the deploy job publishes the target at a public address. On the PC, a link makes `npm run preview` serve any file the owner can read | Open. Fix before 0.14: the build reads every entry with `lstat` and fails on a link; the server refuses a path whose real path leaves its folder; a repository test that git tracks no link (mode 120000); checkout with `persist-credentials: false`. Tests in `tests/unit/tools.test.ts` |
+| SEC-007 | 2026-12-12 | Medium | [infra.md](infra.md) § Hosting; `src/sw-core.ts:33-36`. On GitHub Pages the site's origin is `https://<owner>.github.io`, shared by every Pages site of the account. Any of them can read and write the four `vg-` keys, write into the `vg-` cache the worker serves offline (a browser test does exactly that from page script, `tests/e2e/offline.spec.ts:58-61`), and use permissions a reader granted to the origin; the account's own site can register a worker over the whole origin. It works both ways: a hostile page here reaches those sites. The worker answers any address of the origin, not only its own scope, so it would keep copies of other sites' files a page asked for. Limited today: the shell uses a stored value only when it is a known one (DOM tests hold it), and a poisoned copy is served only offline | Open. D2, before 0.13, since the repository's home is the address; then the worker answers only addresses under `registration.scope`, with a unit test (0.15) |
+| SEC-008 | 2026-12-12 | Medium | `.claude/settings.json`. Every ask and deny rule names the Bash tool. Claude Code writes rules for its PowerShell tool as `PowerShell(...)`; sessions on this PC run where PowerShell is the main shell (whether they have that tool: to verify). In auto mode, a `git push`, `gh repo create` or `gh api` run through PowerShell would be judged by the classifier instead of asked of the owner. Also: `.claude/agents/` and `.claude/skills/` have no ask rule (in auto mode a write there goes to the classifier); `gh gist create`, `gh pr edit`, `gh repo fork` and `gh ruleset` are not named; `Edit(.ai/inputs/**)` is read from the session's current folder, unlike the rules anchored with `/`. Claude Code's documentation says these rules are not a security boundary: `node -e` can run `git push` | Open. Fix before 0.13, the owner's (principle 8): a `PowerShell(...)` rule beside each `Bash(...)` rule; `Edit(/.claude/**)` and `Edit(/.ai/inputs/**)`; ask for `gh` as a whole, or name the missing commands; and D3 |
+| SEC-009 | 2026-12-12 | Medium | `src/shell/shell.ts:112-114`; `tests/repo/repo.test.ts:153`. Any script of the site can register any other `.js` file of the site as a second service worker. A page's own `english/<topic>.js`, written to act as a worker when it has no document, can be registered with the scope `english/`: for every English page it is chosen over the site's worker (the longer scope wins), sees every request, and can serve a changed shell. It stays after the page is removed, since a failed update does not drop a worker in at least some browsers (to verify, 3.8). The repository test refuses the word `serviceWorker` outside the shell; `navigator['service' + 'Worker']` passes it | Open. Fix before 3.9: on every page the shell unregisters any registration under the site's root whose script is not the site's `sw.js`, with a DOM test (3.6); review |
+| SEC-010 | 2026-12-12 | Low | `eslint.config.js:22-35`; `tests/repo/repo.test.ts:148-154`; `tests/site/dist.test.ts:104`; `tests/e2e/fixtures.ts:22`. The checks that hold principles 1 and 2 are word lists. They do not name `caches`, `navigator.storage`, `window.open`, an assignment to `location`, `new Image`, `import()`, `Worker`, `SharedWorker`, `BroadcastChannel`, `postMessage`, `RTCPeerConnection`, `WebTransport`, `Notification` or the other permission prompts, nor any name reached by computing it. The host check misses an address written as an IP number, or built from pieces at run time. The browser tests compare a request's address with the site's by its first characters, so an address with a user part before another host, or the same host on a longer port, passes. None of these is used under `src/` today (searched 2026-12-12) | Open; 3.6: for page modules an allow-list, not a deny-list (`no-restricted-globals`, `no-restricted-properties`, and `no-restricted-syntax` for computed members of `window`, `self`, `globalThis`, `navigator`, `document`, and for `import()`); IP numbers in the host check; `new URL(u).origin === origin` in the fixture; and SEC-002 |
+| SEC-011 | 2026-12-12 | Low | `package-lock.json`; [infra.md](infra.md) § CI. Two packages in the lock have install scripts: esbuild 0.28.2 (`postinstall`: `node install.js`) and fsevents 2.3.3 (macOS only, optional). npm 12, used here, keeps install scripts off unless allowed, which is why they did not run; npm 11, which Node 24 (the lowest version `engines` allows) ships with, runs them by default (to verify, 0.14). CI on Node 24 would run esbuild's script with the job's rights. The test browsers are downloaded by `npx playwright install` from Microsoft's servers, outside the lock file. `npm audit` knew no vulnerability on 2026-12-12 | Open; 0.14: `npm ci --ignore-scripts` in CI and in the contributor's set-up; CI's Node version written down; a repository test that the packages with install scripts are the two read here |
+| SEC-012 | 2026-12-12 | Low | `src/sw-core.ts:40-44`; `tools/build.ts:57-59`. The worker keeps a copy of every same-origin `GET` it answers, under its full address with the query string, though it looks copies up without it. Each new query string is a new copy: links that carry tracking parameters, or a page's script asking for `?1`, `?2` and on, grow a reader's offline copy without limit until the next build. And every file under `src/` is kept on every reader's device at the first visit; the size budgets hold four files, not the whole | Open; with the next change to the worker: keep a copy only of an address on the build's list (and `./`), stored without its query; a built-site budget on the total of the list |
+| SEC-013 | 2026-12-12 | Info | `tools/serve.ts:41-58`. The preview server answers whatever `Host` a request names, so a web page the owner visits while it runs can, by pointing its own name at the local address, read what it serves. Today that is the built site, which will be public; with SEC-006, any file the owner can read | Open; with SEC-006: refuse a request whose `Host` is not the local address and port, with a unit test |
+| SEC-014 | 2026-12-12 | Info | `src/shell/shell.ts:368`. The shell is not a boundary against a page it runs beside. Its shadow root is open, and a closed one would not help, since both share the document: a hostile page can rewrite the bar's links, cover the bar with its own, fire a made-up `beforeinstallprompt` so that "Install as an app" runs its code, or set `data-theme` and `data-tone` (the shell keeps only known values). What the shell does hold: the map's strings as text, stored values checked before use, the map's addresses checked by its rules | Open; nothing to fix in code: review is the control (principle 2). Proposed for acceptance (D6) |
+| SEC-015 | 2026-12-12 | Low | [infra.md](infra.md) § CI and § Hosting. The plan names read-only permissions, no secret, pinned actions and a deploy job for `main`. It leaves out: checkout without kept credentials; the `github-pages` environment limited to `main`; approval before a fork's workflow runs; the repository's default token read-only and unable to approve pull requests; no cache in the deploy job; no event text in a `run:` line; the whole history for the inputs test. Without them: a pull request title holding a shell command runs it in CI if a step writes the title into a `run:` line; a stranger's tests run on GitHub's runners, with their network, before anyone has read them | Open; principle 5's list, written into the workflows (0.14, 0.15, 3.5) and read by `security` when they are |
+
+## For the owner
+
+Decisions the threat model waited on, each with options; the
+recommended one is first. Once answered they go to
+[questions.md](questions.md) and the answers here. Answered
+2026-12-12, each with the recommendation: D1 and D6 (Q24, #23), D2
+(Q22, #21: an organisation of the project's own), D3 (Q23, #22: a
+token for this repository only). Open: D4 (Q25), D5 (Q26).
+
+- **D1. The model.** Agree the assets, boundaries, principles and
+  threats above for Phases 0 to 2, to be read again at 3.8; or ask
+  for changes.
+- **D2. The origin** (SEC-007, T11). (a) A GitHub organisation made
+  for the project, so the origin is the project's alone; (b) the
+  owner's account, keeping no other Pages site there that runs anyone
+  else's script; (c) a custom domain (B.4): an origin of its own, at
+  the cost of a domain and a DNS account to guard. Moving later
+  strands installed apps, offline copies and choices, which belong to
+  an origin. Decided before 0.13.
+- **D3. Sessions and GitHub** (SEC-004, T5, T14). (a) A fine-grained
+  token for this repository only: contents, pull requests and issues;
+  no workflows, administration, secrets or Pages; with an expiry;
+  (b) no GitHub credential within a session's reach, the owner
+  pushes; (c) the owner's own credentials, guarded by the ask rules,
+  as now. Decided before 0.13.
+- **D4. A content security policy** (SEC-002). (a) In every page now,
+  held by a built-site test, before 0.15; (b) with the topic template
+  (1.9); (c) none, relying on review and the tests.
+- **D5. A fork's workflow** (T13, Q21). (a) Runs only after approval,
+  for every outside contributor; (b) after approval for a first-time
+  contributor only (GitHub's default: to verify, 3.5); (c) at once.
+- **D6. Risks to accept by name.** (i) The shell cannot protect
+  itself from a page it runs beside (SEC-014); (ii) other sites may
+  show the site's pages in a frame: GitHub Pages sends no header
+  against it and a `<meta>` policy cannot forbid it, and the pages
+  hold nothing a click could change but display choices; (iii) the
+  offline copy of a page fixed since keeps running until the reader
+  is online (T9). Recommended: accept all three.
+
+## The review of 2026-12-12 (0.12)
+
+Read, line by line: `src/shell/*.ts`, `src/site-data.ts`, `src/sw.ts`,
+`src/sw-core.ts`, `src/english/tenses.ts` and
+`src/english/tenses/*.ts`; every page under `src/`, for every
+address-bearing attribute and style, and the manifest; `tools/*.ts`;
+`package.json`, `eslint.config.js`, the TypeScript, Vitest and
+Playwright configurations, `.gitignore` and `.claude/settings.json`;
+and the tests this file leans on: `tests/repo/repo.test.ts`,
+`tests/site/dist.test.ts`, `tests/unit/sw-core.test.ts`,
+`tests/unit/tools.test.ts`, `tests/e2e/fixtures.ts`,
+`tests/e2e/offline.spec.ts` and the hostile-string tests in
+`tests/dom/`. The built `sw.js` was read against its source.
+
+Run: `npm ls --all`; `npm audit`; a summary of the lock file (208
+packages, all from the npm registry with an integrity hash, all dev,
+two with install scripts); npm's settings for install scripts;
+`git ls-files` and `git check-ignore` for the research images; a
+search of `src/` for the interfaces in SEC-010; and, in a scratch
+folder outside the repository, a symbolic link through the build's
+copy and through `createStaticServer` (SEC-006). Read in their own
+documentation: GitHub's `upload-pages-artifact`, and Claude Code's
+permission rules and modes.
+
+Not checked: `npm test` and the browser suites were not run, since
+they rebuild `dist/` (the last full run is under 0.38 in
+[tasks-notes.md](tasks-notes.md)); no page was opened by hand; the
+tools' own code beyond their manifests; what the git and `gh`
+credentials on the PC can do; whether sessions here have a PowerShell
+tool; GitHub's behaviour for Pages, environments and forks (0.13 to
+0.15, 3.5); how each browser treats a worker whose script has gone
+(SEC-009).

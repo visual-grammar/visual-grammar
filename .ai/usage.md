@@ -156,6 +156,6 @@ Still by hand, because no test judges it:
    light and dark, on a tone, each pane open, compact and hidden. The
    tests say that it works; they do not say that it looks right or
    that a drawing says what the rule says.
-2. No input file changed (a test for this needs the repository,
-   0.34).
+2. No input file changed: `npx vitest run tests/repo` holds each to
+   the commit that first added it.
 3. Say what was not checked.

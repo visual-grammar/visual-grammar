@@ -26,7 +26,7 @@ moves only with a ticked task ([tasks.md](tasks.md)). Status: **built**
 | One command runs every check | built 2026-12-12 | 0.11, 0.38 | `npm test`; passes from start to end on the owner's PC, not yet in CI (0.14). See [testing.md](testing.md) |
 | Unit, property, DOM, built-site and repository tests | built 2026-12-12 | 0.30, 0.37 | Coverage floor 94% of statements and branches, 96% of functions, 94% of lines |
 | Browser tests in three engines and at phone size | built 2026-12-12 | 0.31, 0.35, 0.36 | Behaviour, offline, from a folder, accessibility rules; screenshots kept for Windows; none failed over three runs of the whole suite |
-| Inputs checked against their first commit | planned | 0.34 | Needs the repository |
+| Inputs checked against their first commit | built 2026-12-12 | 0.34 | A repository test; fails on a shallow clone, so CI fetches the whole history |
 | CI | planned | 0.14 | |
 | Public address | planned | 0.15 | |
 | "Contribute" links | planned | 0.13 | Appear when the site map's `repo` is set |

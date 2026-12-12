@@ -36,13 +36,16 @@ GitHub Pages to serve the files as they are.
 
 ## Hosting
 
-**(planned, 0.13 and 0.15; decision #14)** GitHub Pages, from a
+**(planned, 0.13 and 0.15; decisions #14, #21)** The repository in
+a GitHub organisation of the project's own (0.39, Q27), so that the
+site's origin is its alone. GitHub Pages, from a
 GitHub Actions workflow and not from a branch: the workflow runs
 `npm ci`, `npm test` and `npm run build`, then deploys `dist/`. The
 repository holds the source; `dist/` is never in it.
 
-- The site will sit under `/visual-grammar/`. The shell builds every
-  link from its own script's address, so it should hold there
+- The site will sit at
+  `https://<organisation>.github.io/visual-grammar/`. The shell builds
+  every link from its own script's address, so it should hold there
   (to verify, 0.15: open every page at the public address).
 - GitHub Pages on a free account is understood to serve only public
   repositories (to verify, 0.13).
@@ -87,7 +90,7 @@ that script was to have is now a test.
 | No other host | The built-site tests and the browser tests |
 | The app | The built-site tests: the manifest, the icons, the worker's list and its cache name |
 | Docs | The repository tests: links, line width, `tasks.md` |
-| Inputs | In part: numbered, formed and indexed. Unchanged since their first commit: **(planned, 0.34)** |
+| Inputs | Numbered, formed, indexed, and each as the commit that first added it (0.34) |
 
 One check still needs a repository: that no input file differs from
 the commit that first added it. It cannot be written before
@@ -99,7 +102,9 @@ A check that cannot run is reported as not run, never as passed.
 ## CI
 
 **(planned, 0.14)** One workflow, on every push to `main` and every
-pull request: check out, `npm ci`, `npm test`. Read-only permissions,
+pull request: check out with the whole history (`fetch-depth: 0`;
+the inputs test refuses a shallow clone), `npm ci`, `npm test`.
+Read-only permissions,
 no secret, actions pinned by commit ([security.md](security.md),
 principle 5). A pull request from a fork gets the same and nothing
 more (3.5). On `main`, after the tests, a second job builds and
