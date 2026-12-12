@@ -1,5 +1,6 @@
 /* What every browser test shares: a page that fails its test on a console
-   error, a failed request or any request to another host. */
+   error, a failed request, any request to another host or anything the
+   content security policy blocks. */
 import { expect, test as base, type Locator, type Page } from '@playwright/test';
 
 export const PAGES = ['index.html', 'english/index.html', 'arabic/index.html', 'english/tenses.html'] as const;
@@ -22,6 +23,12 @@ export const test = base.extend<{ watch: Watch }>({
       if (!u.startsWith(origin) && !u.startsWith('data:') && !u.startsWith('file:') && !u.startsWith('blob:')) w.outside.push(u);
     });
     page.on('response', r => { if (r.status() >= 400) w.failed.push(`${r.status()} ${r.url()}`); });
+    /* every engine reports what the policy blocks as an event; not every one logs it */
+    await page.addInitScript(() => {
+      document.addEventListener('securitypolicyviolation', e => {
+        console.error(`blocked by the content security policy: ${e.effectiveDirective} ${e.blockedURI}`);
+      });
+    });
     await use(w);
     expect(w.errors, 'console errors').toEqual([]);
     expect(w.outside, 'requests to another host').toEqual([]);

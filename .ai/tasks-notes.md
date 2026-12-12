@@ -664,6 +664,56 @@ the CI checkout without kept credentials (0.14, SEC-015). Found on
 the way: SEC-016 (the bundler can read a file outside `src/`; 0.44,
 before 0.15) and SEC-017 (submodules; with 0.14).
 
+### 0.43 A content security policy in every page
+
+2026-12-12 to 13, on the owner's word ("yes let's start implement
+0.43").
+Every page under `src/` opens its `<head>` with the policy proposed
+in SEC-002, as a `<meta>`, before `<meta charset>`: principle 13 asks
+for it first, and a policy in a `<meta>` governs only what follows
+it. The pages are copied as they are; the build does not write it.
+
+Evidence:
+
+- Built-site tests (`tests/site/dist.test.ts`): on every page the
+  first four lines are the doctype, `<html>`, `<head>` and the policy,
+  word for word; no other `http-equiv`; the character set within the
+  first 1024 bytes; and the policy is the one security.md states.
+  With the policy taken out of the pages, the four page tests failed;
+  with a comment put before it in one page, that page's test failed.
+- Every browser test now fails on anything the policy blocks: an
+  init script in `tests/e2e/fixtures.ts` turns each
+  `securitypolicyviolation` event into a console error. With
+  `'unsafe-inline'` taken out of `style-src` for the trial, 24 of the
+  27 tests of `pages.spec.ts` failed in the three engines, on the
+  pages' and the shell's inline style.
+- `tests/e2e/csp.spec.ts`, on every page in Chromium, Firefox and
+  WebKit: an inline script written in by page script does not run; a
+  script, an image and a request for `example.invalid` are refused,
+  each with its event. Chromium reports a refused request and then
+  its failure, named `csp`; the other two report none. With the
+  policy taken out, all twelve failed.
+- `folder.spec.ts` passes in Chromium: from a folder, `'self'` still
+  lets the pages load their files.
+- `npm test`, exit 0: types and lint clean; Vitest 19 files, 642
+  passed, coverage 95.01/94.75/96.06/94.14; Playwright 281 passed, 33
+  skipped by design, 0 failed.
+- The `security` agent tried the policy in a scratch copy, in the
+  same three engines, with a second local server as the other host:
+  it is in force from its line on, page script cannot loosen or
+  remove it, the CSS ways out are refused, and the site works under
+  it from a folder in Firefox and WebKit too. It closed SEC-002 in
+  [security.md](security.md); principle 13 now holds.
+
+Left, found by that re-check: a worker a page starts runs under no
+policy, since GitHub Pages sends no headers (SEC-019, Medium, to
+decide before the template, 1.19); a navigation, a window or WebRTC
+reaches another host (SEC-021); Firefox sends the request for an
+image a page's own `srcset` names elsewhere (SEC-020); a `.css` or
+`.map` file can run as a script (SEC-022); both of the last two for
+the built-site tests (1.20). Also: framing (accepted, #23); inline
+style stays allowed (SEC-001).
+
 ### 0.34 The inputs held to their first commit
 
 2026-12-12. `drift` in `tests/helpers/repo.ts` asks git which commit

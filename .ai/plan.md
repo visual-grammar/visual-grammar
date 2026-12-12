@@ -59,8 +59,7 @@ https://github.com/visual-grammar/visual-grammar since 2026-12-12
 (0.13); the site is not published yet. The tests have run on
 the owner's PC only, not in CI (0.14). The rebuilt shell has had no
 design review (0.23), and the app has not been installed on any
-device (0.24). The service worker and the new tool dependencies have
-had no security review (0.12). No test says whether the grammar is
+device (0.24). No test says whether the grammar is
 right: the tenses page was drawn before this plan and no linguist has
 reviewed it; one of its three overview views was modelled on a chart
 in the research folder, which its review must weigh for originality
@@ -69,9 +68,9 @@ held to their first commit (0.34). The security review is done and
 the threat model agreed (0.12, #23); the repository will live in an
 organisation of the project's own (#21), and sessions will reach it
 with a token for it alone (#22). The build and the preview refuse
-links and other hosts (0.42). Every page will carry a content
-security policy (Q25, #24). Next: the policy (0.43) and the build's
-refusal of files outside `src/` (0.44). The organisation
+links and other hosts (0.42). Every page carries a content security
+policy, which Chromium, Firefox and WebKit are tested to obey (0.43,
+#24). Next: the build's refusal of files outside `src/` (0.44). The organisation
 `visual-grammar` exists (0.39), the ask rules cover every shell tool
 (0.41), and the owner made the first push from their own login
 (0.13, Q30). Then: the token, before any session pushes (0.40), CI
@@ -117,7 +116,9 @@ linguist, a drawing vocabulary from the designer, the page from
 frontend, then the language review and the general review. The tenses
 page exists already, so it starts at the review (1.1). After the
 second page, the architect decides what pages share and the template
-is written (1.9, Q8).
+is written (1.9, Q8). Before it, two findings of the re-check of the
+content security policy: whether a worker a page starts can be held
+by it (1.19), and two more checks of the built pages (1.20).
 
 **Exit.** Four topic pages published. Each has a brief, a recorded
 language review with no open finding, the owner's reading, and passes

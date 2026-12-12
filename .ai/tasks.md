@@ -41,7 +41,7 @@
 - [x] 0.13 Create the GitHub repository and push
 - [ ] 0.40 A fine-grained token for this repository only, and sessions using it instead of the owner's login (Q23)
 - [x] 0.42 The build and the preview refuse links and other hosts; a repository test that git tracks no link (SEC-006, SEC-013)
-- [ ] 0.43 A content security policy first in every page, held by a built-site test; every page still works under it (Q25, SEC-002)
+- [x] 0.43 A content security policy first in every page, held by a built-site test; every page still works under it (Q25, SEC-002)
 - [ ] 0.44 The build refuses a page script that reads a file outside `src/` (SEC-016)
 - [ ] 0.14 CI: `npm ci` and `npm test` on every push and pull request; keep a set of screenshots for CI's own system
 - [ ] 0.15 Publish: a workflow builds `dist/` and deploys it to GitHub Pages; open every page at the public address
@@ -57,6 +57,8 @@
 - [ ] 1.6 Prepositions: the drawing vocabulary
 - [ ] 1.7 Prepositions: build the page
 - [ ] 1.8 Prepositions: language review and general review; publish
+- [ ] 1.19 Workers under the policy: the architect weighs a `worker-src` naming the site's `sw.js` alone, then the owner decides (SEC-019, SEC-009, #24)
+- [ ] 1.20 The built-site tests read `srcset` and allow only the shell's script and the page's own (SEC-020, SEC-022)
 - [ ] 1.9 Decide what topic pages share, from two real pages; write the topic template (Q8)
 - [ ] 1.10 Quantity: the brief
 - [ ] 1.11 Quantity: the drawing vocabulary

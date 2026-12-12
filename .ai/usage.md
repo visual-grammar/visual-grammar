@@ -35,7 +35,11 @@ builds `src/` into `dist/` and serves `dist/` at
 It answers only an address that names it (`127.0.0.1` or
 `localhost`, with the port); any other gets "Not this host". A build
 that stops with "is not a plain file or folder" found a link under
-`src/`: replace it with the file itself.
+`src/`: replace it with the file itself. A browser test that fails
+with "blocked by the content security policy" names what a page asked
+for that the policy refuses: a script or style from another host, an
+inline script, a request elsewhere. The page is changed; a change to
+the policy is a decision (#24).
 
 ```
 npm run dev
@@ -62,7 +66,9 @@ prepositions as the example:
 
 1. `src/english/prepositions.html`: the page's markup and style, with
    no inline script and no inline handler. It keeps the contract in
-   [architecture.md](architecture.md).
+   [architecture.md](architecture.md). Its first four lines are those
+   of `src/english/tenses.html`, the fourth being the content
+   security policy, copied unchanged: a test compares it.
 2. In its `<head>`, after its own style, the one line that loads the
    shell (below). At the end of its `<body>`, the line that loads its
    own built script.

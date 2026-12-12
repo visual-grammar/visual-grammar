@@ -226,7 +226,11 @@ hold this.
    `<script src="../assets/shell.js" data-lang="…" data-topic="…"></script>`,
    and a matching `href` for that topic in the site map.
 3. It loads nothing from another host: no script, style, font, image
-   or request ([security.md](security.md)).
+   or request ([security.md](security.md)). Its `<head>` opens with
+   the site's content security policy, copied unchanged from another
+   page, under which the browser refuses what the page would load or
+   fetch from elsewhere; not a worker it starts, a navigation or
+   WebRTC (#24, 0.43; security.md SEC-019, SEC-021).
 4. Its content is inside `<main>`, and each sub-topic is an `h2` or
    `h3` with an `id`, or the first heading of a `section` or `article`
    with one. That is its list in the right pane.

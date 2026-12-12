@@ -5,7 +5,15 @@ import { describe, expect, it } from 'vitest';
 import { SITE } from '../../src/site-data.ts';
 import { pagesOf } from '../../src/shell/site.ts';
 import { offlineFiles } from '../../tools/build.ts';
-import { DIST, walk } from '../helpers/repo.ts';
+import { DIST, read, walk } from '../helpers/repo.ts';
+
+/** The one content security policy every page carries (security.md SEC-002, decision #24).
+    Inline style stays allowed: the tenses page, the shell's own styles and the drawings use it. */
+const POLICY = [
+  "default-src 'self'", "script-src 'self'", "style-src 'self' 'unsafe-inline'", "img-src 'self'",
+  "connect-src 'self'", "worker-src 'self'", "manifest-src 'self'", "object-src 'none'",
+  "base-uri 'none'", "form-action 'none'", "frame-src 'none'",
+].join('; ');
 
 const files = walk('dist').map(f => f.slice('dist/'.length));
 const text = (f: string): string => readFileSync(join(DIST, f), 'utf8');
@@ -75,6 +83,24 @@ describe('every page', () => {
       const target = posix.join(posix.dirname(f), ref.split('#')[0]!);
       expect(existsSync(join(DIST, target)), `${f} -> ${ref}`).toBe(true);
     }
+  });
+
+  it('carries the policy security.md states', () => {
+    expect(read('.ai', 'security.md').replace(/\s+/g, ' ')).toContain(`\`${POLICY}\``);
+  });
+
+  /* A policy in a <meta> governs only what comes after it, so it opens the head,
+     with nothing before it, not even a comment. */
+  it.each(pages)('%s opens its head with the site\'s content security policy, and with nothing else of its kind', f => {
+    const html = text(f);
+    const [doctype, open, head, policy] = html.split('\n', 4);
+    expect(doctype).toBe('<!DOCTYPE html>');
+    expect(open).toMatch(/^<html [^<>]*>$/);
+    expect(head).toBe('<head>');
+    expect(policy).toBe(`<meta http-equiv="Content-Security-Policy" content="${POLICY}">`);
+    expect(html.match(/http-equiv/gi)).toHaveLength(1);
+    /* the browser looks for the character set in the first 1024 bytes only */
+    expect(Buffer.from(html).subarray(0, 1024).toString('latin1')).toContain('<meta charset="utf-8">');
   });
 
   it.each(pages)('%s carries no inline script and no inline handler', f => {

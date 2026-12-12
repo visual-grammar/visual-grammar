@@ -17,7 +17,7 @@ team in `.claude/agents/`.
 
 ## Where things stand
 
-2026-12-12: **Phase 0** (foundation). The site has a home page, an
+2026-12-13: **Phase 0** (foundation). The site has a home page, an
 English and an Arabic language page, one topic page (English tenses)
 and the shell around them: a top bar with settings, a left pane of
 topics, a right pane of the page's sub-topics, both able to fold,
@@ -30,10 +30,11 @@ name Ramy Ezzat (0.25). The repository is public at
 pushed by the owner; **the site is not published and no CI has
 run.** The security review is done and the threat model agreed
 (0.12); the build and the preview refuse links and other hosts
-(0.42); the ask rules cover every shell tool (0.41). Next: a content
-security policy in every page (0.43), the build's refusal of files
-outside `src/` (0.44), then the session token (0.40), CI (0.14) and
-publishing (0.15). See `.ai/plan.md`.
+(0.42); the ask rules cover every shell tool (0.41); every page
+carries a content security policy the browsers are tested to obey
+(0.43). Next: the build's refusal of files outside `src/` (0.44),
+then the session token (0.40), CI (0.14) and publishing (0.15). See
+`.ai/plan.md`.
 
 ## Read these before changing anything
 

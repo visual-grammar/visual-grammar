@@ -450,7 +450,10 @@ are the main session's choice: proposed)**
   page's script looks like.
 - **Cost.** A topic page keeps to the policy: no inline script, no
   file from another host, which the contract asks already. A
-  `<meta>` policy cannot forbid framing (accepted, #23).
+  `<meta>` policy cannot forbid framing (accepted, #23). Found when
+  it was built (0.43): it binds what a page loads and fetches, not a
+  worker the page starts, a navigation or WebRTC, so review stays
+  the control for those (security.md SEC-019, SEC-021).
 - **Alternatives.** With the topic template (1.9); none.
 
 ## A note on older entries
