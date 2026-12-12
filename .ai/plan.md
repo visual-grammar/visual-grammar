@@ -54,8 +54,9 @@ drawings; the research images kept on the PC (#14 to #16). The
 licence files, `LICENSE` and `LICENSE-CONTENT`, name Ramy Ezzat
 (0.25). Topic pages are named `<language>/<topic>.html` (0.17, #17).
 
-The project is in a local git repository on `main` from its first
-commit (0.10); nothing is pushed or published. The tests have run on
+The repository is public at
+https://github.com/visual-grammar/visual-grammar since 2026-12-12
+(0.13); the site is not published yet. The tests have run on
 the owner's PC only, not in CI (0.14). The rebuilt shell has had no
 design review (0.23), and the app has not been installed on any
 device (0.24). The service worker and the new tool dependencies have
@@ -71,11 +72,10 @@ with a token for it alone (#22). The build and the preview refuse
 links and other hosts (0.42). Every page will carry a content
 security policy (Q25, #24). Next: the policy (0.43) and the build's
 refusal of files outside `src/` (0.44). The organisation
-`visual-grammar` exists (0.39), and the ask rules cover every shell
-tool (0.41). Next, the owner's: two-factor authentication in the
-organisation; the empty repository, and the first push from the
-owner's own login (0.13, Q30); then the token (0.40), CI (0.14) and
-publishing (0.15).
+`visual-grammar` exists (0.39), the ask rules cover every shell tool
+(0.41), and the owner made the first push from their own login
+(0.13, Q30). Then: the token, before any session pushes (0.40), CI
+(0.14) and publishing (0.15).
 
 ## The phases
 

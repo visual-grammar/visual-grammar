@@ -2,8 +2,10 @@
 
 The build, hosting, the checks and CI. Owned by `devops`. Status as
 of 2026-12-12: the site is a folder on the owner's PC, built and
-tested there, and a local git repository on `main` (0.10). There is
-no GitHub repository, no CI and no public address; each is
+tested there. Its history is public at
+https://github.com/visual-grammar/visual-grammar since 2026-12-12
+(0.13): SHA-1, `main` guarded against deletion and force pushes by
+a ruleset. There is no CI and no public address yet; each is
 **(planned)** with its task.
 
 ## What there is to run

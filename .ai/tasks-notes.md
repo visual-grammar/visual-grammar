@@ -562,6 +562,33 @@ Told to the owner and kept out of the repository (principle 9): a
 registry token in the user's npm settings on this PC, which any tool
 run here can read.
 
+### 0.13 The GitHub repository, and the first push
+
+2026-12-12, on the owner's word and by the owner's hand (Q30). The
+owner required two-factor authentication in the organisation, then
+created the empty public repository `visual-grammar/visual-grammar`.
+The session checked both with `gh api` (`two_factor_requirement_enabled`
+true; public, size 0) and added the remote; `git ls-remote` showed no
+ref. Every commit's author and committer address was the noreply one.
+
+The first push was refused: "the receiving end does not support this
+repository's hash algorithm". The owner had created the repository
+with SHA-256; the local history is SHA-1, and git cannot push between
+the two. GitHub's documentation, read the same day, says the
+algorithm cannot be changed after creation and SHA-256 repositories
+are in public preview. The owner recreated the repository with SHA-1
+(Q31), and the session read `object-format=sha1` from it, no ref, and
+the ruleset again.
+
+The owner pushed from their own login (`! git push -u origin main`).
+Evidence: GitHub's `refs/heads/main` is `6f133b4`, the local `main`;
+GitHub holds 6 commits and 141 files, the number git tracks here, none
+under `dist/`, `node_modules/` or `topics-research/`. The ruleset
+"Restrict deletions" is active on the default branch: deletion and
+force pushes blocked, no one may bypass it.
+
+Not checked: CI (none yet, 0.14); the public site (0.15).
+
 ### 0.39 The project's GitHub organisation
 
 2026-12-12. The owner created `visual-grammar` and wrote "added

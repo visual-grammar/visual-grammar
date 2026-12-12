@@ -238,7 +238,10 @@ text below differs, this note holds)**
 
 - **Decision.** The repository is `visual-grammar` under the owner's
   GitHub account, public from the first push. Nothing is created or
-  pushed without the owner's word (0.13). **Amended by #21:** its home
+  pushed without the owner's word (0.13). **Amended 2026-12-12
+  (Q31):** its history uses SHA-1, which cannot be changed after the
+  repository is created; SHA-256 repositories on GitHub are in public
+  preview, without word on Actions or Pages. **Amended by #21:** its home
   is the project's own organisation.
 - **Why.** The site is meant to be public and to take contributions,
   and GitHub Pages on a free account serves public repositories (to

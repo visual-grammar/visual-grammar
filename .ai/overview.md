@@ -3,8 +3,9 @@
 Status as of 2026-12-12: the shell, the app and one topic page exist
 on the owner's PC, written in strict TypeScript, built into `dist/`
 and tested by one command, `npm test`, which passes from start to
-end there. It is in a local git repository from its first commit
-(0.10); nothing is pushed or published.
+end there. Its repository is public at
+https://github.com/visual-grammar/visual-grammar since 2026-12-12
+(0.13); the site itself is not published yet.
 
 ## What Visual Grammar is
 

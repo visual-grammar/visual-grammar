@@ -25,15 +25,15 @@ themes and colour tones, and an installable app with an offline copy.
 Everything that runs is strict TypeScript under `src/`, built into
 `dist/` (#18, #19). `npm test` passes from start to end (0.38), with a
 coverage floor and screenshots for Windows (#20). The licence files
-name Ramy Ezzat (0.25). The project is in a local git repository on
-`main` (0.10): **nothing is pushed or published and no CI has run.**
-The security review is done and the threat model agreed (0.12); the
-build and the preview refuse links and other hosts (0.42). Next: a
-content security policy in every page (0.43). The GitHub
-organisation `visual-grammar` exists (0.39) and the ask rules cover
-every shell tool (0.41). For the owner: the repository and the first
-push from the owner's own login (0.13, Q30). See
-`.ai/plan.md`.
+name Ramy Ezzat (0.25). The repository is public at
+`visual-grammar/visual-grammar` on GitHub since 2026-12-12 (0.13),
+pushed by the owner; **the site is not published and no CI has
+run.** The security review is done and the threat model agreed
+(0.12); the build and the preview refuse links and other hosts
+(0.42); the ask rules cover every shell tool (0.41). Next: a content
+security policy in every page (0.43), the build's refusal of files
+outside `src/` (0.44), then the session token (0.40), CI (0.14) and
+publishing (0.15). See `.ai/plan.md`.
 
 ## Read these before changing anything
 

@@ -17,10 +17,10 @@ language page, one topic page (English tenses) and the shell around them
 installed as an app. Everything that runs is strict TypeScript, built
 from `src/` into `dist/`; tests of every kind are written, and
 `npm test` passes from start to end. All of it is on the owner's PC
-only, in a local git repository: nothing is pushed or published yet.
-The docs, the agent team and the skills exist. Next: the owner's look
-at it, the security review, then the GitHub repository
-([plan.md](plan.md)).
+and in the public repository visual-grammar/visual-grammar on GitHub
+(2026-12-12); the site itself is not published yet. The docs, the
+agent team and the skills exist. Next: the security fixes before CI,
+then CI and publishing ([plan.md](plan.md)).
 
 | Document | Contents |
 |---|---|
