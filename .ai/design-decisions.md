@@ -416,8 +416,9 @@ are the main session's choice: proposed)**
 
 - **Decision.** The assets, trust boundaries, principles and threats
   in [security.md](security.md) hold for Phases 0 to 2 and are read
-  again at 3.8, before contributors are invited. Principles 12 and 13
-  stay proposed until SEC-006 is fixed and Q25 answered. Three risks
+  again at 3.8, before contributors are invited. Principle 12 stays
+  proposed until SEC-006 is fixed; principle 13 was accepted with
+  Q25 (#24). Three risks
   are accepted by name: the shell cannot protect itself from a page
   it runs beside (SEC-014); other sites may show the pages in a
   frame; the offline copy of a page fixed since keeps running until
@@ -428,6 +429,24 @@ are the main session's choice: proposed)**
 - **Cost.** The accepted risks stay listed and are read again at 3.8.
 - **Alternatives.** Agreeing with some risks not accepted; reading
   the model again before agreeing.
+
+## 24. Every page carries one content security policy
+
+**(accepted, 2026-12-12, Q25)**
+
+- **Decision.** Every page carries the same content security policy
+  as a `<meta>` element first in its `<head>`, allowing only the
+  site's own scripts, styles, images, connections, worker and
+  manifest, and inline style; a built-site test holds it on every
+  page (0.43). The policy is in [security.md](security.md) SEC-002.
+- **Why.** GitHub Pages sends no headers. The checks that keep other
+  hosts out are word lists a page's script can talk round (SEC-010);
+  a policy is the one check every reader's browser makes, whatever a
+  page's script looks like.
+- **Cost.** A topic page keeps to the policy: no inline script, no
+  file from another host, which the contract asks already. A
+  `<meta>` policy cannot forbid framing (accepted, #23).
+- **Alternatives.** With the topic template (1.9); none.
 
 ## A note on older entries
 

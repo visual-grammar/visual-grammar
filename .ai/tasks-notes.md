@@ -273,6 +273,7 @@ started on `127.0.0.1:8765` and opened in Chrome.
 preview (`npm run preview`, `127.0.0.1:8765`) and wrote "the
 preview approved", with no correction. Marked `[~]`: the approval
 named the preview, and the plan's reading is the owner's to confirm.
+The same day the owner wrote "preview is good, so 0.8 is good": done.
 
 ### 0.26 The fifth request recorded
 

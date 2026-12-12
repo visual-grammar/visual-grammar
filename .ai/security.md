@@ -9,8 +9,8 @@ tenses page, the build and its tools, the lock file, the hosting plan
 and the agents' guard rails the same day and rewrote this file. What
 was run and what was only read is at the end. **The threat model is
 agreed for Phases 0 to 2** (2026-12-12, Q24, decision #23), to be read
-again at 3.8; principles 12 and 13 stay proposed until SEC-006 is
-fixed and Q25 answered.
+again at 3.8; principle 12 stays proposed until SEC-006 is fixed
+(0.42); principle 13 was accepted with Q25 (#24, 0.43).
 
 ## What is protected
 
@@ -137,7 +137,7 @@ fixed and Q25 answered.
     symbolic link under `src/` fails the build, git tracks none, and
     the preview server serves nothing whose real path leaves its
     folder.
-13. **(proposed, SEC-002, D4) The browser holds principle 1 too.**
+13. **(SEC-002, Q25, #24) The browser holds principle 1 too.**
     Every page carries the same content security policy as the first
     element of its `<head>`, and a built-site test holds it.
 
@@ -247,7 +247,8 @@ recommended one is first. Once answered they go to
 [questions.md](questions.md) and the answers here. Answered
 2026-12-12, each with the recommendation: D1 and D6 (Q24, #23), D2
 (Q22, #21: an organisation of the project's own), D3 (Q23, #22: a
-token for this repository only). Open: D4 (Q25), D5 (Q26).
+token for this repository only), D4 (Q25, #24: a policy in every
+page now). Open: D5 (Q26).
 
 - **D1. The model.** Agree the assets, boundaries, principles and
   threats above for Phases 0 to 2, to be read again at 3.8; or ask

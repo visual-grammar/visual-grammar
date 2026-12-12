@@ -16,7 +16,7 @@
 - [x] 0.22 Write "a reference, not a course" into the docs and the language agents
 - [ ] 0.23 Design review of the rebuilt shell: every state of both panes and of settings; measure the text contrast on every tone
 - [ ] 0.24 Install the app on a desktop and on a phone; read it with no connection
-- [~] 0.8 The owner looks at the site and the plan; open the site from a folder on disk; record corrections
+- [x] 0.8 The owner looks at the site and the plan; open the site from a folder on disk; record corrections
 - [x] 0.9 Settle the repository: its name and visibility, the licences, the research images (Q4 to Q6)
 - [x] 0.17 Settle how topic files are named; rename the tenses page if chosen (Q7)
 - [x] 0.26 Record the fifth request as `inputs/input-005.md`; ask how TypeScript is built and whether it reaches topic pages (Q18, Q19)
@@ -41,6 +41,7 @@
 - [ ] 0.13 Create the GitHub repository and push
 - [ ] 0.40 A fine-grained token for this repository only, and sessions using it instead of the owner's login (Q23)
 - [ ] 0.42 The build and the preview refuse links and other hosts; a repository test that git tracks no link (SEC-006, SEC-013)
+- [ ] 0.43 A content security policy first in every page, held by a built-site test; every page still works under it (Q25, SEC-002)
 - [ ] 0.14 CI: `npm ci` and `npm test` on every push and pull request; keep a set of screenshots for CI's own system
 - [ ] 0.15 Publish: a workflow builds `dist/` and deploys it to GitHub Pages; open every page at the public address
 - [ ] 0.16 Phase exit: the site is public and checked; the owner has looked
