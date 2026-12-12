@@ -70,11 +70,11 @@ organisation of the project's own (#21), and sessions will reach it
 with a token for it alone (#22). The build and the preview refuse
 links and other hosts (0.42). Every page carries a content security
 policy, which Chromium, Firefox and WebKit are tested to obey (0.43,
-#24). Next: the build's refusal of files outside `src/` (0.44). The organisation
-`visual-grammar` exists (0.39), the ask rules cover every shell tool
-(0.41), and the owner made the first push from their own login
-(0.13, Q30). Then: the token, before any session pushes (0.40), CI
-(0.14) and publishing (0.15).
+#24), and the build loads no file from outside `src/` into a script
+(0.44). The organisation `visual-grammar` exists (0.39), the ask
+rules cover every shell tool (0.41), and the owner made the first
+push from their own login (0.13, Q30). Next: the token, before any
+session pushes (0.40), CI (0.14) and publishing (0.15).
 
 ## The phases
 

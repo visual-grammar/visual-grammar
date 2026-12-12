@@ -4,15 +4,16 @@
    - src/shell/main.ts becomes assets/shell.js;
    - a .ts file beside an .html file of the same name becomes that page's .js;
    - src/sw.ts becomes sw.js, and is told the name of this build's cache and
-     the list of files to keep for reading offline.
+     the list of files to keep for reading offline;
+   - a script may read only files under src/: anything else stops the build.
 
    Run: node tools/build.ts */
 import { createHash } from 'node:crypto';
-import { cp, mkdir, readdir, readFile, rm } from 'node:fs/promises';
+import { cp, mkdir, readdir, readFile, realpath, rm } from 'node:fs/promises';
 import { existsSync } from 'node:fs';
 import { dirname, join, relative, resolve, sep } from 'node:path';
 import { fileURLToPath } from 'node:url';
-import { build as esbuild } from 'esbuild';
+import { build as esbuild, type BuildOptions, type Plugin } from 'esbuild';
 
 export const ROOT = resolve(dirname(fileURLToPath(import.meta.url)), '..');
 export const SRC = join(ROOT, 'src');
@@ -39,6 +40,64 @@ export async function listFiles(dir: string): Promise<string[]> {
   };
   await walk(dir);
   return out.sort();
+}
+
+/** `file`'s path inside `root`, with every link along both followed; null if it lies outside. */
+async function pathInside(root: string, file: string): Promise<string | null> {
+  const [r, f] = await Promise.all([realpath(root), realpath(file)]);
+  return f === r ? '' : f.startsWith(r + sep) ? f.slice(r.length + 1) : null;
+}
+
+/** Whether `file`, with every link along its path followed, still lies inside `root` (SEC-006). */
+export async function staysInside(root: string, file: string): Promise<boolean> {
+  return (await pathInside(root, file)) !== null;
+}
+
+/** Why a script may not load `file`, or null if it may. The bundler reads whatever
+    a script imports, wherever it lies and whatever its kind, and writes it into the
+    published script: `../../.git/config` with `{ type: 'text' }` would be
+    published (security.md SEC-016). So a file must lie under `src`, outside any
+    folder that is never published; and it may not name a source map, which the
+    bundler would read wherever it lies, without asking (SEC-023, SEC-024). */
+async function refusal(src: string, file: string): Promise<string | null> {
+  const inside = await pathInside(src, file);
+  if (inside === null) return 'is outside src/: a script may read only files under src/ (security.md SEC-016)';
+  if (inside.split(sep).some(part => NOT_PUBLISHED.includes(part))) return 'is in a folder that is never published (security.md SEC-024)';
+  if ((await readFile(file, 'utf8')).includes('sourceMappingURL')) return 'names a source map, which the bundler would read wherever it lies (security.md SEC-023)';
+  return null;
+}
+
+/** Every file the bundler would load into a script comes through here first. */
+function onlyFrom(src: string): Plugin {
+  return {
+    name: 'only-src',
+    setup(b) {
+      b.onLoad({ filter: /.*/, namespace: 'file' }, async args => {
+        const why = await refusal(src, args.path);
+        return why === null ? undefined : { errors: [{ text: `${posix(relative(src, args.path))} ${why}` }] };
+      });
+    },
+  };
+}
+
+/** How every script of the site is bundled, reading only from `src`. The
+    TypeScript settings are the project's own, named, so that the bundler looks
+    for no other: a `tsconfig.json` under `src/` could name any file in its
+    `extends`, which the bundler would read without asking (SEC-023). */
+export function scriptOptions(src: string): BuildOptions {
+  return {
+    bundle: true,
+    format: 'iife',
+    target: 'es2020',
+    minify: true,
+    sourcemap: 'linked',
+    sourcesContent: false,
+    legalComments: 'none',
+    logLevel: 'warning',
+    absWorkingDir: ROOT,
+    tsconfig: join(ROOT, 'tsconfig.json'),
+    plugins: [onlyFrom(src)],
+  };
 }
 
 /** A page script: a .ts file with an .html file of the same name beside it. */
@@ -76,17 +135,7 @@ export async function build(): Promise<BuildResult> {
     await cp(join(SRC, f), join(DIST, f));
   }
 
-  const common = {
-    bundle: true,
-    format: 'iife',
-    target: 'es2020',
-    minify: true,
-    sourcemap: 'linked',
-    sourcesContent: false,
-    legalComments: 'none',
-    logLevel: 'warning',
-    absWorkingDir: ROOT,
-  } as const;
+  const common = scriptOptions(SRC);
 
   const scripts: Record<string, string> = { 'assets/shell': join(SRC, 'shell', 'main.ts') };
   for (const f of pageEntries(src)) scripts[f.slice(0, -3)] = join(SRC, f);

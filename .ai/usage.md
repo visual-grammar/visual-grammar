@@ -35,11 +35,16 @@ builds `src/` into `dist/` and serves `dist/` at
 It answers only an address that names it (`127.0.0.1` or
 `localhost`, with the port); any other gets "Not this host". A build
 that stops with "is not a plain file or folder" found a link under
-`src/`: replace it with the file itself. A browser test that fails
-with "blocked by the content security policy" names what a page asked
-for that the policy refuses: a script or style from another host, an
-inline script, a request elsewhere. The page is changed; a change to
-the policy is a decision (#24).
+`src/`: replace it with the file itself. One that stops with "is
+outside src/" found a script importing a file from elsewhere: move
+the file under `src/`. "Is in a folder that is never published"
+means an import from `topics-research/`; "names a source map", a
+`sourceMappingURL` comment, which no file under `src/` may carry. A
+browser test that fails with "blocked by the content security
+policy" names what a page asked for that the policy refuses: a
+script or style from another host, an inline script, a request
+elsewhere. The page is changed; a change to the policy is a decision
+(#24).
 
 ```
 npm run dev

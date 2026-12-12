@@ -1,11 +1,12 @@
-import { mkdtempSync, mkdirSync, readFileSync, readdirSync, rmSync, symlinkSync, writeFileSync } from 'node:fs';
+import { existsSync, mkdtempSync, mkdirSync, readFileSync, readdirSync, rmSync, symlinkSync, writeFileSync } from 'node:fs';
 import { request } from 'node:http';
 import type { AddressInfo } from 'node:net';
 import { tmpdir } from 'node:os';
-import { join, resolve } from 'node:path';
+import { join, relative, resolve, sep } from 'node:path';
+import { build as esbuild } from 'esbuild';
 import { afterAll, beforeAll, describe, expect, it } from 'vitest';
-import { cacheName, listFiles, offlineFiles, pageEntries } from '../../tools/build.ts';
-import { LOCAL, TYPES, createStaticServer, hostAllowed, listenLocal, resolvePath, staysInside } from '../../tools/serve.ts';
+import { cacheName, listFiles, offlineFiles, pageEntries, scriptOptions, staysInside } from '../../tools/build.ts';
+import { LOCAL, TYPES, createStaticServer, hostAllowed, listenLocal, resolvePath } from '../../tools/serve.ts';
 import { ROOT } from '../helpers/repo.ts';
 
 const dir = mkdtempSync(join(tmpdir(), 'vg-tools-'));
@@ -34,12 +35,33 @@ const linkRoot = (kind: 'file' | 'folder'): string => {
 let fileLinked = '', folderLinked = '';
 beforeAll(() => {
   writeFileSync(join(outside, 'secret.txt'), 'secret');
+  writeFileSync(join(outside, 'config'), 'token=secret');
+  writeFileSync(join(outside, 'data.json'), '{ "secret": 1 }');
   fileLinked = linkRoot('file');
   folderLinked = linkRoot('folder');
 });
 afterAll(() => {
   for (const d of [fileLinked, folderLinked, outside]) rmSync(d, { recursive: true, force: true });
 });
+
+/* A script's imports (SEC-016), bundled with the build's own options: each source
+   folder stands for src/, and `outside` for every other file the builder can read. */
+const sources: string[] = [];
+const sourceFolder = (): string => {
+  const d = mkdtempSync(join(tmpdir(), 'vg-src-'));
+  sources.push(d);
+  return d;
+};
+afterAll(() => { for (const d of sources) rmSync(d, { recursive: true, force: true }); });
+const posixRelative = (src: string, name: string): string => relative(src, join(outside, name)).split(sep).join('/');
+async function bundle(src: string, code: string): Promise<string> {
+  writeFileSync(join(src, 'entry.ts'), code);
+  await esbuild({
+    ...scriptOptions(src), absWorkingDir: src, logLevel: 'silent',
+    entryPoints: { entry: join(src, 'entry.ts') }, outdir: join(src, 'built'),
+  });
+  return readFileSync(join(src, 'built', 'entry.js'), 'utf8');
+}
 
 describe('the build\'s rules', () => {
   it('lists files sorted, with forward slashes, without what is never published', async () => {
@@ -49,6 +71,74 @@ describe('the build\'s rules', () => {
   it('stops at a link to a file or to a folder, which would publish what it points at', async () => {
     await expect(listFiles(fileLinked)).rejects.toThrow(/^leak\.txt is not a plain file or folder/);
     await expect(listFiles(folderLinked)).rejects.toThrow(/^out is not a plain file or folder/);
+  });
+
+  it('bundles what a script imports from inside its folder', async () => {
+    const src = sourceFolder();
+    writeFileSync(join(src, 'note.txt'), 'inside words');
+    writeFileSync(join(src, 'part.ts'), 'export const part = "a part";');
+    const js = await bundle(src, 'import note from "./note.txt"; import { part } from "./part.ts"; console.log(note, part);');
+    expect(js).toContain('inside words');
+    expect(js).toContain('a part');
+  });
+
+  it.each([
+    ['a text file, by a relative path', (src: string) => `import t from "${posixRelative(src, 'secret.txt')}"; console.log(t);`, /secret\.txt is outside src\//],
+    ['any file read as text', (src: string) => `import t from "${posixRelative(src, 'config')}" with { type: "text" }; console.log(t);`, /config is outside src\//],
+    ['a JSON file', (src: string) => `import d from "${posixRelative(src, 'data.json')}"; console.log(d);`, /data\.json is outside src\//],
+    ['a file by its full path', () => `import t from "${join(outside, 'secret.txt').split(sep).join('/')}"; console.log(t);`, /secret\.txt is outside src\//],
+  ])('refuses to read %s from outside its folder, and writes nothing', async (_, code, message) => {
+    const src = sourceFolder();
+    await expect(bundle(src, code(src))).rejects.toThrow(message);
+    expect(existsSync(join(src, 'built'))).toBe(false);
+  });
+
+  it('refuses a package, which lies outside its folder too', async () => {
+    const root = sourceFolder();
+    const src = join(root, 'src');
+    mkdirSync(join(root, 'node_modules', 'pkg'), { recursive: true });
+    mkdirSync(src);
+    writeFileSync(join(root, 'node_modules', 'pkg', 'index.js'), 'export default "from a package";');
+    await expect(bundle(src, 'import p from "pkg"; console.log(p);')).rejects.toThrow(/node_modules\/pkg\/index\.js is outside src\//);
+  });
+
+  it('refuses a file in a folder that is never published', async () => {
+    const src = sourceFolder();
+    mkdirSync(join(src, 'topics-research'));
+    writeFileSync(join(src, 'topics-research', 'chart.json'), '{ "theirs": 1 }');
+    await expect(bundle(src, 'import c from "./topics-research/chart.json"; console.log(c);'))
+      .rejects.toThrow(/topics-research\/chart\.json is in a folder that is never published/);
+  });
+
+  it('refuses a file that names a source map, which the bundler would read from anywhere', async () => {
+    const src = sourceFolder();
+    writeFileSync(join(outside, 'their.js.map'), JSON.stringify({ version: 3, sources: ['secret.ts'], names: ['secret'], mappings: 'AAAA' }));
+    writeFileSync(join(src, 'part.js'), `export const part = 1;\n//# sourceMappingURL=${posixRelative(src, 'their.js.map')}\n`);
+    await expect(bundle(src, 'import { part } from "./part.js"; console.log(part);')).rejects.toThrow(/part\.js names a source map/);
+    expect(existsSync(join(src, 'built'))).toBe(false);
+  });
+
+  it('reads no TypeScript settings but the project\'s own, so a tsconfig.json in its folder leads nowhere', async () => {
+    const src = sourceFolder();
+    writeFileSync(join(src, 'tsconfig.json'), JSON.stringify({ extends: join(outside, 'config').split(sep).join('/') }));
+    const js = await bundle(src, 'console.log("plain");');
+    expect(js).toContain('plain');
+    expect(js).not.toContain('secret');
+  });
+
+  it('refuses a file that a junction inside its folder leads out to', async () => {
+    await expect(bundle(folderLinked, 'import t from "./out/secret.txt"; console.log(t);')).rejects.toThrow(/secret\.txt is outside src\//);
+    expect(existsSync(join(folderLinked, 'built'))).toBe(false);
+  });
+
+  it('bundles every script with those options, and no tool changes their plugins', () => {
+    const tools = join(ROOT, 'tools');
+    const text = readdirSync(tools).filter(n => n.endsWith('.ts')).map(n => readFileSync(join(tools, n), 'utf8')).join('\n');
+    const calls = text.match(/\besbuild\(/g) ?? [];
+    expect(calls.length).toBeGreaterThan(0);
+    expect(text.match(/\besbuild\(\{\s*\.\.\.common,/g) ?? []).toHaveLength(calls.length);
+    expect(text).toContain('const common = scriptOptions(SRC);');
+    expect(text.match(/\bplugins\s*:/g)).toHaveLength(1);
   });
 
   it('takes a .ts beside an .html of the same name for that page\'s script', () => {

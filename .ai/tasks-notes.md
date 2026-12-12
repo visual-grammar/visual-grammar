@@ -714,6 +714,60 @@ image a page's own `srcset` names elsewhere (SEC-020); a `.css` or
 the built-site tests (1.20). Also: framing (accepted, #23); inline
 style stays allowed (SEC-001).
 
+### 0.44 The build loads no file from outside `src/`
+
+2026-12-13, on the owner's word ("yes", to starting it). Every
+script of the site is bundled with the same options,
+`scriptOptions(src)` in `tools/build.ts`, which carry a plugin for
+esbuild: before the bundler loads any file into a script, the plugin
+compares its real path with the real path of `src/` and, if it lies
+outside, stops the build with "<path> is outside src/". It refuses
+too a file in `topics-research/` and any file under `src/` that
+names a source map, which the bundler would otherwise read wherever
+it lies; and the options name the project's `tsconfig.json`, so the
+bundler reads no other, whose `extends` could name any file (SEC-023,
+SEC-024, found by the re-check below and fixed in this task). A
+refused file is not read, and the bundler writes nothing of it; the
+build stops with the error, and what it had written before is left
+in `dist/`. `staysInside`, the preview server's
+check of real paths (0.42), moved into the build so that both share
+it.
+
+Evidence:
+
+- Eleven unit tests in `tests/unit/tools.test.ts`, bundling with the
+  build's own options in folders made for them: a text file and a
+  module inside the folder are bundled; refused are a text file
+  outside by a relative path, any file read as text
+  (`with { type: "text" }`), a JSON file, a file by its full path, a
+  package, a file a junction leads out to, a file in
+  `topics-research/` and a file naming a source map; a
+  `tsconfig.json` in the folder whose `extends` names a file outside
+  is not read. A check of the tools' text holds that every bundle
+  starts from those options and that only they set `plugins`; an
+  override written another way would pass it. With each
+  guard undone in turn, its tests failed (eight without the plugin);
+  restored, all passed.
+- The site itself still builds: no script of it imports anything
+  from outside `src/`.
+- `npm test`, exit 0: types and lint clean; Vitest 19 files, 653
+  passed, coverage 95.08/94.83/96.16/94.22; Playwright 281 passed, 33
+  skipped by design, 0 failed.
+- The `security` agent tried the fix twice in a scratch copy, 55
+  cases and then 44, each against a control without it: every kind
+  of import, Windows path tricks, `src/` spelled other ways, the
+  real `build()` with planted imports. It found SEC-023 and SEC-024,
+  fixed here, then closed them and SEC-016 in
+  [security.md](security.md); principle 12 holds in full. `dist/`
+  is byte for byte as before the task.
+
+Left: a refused import of a whole folder outside names its files in
+the build's log (SEC-025, Info, before 3.5); the resolver still
+reads a `package.json`, whose targets go through the plugin; a
+change to the project's own `tsconfig*.json` is obeyed, so review
+reads it; CI's checkout without kept credentials and a deploy of the
+tested `dist/` (SEC-015, 0.14 and 0.15).
+
 ### 0.34 The inputs held to their first commit
 
 2026-12-12. `drift` in `tests/helpers/repo.ts` asks git which commit

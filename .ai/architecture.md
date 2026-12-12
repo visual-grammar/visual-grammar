@@ -65,10 +65,14 @@ dist/                         the built site; never committed
    their contents.
 
 Each script is one classic file (no module is loaded at run time),
-minified, with a source map beside it. The bundler is esbuild; the
-tools are run by Node itself, which reads TypeScript. Nothing a
-reader's browser runs comes from a package: every dependency is a
-tool ([security.md](security.md)).
+minified, with a source map beside it. A script may load only files
+under `src/`, none in `topics-research/`, and none that names a
+source map: an import of anything else, by any path or link, stops
+the build before it is read, since the bundler would publish it. The
+bundler reads the project's own `tsconfig.json` and no other (0.44).
+The bundler is esbuild; the tools are run by Node itself, which reads
+TypeScript. Nothing a reader's browser runs comes from a package:
+every dependency is a tool ([security.md](security.md)).
 
 What is published is `dist/` and nothing else.
 

@@ -2,10 +2,10 @@
 
    Run: node tools/serve.ts [--port 8765] [--build] */
 import { createServer, type Server } from 'node:http';
-import { readFile, realpath, stat } from 'node:fs/promises';
+import { readFile, stat } from 'node:fs/promises';
 import { extname, join, normalize, resolve, sep } from 'node:path';
 import { fileURLToPath } from 'node:url';
-import { build, DIST } from './build.ts';
+import { build, DIST, staysInside } from './build.ts';
 
 export const TYPES: Record<string, string> = {
   '.html': 'text/html; charset=utf-8',
@@ -36,12 +36,6 @@ export const LOCAL = '127.0.0.1';
 /** Starts `server` on this machine only; every script that serves goes through here. */
 export function listenLocal(server: Server, port: number, ready?: () => void): Server {
   return server.listen(port, LOCAL, ready);
-}
-
-/** Whether `file`, with every link along its path followed, still lies inside `root` (SEC-006). */
-export async function staysInside(root: string, file: string): Promise<boolean> {
-  const [r, f] = await Promise.all([realpath(root), realpath(file)]);
-  return f === r || f.startsWith(r + sep);
 }
 
 /** Whether a request names this server itself. A page elsewhere that points its own

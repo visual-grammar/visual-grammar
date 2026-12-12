@@ -35,7 +35,9 @@ Node scripts under `tools/`.
 
 The build stops at a link under `src/`, and git may track none: a
 link would publish whatever it points at, on this PC or on CI's
-runner (0.42). The preview server listens on this machine only,
+runner (0.42). It stops too at a script that imports a file from
+outside `src/`, which the bundler would write into the published
+script (0.44). The preview server listens on this machine only,
 serves nothing whose real path leaves `dist/`, and answers only a
 request that names it (`127.0.0.1` or `localhost`, with its port),
 so a web page that points its own name at this machine reads

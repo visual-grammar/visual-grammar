@@ -32,9 +32,9 @@ run.** The security review is done and the threat model agreed
 (0.12); the build and the preview refuse links and other hosts
 (0.42); the ask rules cover every shell tool (0.41); every page
 carries a content security policy the browsers are tested to obey
-(0.43). Next: the build's refusal of files outside `src/` (0.44),
-then the session token (0.40), CI (0.14) and publishing (0.15). See
-`.ai/plan.md`.
+(0.43); the build loads no file from outside `src/` into a script
+(0.44). Next: the session token (0.40), CI (0.14) and publishing
+(0.15). See `.ai/plan.md`.
 
 ## Read these before changing anything
 
