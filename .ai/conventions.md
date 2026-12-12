@@ -86,6 +86,9 @@ repository and adapted
 
 Through the `commit` skill, once the repository exists (0.10).
 
+- A task is committed when it lands (the `land-task` skill), on a
+  branch merged into `main` on this PC once its checks pass; other
+  work only when the owner asks (Q28, 2026-12-12).
 - Work on a branch; the very first commit goes on `main`.
 - Subject: imperative, under about 70 characters ("Add the English
   prepositions page", "Close 1.1: tenses page reviewed").

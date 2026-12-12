@@ -36,8 +36,8 @@
 - [x] 0.10 `git init` on `main`; the first commit
 - [x] 0.11 One command, `npm test`, runs every check: types, lint, the code, the built site, the repository's own rules, the browsers
 - [x] 0.12 Security review of the shell, the service worker and the hosting plan; the threat model agreed with the owner
-- [ ] 0.39 The owner creates the project's GitHub organisation (Q22, Q27)
-- [ ] 0.41 The owner extends the ask rules to every shell tool, to `.claude/` and to the other `gh` commands (SEC-008)
+- [x] 0.39 The owner creates the project's GitHub organisation (Q22)
+- [x] 0.41 The owner extends the ask rules to every shell tool, to `.claude/` and to the other `gh` commands (SEC-008)
 - [ ] 0.13 Create the GitHub repository and push
 - [ ] 0.40 A fine-grained token for this repository only, and sessions using it instead of the owner's login (Q23)
 - [x] 0.42 The build and the preview refuse links and other hosts; a repository test that git tracks no link (SEC-006, SEC-013)

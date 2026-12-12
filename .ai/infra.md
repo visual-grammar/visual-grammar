@@ -45,14 +45,15 @@ GitHub Pages to serve the files as they are.
 ## Hosting
 
 **(planned, 0.13 and 0.15; decisions #14, #21)** The repository in
-a GitHub organisation of the project's own (0.39, Q27), so that the
+a GitHub organisation of the project's own, `visual-grammar` (0.39,
+created 2026-12-12), so that the
 site's origin is its alone. GitHub Pages, from a
 GitHub Actions workflow and not from a branch: the workflow runs
 `npm ci`, `npm test` and `npm run build`, then deploys `dist/`. The
 repository holds the source; `dist/` is never in it.
 
 - The site will sit at
-  `https://<organisation>.github.io/visual-grammar/`. The shell builds
+  `https://visual-grammar.github.io/visual-grammar/`. The shell builds
   every link from its own script's address, so it should hold there
   (to verify, 0.15: open every page at the public address).
 - GitHub Pages on a free account is understood to serve only public

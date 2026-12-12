@@ -70,10 +70,10 @@ organisation of the project's own (#21), and sessions will reach it
 with a token for it alone (#22). The build and the preview refuse
 links and other hosts (0.42). Every page will carry a content
 security policy (Q25, #24). Next: the policy (0.43) and the build's
-refusal of files outside `src/` (0.44); for the owner, the
-organisation (0.39, Q27) and the fix to the ask rules (0.41); then,
-on the owner's word, the repository and the first push (0.13), the
-token (0.40), CI (0.14) and publishing (0.15).
+refusal of files outside `src/` (0.44). The organisation
+`visual-grammar` exists (0.39). For the owner: the fix to the ask
+rules (0.41); then, on the owner's word, the repository and the
+first push (0.13), the token (0.40), CI (0.14) and publishing (0.15).
 
 ## The phases
 

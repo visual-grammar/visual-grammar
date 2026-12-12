@@ -29,9 +29,10 @@ name Ramy Ezzat (0.25). The project is in a local git repository on
 `main` (0.10): **nothing is pushed or published and no CI has run.**
 The security review is done and the threat model agreed (0.12); the
 build and the preview refuse links and other hosts (0.42). Next: a
-content security policy in every page (0.43). For the owner: the
-project's GitHub organisation (0.39) and the ask rules (0.41); then
-the repository and the first push, on the owner's word (0.13). See
+content security policy in every page (0.43). The GitHub
+organisation `visual-grammar` exists (0.39). For the owner: the ask
+rules (0.41); then the repository and the first push, on the owner's
+word (0.13). See
 `.ai/plan.md`.
 
 ## Read these before changing anything
@@ -82,9 +83,10 @@ the repository and the first push, on the owner's word (0.13). See
    only; `topics-research/` folders stay out of git.
 9. **Nothing about the owner's own devices or network enters the
    repository**: no host name, address, account or outside path.
-10. **Nothing goes outward without the owner's word**: no commit
-    unless asked, no push, no repository creation or setting, no
-    publication.
+10. **Nothing goes outward without the owner's word**: no push, no
+    repository creation or setting, no publication. A finished task
+    is committed locally, on a branch merged into `main`, once its
+    checks pass; nothing else is committed unless asked (Q28).
 11. **Strict TypeScript, and a test with every change to behaviour.**
     No `any`, no suppressed error, no skipped test, no lowered
     coverage floor to let a change in. `dist/` is never edited or

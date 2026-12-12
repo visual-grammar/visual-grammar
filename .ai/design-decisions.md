@@ -380,7 +380,9 @@ are the main session's choice: proposed)**
 - **Decision.** The repository lives in a GitHub organisation made
   for the project, not under the owner's account, so that the site's
   origin, `https://<organisation>.github.io`, is the project's alone.
-  The organisation's name is open (Q27). Amends #14: the repository
+  The organisation is `visual-grammar` (Q27, created 2026-12-12), so
+  the site will be `https://visual-grammar.github.io/visual-grammar/`.
+  Amends #14: the repository
   is still `visual-grammar`, public from its first push; its home is
   the organisation.
 - **Why.** Every Pages site of one account shares one origin: what it

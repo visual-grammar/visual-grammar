@@ -1,8 +1,8 @@
 {
   "permissions": {
     "ask": [
-      "Edit(.ai/inputs/**)",
-      "Edit(/.claude/settings.json)",
+      "Edit(/.ai/inputs/**)",
+      "Edit(/.claude/**)",
       "Edit(/.github/**)",
 
       "Bash(git push*)",
@@ -10,31 +10,27 @@
       "Bash(git tag*)",
       "Bash(git remote*)",
       "Bash(git config*)",
-      "Bash(gh pr merge*)",
-      "Bash(gh pr create*)",
-      "Bash(gh pr comment*)",
-      "Bash(gh pr review*)",
-      "Bash(gh pr close*)",
-      "Bash(gh issue create*)",
-      "Bash(gh issue comment*)",
-      "Bash(gh issue close*)",
-      "Bash(gh api*)",
-      "Bash(gh repo create*)",
-      "Bash(gh repo edit*)",
-      "Bash(gh repo rename*)",
-      "Bash(gh repo archive*)",
-      "Bash(gh secret*)",
-      "Bash(gh variable*)",
-      "Bash(gh release*)",
-      "Bash(gh workflow*)",
-      "Bash(gh auth*)"
+      "Bash(gh *)",
+
+      "PowerShell(git push*)",
+      "PowerShell(git * push*)",
+      "PowerShell(git tag*)",
+      "PowerShell(git remote*)",
+      "PowerShell(git config*)",
+      "PowerShell(gh *)"
     ],
     "deny": [
       "Bash(git push --force*)",
       "Bash(git push -f*)",
       "Bash(git push * --force*)",
       "Bash(git push * -f*)",
-      "Bash(gh repo delete*)"
+      "Bash(gh repo delete*)",
+
+      "PowerShell(git push --force*)",
+      "PowerShell(git push -f*)",
+      "PowerShell(git push * --force*)",
+      "PowerShell(git push * -f*)",
+      "PowerShell(gh repo delete*)"
     ]
   }
 }

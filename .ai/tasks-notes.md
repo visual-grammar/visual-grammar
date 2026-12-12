@@ -562,6 +562,45 @@ Told to the owner and kept out of the repository (principle 9): a
 registry token in the user's npm settings on this PC, which any tool
 run here can read.
 
+### 0.39 The project's GitHub organisation
+
+2026-12-12. The owner created `visual-grammar` and wrote "added
+https://github.com/visual-grammar" (Q27). GitHub's public API, read
+the same day without a login: type Organization, created
+2026-12-12T19:31:08Z, no repository; `visual-grammar.github.io`
+answers 404, so nothing is on the origin yet. Read as the owner with
+`gh api`: the Free plan, members' base permission read, two-factor
+authentication not yet required. The Actions settings could not be
+read: the session's login lacks the organisation-admin scope, and it
+was not widened (#22). Recommended to the owner and not yet seen
+done: require two-factor authentication; allow fine-grained tokens
+with approval and restrict classic ones; Actions read-only, unable to
+approve pull requests, GitHub's own actions only (SEC-015, 0.14).
+
+### 0.41 The ask rules in every shell tool, for `.claude/` and all of `gh`
+
+2026-12-12. The owner chose to have the session write the new
+`.claude/settings.json` and approved the edit. Each `Bash(...)`
+rule, in ask and in deny, has a `PowerShell(...)` twin;
+`Edit(/.claude/**)` replaces the rule for the settings file alone;
+the inputs rule is anchored at the project (`Edit(/.ai/inputs/**)`);
+`gh` asks as a whole. The rules were checked first against Claude
+Code's documentation of the same day: a Bash rule does not cover the
+PowerShell tool; `/` anchors at the session's starting folder; Edit
+rules cover Write; ask beats allow; ask rules still prompt in auto
+mode.
+
+Evidence: the file as committed; a `gh --version` run after the
+change, which no rule asked for before, waited about 13 minutes
+before it ran, as a prompt would; the `security` agent read the new
+file against the old one and closed SEC-008. Not tried: each other
+rule, since each would ask the owner.
+
+Left: SEC-018, what the rules still miss (`git.exe`, `node -e`,
+`git credential fill`, writes under `.git/` and `~/.claude/`); no
+list of rules is complete, and the token (0.40, SEC-004) is the
+bound.
+
 ### 0.42 The build and the preview refuse links and other hosts
 
 2026-12-12, on the owner's word ("let's do this fix before the CI").
