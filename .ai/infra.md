@@ -132,7 +132,8 @@ A check that cannot run is reported as not run, never as passed.
 
 Written 2026-12-13 (0.14). It passed on GitHub the same day, after
 fixing what its first runs found (run 49098449454). For a pull
-request it is written but has not yet run (to verify).
+request it passed the same day (run 49132361990, pull request #1),
+with the token read-only and nothing uploaded or deployed.
 `.github/workflows/ci.yml`, on every push to `main` and every pull
 request, on GitHub's Ubuntu 24.04:
 
@@ -164,9 +165,9 @@ settings hold two of them for every run, a pull request's included:
 only actions created by GitHub, each pinned to a full commit (Q33);
 and the token read-only by default, unable to approve a pull
 request. A pull request from a fork gets the same and
-nothing more (3.5, Q26). On `main`, after the tests, a second job
-will build and deploy `dist/` **(planned, 0.15)**; it alone may
-publish.
+nothing more (3.5, Q26). For a push to `main`, after the tests, a
+second job deploys the `dist/` they ran on (written 2026-12-13, 0.15,
+§ Hosting); it alone may publish.
 
 `.github/workflows/screenshots.yml` takes the screenshots for CI's
 own system, by hand only ("Run workflow"), and gives them back as an

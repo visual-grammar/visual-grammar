@@ -818,6 +818,14 @@ Evidence so far:
   It wrote out the environment's settings, and the owner's choice of
   a reviewer for each deploy (D8, Q35).
 
+The owner pushed the branch and set Pages and the environment the
+same day. Read back through GitHub's API: Pages `build_type`
+`workflow`, public, HTTPS enforced, no custom domain; one environment,
+`github-pages`, with `custom_branch_policies` true,
+`protected_branches` false, `can_admins_bypass` false, one branch
+policy, `main`, of type `branch`, and no rule but that one (no
+reviewer, no wait timer: Q35).
+
 To close it: the owner turns on Pages with GitHub Actions as its
 source and limits `github-pages` to `main` (security.md, "The
 reading of 2026-12-13 (0.15)"), which is read back through GitHub's
@@ -826,7 +834,7 @@ branch and opens a pull request (CI runs, and does not deploy); the
 owner merges; the deploy runs; every page is opened at
 `https://visual-grammar.github.io/visual-grammar/`.
 
-### 0.14 CI (done for a push to `main`; a pull request's run not yet seen)
+### 0.14 CI
 
 2026-12-13. The owner chose CI and publishing before the token, and
 to push them from their own login (Q32: "CI first, then the token
@@ -966,10 +974,16 @@ unit with coverage, DOM, built-site, repository and the browsers in
 three engines, and it passes; the token may only read; checkout keeps
 no sign-in; the Linux screenshots are kept and compared.
 
-Not shown: a run for a pull request. The trigger is written and held
-by a test, but no pull request has been opened, so its run has not
-been seen; hence `[~]`. Nor does a green run show that a page looks
-right beyond its screenshots.
+A pull request's run, seen 2026-12-13: pull request #1 (`task-0.15`
+into `main`), run 49132361990, passed at its first attempt. Its log:
+the token `Contents: read`, `Metadata: read`; Vitest 19 files, 682
+passed, coverage 95.08/94.84/96.16/94.22; Playwright 284 passed, 35
+skipped by design. The upload to Pages was skipped and the deploy
+job did not run; GitHub lists no artifact for the run and no
+deployment for the repository. Hence `[x]`.
+
+Not shown: a pull request from a fork (3.5, Q26). Nor does a green
+run show that a page looks right beyond its screenshots.
 
 Found by CI, and fixed: a backslash read apart by Windows and Linux in
 the preview's paths; the tenses page too wide at 320 px in Linux's

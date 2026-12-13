@@ -33,7 +33,8 @@ review is done and the threat model agreed
 (0.42); the ask rules cover every shell tool (0.41); every page
 carries a content security policy the browsers are tested to obey
 (0.43); the build loads no file from outside `src/` into a script
-(0.44). CI passes on GitHub for every push to `main` (0.14). Next:
+(0.44). CI passes on GitHub for every push to `main` and every pull
+request (0.14). Next:
 publishing (0.15), then the session token (0.40, Q32). See
 `.ai/plan.md`.
 

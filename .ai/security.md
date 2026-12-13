@@ -331,7 +331,8 @@ recommended one is first. Once answered they go to
 (Q22, #21: an organisation of the project's own), D3 (Q23, #22: a
 token for this repository only), D4 (Q25, #24: a policy in every
 page now). D7 answered 2026-12-13 (Q33: (a), GitHub's own actions,
-pinned) and set the same day. Open: D5 (Q26), and D8 (2026-12-13).
+pinned) and set the same day. D8 answered 2026-12-13 (Q35: (a), no
+approval step) and set the same day. Open: D5 (Q26).
 
 - **D1. The model.** Agree the assets, boundaries, principles and
   threats above for Phases 0 to 2, to be read again at 3.8; or ask
@@ -382,7 +383,8 @@ pinned) and set the same day. Open: D5 (Q26), and D8 (2026-12-13).
   in GitHub for the owner's approval, which a token without the
   deployments permission cannot give (to verify, 0.40), at the cost of
   a second step for every publication. Recommended: (a) now, then (b)
-  or the rule on `main` with 0.40.
+  or the rule on `main` with 0.40. Answered 2026-12-13 (Q35): (a);
+  the environment has no reviewer, read back through the API.
 
 ## The review of 2026-12-12 (0.12)
 
