@@ -73,9 +73,10 @@ policy, which Chromium, Firefox and WebKit are tested to obey (0.43,
 #24), and the build loads no file from outside `src/` into a script
 (0.44). The organisation `visual-grammar` exists (0.39), the ask
 rules cover every shell tool (0.41), and the owner made the first
-push from their own login (0.13, Q30). Next, in the order the owner
-chose (Q32): CI, run once on GitHub and not yet green (0.14);
-publishing (0.15); then the token, before any session pushes (0.40).
+push from their own login (0.13, Q30). CI passes on GitHub for every
+push to `main` since 2026-12-13; a pull request's run is not yet
+seen (0.14). Next, in the order the owner chose (Q32): publishing
+(0.15); then the token, before any session pushes (0.40).
 
 ## The phases
 

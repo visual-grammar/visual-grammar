@@ -6,7 +6,7 @@ is written, and `npm test` passed from start to end on the owner's
 PC (0.38), with the screenshots for Windows kept (0.36) and the
 coverage floor set (0.37). The counts of each run are in
 [tasks-notes.md](tasks-notes.md) under 0.30, 0.31 and 0.35 to 0.38.
-Nothing has run in CI, which is **(planned, 0.14)**.
+Since 2026-12-13 it also passes in CI on GitHub's Linux (0.14).
 
 The fifth input asks that the whole project be "covered with all kind
 of tests" and "tested as much as possible"
@@ -112,6 +112,13 @@ node of the tenses page in 18 to 23 s in Firefox and WebKit; and the
 icon tests that draw at 512 px, 30 s (`icons.test.ts`), about 2 s
 each under coverage alone. The colour tones are one browser test
 each, since six in one test ran past 30 s in WebKit.
+
+Known and rare: once in CI (2026-12-13), a Firefox page load never
+finished, and the browser sent no request for the page. It passed
+when the job was run again, and in 105 repeats on the PC. Playwright
+has reports of the same on GitHub Actions. The owner chose to rerun
+such a job by hand rather than retry tests (Q34); if it comes back,
+B.9.
 
 ## What no test here shows
 

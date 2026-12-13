@@ -114,10 +114,11 @@ A check that cannot run is reported as not run, never as passed.
 
 ## CI
 
-Written 2026-12-13 (0.14). Its first run on GitHub, the same day,
-failed at a unit test that held on Windows only, fixed since; **not
-yet passed on GitHub** (to verify). `.github/workflows/ci.yml`, on every
-push to `main` and every pull request, on GitHub's Ubuntu 24.04:
+Written 2026-12-13 (0.14). It passed on GitHub the same day, after
+fixing what its first runs found (run 49098449454). For a pull
+request it is written but has not yet run (to verify).
+`.github/workflows/ci.yml`, on every push to `main` and every pull
+request, on GitHub's Ubuntu 24.04:
 
 1. Check out with the whole history (`fetch-depth: 0`; the inputs
    test refuses a shallow clone), without keeping the job's token in

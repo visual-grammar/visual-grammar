@@ -27,13 +27,13 @@ Everything that runs is strict TypeScript under `src/`, built into
 coverage floor and screenshots for Windows (#20). The licence files
 name Ramy Ezzat (0.25). The repository is public at
 `visual-grammar/visual-grammar` on GitHub since 2026-12-12 (0.13),
-pushed by the owner; **the site is not published and CI has not
-yet passed on GitHub.** The security review is done and the threat model agreed
+pushed by the owner; **the site is not published.** The security
+review is done and the threat model agreed
 (0.12); the build and the preview refuse links and other hosts
 (0.42); the ask rules cover every shell tool (0.41); every page
 carries a content security policy the browsers are tested to obey
 (0.43); the build loads no file from outside `src/` into a script
-(0.44). CI has run once on GitHub and is not yet green (0.14). Next:
+(0.44). CI passes on GitHub for every push to `main` (0.14). Next:
 publishing (0.15), then the session token (0.40, Q32). See
 `.ai/plan.md`.
 

@@ -42,7 +42,7 @@
 - [x] 0.42 The build and the preview refuse links and other hosts; a repository test that git tracks no link (SEC-006, SEC-013)
 - [x] 0.43 A content security policy first in every page, held by a built-site test; every page still works under it (Q25, SEC-002)
 - [x] 0.44 The build refuses a page script that reads a file outside `src/` (SEC-016)
-- [ ] 0.14 CI: `npm ci` and `npm test` on every push and pull request; keep a set of screenshots for CI's own system
+- [~] 0.14 CI: `npm ci` and `npm test` on every push and pull request; keep a set of screenshots for CI's own system
 - [ ] 0.15 Publish: a workflow builds `dist/` and deploys it to GitHub Pages; open every page at the public address
 - [ ] 0.40 A fine-grained token for this repository only, and sessions using it instead of the owner's login (Q23)
 - [ ] 0.16 Phase exit: the site is public and checked; the owner has looked
@@ -124,3 +124,4 @@
 - [ ] B.6 Practice exercises
 - [ ] B.7 Mutation testing, to measure the tests themselves
 - [ ] B.8 A performance budget measured in a browser, beyond file sizes
+- [ ] B.9 If a Firefox page load hangs in CI again: find its cause, or move to the Playwright whose Firefox fixes it (Q34)

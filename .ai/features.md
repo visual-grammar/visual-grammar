@@ -23,11 +23,11 @@ moves only with a ticked task ([tasks.md](tasks.md)). Status: **built**
 | Works with no server, from a folder | built 2026-12-12 | 0.8, 0.31 | The built `dist/`, not `src/`; a browser test opens it from disk in Chromium |
 | Right-to-left layout of the shell | planned | 2.4 | |
 | Written in strict TypeScript, built into `dist/` | built 2026-12-12 | 0.27 to 0.29 | The shell, the site map, the worker, the tenses page, the tools |
-| One command runs every check | built 2026-12-12 | 0.11, 0.38 | `npm test`; passes from start to end on the owner's PC, not yet in CI (0.14). See [testing.md](testing.md) |
+| One command runs every check | built 2026-12-12 | 0.11, 0.38 | `npm test`; passes from start to end on the owner's PC, and in CI on GitHub since 2026-12-13 (0.14). See [testing.md](testing.md) |
 | Unit, property, DOM, built-site and repository tests | built 2026-12-12 | 0.30, 0.37 | Coverage floor 94% of statements and branches, 96% of functions, 94% of lines |
 | Browser tests in three engines and at phone size | built 2026-12-12 | 0.31, 0.35, 0.36 | Behaviour, offline, from a folder, accessibility rules; screenshots kept for Windows; none failed over three runs of the whole suite |
 | Inputs checked against their first commit | built 2026-12-12 | 0.34 | A repository test; fails on a shallow clone, so CI fetches the whole history |
-| CI | planned | 0.14 | |
+| CI | built 2026-12-13 | 0.14 | `npm test` on GitHub's Ubuntu for every push to `main`; for a pull request, written but not yet seen run |
 | Public address | planned | 0.15 | |
 | "Contribute" links | planned | 0.13 | Appear when the site map's `repo` is set |
 | Topic template | planned | 1.9 | |

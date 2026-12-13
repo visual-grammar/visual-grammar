@@ -768,7 +768,7 @@ change to the project's own `tsconfig*.json` is obeyed, so review
 reads it; CI's checkout without kept credentials and a deploy of the
 tested `dist/` (SEC-015, 0.14 and 0.15).
 
-### 0.14 CI (open: run once on GitHub, not yet green)
+### 0.14 CI (done for a push to `main`; a pull request's run not yet seen)
 
 2026-12-13. The owner chose CI and publishing before the token, and
 to push them from their own login (Q32: "CI first, then the token
@@ -881,9 +881,44 @@ Evidence so far:
   900, 1178 and 472), the wider font wrapping more lines. Committed
   to `tests/e2e/__screenshots__/linux/`.
 
-To close it: the owner pushes the fix; CI runs again (its screenshot
-tests fail until a Linux set exists); the owner runs "Screenshots for
-Linux"; each picture is looked at and committed; CI passes.
+- The owner pushed `504f03a`, with the Linux set. The fifth run
+  (49098449454): Vitest 674 passed; Playwright 283 passed, 35
+  skipped by design, and one failed. All sixteen screenshots passed.
+  The failure: in Firefox, `page.goto` of `arabic/index.html` waited
+  30 s for the load event and gave up, in "no page scrolls sideways
+  at 600 px". Its trace, from this push to `main` and read as data
+  only, shows no request for that page at all, and its snapshot is
+  still the English page. The same test passed in that run in
+  Chromium and WebKit, in Firefox in the run before, and in 105
+  repeats of the narrow tests in Firefox on the PC. Playwright has
+  closed reports of rare Firefox navigations that never settle on
+  GitHub Actions (microsoft/playwright#44261, #42183; the first said
+  to be fixed in a coming Firefox build, the same with or without a
+  service worker). The owner chose to rerun the job, record the hang
+  and add no retry (Q34; B.9).
+- At the owner's word the failed job was rerun (`gh run rerun
+  --failed`). Attempt 2 of run 49098449454, on `504f03a`, passed:
+  Vitest 19 files, 674 passed; Playwright 284 passed, 35 skipped by
+  design (the phone projects and the Chromium-only specs), none
+  failed, none flaky.
+
+Proved: on GitHub's Ubuntu 24.04, a push to `main` runs
+`npm ci --ignore-scripts` and the whole of `npm test`, types, lint,
+unit with coverage, DOM, built-site, repository and the browsers in
+three engines, and it passes; the token may only read; checkout keeps
+no sign-in; the Linux screenshots are kept and compared.
+
+Not shown: a run for a pull request. The trigger is written and held
+by a test, but no pull request has been opened, so its run has not
+been seen; hence `[~]`. Nor does a green run show that a page looks
+right beyond its screenshots.
+
+Found by CI, and fixed: a backslash read apart by Windows and Linux in
+the preview's paths; the tenses page too wide at 320 px in Linux's
+wider font, at its tabs and then its tables. Left: SEC-015's settings
+and log points are recorded above for `security` to close what it
+can; SEC-026, SEC-027 and SEC-029 with 3.11; the Firefox hang with
+B.9.
 
 ### 0.34 The inputs held to their first commit
 
