@@ -44,6 +44,15 @@
 - [x] 0.44 The build refuses a page script that reads a file outside `src/` (SEC-016)
 - [x] 0.14 CI: `npm ci` and `npm test` on every push and pull request; keep a set of screenshots for CI's own system
 - [x] 0.15 Publish: a workflow builds `dist/` and deploys it to GitHub Pages; open every page at the public address
+- [x] 0.45 Record the sixth request as `inputs/input-006.md`; ask what the version is and how the refresh button behaves (Q36, Q37)
+- [ ] 0.46 The architect settles how a page learns of a newer release, that a refresh is sure to get it past every cache, and where "closed" is remembered (#25)
+- [ ] 0.47 Security weighs a request the site makes on a timer: what the host learns, the policy, the worker; before it is built (#25)
+- [ ] 0.48 Design the version line in settings and the refresh button: every state, both themes, every tone, a phone, an open drawer, print
+- [ ] 0.49 The build stamps a release: the number from `package.json` and the commit, into the shell and into one small file; local builds say so; with tests
+- [ ] 0.50 Settings shows the release, and "Up to date" or "A new version is ready" with Refresh; with tests
+- [ ] 0.51 A page asks for a newer release as it opens, back in view and hourly in view; the floating button, Refresh and close; unit, DOM, browser, accessibility and screenshot tests
+- [ ] 0.52 CI gives the build its commit; publish two builds and see the button and the refresh at the public address, in a browser and in the installed app
+- [ ] 0.53 Say in `usage.md` and `conventions.md` when the release number is raised and by whom; set the first number
 - [ ] 0.40 A fine-grained token for this repository only, and sessions using it instead of the owner's login (Q23)
 - [ ] 0.16 Phase exit: the site is public and checked; the owner has looked
 

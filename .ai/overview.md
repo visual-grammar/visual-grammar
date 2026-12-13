@@ -60,6 +60,7 @@ is the model the others follow.
 | 18 | Everything that runs is **strict TypeScript**, under `src/`, **built into `dist/`**, which is never committed. | input-005, Q18; built 2026-12-12 |
 | 19 | A **topic is a page and its script**: `<topic>.html`, and `<topic>.ts` with its typed data and drawing code apart. | input-005, Q19; built 2026-12-12 |
 | 20 | **Every kind of test that fits, and one command**, `npm test`. The tools and thresholds are the main session's choice. | input-005; built 2026-12-12, proposed |
+| 25 | **The site says which release it is, and offers the next**: a number and the build's commit in settings; a page that stays open asks the site for a newer release and floats a refresh button when there is one. | input-006, Q36, Q37; proposed 2026-12-13, the mechanism for the architect (0.46) |
 
 The numbers are the entries in
 [design-decisions.md](design-decisions.md), where each has its reasons,

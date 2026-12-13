@@ -4,13 +4,14 @@ Derived from [inputs/input-001.md](inputs/input-001.md),
 [inputs/input-002.md](inputs/input-002.md),
 [inputs/input-003.md](inputs/input-003.md),
 [inputs/input-004.md](inputs/input-004.md),
-[inputs/input-005.md](inputs/input-005.md) and the owner's answers in
+[inputs/input-005.md](inputs/input-005.md),
+[inputs/input-006.md](inputs/input-006.md) and the owner's answers in
 [questions.md](questions.md). The tasks are in [tasks.md](tasks.md); a
 phase's number is the first part of its tasks' numbers.
 
 ## Where things stand
 
-2026-12-12: **Phase 0** (foundation). Five inputs are recorded. The
+2026-12-13: **Phase 0** (foundation). Six inputs are recorded. The
 shaping, repository, TypeScript and licence questions are answered
 (Q1 to Q7, Q16 to Q20). The doc set, the agent team and the skills are
 written (0.4 to 0.7) and were read through against the TypeScript
@@ -77,8 +78,24 @@ rules cover every shell tool (0.41), and the owner made the first
 push from their own login (0.13, Q30). CI passes on GitHub for every
 push to `main` and every pull request since 2026-12-13 (0.14).
 The site is published by CI for every push to `main` that passes
-(0.15). Next, in the order the owner chose (Q32): the token, before
-any session pushes (0.40).
+(0.15).
+
+The sixth input is planned and not begun (0.45, #25, proposed):
+settings will show the release, a number raised by hand with the
+commit it was built from (Q36); a page that stays open will ask the
+site for a newer release as it opens, when it comes back into view
+and hourly while in view, and float a refresh button at the bottom
+that stays until pressed or closed (Q37). Before it is built the
+architect settles how a page asks and how a refresh gets past the
+caches (0.46), `security` weighs the first request the site makes of
+its own accord (0.47), and the designer draws it (0.48). Then the
+build's stamp, settings, the button, and two releases seen at the
+public address (0.49 to 0.53). These are Phase 0 tasks and its exit
+(0.16) waits for them.
+
+Next, in the order the owner chose (Q32): the token, before any
+session pushes (0.40). The sixth input's first three tasks (0.46 to
+0.48) push nothing and can go alongside.
 
 ## The phases
 

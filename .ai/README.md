@@ -48,6 +48,7 @@ session token ([plan.md](plan.md)).
 | [inputs/input-003.md](inputs/input-003.md) | Third request (2026-12-12): the aim on the home page and a language search later; a top bar with settings and theme; the page's sub-topics in a right pane; both panes able to fold; light, dark, system and colour tones like Slack's; the site installable as an app |
 | [inputs/input-004.md](inputs/input-004.md) | Fourth request (2026-12-12): the site is a graphical reference for case studies and questions of usage, not a way to teach a language |
 | [inputs/input-005.md](inputs/input-005.md) | Fifth request (2026-12-12): the language is TypeScript, and the whole project is covered by tests of every kind |
+| [inputs/input-006.md](inputs/input-006.md) | Sixth request (2026-12-13): the release's version shown in settings, and a refresh button floating at the bottom when a newer release is live, the site asking for one all the while, as the owner's desk-dock and waypoint do |
 
 Documents created when their area starts: a brief per topic,
 `languages/<language>/<topic>.md`, by that topic's first task; a file

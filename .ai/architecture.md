@@ -209,6 +209,11 @@ The site can be installed and read with no connection (#13).
   browser offers installation (`beforeinstallprompt`); elsewhere
   settings says where the browser keeps its own install command.
 
+- **(planned, #25, 0.46 to 0.52)** Settings will show the release: a
+  number and the commit it was built from. A page that stays open
+  will ask the site for a newer release and float a refresh button
+  when there is one. How it asks is not settled (0.46).
+
 To verify: installing on a phone, on iOS, and under a
 `/<repository>/` path (0.15, 0.24).
 
