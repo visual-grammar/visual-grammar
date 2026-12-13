@@ -126,8 +126,9 @@ h2{font-size:26px;letter-spacing:-.01em;line-height:1.2}
 
 /* ---------- carousel ---------- */
 .car-bar{display:flex;align-items:center;justify-content:space-between;gap:12px;flex-wrap:wrap;margin-top:20px}
-.tabs{display:inline-flex;gap:2px;padding:3px;background:var(--surface);border:1px solid var(--border);border-radius:999px}
+.tabs{display:inline-flex;flex-wrap:wrap;max-width:100%;gap:2px;padding:3px;background:var(--surface);border:1px solid var(--border);border-radius:999px}
 .tabs button{font:inherit;font-size:14px;border:0;background:none;color:var(--ink-2);padding:6px 14px;border-radius:999px;cursor:pointer;white-space:nowrap}
+@media (max-width:360px){.tabs button{padding:6px 10px}}
 .tabs button:hover{color:var(--ink)}
 .tabs button[aria-selected="true"]{background:var(--ink);color:var(--surface)}
 .car-nav{display:flex;align-items:center;gap:10px;font-size:13px;color:var(--ink-2);font-variant-numeric:tabular-nums}

@@ -78,6 +78,29 @@ test('settings fit on the screen', async ({ page }) => {
   expect(await scrollsSideways(page)).toBe(false);
 });
 
+/* Widens every letter by a tenth of its size, in the page and in the shell: about the
+   gap between Segoe UI, the system font on Windows, and DejaVu Sans on GitHub's Linux,
+   where the tenses page once scrolled sideways at 320 px while it fit on Windows. */
+const widenText = (page: import('@playwright/test').Page): Promise<void> =>
+  page.evaluate(() => {
+    const css = '*{letter-spacing:.1em !important}';
+    for (const root of [document.head, document.querySelector('#vg-shell')?.shadowRoot]) {
+      const style = document.createElement('style');
+      style.textContent = css;
+      root?.append(style);
+    }
+  });
+
+test('no page scrolls sideways at 320 px in a font a tenth wider', async ({ page }, info) => {
+  test.skip(info.project.name === 'phone' || info.project.name === 'iphone', 'a phone has one width');
+  await page.setViewportSize({ width: 320, height: 800 });
+  for (const path of ['index.html', 'english/index.html', 'arabic/index.html', TOPIC]) {
+    await open(page, path);
+    await widenText(page);
+    expect(await scrollsSideways(page), path).toBe(false);
+  }
+});
+
 for (const width of [320, 390, 600, 768, 1024, 1279]) {
   test(`no page scrolls sideways at ${width} px`, async ({ page }, info) => {
     test.skip(info.project.name === 'phone' || info.project.name === 'iphone', 'a phone has one width');

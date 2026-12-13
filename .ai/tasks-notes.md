@@ -835,6 +835,23 @@ Evidence so far:
   (Chromium 160.0.8195.19, Firefox 162.0, WebKit 27.2), with Ubuntu's
   packages for them from apt. With nothing in `playwright-report/` or
   `test-results/`, no artifact was kept.
+- The owner pushed `568063b`. The second run (49092422737): Vitest
+  674 passed; Playwright 262 passed, 33 skipped, 19 failed. Seventeen
+  were the screenshots, with no Linux set yet. The other two, in all
+  three engines: the tenses page scrolled sideways at 320 px. Linux's
+  system font is wider than Windows's Segoe UI, and the row of three
+  view tabs, which does not wrap, no longer fit. With Verdana, about
+  as wide as DejaVu Sans, or with every letter a tenth wider, Windows
+  showed the same 4 to 10 px. Fixed in the page's own style: below
+  361 px the tabs have less padding, and the row may wrap rather than
+  leave the window. A new test widens every letter by a tenth on all
+  four pages at 320 px; on Windows it failed in all three engines
+  without the fix and passed with it. `npm test`, exit 0: Vitest 674,
+  Playwright 284 passed, 35 skipped, with no Windows screenshot
+  changed. One run before it stopped at a timeout in
+  `tests/repo/drift.test.ts`, whose git calls ran some forty times
+  slower than in CI; it passed alone and in the next full run, and is
+  not touched by the change.
 
 To close it: the owner pushes the fix; CI runs again (its screenshot
 tests fail until a Linux set exists); the owner runs "Screenshots for
