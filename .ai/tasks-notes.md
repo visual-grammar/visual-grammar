@@ -768,7 +768,7 @@ change to the project's own `tsconfig*.json` is obeyed, so review
 reads it; CI's checkout without kept credentials and a deploy of the
 tested `dist/` (SEC-015, 0.14 and 0.15).
 
-### 0.14 CI (open: written, not yet run)
+### 0.14 CI (open: run once on GitHub, not yet green)
 
 2026-12-13. The owner chose CI and publishing before the token, and
 to push them from their own login (Q32: "CI first, then the token
@@ -804,13 +804,41 @@ Evidence so far:
   (SEC-028); `npx --no`, so that npx fetches nothing (a test holds
   it); the submodule test, which refused `submodules: false` too; the
   set-up in the docs as `npm ci --ignore-scripts` (SEC-011). Left for
-  3.11, before 3.5: SEC-026, SEC-027, SEC-029. For the owner: D7
-  (Q33), the token's defaults seen in the organisation's settings.
+  3.11, before 3.5: SEC-026, SEC-027, SEC-029.
+- The owner chose GitHub's own actions, pinned (Q33, D7). The same
+  day, at the owner's word and in the owner's browser, the
+  organisation's Actions policy was changed from every action to
+  "Allow actions created by GitHub" alone, with "Require actions to
+  be pinned to a full-length commit SHA", and saved. Seen on the
+  organisation's page: the token "Read repository contents and
+  packages permissions"; pull requests not created or approved by
+  workflows; fork approval GitHub's default, for first-time
+  contributors (Q26 open). The repository's page shows the same,
+  greyed out where the organisation decides.
+- The owner pushed `a816dc0`. CI's first run, 2026-12-13 08:55 UTC
+  (run 49089691208, ubuntu-24.04 image 20261129.29.1), failed in
+  `npm test` at one unit test, before the browser tests:
+  `/..%5c..%5csecret` stayed inside the served folder on Linux, where
+  a backslash is a letter in a file name, and the test wanted it
+  refused, as on Windows, where it is a separator. Not a leak: the
+  path named a file inside the folder. Fixed in `tools/serve.ts`: a
+  request path holding a backslash is refused on every system. A new
+  test, failing on Windows without the fix and passing with it, holds
+  it beside the old one, which failed on Linux.
+- From the run's log, the points `security` asked to be read: the
+  token "Contents: read, Metadata: read"; checkout set its sign-in in
+  a temporary file and removed it, with the file, before its step
+  ended, before any of the repository's code ran; Node 26.15.0 from
+  GitHub's `actions/node-versions` release; `npm ci --ignore-scripts`
+  added 156 packages, the lock's others being for Windows and macOS,
+  and found no advisory; the browsers from `cdn.playwright.dev`
+  (Chromium 160.0.8195.19, Firefox 162.0, WebKit 27.2), with Ubuntu's
+  packages for them from apt. With nothing in `playwright-report/` or
+  `test-results/`, no artifact was kept.
 
-To close it: the owner pushes; CI's first run on GitHub (its
-screenshot tests fail until a Linux set exists); the owner runs
-"Screenshots for Linux"; each picture is looked at and committed;
-CI passes.
+To close it: the owner pushes the fix; CI runs again (its screenshot
+tests fail until a Linux set exists); the owner runs "Screenshots for
+Linux"; each picture is looked at and committed; CI passes.
 
 ### 0.34 The inputs held to their first commit
 

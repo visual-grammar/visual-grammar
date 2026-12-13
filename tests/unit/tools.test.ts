@@ -178,6 +178,12 @@ describe('the preview server', () => {
     expect(resolvePath(dir, '/%E0%A4%A')).toBeNull();
   });
 
+  it('refuses a backslash on every system, where Windows and Linux would read it apart', () => {
+    expect(resolvePath(dir, '/sub%5cpage.js')).toBeNull();
+    expect(resolvePath(dir, '/sub%5C..%5Cindex.html')).toBeNull();
+    expect(resolvePath(dir, '/sub/page.js')).toBe(join(dir, 'sub', 'page.js'));
+  });
+
   it('tells a path that stays inside its folder from one a link takes out', async () => {
     expect(await staysInside(dir, join(dir, 'sub', 'page.js'))).toBe(true);
     expect(await staysInside(dir, dir)).toBe(true);

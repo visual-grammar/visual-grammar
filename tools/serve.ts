@@ -19,11 +19,13 @@ export const TYPES: Record<string, string> = {
   '.ico': 'image/x-icon',
 };
 
-/** The file a request path names inside `root`, or null when it points outside it. */
+/** The file a request path names inside `root`, or null when it points outside it.
+    A backslash is refused on every system: Windows reads it as a folder separator
+    and Linux as a letter, and the preview answers the same on both. */
 export function resolvePath(root: string, urlPath: string): string | null {
   let p: string;
   try { p = decodeURIComponent(urlPath.split('?')[0] ?? ''); } catch { return null; }
-  if (p.includes('\0')) return null;
+  if (p.includes('\0') || p.includes('\\')) return null;
   if (p.endsWith('/')) p += 'index.html';
   const file = normalize(join(root, p));
   const base = resolve(root);

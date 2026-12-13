@@ -114,8 +114,9 @@ A check that cannot run is reported as not run, never as passed.
 
 ## CI
 
-Written 2026-12-13 (0.14); **not yet run on GitHub** (to verify, with
-the owner's first push of it). `.github/workflows/ci.yml`, on every
+Written 2026-12-13 (0.14). Its first run on GitHub, the same day,
+failed at a unit test that held on Windows only, fixed since; **not
+yet passed on GitHub** (to verify). `.github/workflows/ci.yml`, on every
 push to `main` and every pull request, on GitHub's Ubuntu 24.04:
 
 1. Check out with the whole history (`fetch-depth: 0`; the inputs
@@ -141,7 +142,11 @@ Read-only permissions, no secret, only GitHub's own actions, each
 pinned by commit (checkout 7.0.1, setup-node 7.2.0, upload-artifact
 7.0.2, read 2026-12-13), every `run:` one line naming no event text
 ([security.md](security.md), principle 5). Repository tests hold
-these rules as text. A pull request from a fork gets the same and
+these rules as text. Since 2026-12-13 the organisation's Actions
+settings hold two of them for every run, a pull request's included:
+only actions created by GitHub, each pinned to a full commit (Q33);
+and the token read-only by default, unable to approve a pull
+request. A pull request from a fork gets the same and
 nothing more (3.5, Q26). On `main`, after the tests, a second job
 will build and deploy `dist/` **(planned, 0.15)**; it alone may
 publish.
