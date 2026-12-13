@@ -18,9 +18,10 @@ installed as an app. Everything that runs is strict TypeScript, built
 from `src/` into `dist/`; tests of every kind are written, and
 `npm test` passes from start to end. All of it is on the owner's PC
 and in the public repository visual-grammar/visual-grammar on GitHub
-(2026-12-12); the site itself is not published yet. The docs, the
-agent team and the skills exist. Next: the security fixes before CI,
-then CI and publishing ([plan.md](plan.md)).
+(2026-12-12); the site is published at
+https://visual-grammar.github.io/visual-grammar/ since 2026-12-13,
+by CI. The docs, the agent team and the skills exist. Next: the
+session token ([plan.md](plan.md)).
 
 | Document | Contents |
 |---|---|

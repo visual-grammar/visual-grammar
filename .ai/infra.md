@@ -50,7 +50,8 @@ upload leaves the file out (§ Hosting).
 
 ## Hosting
 
-**(written 2026-12-13, not yet deployed, 0.15; decisions #14, #21)**
+**(published 2026-12-13, 0.15; decisions #14, #21)** At
+`https://visual-grammar.github.io/visual-grammar/`.
 The repository in a GitHub organisation of the project's own,
 `visual-grammar` (0.39, created 2026-12-12), so that the site's
 origin is its alone. GitHub Pages, from a GitHub Actions workflow and
@@ -74,13 +75,13 @@ source; `dist/` is never in it.
   every link from its own script's address, and every address in a
   page is relative, which a test holds. Served from a
   `/visual-grammar/` folder on this machine, every page was reached by
-  its links and the worker took that folder as its scope (2026-12-13).
-  At the public address: to verify, 0.15.
+  its links and the worker took that folder as its scope; at the
+  public address too, in Chrome, after the first deploy (2026-12-13).
 - GitHub Pages on a free account is understood to serve only public
   repositories (to verify, 0.13).
-- GitHub Pages must be turned on with "GitHub Actions" as its source,
-  and the `github-pages` environment limited to `main` (the owner's
-  settings, 0.15).
+- GitHub Pages is on with "GitHub Actions" as its source, and the
+  `github-pages` environment takes `main` alone, with no reviewer
+  (Q35): the owner's settings, read back through the API 2026-12-13.
 - No custom domain (B.4).
 
 ## The app

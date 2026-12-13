@@ -56,8 +56,9 @@ licence files, `LICENSE` and `LICENSE-CONTENT`, name Ramy Ezzat
 
 The repository is public at
 https://github.com/visual-grammar/visual-grammar since 2026-12-12
-(0.13); the site is not published yet. The tests have run on
-the owner's PC only, not in CI (0.14). The rebuilt shell has had no
+(0.13); the site is published at
+https://visual-grammar.github.io/visual-grammar/ since 2026-12-13 (0.15), by CI,
+which runs every test (0.14). The rebuilt shell has had no
 design review (0.23), and the app has not been installed on any
 device (0.24). No test says whether the grammar is
 right: the tenses page was drawn before this plan and no linguist has
@@ -75,8 +76,9 @@ policy, which Chromium, Firefox and WebKit are tested to obey (0.43,
 rules cover every shell tool (0.41), and the owner made the first
 push from their own login (0.13, Q30). CI passes on GitHub for every
 push to `main` and every pull request since 2026-12-13 (0.14).
-Next, in the order the owner chose (Q32): publishing (0.15); then the
-token, before any session pushes (0.40).
+The site is published by CI for every push to `main` that passes
+(0.15). Next, in the order the owner chose (Q32): the token, before
+any session pushes (0.40).
 
 ## The phases
 

@@ -249,7 +249,8 @@ text below differs, this note holds)**
 - **Cost.** Everything committed is public from the first push, with
   its history: the docs, the agents, the inputs. Nothing private may
   ever be committed ([security.md](security.md), principle 9). The
-  site sits under `/visual-grammar/` (to verify, 0.15).
+  site sits under `/visual-grammar/`, where it works (seen
+  2026-12-13, 0.15).
 - **Alternatives.** The same name, private until Phase 0's exit;
   another name.
 
@@ -313,7 +314,7 @@ text below differs, this note holds)**
   the shell, the site map, the service worker, every topic page's
   script, the tools and the tests. The source is under `src/`;
   `npm run build` writes the site to `dist/`, which is never
-  committed. CI will build it and publish it (0.14, 0.15).
+  committed. CI builds it and publishes it (0.14, 0.15).
 - **Why.** The fifth input: "make the language typescript". Types
   catch a whole class of mistake before a reader meets it, and typed
   data lets a page's examples and marks be checked as data.

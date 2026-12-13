@@ -43,7 +43,7 @@
 - [x] 0.43 A content security policy first in every page, held by a built-site test; every page still works under it (Q25, SEC-002)
 - [x] 0.44 The build refuses a page script that reads a file outside `src/` (SEC-016)
 - [x] 0.14 CI: `npm ci` and `npm test` on every push and pull request; keep a set of screenshots for CI's own system
-- [ ] 0.15 Publish: a workflow builds `dist/` and deploys it to GitHub Pages; open every page at the public address
+- [x] 0.15 Publish: a workflow builds `dist/` and deploys it to GitHub Pages; open every page at the public address
 - [ ] 0.40 A fine-grained token for this repository only, and sessions using it instead of the owner's login (Q23)
 - [ ] 0.16 Phase exit: the site is public and checked; the owner has looked
 

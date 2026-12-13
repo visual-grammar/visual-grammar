@@ -132,8 +132,8 @@ B.9.
 - **Real devices.** The phone sizes are emulated; Safari is
   Playwright's WebKit build, not Safari. The app has not been
   installed on any device (0.24).
-- **The public address.** Nothing is published; the `/<repository>/`
-  path is untried (0.15).
+- **The public address.** The pages were opened there once, in
+  Chrome, after the first deploy (0.15); no test runs against it.
 - **The tests themselves.** No mutation testing yet (B.7).
 
 ## Running parts

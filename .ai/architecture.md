@@ -144,8 +144,8 @@ switch (#8). A tone colours the top bar and the left pane only (#12).
 **Where it is.** The site's root is taken from the script's own
 address, one level above `assets/`. Every link is built from that
 root, so pages work at any depth, and from a folder on disk. On
-GitHub Pages the site sits under `/<repository>/`; links built this
-way should hold there (to verify, 0.15).
+GitHub Pages the site sits under `/<repository>/`, and links built
+this way hold there (seen 2026-12-13, 0.15).
 
 **The top bar**, on every page, 48 px, fixed: a button for the left
 pane, the site's name, the language and the topic as a path; then a

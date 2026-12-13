@@ -768,7 +768,7 @@ change to the project's own `tsconfig*.json` is obeyed, so review
 reads it; CI's checkout without kept credentials and a deploy of the
 tested `dist/` (SEC-015, 0.14 and 0.15).
 
-### 0.15 Publish (open: written, not yet deployed)
+### 0.15 Publish
 
 2026-12-13. Written in `.github/workflows/ci.yml`: for a push to
 `main` only, the step straight after `npm test` uploads `dist/` with
@@ -826,13 +826,51 @@ same day. Read back through GitHub's API: Pages `build_type`
 policy, `main`, of type `branch`, and no rule but that one (no
 reviewer, no wait timer: Q35).
 
-To close it: the owner turns on Pages with GitHub Actions as its
-source and limits `github-pages` to `main` (security.md, "The
-reading of 2026-12-13 (0.15)"), which is read back through GitHub's
-API before the merge; the owner pushes the
-branch and opens a pull request (CI runs, and does not deploy); the
-owner merges; the deploy runs; every page is opened at
-`https://visual-grammar.github.io/visual-grammar/`.
+Pull request #1 (`task-0.15` into `main`), opened at the owner's word:
+run 49132361990 passed with the upload and the deploy skipped (0.14).
+The owner pushed `main` at `88b49dc`, which GitHub took as the merge
+of #1. Run 49133594012 passed at its first attempt:
+
+- `test`: token `Contents: read`, `Metadata: read`; Vitest 19 files,
+  682 passed, coverage 95.08/94.84/96.16/94.22; Playwright 284
+  passed, 35 skipped; the upload step ran: artifact `github-pages`,
+  61,680 bytes.
+- `deploy`, 14 s: token `Metadata: read`, `Pages: write`, nothing
+  else; deploy-pages found the run's one artifact, created the Pages
+  deployment for `88b49dc` with the OIDC token masked in the log, and
+  reported success; the environment's address
+  `https://visual-grammar.github.io/visual-grammar/`.
+
+At the public address, the same day:
+
+- Every file of `dist/` fetched: all 16 answered 200 and are, byte for
+  byte (SHA-256), the files of the local build of the same commit, on
+  Windows; `.nojekyll` answers 404, left out by the upload. So the
+  build gives the same files on the PC and on CI's Linux (SEC-031).
+- Headers: `Cache-Control: max-age=600`, `Strict-Transport-Security`,
+  `Access-Control-Allow-Origin: *`, no `X-Content-Type-Options`
+  (SEC-022); plain HTTP answers 301 to HTTPS.
+- Opened in Chrome: the home page, then English by its card's link,
+  the tenses page, Arabic, and home again by the bar's link, which
+  led to `/visual-grammar/index.html`. Each drew, in the dark theme,
+  and after the theme button in the light one, which the next page
+  kept; the tenses page drew its timeline. "Install as an app" was
+  offered. The worker's scope was `/visual-grammar/`, its script
+  `sw.js`, and it controlled the page; its cache held every page, the
+  shell, the style sheet, the tenses script, the manifest and the
+  icons. Every link on the home page stayed under `/visual-grammar/`;
+  no request went to another host; reloaded with the console
+  watched, no page logged an error.
+
+Proved: a push to `main` that passes CI publishes the tested site, by
+the job that alone may write to Pages, and every page works at the
+public address, under `/visual-grammar/`. Hence `[x]`.
+
+Not shown: the public site in Firefox, Safari or on a phone; offline
+at the public address (the browser tests show it on the preview); the
+app installed (0.24). Left: SEC-030, SEC-031 and SEC-027's new items
+with 3.11; SEC-015's points after the deploy, for `security` to
+close from this record.
 
 ### 0.14 CI
 
