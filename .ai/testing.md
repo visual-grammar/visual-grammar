@@ -83,10 +83,12 @@ naming a topic's test files by language as well as topic, is
 Kept per operating system, because each draws text differently, in
 `tests/e2e/__screenshots__/<system>/`. The first set, for Windows
 (`win32/`, sixteen pictures), was taken and each picture looked at
-on 2026-12-12 (0.36). A set for CI's Linux is taken by the
-workflow `screenshots.yml`, by hand, and comes back as an artifact;
-none is committed yet **(0.14)**, so until then CI's screenshot tests
-fail.
+on 2026-12-12 (0.36). The set for CI's Linux (`linux/`, the same
+sixteen) is taken by the workflow `screenshots.yml`, by hand, and
+comes back as an artifact. The first was taken on 2026-12-13 (run
+49097583296), and each picture was looked at before it was committed
+(0.14). It is drawn in DejaVu Sans, wider than Segoe UI, so three of
+its pictures are taller than their Windows twins.
 After a change that is meant to be seen:
 `npm run test:visual:update`, then look at every picture that
 changed before keeping it. A changed picture is a claim about the

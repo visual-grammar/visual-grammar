@@ -155,8 +155,7 @@ publish.
 own system, by hand only ("Run workflow"), and gives them back as an
 artifact; each is looked at before it is committed to
 `tests/e2e/__screenshots__/linux/` ([testing.md](testing.md)
-§ Screenshots). Until that set is committed, CI's screenshot tests
-fail.
+§ Screenshots). The first set was committed on 2026-12-13.
 
 ## Agent sessions and GitHub
 

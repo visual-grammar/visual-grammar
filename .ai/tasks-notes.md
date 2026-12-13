@@ -868,6 +868,18 @@ Evidence so far:
   the page's padding for table cells below 421 px is overridden by
   the rule after it, so it never applies; left as it is, for the
   designer.
+- The owner pushed `8eb0166`. The fourth run (49096591834): Vitest
+  674 passed; Playwright 268 passed, 35 skipped, and 16 failed, all
+  of them screenshots, with no Linux set to compare. At the owner's
+  word, "Screenshots for Linux" was started with `gh workflow run`
+  (run 49097583296, on `8eb0166`, every step passed). Its artifact
+  held sixteen PNG files and nothing else, named as the Windows set.
+  Each was looked at: every page, the card, settings, the phone
+  drawer and the six tones whole and readable in DejaVu Sans, nothing
+  clipped or overlapping, the Arabic drawn. Home, the card and
+  settings are taller than on Windows (917, 1199 and 486 px against
+  900, 1178 and 472), the wider font wrapping more lines. Committed
+  to `tests/e2e/__screenshots__/linux/`.
 
 To close it: the owner pushes the fix; CI runs again (its screenshot
 tests fail until a Linux set exists); the owner runs "Screenshots for
