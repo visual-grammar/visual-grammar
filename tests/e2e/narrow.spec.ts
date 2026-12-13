@@ -78,12 +78,14 @@ test('settings fit on the screen', async ({ page }) => {
   expect(await scrollsSideways(page)).toBe(false);
 });
 
-/* Widens every letter by a tenth of its size, in the page and in the shell: about the
-   gap between Segoe UI, the system font on Windows, and DejaVu Sans on GitHub's Linux,
-   where the tenses page once scrolled sideways at 320 px while it fit on Windows. */
+/* Spaces every letter by .15 em, in the page and in the shell. DejaVu Sans, the system
+   font of GitHub's Linux, is about .065 em a letter wider than Segoe UI on Windows, and
+   there the tenses page once scrolled sideways at 320 px while it fit on Windows. So on
+   Windows this goes well past DejaVu Sans, and on Linux it widens DejaVu Sans as far
+   again; the pages were seen to hold up to about .3 em past Segoe UI. */
 const widenText = (page: import('@playwright/test').Page): Promise<void> =>
   page.evaluate(() => {
-    const css = '*{letter-spacing:.1em !important}';
+    const css = '*{letter-spacing:.15em !important}';
     for (const root of [document.head, document.querySelector('#vg-shell')?.shadowRoot]) {
       const style = document.createElement('style');
       style.textContent = css;
@@ -91,7 +93,7 @@ const widenText = (page: import('@playwright/test').Page): Promise<void> =>
     }
   });
 
-test('no page scrolls sideways at 320 px in a font a tenth wider', async ({ page }, info) => {
+test('no page scrolls sideways at 320 px with every letter wider, as in a wider font', async ({ page }, info) => {
   test.skip(info.project.name === 'phone' || info.project.name === 'iphone', 'a phone has one width');
   await page.setViewportSize({ width: 320, height: 800 });
   for (const path of ['index.html', 'english/index.html', 'arabic/index.html', TOPIC]) {

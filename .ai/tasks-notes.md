@@ -852,6 +852,22 @@ Evidence so far:
   `tests/repo/drift.test.ts`, whose git calls ran some forty times
   slower than in CI; it passed alone and in the next full run, and is
   not touched by the change.
+- The owner pushed `6042c3d`. The third run (49094199510): the plain
+  320 px test passed on Linux, so the tabs fit, but the new test
+  failed in all three engines. On Linux it widened DejaVu Sans, which
+  is already wider, and two tables of the tenses page then left the
+  window, since a cell cannot be narrower than its longest word.
+  Measured as letter spacing, DejaVu Sans is about .065 em a letter
+  wider than Segoe UI. Fixed in the page's style: below 361 px a word
+  may break inside a table cell. The test now spaces letters by .15
+  em: on Windows it failed in all three engines without that fix and
+  passed with it. With DejaVu Sans, which happens to be on the
+  owner's PC, all four pages fit at 320 px up to .2 em more, in all
+  three engines. `npm test`, exit 0: Vitest 674, Playwright 284
+  passed, 35 skipped, no Windows screenshot changed. Seen in passing:
+  the page's padding for table cells below 421 px is overridden by
+  the rule after it, so it never applies; left as it is, for the
+  designer.
 
 To close it: the owner pushes the fix; CI runs again (its screenshot
 tests fail until a Linux set exists); the owner runs "Screenshots for
