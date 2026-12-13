@@ -1069,6 +1069,26 @@ Vitest, 17 files, 621 tests passed, coverage 94.97, 94.81, 96.03 and
 is the one that holds this line. Nothing is pushed: there is no
 remote (0.13).
 
+### 0.45 The sixth request recorded
+
+2026-12-13. `inputs/input-006.md` holds the request verbatim and is
+indexed in [README.md](README.md). It names two of the owner's other
+projects as the model; both were read on this PC for how they do it,
+and nothing of theirs was copied. desk-dock asks its service worker
+for a new worker when the page comes back into view and every hour
+while in view, and shows "A new version is ready" with Reload, as a
+toast and in its settings beside the version. waypoint has no
+worker: it fetches its own page past the cache and reads the build's
+stamp from it, every five minutes while in view.
+
+Two questions were put with options and a recommendation, and both
+answered with the recommendation: Q36 (a number raised by hand with
+the build's commit; the button for every newer build) and Q37 (the
+button stays until pressed or closed). They are decision #25,
+proposed, with three points left for the architect (0.46).
+
+Checked: `npx vitest run tests/repo`, every test passing.
+
 ## Session log
 
 ### 2026-12-12
@@ -1200,3 +1220,31 @@ Carries over: Q21 (where a contribution may run before `security`
 has read it), needed by 3.8. From the third session's list: the
 browser tests' own list of pages, the tenses conversion notes for
 1.1, and the tooltip that no row names.
+
+### 2026-12-13, planning the sixth input
+
+Done: 0.45. The sixth input is recorded, indexed and planned:
+decision #25 (proposed), Q36 and Q37 answered, tasks 0.46 to 0.53,
+two feature rows, the status in plan.md and CLAUDE.md. Nothing was
+built: no file under `src/`, `tools/` or `tests/` changed.
+
+Found while planning, for 0.46: the shell is served under one name
+and the worker fetches through the browser's own cache, so whether a
+reload just after a release always brings the new shell is not
+known; the same may hold for the worker's first copy of a release.
+Written into #25 as to verify.
+
+Chosen without asking, because the input says "just like
+desk-dock": the times a page asks (as it opens, back in view,
+hourly while in view). Named in #25 with waypoint's five minutes as
+the alternative.
+
+Also found: overview.md's table of decisions stops at #20; #21 to
+#24 are missing from it. #25 was added; the four are for the next
+`docs-sync`.
+
+Not done: everything from 0.46 on.
+
+Carries over: 0.40 next, by the owner's order (Q32); 0.46 to 0.48
+can go alongside, each by its own agent (architect, security,
+designer), before anything is built.

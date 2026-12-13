@@ -36,8 +36,10 @@ review is done and the threat model agreed
 carries a content security policy the browsers are tested to obey
 (0.43); the build loads no file from outside `src/` into a script
 (0.44). CI passes on GitHub for every push to `main` and every pull
-request (0.14). Next: the session token (0.40, Q32). See
-`.ai/plan.md`.
+request (0.14). Planned and not begun: the release's version in
+settings and a refresh button when a newer one is live (input-006,
+#25 proposed, 0.46 to 0.53). Next: the session token (0.40, Q32).
+See `.ai/plan.md`.
 
 ## Read these before changing anything
 

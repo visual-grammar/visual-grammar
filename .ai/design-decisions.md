@@ -457,6 +457,58 @@ are the main session's choice: proposed)**
   the control for those (security.md SEC-019, SEC-021).
 - **Alternatives.** With the topic template (1.9); none.
 
+## 25. The site says which release it is, and offers the next
+
+**(proposed, 2026-12-13, input-006, Q36, Q37; the way a page learns
+of a newer release, and how a refresh is sure to get it, are for the
+architect: 0.46)**
+
+- **Decision.** A release is a build that was published. It has a
+  number, kept in `package.json` and raised by hand when a release
+  deserves a name, and the commit it was built from; settings shows
+  both (Q36). The build writes both into the shell and into one
+  small file of the site. A page that stays open asks the site for
+  that file when it opens, when it comes back into view and every
+  hour while it is in view, as the owner's desk-dock does; when the
+  file names another build than the one running, a small button
+  floats at the bottom of the page, "A new version is ready" with
+  Refresh. It stays until pressed or closed, and closed it does not
+  come back for that release; settings goes on offering the refresh
+  (Q37). Refresh brings in the new release and loads the page again.
+- **Why.** The sixth input. A page kept open, or an installed app,
+  can show an old release for days; a reader who reports a fault
+  needs to say which release they saw.
+- **Cost.** The first request the site makes of its own accord. It
+  goes to the site itself and sends nothing, which the content
+  policy allows (`connect-src 'self'`), but the host can now tell
+  that a page stays open: `security` weighs it before it is built
+  (0.47). Somebody must raise the number, or it says nothing. The
+  commit of every build is shown to every reader; the repository is
+  public, so it tells nothing new.
+- **Open for the architect (0.46).** Three things. *How a page
+  learns*: a small file fetched past every cache, as waypoint reads
+  its own page (works in every browser, with or without the
+  worker); or the service worker's own check for a new worker, as
+  desk-dock does (no new request of the page's own, but nothing
+  where no worker runs). *Whether Refresh gets the new release*: the
+  shell is served under one name, the host lets a browser keep it
+  for some minutes, and the worker fetches through the browser's
+  cache, so a reload just after a release could bring the old shell
+  back and the button with it (to verify). *Where "closed" is
+  remembered*: every other page the reader opens is fetched anew and
+  so is the new release already, which may make memory in the page
+  enough; a fifth key on the device would change
+  [architecture.md](architecture.md) § What is kept on a reader's
+  device, and its tests.
+- **Not in it.** No list of what changed, no notification outside
+  the page, no check from a page opened from a folder, where there
+  is no site to ask.
+- **Alternatives.** The number alone, the button only when it
+  changes; the date and commit with no number (Q36). A button shown
+  for a few seconds; one that cannot be closed (Q37). A check every
+  five minutes, as waypoint does: its pages are consoles in view all
+  day, a reference page is not.
+
 ## A note on older entries
 
 Decisions #2, #5, #6 and #15 were written before #18 and #19 and
