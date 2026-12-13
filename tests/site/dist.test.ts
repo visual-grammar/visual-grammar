@@ -85,6 +85,10 @@ describe('every page', () => {
     }
   });
 
+  it.each([...pages, ...files.filter(f => f.endsWith('.css'))])('%s names every address from where it stands, so that the site holds in a folder, as under /visual-grammar/ on Pages', f => {
+    for (const ref of references(text(f))) expect(ref, `${f} -> ${ref}`).not.toMatch(/^\//);
+  });
+
   it('carries the policy security.md states', () => {
     expect(read('.ai', 'security.md').replace(/\s+/g, ' ')).toContain(`\`${POLICY}\``);
   });
@@ -161,6 +165,7 @@ describe('the app', () => {
     expect(manifest.background_color).toMatch(/^#[0-9a-f]{6}$/);
     expect(manifest.icons.map(i => i.sizes)).toEqual(expect.arrayContaining(['192x192', '512x512']));
     expect(manifest.icons.some(i => i.purpose === 'maskable')).toBe(true);
+    for (const i of manifest.icons) expect(i.src).not.toMatch(/^\//);
   });
 
   it('has every icon at the size it claims', () => {

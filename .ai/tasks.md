@@ -100,7 +100,7 @@
 - [ ] 3.2 Write `CONTRIBUTING.md` for people, from `contributing.md` (Q12, Q13)
 - [ ] 3.3 Issue templates and a pull-request template
 - [ ] 3.4 Code of conduct (Q14)
-- [ ] 3.11 A pull request's own copy of the workflows: its green counts only when it changes no workflow, configuration or test of the rules; nobody opens its artifact before the safety step; the workflow tests as allow-lists (SEC-026, SEC-027, SEC-029)
+- [ ] 3.11 A pull request's own copy of the workflows: its green counts only when it changes no workflow, configuration or test of the rules; nobody opens its artifact before the safety step; the workflow tests as allow-lists; CI's tests and its upload on one build (SEC-026, SEC-027, SEC-029, SEC-030, SEC-031)
 - [ ] 3.5 CI for a pull request from a fork: the check runs with no secret and no write access
 - [ ] 3.6 Extend the tests to everything a contributed page must keep: the contract in `architecture.md`
 - [ ] 3.7 Dry run: a fresh session adds a topic from `CONTRIBUTING.md` alone; fix what it trips on

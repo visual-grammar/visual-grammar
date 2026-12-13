@@ -43,28 +43,44 @@ request that names it (`127.0.0.1` or `localhost`, with its port),
 so a web page that points its own name at this machine reads
 nothing (0.42).
 
-`.nojekyll` is kept in `src/` and copied into `dist/`; it tells
-GitHub Pages to serve the files as they are.
+`.nojekyll` is kept in `src/` and copied into `dist/`. It tells
+GitHub Pages not to run Jekyll on a site served from a branch; the
+site is deployed by a workflow instead, which runs no Jekyll, and the
+upload leaves the file out (§ Hosting).
 
 ## Hosting
 
-**(planned, 0.13 and 0.15; decisions #14, #21)** The repository in
-a GitHub organisation of the project's own, `visual-grammar` (0.39,
-created 2026-12-12), so that the
-site's origin is its alone. GitHub Pages, from a
-GitHub Actions workflow and not from a branch: the workflow runs
-`npm ci`, `npm test` and `npm run build`, then deploys `dist/`. The
-repository holds the source; `dist/` is never in it.
+**(written 2026-12-13, not yet deployed, 0.15; decisions #14, #21)**
+The repository in a GitHub organisation of the project's own,
+`visual-grammar` (0.39, created 2026-12-12), so that the site's
+origin is its alone. GitHub Pages, from a GitHub Actions workflow and
+not from a branch. In `ci.yml`, for a push to `main` only: the step
+straight after `npm test` hands the `dist/` the browser tests ran on
+(the built-site tests read the build before it, the same file for
+file; one build for both is due before 3.5, SEC-031) to
+`actions/upload-pages-artifact` (5.0.0, pinned by commit), with no
+build between; then the job `deploy`, once `test` has passed, gives
+it to `actions/deploy-pages` (5.0.1). That job alone may write to
+Pages (`pages: write`, `id-token: write`); it checks nothing out and
+runs no command, so no code of the repository runs beside its token.
+It deploys through the `github-pages` environment, and it is never
+cancelled halfway: on `main` a newer run waits. The upload leaves out
+files whose names start with a dot, so `.nojekyll` is not published;
+a site deployed by Actions does not need it. The repository holds the
+source; `dist/` is never in it.
 
 - The site will sit at
   `https://visual-grammar.github.io/visual-grammar/`. The shell builds
-  every link from its own script's address, so it should hold there
-  (to verify, 0.15: open every page at the public address).
+  every link from its own script's address, and every address in a
+  page is relative, which a test holds. Served from a
+  `/visual-grammar/` folder on this machine, every page was reached by
+  its links and the worker took that folder as its scope (2026-12-13).
+  At the public address: to verify, 0.15.
 - GitHub Pages on a free account is understood to serve only public
   repositories (to verify, 0.13).
-- How Pages takes a site from a workflow, and what that workflow must
-  be allowed to do, is to verify against GitHub's own documentation
-  when it is written (0.15).
+- GitHub Pages must be turned on with "GitHub Actions" as its source,
+  and the `github-pages` environment limited to `main` (the owner's
+  settings, 0.15).
 - No custom domain (B.4).
 
 ## The app

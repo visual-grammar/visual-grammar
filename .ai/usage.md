@@ -175,6 +175,15 @@ under Actions. It compares screenshots with the Linux set in
 `screenshots-linux`; look at every picture; copy those to keep into
 that folder and commit them.
 
+A push to `main` that passes CI publishes the site: the deploy job
+puts on GitHub Pages the `dist/` that the browser tests ran on, at
+`https://visual-grammar.github.io/visual-grammar/` ([infra.md](infra.md)
+§ Hosting). A pull request's run is checked and deploys nothing; what
+bounds a pull request that changes the workflow itself is in
+[security.md](security.md) SEC-015 and SEC-030. Nothing else
+publishes the site, and nothing needs to be built or uploaded by
+hand.
+
 Still by hand, because no test judges it:
 
 1. Open what changed in the preview and look at it: wide and narrow,

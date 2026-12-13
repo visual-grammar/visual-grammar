@@ -192,15 +192,30 @@ describe('the tools\' install scripts (security.md SEC-011)', () => {
 describe('the workflows', () => {
   const workflows = everything.filter(f => f.startsWith('.github/workflows/'));
   const text = (f: string): string => read(f);
+  const CI = '.github/workflows/ci.yml';
+  const ON_MAIN = "if: github.event_name == 'push' && github.ref == 'refs/heads/main'";
+  /** A job's lines, from its name under `jobs:` to the next job. */
+  const job = (f: string, name: string): string => {
+    const t = text(f);
+    const start = t.indexOf(`\n  ${name}:\n`);
+    if (start < 0) return '';
+    const rest = t.slice(start + 1);
+    const next = rest.slice(1).search(/\n {2}[a-z][\w-]*:\n/);
+    return next < 0 ? rest : rest.slice(0, next + 2);
+  };
 
   it('exist, as YAML files, the checks among them', () => {
     expect(workflows).toContain('.github/workflows/ci.yml');
     for (const f of workflows) expect(f).toMatch(/\.yml$/);
   });
 
-  it.each(workflows)('%s may only read, and holds no secret', f => {
+  it.each(workflows)('%s may only read, and holds no secret, but for the job that publishes', f => {
     expect(text(f)).toMatch(/^permissions:\n {2}contents: read\n/m);
-    expect(text(f)).not.toMatch(/:\s*write\b|write-all|secrets\./);
+    expect(text(f)).not.toMatch(/write-all|secrets\./);
+    const writes = [...text(f).matchAll(/^\s*([\w-]+):\s*write\b/gm)].map(m => m[1]);
+    expect(text(f).match(/:\s*write\b/g) ?? []).toHaveLength(writes.length);
+    expect(writes).toEqual(f === CI ? ['pages', 'id-token'] : []);
+    if (f === CI) expect(job(f, 'deploy')).toMatch(/\n {4}permissions:\n {6}pages: write\n {6}id-token: write\n/);
   });
 
   it.each(workflows)('%s starts on no event that runs a stranger\'s code with the repository\'s rights', f => {
@@ -234,6 +249,32 @@ describe('the workflows', () => {
 
   it.each(workflows)('%s runs only the tools of the lock file, never fetching one', f => {
     for (const n of text(f).match(/\bnpx\b[^\n]*/g) ?? []) expect(n).toMatch(/^npx --no /);
+  });
+
+  it('publishes only for a push to main, from a job that runs none of the repository\'s code (SEC-015)', () => {
+    const deploy = job(CI, 'deploy');
+    expect(deploy).toContain('\n    needs: test\n');
+    expect(deploy).toContain(`\n    ${ON_MAIN}\n`);
+    expect(deploy).toMatch(/\n {4}environment:\n {6}name: github-pages\n/);
+    expect(deploy).toMatch(/\n {4}concurrency:\n {6}group: pages\n {6}cancel-in-progress: false\n/);
+    expect(deploy).not.toMatch(/run:|checkout|upload|cache/);
+    expect([...deploy.matchAll(/uses:\s*(\S+)/g)].map(m => m[1]!.split('@')[0])).toEqual(['actions/deploy-pages']);
+  });
+
+  it('hands the deploy job the very site the browser tests ran on, straight after them', () => {
+    const steps = job(CI, 'test').split(/\n {6}- /).slice(1);
+    const at = steps.findIndex(s => /^run: npm test$/m.test(s) || s.includes('\n        run: npm test\n'));
+    expect(at).toBeGreaterThan(-1);
+    const next = steps[at + 1] ?? '';
+    expect(next).toContain('uses: actions/upload-pages-artifact@');
+    expect(next).toContain(`\n        ${ON_MAIN}\n`);
+    expect(next).toMatch(/\n {10}path: dist\/\n/);
+    expect(text(CI).match(/upload-pages-artifact/g)).toHaveLength(1);
+  });
+
+  it('never stops a run on main halfway, since it may be publishing', () => {
+    expect(text(CI)).toMatch(/^ {2}cancel-in-progress: \$\{\{ github\.ref != 'refs\/heads\/main' \}\}$/m);
+    expect(text(CI)).not.toMatch(/cancel-in-progress: true/);
   });
 
   it('runs the checks on the whole history, which the inputs test needs', () => {

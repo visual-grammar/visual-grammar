@@ -768,6 +768,64 @@ change to the project's own `tsconfig*.json` is obeyed, so review
 reads it; CI's checkout without kept credentials and a deploy of the
 tested `dist/` (SEC-015, 0.14 and 0.15).
 
+### 0.15 Publish (open: written, not yet deployed)
+
+2026-12-13. Written in `.github/workflows/ci.yml`: for a push to
+`main` only, the step straight after `npm test` uploads `dist/` with
+`actions/upload-pages-artifact` 5.0.0, and a job `deploy`, needing
+`test`, gives it to `actions/deploy-pages` 5.0.1 in the `github-pages`
+environment, with `pages: write` and `id-token: write`, no checkout and
+no command; a run on `main` is never cancelled. Both actions' tags were
+read with `git ls-remote` (lightweight, `v5` on the same commits) and
+their `action.yml` at those commits: the upload is a composite action
+whose one nested action, `upload-artifact` 7.0.0, is pinned by commit,
+so the organisation's rule of pinned actions lets it run; it leaves out
+dot-files, so `.nojekyll` is not published.
+
+Evidence so far:
+
+- Repository tests hold the deploy job's shape, the upload's place
+  and the only two write rights; a built-site test holds that no
+  address in a page, a style sheet or the manifest's icons starts at
+  the root. Broken nine ways (the deploy job checking out, running a
+  command, running on every event; the upload on every event; a build
+  between the tests and the upload; `main` cancelled halfway;
+  `contents: write` in the deploy job; `pages: write` in the test job;
+  a page naming `/index.html`), each failed its own test, one test
+  each; restored.
+- `dist/` copied under a `/visual-grammar/` folder and served on this
+  machine, then walked in Chromium from the home page by its links:
+  all four pages reached, no link leaving the folder, no console
+  error, no failed request, the worker's scope `/visual-grammar/`, the
+  manifest read from the folder.
+- `npm test`, exit 0: Vitest 19 files, 682 passed, coverage
+  95.08/94.84/96.16/94.22; Playwright 284 passed, 35 skipped by
+  design.
+- After the security reading's changes (docs, comments and a test's
+  name), `npm test` failed once at one WebKit test, whose browser
+  closed before it could open a page; the same test file run ten
+  times in WebKit passed (110 passed, 60 skipped by design), and
+  `npm test` again: exit 0, Vitest 682 passed, coverage unchanged,
+  Playwright 284 passed, 35 skipped.
+- `security` read the change the same day (security.md, "The reading
+  of 2026-12-13 (0.15)"): nothing to change before the push. It
+  opened two Low findings: a pull request's copy of the workflow can
+  join the `pages` group and cancel a deploy (SEC-030), and the
+  upload takes the build the browser tests ran on, while the
+  built-site tests read the one before it (SEC-031); and it found the
+  new tests would still pass a deploy job given a container, a
+  service or a self-hosted runner (SEC-027). All three wait for 3.11.
+  It wrote out the environment's settings, and the owner's choice of
+  a reviewer for each deploy (D8, Q35).
+
+To close it: the owner turns on Pages with GitHub Actions as its
+source and limits `github-pages` to `main` (security.md, "The
+reading of 2026-12-13 (0.15)"), which is read back through GitHub's
+API before the merge; the owner pushes the
+branch and opens a pull request (CI runs, and does not deploy); the
+owner merges; the deploy runs; every page is opened at
+`https://visual-grammar.github.io/visual-grammar/`.
+
 ### 0.14 CI (done for a push to `main`; a pull request's run not yet seen)
 
 2026-12-13. The owner chose CI and publishing before the token, and

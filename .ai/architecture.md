@@ -12,7 +12,7 @@ the fifth input (#18 to #20); the evidence is in
 src/                          the site's source
   index.html                  the home page: the aim, the languages
   manifest.webmanifest        what makes the site installable as an app
-  .nojekyll                   tells GitHub Pages to serve the files as they are
+  .nojekyll                   no Jekyll for a site served from a branch; not uploaded (infra.md)
   site-data.ts                the site map: languages and their topics
   sw.ts, sw-core.ts           the service worker, and its logic apart from it
   shell/                      the shell: the look, the bar, the panes, the generated pages
