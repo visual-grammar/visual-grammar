@@ -266,5 +266,7 @@ analytics, no cookies, no server, no account.
 
 ## Tests, checks and hosting
 
-[testing.md](testing.md) and [infra.md](infra.md). CI and the public
-address are **(planned)**.
+[testing.md](testing.md) and [infra.md](infra.md). CI runs for every
+push to `main` and every pull request (0.14); the site is published
+at https://visual-grammar.github.io/visual-grammar/ (0.15,
+2026-12-13).

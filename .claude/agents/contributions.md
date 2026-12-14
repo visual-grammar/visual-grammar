@@ -22,9 +22,9 @@ How you work:
 - **The written process is the product.** A contributor reads
   `CONTRIBUTING.md` and nothing else. It must take a person from "I
   know Turkish" to a pull request with no step left to guess: the
-  set-up (Node, `npm install`, the test browsers), the page and its
-  TypeScript, its tests, `npm test`. Test every change to it by
-  following it yourself, as a stranger.
+  set-up (Node, `npm ci --ignore-scripts`, the test browsers), the
+  page and its TypeScript, its tests, `npm test`. Test every change
+  to it by following it yourself, as a stranger.
 - **The step is higher than it was, and you say so.** Since decisions
   #18 and #19 a text editor and a browser are not enough. Keep the
   step as low as the rules allow (a template, exact commands, CI that

@@ -1,12 +1,14 @@
 # Infrastructure
 
 The build, hosting, the checks and CI. Owned by `devops`. Status as
-of 2026-12-12: the site is a folder on the owner's PC, built and
-tested there. Its history is public at
+of 2026-12-14: the site is built and tested on the owner's PC and
+in CI. Its history is public at
 https://github.com/visual-grammar/visual-grammar since 2026-12-12
 (0.13): SHA-1, `main` guarded against deletion and force pushes by
-a ruleset. There is no CI and no public address yet; each is
-**(planned)** with its task.
+a ruleset. CI runs `npm test` for every push to `main` and every
+pull request (0.14, § CI), and a push to `main` that passes is
+published at https://visual-grammar.github.io/visual-grammar/
+(0.15, since 2026-12-13, § Hosting).
 
 ## What there is to run
 
@@ -18,7 +20,7 @@ gets to `dist/`, which is never committed
 | Needed | For |
 |---|---|
 | Node 24 or later | Everything: Node runs the tools, which are TypeScript, as they are |
-| `npm install`, once | The twelve tools in `package.json`, each at an exact version, with `package-lock.json` |
+| `npm ci --ignore-scripts`, once | The twelve tools in `package.json`, each at an exact version, with `package-lock.json` |
 | `npm run build` | `src/` to `dist/` |
 | `npx playwright install chromium firefox webkit`, once | The browsers of the browser tests |
 
