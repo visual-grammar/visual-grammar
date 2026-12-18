@@ -41,9 +41,21 @@ Act as the `project-manager` agent. The argument is the task number.
    `CLAUDE.md`, dated; in `CLAUDE.md`, one line for a fact worth not
    rediscovering if the task found one (conventions.md § 4). No
    narrative in CLAUDE.md.
-8. **Commit** with `/commit`, subject `Close <number>: <what>`, once
-   the repository exists (0.10). Before that, say that nothing was
-   committed.
+8. **Commit** with `/commit`, subject `Close <number>: <what>`, on
+   the task's branch, and push the branch.
+9. **To `main`** (conventions.md § 5, Q42), unasked: open a pull
+   request into `main` (`gh pr create`, its body ending with the
+   attribution line the session provides); watch its CI
+   (`gh pr checks --watch`); if it fails, fix it on the branch, run
+   `npx vitest run tests/repo`, and push again. If the pull request
+   changes a file holding the rules (conventions.md § 5), stop and
+   ask the owner. Once it passes and `main` has not moved,
+   fast-forward `main` to the branch (`git merge --ff-only`) and
+   `git push origin main`; if `main` has moved, bring the branch up
+   to date and wait for CI again. Then watch `main`'s run: its deploy
+   waits for the owner's approval (Q39), which a session never gives.
+   Say that it is waiting, with the link comparing the last deployed
+   commit with the waiting one.
 
-Report: the task, its mark and why, each doc changed, and what still
-needs the owner.
+Report: the task, its mark and why, each doc changed, the pull
+request, and what still needs the owner, the deploy's approval first.

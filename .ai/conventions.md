@@ -10,11 +10,19 @@ repository and adapted
 
 - The files in `.ai/inputs/` are the first source of truth. The plan,
   the tasks, the architecture and the design are derived from them.
-- **Ask whenever there is a question, a doubt, or more than one viable
-  option.** Ask the owner directly, with the options side by side and
-  one recommended, and wait for the answer before building on it. The
-  question and its answer go in [questions.md](questions.md); the
-  answer becomes a decision. The `ask` skill is the routine.
+- **Ask what is costly to undo** (Q43, 2026-12-18): architecture,
+  what a page claims about a language, scope, anything outward or
+  hard to reverse. Ask the owner directly, with the options side by
+  side and one recommended, and wait for the answer before building
+  on it. The question and its answer go in
+  [questions.md](questions.md); the answer becomes a decision. The
+  `ask` skill is the routine.
+- **Decide what is small and reversible**: wording, a layout detail,
+  how a test is built, a file's name, the order of work within a
+  task. Write each such choice and its reason under the task in
+  [tasks-notes.md](tasks-notes.md), as "Decided:", so that the owner
+  can overturn it. A doubt about which kind a choice is goes to the
+  owner.
 - A question that no task needs yet is written in questions.md with
   its recommendation and asked when its task comes up.
 
@@ -86,9 +94,30 @@ repository and adapted
 
 Through the `commit` skill, once the repository exists (0.10).
 
-- A task is committed when it lands (the `land-task` skill), on a
-  branch merged into `main` on this PC once its checks pass; other
-  work only when the owner asks (Q28, 2026-12-12).
+- Work is committed on a branch once its checks pass (Q42,
+  2026-12-18, which widened Q28). The way to `main`, unasked: push
+  the branch, open a pull request into `main`, watch its CI and fix
+  what fails; once it passes, fast-forward `main` to the branch and
+  push `main`, which keeps the commits as they are and marks the pull
+  request merged on GitHub. The deploy then waits for the owner's
+  approval (Q39). A task lands (the `land-task` skill) on that path.
+- Before every push, `npx vitest run tests/repo` passes: what is
+  pushed stays public, even on a branch that is later dropped
+  (security.md SEC-035).
+- A pull request that changes a file holding the rules waits for the
+  owner's word before `main` moves, green or not: anything under
+  `.claude/` or `.github/`, `tests/repo/`, `tests/helpers/`,
+  `tests/site/`, `tests/setup/`, `tests/e2e/fixtures.ts`,
+  `tests/e2e/csp.spec.ts`, `tools/session-guard.ts`,
+  `tools/build.ts`, `tools/serve.ts`, `package.json`,
+  `package-lock.json`, a tool's configuration (every `tsconfig*.json`,
+  `vitest.config.ts`, `playwright.config.ts`, `eslint.config.js`),
+  `.gitignore`, `CLAUDE.md`, this file or [security.md](security.md).
+- When a deploy waits, the session gives the owner the link that
+  compares the last deployed commit with the one waiting (the
+  repository's address, then `/compare/<deployed>...<waiting>`), so
+  that the owner approves what they have seen.
+- Only the owner merges a pull request from anyone else (Phase 3).
 - Work on a branch; the very first commit goes on `main`.
 - Subject: imperative, under about 70 characters ("Add the English
   prepositions page", "Close 1.1: tenses page reviewed").
@@ -101,8 +130,10 @@ Through the `commit` skill, once the repository exists (0.10).
   `node_modules/`, `playwright-report/`, `test-results/`. `.gitignore`
   names them. The lock file and the screenshots kept under
   `tests/e2e/__screenshots__/` are source and belong in a commit.
-- Never push, force-push, rewrite history or skip hooks unless the
-  owner asked. Commits end with the attribution trailer the session
+- Never force-push, rewrite what is pushed, delete a remote branch,
+  push a tag, change a workflow or skip hooks unless the owner asked;
+  a workflow change is pushed by the owner, since the session token
+  cannot. Commits end with the attribution trailer the session
   provides.
 
 ## 6. Checks
@@ -110,8 +141,9 @@ Through the `commit` skill, once the repository exists (0.10).
 A change is ready to commit when every check that applies passes.
 One command runs the automated ones, in order: `npm test` (decision
 #20). [testing.md](testing.md) says what each part holds and what no
-test can show. It has run on the owner's PC only; CI is
-**(planned, 0.14)** ([infra.md](infra.md)).
+test can show. It runs on the owner's PC and, since 2026-12-13, in
+CI for every push to `main` and every pull request (0.14,
+[infra.md](infra.md)).
 
 | Check | Command | Applies to |
 |---|---|---|

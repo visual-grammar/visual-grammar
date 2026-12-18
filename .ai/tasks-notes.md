@@ -1165,6 +1165,70 @@ Left: regenerate the token; drop `delete_repo`; before Phase 3,
 whether the stored login leaves the PC (Q41); renew the token before
 2027-12-19; delete the remote branch `task-0.40` once landed.
 
+### 0.54 Sessions on their own way to `main`
+
+2026-12-18. Marked `[~]`: written and tested, waiting on the owner's
+change to `.claude/settings.json` and on the first pull request to go
+the whole way.
+
+Asked: Q42 (sessions push branches, open pull requests and move
+`main` once CI passes) and Q43 (ask only what is costly to undo),
+each answered with the recommendation. Rules 2 and 10 of `CLAUDE.md`,
+conventions.md §§ 0 and 5, the `commit`, `land-task` and `ask`
+skills, the `devops` agent and decision #13 say so.
+
+`security` read the proposed rules before they were applied (the
+reading of 2026-12-18 (Q42, Q43)) and wrote a tighter version: git's
+shortened options, `push -d`, `gh api -f` without a space, `git -c`,
+`gh pr merge`, `gh pr checkout` and `gh run download` asked. It found
+SEC-035: a session started where `.claude/settings.local.json` is
+not, such as a worktree, has the shared rules and no token, and would
+push with the owner's own login unasked.
+
+Built for it: `tools/session-guard.ts`, a `PreToolUse` hook for both
+shell tools, refusing a push or a `gh` command when the session holds
+no fine-grained token, and always refusing the probe word. Seen
+2026-12-18: `echo session-guard-probe` refused in Bash and in
+PowerShell; `gh --version` let through in this session. 32 tests in
+`tests/unit/session-guard.test.ts`, the script run as Claude Code
+runs it among them.
+
+The rules a session may not loosen itself: the owner applies
+`settings.final.json` (`security`'s rules and the hook). Repository
+tests hold the list, a twin in each shell for every rule but the
+words only one shell has, and the hook; checked against the final
+file before it was applied.
+
+Also in conventions.md § 5: the repository tests pass before every
+push; a pull request touching a file that holds the rules (the
+settings, the workflows, the repository and site tests and their
+helpers, the guard, the build, the packages and the tools'
+configurations) waits for the owner; a deploy request carries the
+compare link; only the owner merges anyone else's pull request.
+
+After the owner applied the file, `security` asked for more, done
+the same day: edits to the guard, and shell commands naming it, are
+asked; the list of files holding the rules is the one above. The
+owner's user settings and this project's local settings turn no hook
+off (the user file read for that key alone; the local file, which
+no session reads, is 131 bytes, room for the token's line alone).
+
+Decided: `main` moves by fast-forward and a push, not `gh pr merge`,
+so that commits keep their hashes and GitHub marks the pull request
+merged, as PR #1 was; `gh pr merge` stays asked.
+
+Checked, after the owner applied the file: `npm test` exit 0;
+Vitest 20 files, 724 passed, coverage 95.11/94.89/96.24/94.25;
+Playwright 284 passed, 35 skipped by design. Two runs before it
+failed on the coverage floor (lines, then functions), each for the
+guard's own script entry, which the tests run only in a child
+process; the entry was cut to one line and the floor left as it is.
+
+Open: Q44, a ruleset on `main` requiring CI's check, before Phase 3.
+
+Not shown: a refusal in a real session without the token; the first
+pull request taken the whole way.
+
 ## Session log
 
 ### 2026-12-12

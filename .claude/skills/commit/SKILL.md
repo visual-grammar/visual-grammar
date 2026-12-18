@@ -1,6 +1,6 @@
 ---
 name: commit
-description: Commit the current work in Visual Grammar's house style - run npm test, make sure no input file, secret, research image or built file is included, write a subject and an evidence body, commit on a branch. Never pushes unless asked. Use when the user says commit, /commit, or asks to save work to git.
+description: Commit the current work in Visual Grammar's house style - run npm test, make sure no input file, secret, research image or built file is included, write a subject and an evidence body, commit on a branch, push the branch. Never force-pushes or moves main. Use when the user says commit, /commit, or asks to save work to git.
 ---
 
 # Commit
@@ -58,7 +58,9 @@ Follow `.ai/conventions.md` § 5 and § 6.
    Write the message to a file in the session's scratchpad, never
    inside the repo, and commit with `git commit -F <absolute path>`.
 8. **Commit** and show `git log --oneline -1`.
-9. **Do not push** unless the user asked. If they did and no upstream
-   is set: `git push -u origin <branch>`. Never force-push. Once the
-   workflow exists (0.15), a push to `main` builds `dist/` and
-   publishes the site: say so before pushing.
+9. **Push the branch** (`git push -u origin <branch>`), unasked
+   (conventions.md § 5, Q42), once `npx vitest run tests/repo` has
+   passed on what is committed. Never force-push, push a tag, delete a
+   remote branch or push a workflow change (the token refuses it; the
+   owner pushes those). `main` moves only through the `land-task`
+   path: a pull request whose CI passed.

@@ -185,10 +185,30 @@ artifact; each is looked at before it is committed to
 
 ## Agent sessions and GitHub
 
-`.claude/settings.json` asks before a push, a tag, any `gh` command
-and any change to a GitHub repository, in both shell tools, and
-denies a force push (0.41). Rule 10 of `CLAUDE.md` still holds: no
-push without the owner's word.
+Sessions push a task's branch, open its pull request and move `main`
+once that pull request's CI passes, unasked (`CLAUDE.md` rule 10,
+Q42, 2026-12-18); every deploy waits for the owner's approval. The
+owner applies the matching `.claude/settings.json`, read first by
+`security`: it no longer asks before a plain push or `gh` reading
+GitHub, and still asks, in both shell tools, before a push that
+deletes, mirrors or pushes every ref or tag, `git -c`, a tag, a
+remote, git's settings and credentials, `gh pr merge` and every `gh`
+command that writes or reaches settings, secrets, issues or releases;
+it denies a force push in every form, `+ref` pushes and
+`gh repo delete` (0.41, Q40, Q42). A repository test holds the list.
+
+**The guard** (since 2026-12-18, SEC-035). Before every command of
+either shell tool, Claude Code runs `tools/session-guard.ts` (a
+`PreToolUse` hook in `.claude/settings.json`). It refuses a push or
+a `gh` command in a session whose environment holds no fine-grained
+token, such as one started in a worktree, where the token's file is
+not, so that no session can fall back to the owner's own login
+unasked. It always refuses the word `session-guard-probe`, which
+shows that it runs: seen refused in both shell tools on 2026-12-18,
+with `gh` let through in a session holding the token. A session is
+asked before it edits the guard or runs a command naming it. If the
+hook cannot run (node missing, hooks turned off), the command runs:
+on 2026-12-18 no settings file of the owner's turned hooks off.
 
 **The session token** (since 2026-12-18, 0.40, #22, Q38). Sessions
 reach GitHub with a fine-grained token, not the owner's login:

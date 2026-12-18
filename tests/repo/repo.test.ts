@@ -164,7 +164,10 @@ describe('what is never in the repository', () => {
     expect(ignored('.claude/settings.json')).toBe(false);
   });
 
-  const shared = JSON.parse(read('.claude', 'settings.json')) as { env?: unknown; permissions: { ask: string[]; deny: string[] } };
+  interface Hook { matcher: string; hooks: { type: string; command: string }[] }
+  const shared = JSON.parse(read('.claude', 'settings.json')) as {
+    env?: unknown; permissions: { ask: string[]; deny: string[] }; hooks?: { PreToolUse?: Hook[] };
+  };
 
   it('the sessions\' shared settings set no environment, where a token would go (0.40)', () => {
     expect(Object.keys(shared)).not.toContain('env');
@@ -175,12 +178,54 @@ describe('what is never in the repository', () => {
     for (const shell of ['Bash', 'PowerShell']) {
       expect(ask).toContain(`${shell}(*GH_TOKEN*)`);
       expect(ask).toContain(`${shell}(*settings.local.json*)`);
-      expect(ask).toContain(`${shell}(gh *)`);
     }
     for (const rule of ['Bash(env)', 'Bash(env *)', 'Bash(*/env *)', 'Bash(printenv*)', 'Bash(*/printenv*)', 'PowerShell(*Env:*)', 'PowerShell(*env:*)']) {
       expect(ask).toContain(rule);
     }
     expect(deny).toContain('Read(/.claude/settings.local.json)');
+  });
+
+  it('the sessions\' shared settings leave a plain push and reading GitHub unasked, and ask or refuse the rest (Q42)', () => {
+    const { ask, deny } = shared.permissions;
+    for (const shell of ['Bash', 'PowerShell']) {
+      for (const gone of ['git push*', 'git * push*', 'gh *']) expect(ask).not.toContain(`${shell}(${gone})`);
+      for (const kept of [
+        'git push *--de*', 'git push -d*', 'git push * :*', 'git push *--mi*', 'git push *--al*', 'git push *--ta*',
+        'git * push *--de*', 'git * push -d*', 'git -c *', 'git * -c *', 'git tag*', 'git remote*', 'git config*',
+        'git credential*', 'git * credential*', 'git send-email*', '*git.exe *', '*gh.exe *', 'gh -*',
+        'gh auth*', 'gh repo*', 'gh secret*', 'gh variable*', 'gh ruleset*', 'gh workflow*', 'gh release*', 'gh gist*',
+        'gh issue*', 'gh pr merge*', 'gh pr comment*', 'gh pr review*', 'gh pr close*', 'gh pr edit*', 'gh pr checkout*',
+        'gh run rerun*', 'gh run cancel*', 'gh run download*',
+        'gh api *-X*', 'gh api *--method*', 'gh api *-f*', 'gh api *-F*', 'gh api *--field*', 'gh api *--raw-field*',
+        'gh api *--input*', 'gh api graphql*',
+      ]) expect(ask, kept).toContain(`${shell}(${kept})`);
+      for (const refused of [
+        'git push --force*', 'git push -f*', 'git push * --force*', 'git push * -f*', 'git push +*', 'git push * +*',
+        'git * push --force*', 'git * push * --force*', 'git * push * +*', 'gh repo delete*',
+      ]) expect(deny, refused).toContain(`${shell}(${refused})`);
+    }
+  });
+
+  it('every rule for one shell has its twin for the other, but for words only one shell has (0.41)', () => {
+    const { ask, deny } = shared.permissions;
+    const bashOnly = new Set(['env', 'env *', '*/env *', 'printenv*', '*/printenv*']);
+    const powerShellOnly = new Set(['*Env:*', '*env:*']);
+    for (const list of [ask, deny]) {
+      const of = (shell: string): string[] => list.filter(r => r.startsWith(`${shell}(`)).map(r => r.slice(shell.length + 1, -1));
+      expect(of('Bash').filter(r => !bashOnly.has(r) && !of('PowerShell').includes(r))).toEqual([]);
+      expect(of('PowerShell').filter(r => !powerShellOnly.has(r) && !of('Bash').includes(r))).toEqual([]);
+    }
+  });
+
+  it('the sessions\' shared settings run the guard before every command of either shell (SEC-035)', () => {
+    const guard = (shared.hooks?.PreToolUse ?? []).filter(h => h.matcher === 'Bash|PowerShell')
+      .flatMap(h => h.hooks).filter(h => h.type === 'command' && h.command.includes('tools/session-guard.ts'));
+    expect(guard).toHaveLength(1);
+    expect(guard[0]!.command).toBe('node "$CLAUDE_PROJECT_DIR/tools/session-guard.ts"');
+    /* and a session does not change the guard unasked, by the Edit tool or a shell */
+    for (const rule of ['Edit(/tools/session-guard.ts)', 'Bash(*session-guard.ts*)', 'PowerShell(*session-guard.ts*)']) {
+      expect(shared.permissions.ask).toContain(rule);
+    }
   });
 
   it('no file that .gitignore is there to keep out, tracked by name', () => {

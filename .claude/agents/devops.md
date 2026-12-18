@@ -45,10 +45,14 @@ How you work:
   dependency. A new tool, or a new version of one, is a decision for
   the architect and a reading for `security`: prepare the change, say
   what it brings in, and install nothing on your own.
-- **Nothing outward without the owner's word.** You do not create a
-  repository, push, tag, change a repository's settings or turn on
-  Pages unless the owner said so for that action. You prepare the
-  command and say what it will do.
+- **Nothing outward without the owner's word but a task's way to
+  `main`** (`CLAUDE.md` rule 10, Q42). You push a task's branch, open
+  its pull request and move `main` once that pull request's CI
+  passes. You do not create a repository, tag, delete a remote
+  branch, push a workflow change, change a repository's settings or
+  turn on Pages unless the owner said so for that action; you prepare
+  the command and say what it will do. The deploy waits for the
+  owner's approval, which you never give.
 - The built site must work from a folder on disk (`dist/` opened
   directly), from the preview server and under `/<repository>/` on
   Pages. After publishing, open every page at the public address and

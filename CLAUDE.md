@@ -43,8 +43,11 @@ this repository only, `GH_TOKEN` in the ignored
 every deploy waits for the owner's approval (0.40, #22). Planned and
 not begun: the release's version in settings and a refresh button
 when a newer one is live (input-006, #25 proposed, 0.46 to 0.53).
-Next: finish 0.40 (the token regenerated, a deploy that waits),
-then 0.46 to 0.48.
+Sessions push their branches, open a pull request and move `main`
+once its CI passes, behind a guard that refuses a push without the
+token (0.54, Q42); small choices are decided and written down
+(Q43). Next: finish 0.40 and 0.54 (the owner's settings, a new
+token, a deploy that waits), then 0.46 to 0.48.
 See `.ai/plan.md`.
 
 ## Read these before changing anything
@@ -72,9 +75,12 @@ See `.ai/plan.md`.
    requests as given and the first source of truth. A new request is a
    new numbered file (`/new-input`); the plan and tasks derive from
    them.
-2. **Ask when unsure, directly, with recommended options** (`/ask`).
-   A doubt, or more than one viable option, goes to the owner before
-   it is built on. Check `.ai/questions.md` first.
+2. **Ask what is costly to undo, directly, with recommended options**
+   (`/ask`). Architecture, what a page claims about a language, scope,
+   anything outward or hard to reverse goes to the owner before it is
+   built on. A small, reversible choice is made, with its reason
+   written in `.ai/tasks-notes.md` under the task, for the owner to
+   overturn (Q43). Check `.ai/questions.md` first.
 3. **`.ai/tasks.md` holds only tasks.** One line each. Evidence, dates
    and notes go in `.ai/tasks-notes.md`. A box is ticked on evidence.
 4. **The rest of `.ai/` tells the truth.** Unbuilt is **(planned)**;
@@ -95,10 +101,14 @@ See `.ai/plan.md`.
    only; `topics-research/` folders stay out of git.
 9. **Nothing about the owner's own devices or network enters the
    repository**: no host name, address, account or outside path.
-10. **Nothing goes outward without the owner's word**: no push, no
-    repository creation or setting, no publication. A finished task
-    is committed locally, on a branch merged into `main`, once its
-    checks pass; nothing else is committed unless asked (Q28).
+10. **Only a task's own way to `main` goes outward unasked** (Q42).
+    Work is committed on a branch once its checks pass; the session
+    pushes the branch, opens a pull request, and once that pull
+    request's CI passes, fast-forwards `main` and pushes it. Every
+    deploy waits for the owner's approval (Q39). Anything else
+    outward needs the owner's word: a repository setting, a workflow
+    change, a tag, a comment or issue, a deleted branch, anything
+    outside GitHub.
 11. **Strict TypeScript, and a test with every change to behaviour.**
     No `any`, no suppressed error, no skipped test, no lowered
     coverage floor to let a change in. `dist/` is never edited or

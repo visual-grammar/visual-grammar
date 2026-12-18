@@ -53,6 +53,7 @@
 - [ ] 0.51 A page asks for a newer release as it opens, back in view and hourly in view; the floating button, Refresh and close; unit, DOM, browser, accessibility and screenshot tests
 - [ ] 0.52 CI gives the build its commit; publish two builds and see the button and the refresh at the public address, in a browser and in the installed app
 - [ ] 0.53 Say in `usage.md` and `conventions.md` when the release number is raised and by whom; set the first number
+- [~] 0.54 Sessions push their branches, open pull requests and move `main` once CI passes, behind a guard that needs the session token; small choices decided and written down (Q42, Q43)
 - [~] 0.40 A fine-grained token for this repository only, and sessions using it instead of the owner's login (Q23)
 - [ ] 0.16 Phase exit: the site is public and checked; the owner has looked
 

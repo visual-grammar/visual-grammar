@@ -242,7 +242,10 @@ text below differs, this note holds)**
   (Q31):** its history uses SHA-1, which cannot be changed after the
   repository is created; SHA-256 repositories on GitHub are in public
   preview, without word on Actions or Pages. **Amended by #21:** its home
-  is the project's own organisation.
+  is the project's own organisation. **Amended 2026-12-18 (Q42):**
+  sessions push task branches and move `main` through a pull request
+  whose CI passed, with the session token (#22); creating, setting
+  and publishing stay the owner's.
 - **Why.** The site is meant to be public and to take contributions,
   and GitHub Pages on a free account serves public repositories (to
   verify, 0.13).

@@ -14,7 +14,12 @@ Never build on a guess (`.ai/conventions.md` § 0).
    linguist first; it reaches the owner when it is a choice (a
    variety, a convention, a scope) or when the owner is the native
    speaker who can settle it. A choice with one sensible answer is
-   made, and said.
+   made, and said. A small, reversible choice (wording, a layout
+   detail, how a test is built, a name, the order of work) is made,
+   and written with its reason under the task in `.ai/tasks-notes.md`
+   as "Decided:" (Q43). What is costly to undo is asked:
+   architecture, what a page claims about a language, scope, anything
+   outward.
 2. **Shape it.** One question, one decision. Two to four options that
    are really different, each with what it gives and what it costs in
    plain words. Put the recommended one first and mark it

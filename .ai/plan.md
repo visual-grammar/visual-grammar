@@ -98,8 +98,12 @@ this repository only, kept in an ignored settings file (0.40, Q38),
 and every deploy waits for the owner's approval (Q39); 0.40 ends
 once the token, whose value reached a session's transcript, is
 regenerated, and a deploy has waited and refused the token's
-approval. Next: that, then the sixth input's first three tasks (0.46
-to 0.48), each by its own agent, before anything of it is built.
+approval. Since the same day sessions push their branches, open a
+pull request and move `main` once its CI passes, behind a guard that
+refuses a push without the token, and decide small choices
+themselves, writing them down (0.54, Q42, Q43). Next: those two
+finished, then the sixth input's first three tasks (0.46 to 0.48),
+each by its own agent, before anything of it is built.
 
 ## The phases
 
