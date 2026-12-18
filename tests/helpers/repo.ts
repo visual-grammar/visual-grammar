@@ -76,5 +76,16 @@ const tracked = (root: string, mode: string): string[] =>
     .filter(line => line.startsWith(mode + ' '))
     .map(line => line.slice(line.indexOf('\t') + 1));
 
+/** Whether git ignores a path, file or folder, of the repository at `root`: what it ignores
+    is never committed, so the scans leave it unread and print nothing of it (security.md
+    SEC-034). A tracked file is never ignored. */
+export function ignoredBy(root: string): (f: string) => boolean {
+  const out = git(root, 'ls-files', '--others', '--ignored', '--exclude-standard', '--directory', '-z')
+    .split('\0').filter(Boolean);
+  const files = new Set(out.filter(p => !p.endsWith('/')));
+  const dirs = out.filter(p => p.endsWith('/'));
+  return f => files.has(f) || dirs.some(d => f.startsWith(d));
+}
+
 /** Folders no test reads: other people's work, and what tools write. */
 export const NOT_OURS = ['node_modules', 'dist', 'coverage', 'topics-research', 'playwright-report', 'test-results', '.git'];

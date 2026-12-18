@@ -20,8 +20,9 @@ from `src/` into `dist/`; tests of every kind are written, and
 and in the public repository visual-grammar/visual-grammar on GitHub
 (2026-12-12); the site is published at
 https://visual-grammar.github.io/visual-grammar/ since 2026-12-13,
-by CI. The docs, the agent team and the skills exist. Next: the
-session token ([plan.md](plan.md)).
+by CI. The docs, the agent team and the skills exist. Sessions reach
+GitHub with a token for this repository only (0.40). Next: the sixth
+input's design tasks ([plan.md](plan.md)).
 
 | Document | Contents |
 |---|---|

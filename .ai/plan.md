@@ -11,7 +11,7 @@ phase's number is the first part of its tasks' numbers.
 
 ## Where things stand
 
-2026-12-13: **Phase 0** (foundation). Six inputs are recorded. The
+2026-12-18: **Phase 0** (foundation). Six inputs are recorded. The
 shaping, repository, TypeScript and licence questions are answered
 (Q1 to Q7, Q16 to Q20). The doc set, the agent team and the skills are
 written (0.4 to 0.7) and were read through against the TypeScript
@@ -68,8 +68,8 @@ in the research folder, which its review must weigh for originality
 (1.1). The owner approved the site in the preview (0.8). Inputs are
 held to their first commit (0.34). The security review is done and
 the threat model agreed (0.12, #23); the repository will live in an
-organisation of the project's own (#21), and sessions will reach it
-with a token for it alone (#22). The build and the preview refuse
+organisation of the project's own (#21), and sessions reach it with
+a token for it alone (#22, 0.40). The build and the preview refuse
 links and other hosts (0.42). Every page carries a content security
 policy, which Chromium, Firefox and WebKit are tested to obey (0.43,
 #24), and the build loads no file from outside `src/` into a script
@@ -77,8 +77,8 @@ policy, which Chromium, Firefox and WebKit are tested to obey (0.43,
 rules cover every shell tool (0.41), and the owner made the first
 push from their own login (0.13, Q30). CI passes on GitHub for every
 push to `main` and every pull request since 2026-12-13 (0.14).
-The site is published by CI for every push to `main` that passes
-(0.15).
+The site is published by CI for every push to `main` that passes,
+once the owner approves the deploy (0.15; Q39, since 2026-12-18).
 
 The sixth input is planned and not begun (0.45, #25, proposed):
 settings will show the release, a number raised by hand with the
@@ -93,9 +93,13 @@ build's stamp, settings, the button, and two releases seen at the
 public address (0.49 to 0.53). These are Phase 0 tasks and its exit
 (0.16) waits for them.
 
-Next, in the order the owner chose (Q32): the token, before any
-session pushes (0.40). The sixth input's first three tasks (0.46 to
-0.48) push nothing and can go alongside.
+Since 2026-12-18 sessions reach GitHub with a fine-grained token for
+this repository only, kept in an ignored settings file (0.40, Q38),
+and every deploy waits for the owner's approval (Q39); 0.40 ends
+once the token, whose value reached a session's transcript, is
+regenerated, and a deploy has waited and refused the token's
+approval. Next: that, then the sixth input's first three tasks (0.46
+to 0.48), each by its own agent, before anything of it is built.
 
 ## The phases
 

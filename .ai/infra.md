@@ -82,8 +82,13 @@ source; `dist/` is never in it.
 - GitHub Pages on a free account is understood to serve only public
   repositories (to verify, 0.13).
 - GitHub Pages is on with "GitHub Actions" as its source, and the
-  `github-pages` environment takes `main` alone, with no reviewer
-  (Q35): the owner's settings, read back through the API 2026-12-13.
+  `github-pages` environment takes `main` alone, administrators unable
+  to bypass it: the owner's settings, read back through the API
+  2026-12-13. Since 2026-12-18 (0.40, Q39) every deploy also waits
+  for the owner's approval ("Required reviewers", the owner alone,
+  self-review allowed), read back through the API that day; no deploy
+  has waited yet, and that the session token cannot give the approval
+  is to verify at the first that does (§ Agent sessions and GitHub).
 - No custom domain (B.4).
 
 ## The app
@@ -182,6 +187,44 @@ artifact; each is looked at before it is committed to
 
 `.claude/settings.json` asks before a push, a tag, any `gh` command
 and any change to a GitHub repository, in both shell tools, and
-denies a force push (0.41). Sessions will reach GitHub with a
-fine-grained token for this repository only (#22) **(planned, 0.40,
-after CI: Q32)**; until then the owner pushes from their own login.
+denies a force push (0.41). Rule 10 of `CLAUDE.md` still holds: no
+push without the owner's word.
+
+**The session token** (since 2026-12-18, 0.40, #22, Q38). Sessions
+reach GitHub with a fine-grained token, not the owner's login:
+
+- **What it may do.** Made by the owner with the organisation as its
+  resource owner, for this repository only: Contents, Issues and Pull
+  requests read and write, Metadata read, nothing else at repository
+  or organisation level. It expires on 2027-12-19, and is renewed by
+  the owner ([usage.md](usage.md) § The session token).
+- **Where it lives.** In `.claude/settings.local.json`, as
+  `env.GH_TOKEN`, pasted by the owner. Git ignores the file, and a
+  repository test holds that it is ignored and not tracked, that the
+  tracked `.claude/settings.json` sets no environment, and that no
+  file of the repository holds a token. Claude Code gives the
+  variable to every session started in this folder, in both shell
+  tools. `gh` puts `GH_TOKEN` before its stored login, and git
+  reaches github.com through `gh` (the owner's own git settings), so
+  pushes use the token too. No git setting was changed.
+- **What it is refused.** Seen 2026-12-18: GitHub answered 403 for
+  the repository's secrets, webhooks and Actions settings, naming
+  the permission the token lacks; it refused a push whose one change
+  was a comment in `ci.yml` ("without `workflow` scope"). A change to
+  a workflow is pushed by the owner from their own terminal, which
+  keeps the owner's login. A `! git push` typed in a session goes
+  through the token.
+- **What it cannot do, to verify:** approve a waiting deploy, which
+  needs the deployments permission (GitHub's documentation); tried
+  at the first deploy after 0.40, before the owner approves it.
+- **The rules around it** (Q40). `.claude/settings.json` also asks
+  before `env` and `printenv`, any command naming `GH_TOKEN` or
+  `settings.local.json`, and, in PowerShell, any naming `Env:`; and
+  denies the Read tool on `.claude/settings.local.json`. A repository
+  test holds them. No list is complete: a script can still read its
+  own environment.
+- **What is left.** The owner's own login stays stored on the PC,
+  inactive in sessions, without the right to delete a repository
+  (Q41, the owner's); whether it leaves the PC is decided before
+  Phase 3. What a session could do with it is in
+  [security.md](security.md) SEC-004.

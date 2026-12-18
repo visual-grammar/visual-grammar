@@ -2,9 +2,14 @@
 import { existsSync, readFileSync } from 'node:fs';
 import { dirname, join } from 'node:path';
 import { describe, expect, it } from 'vitest';
-import { NOT_OURS, ROOT, drift, read, trackedLinks, trackedSubmodules, walk } from '../helpers/repo.ts';
+import { NOT_OURS, ROOT, drift, git, ignoredBy, read, trackedLinks, trackedSubmodules, walk } from '../helpers/repo.ts';
 
-const everything = walk('.', NOT_OURS);
+/** The sessions' own settings on the owner's PC, with the session token (0.40, Q38): git
+    ignores the file, which a test below holds, so like every file git ignores no test
+    reads it (security.md SEC-034). */
+const LOCAL_SETTINGS = '.claude/settings.local.json';
+const ignored = ignoredBy(ROOT);
+const everything = walk('.', NOT_OURS).filter(f => !ignored(f));
 const docs = everything.filter(f => f.endsWith('.md'));
 const isText = (f: string): boolean => /\.(md|ts|js|json|html|css|webmanifest|yml|yaml|txt)$|^\.gitignore$/.test(f) && f !== 'package-lock.json';
 const texts = everything.filter(isText);
@@ -109,7 +114,10 @@ describe('what is never in the repository', () => {
     const hits: string[] = [];
     for (const f of texts) {
       for (const m of readFileSync(join(ROOT, f), 'utf8').matchAll(pattern)) {
-        if (!allow(m[0], f)) hits.push(`${f}: ${m[0]}`);
+        /* a hit is named by its start alone: what a failing test prints reaches whoever reads
+           the run, a session's transcript or CI's public log, and a token can sit inside an
+           address that another scan finds (security.md SEC-034) */
+        if (!allow(m[0], f)) hits.push(`${f}: ${m[0].slice(0, 11)}${m[0].length > 11 ? '…' : ''}`);
       }
     }
     return hits;
@@ -133,8 +141,46 @@ describe('what is never in the repository', () => {
     expect(scan(/[\w.+-]+@[\w-]+\.[a-z]{2,}/gi, hit => hit === 'noreply@anthropic.com')).toEqual([]);
   });
 
+  const SECRET = /-----BEGIN [A-Z ]*PRIVATE KEY-----|\bgh[pousr]_[A-Za-z0-9]{20,}|\bgithub_pat_[A-Za-z0-9_]{20,}|\bAKIA[0-9A-Z]{16}\b|\b(?:password|passwd|secret|api[_-]?key)\s*[:=]\s*['"][^'"]{6,}['"]/gi;
+
   it('no secret: no key, token or password written out', () => {
-    expect(scan(/-----BEGIN [A-Z ]*PRIVATE KEY-----|\bgh[pousr]_[A-Za-z0-9]{20,}|\bAKIA[0-9A-Z]{16}\b|\b(?:password|passwd|secret|api[_-]?key)\s*[:=]\s*['"][^'"]{6,}['"]/gi)).toEqual([]);
+    expect(scan(SECRET)).toEqual([]);
+  });
+
+  it('no secret: the scan knows a fine-grained token and a classic one', () => {
+    /* built from pieces, so that this file holds none */
+    const one = new RegExp(SECRET.source, 'i');
+    expect(one.test(`"GH_TOKEN": "github_pat_${'A1b2'.repeat(10)}"`)).toBe(true);
+    expect(one.test(`ghp_${'A1b2'.repeat(9)}`)).toBe(true);
+    expect(one.test('github_pat_ is how a fine-grained token begins')).toBe(false);
+  });
+
+  it('the sessions\' own settings, with their token: ignored by git and not tracked (0.40)', () => {
+    expect(() => git(ROOT, 'check-ignore', '-q', LOCAL_SETTINGS)).not.toThrow();
+    expect(git(ROOT, 'ls-files', '--', LOCAL_SETTINGS)).toBe('');
+    /* the scans' own list leaves it out where it exists, on the owner's PC; CI has none */
+    if (existsSync(join(ROOT, LOCAL_SETTINGS))) expect(ignored(LOCAL_SETTINGS)).toBe(true);
+    expect(everything).not.toContain(LOCAL_SETTINGS);
+    expect(ignored('.claude/settings.json')).toBe(false);
+  });
+
+  const shared = JSON.parse(read('.claude', 'settings.json')) as { env?: unknown; permissions: { ask: string[]; deny: string[] } };
+
+  it('the sessions\' shared settings set no environment, where a token would go (0.40)', () => {
+    expect(Object.keys(shared)).not.toContain('env');
+  });
+
+  it('the sessions\' shared settings ask before a command that could drop or print the token, and refuse reading its file (0.40, Q40)', () => {
+    const { ask, deny } = shared.permissions;
+    for (const shell of ['Bash', 'PowerShell']) {
+      expect(ask).toContain(`${shell}(*GH_TOKEN*)`);
+      expect(ask).toContain(`${shell}(*settings.local.json*)`);
+      expect(ask).toContain(`${shell}(gh *)`);
+    }
+    for (const rule of ['Bash(env)', 'Bash(env *)', 'Bash(*/env *)', 'Bash(printenv*)', 'Bash(*/printenv*)', 'PowerShell(*Env:*)', 'PowerShell(*env:*)']) {
+      expect(ask).toContain(rule);
+    }
+    expect(deny).toContain('Read(/.claude/settings.local.json)');
   });
 
   it('no file that .gitignore is there to keep out, tracked by name', () => {

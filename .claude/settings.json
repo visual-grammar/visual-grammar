@@ -18,6 +18,13 @@
       "Bash(*git.exe *)",
       "Bash(gh *)",
       "Bash(*gh.exe *)",
+      "Bash(env)",
+      "Bash(env *)",
+      "Bash(*/env *)",
+      "Bash(printenv*)",
+      "Bash(*/printenv*)",
+      "Bash(*GH_TOKEN*)",
+      "Bash(*settings.local.json*)",
 
       "PowerShell(git push*)",
       "PowerShell(git * push*)",
@@ -29,9 +36,15 @@
       "PowerShell(git send-email*)",
       "PowerShell(*git.exe *)",
       "PowerShell(gh *)",
-      "PowerShell(*gh.exe *)"
+      "PowerShell(*gh.exe *)",
+      "PowerShell(*Env:*)",
+      "PowerShell(*env:*)",
+      "PowerShell(*GH_TOKEN*)",
+      "PowerShell(*settings.local.json*)"
     ],
     "deny": [
+      "Read(/.claude/settings.local.json)",
+
       "Bash(git push --force*)",
       "Bash(git push -f*)",
       "Bash(git push * --force*)",

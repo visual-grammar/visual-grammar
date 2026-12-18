@@ -1089,6 +1089,82 @@ proposed, with three points left for the architect (0.46).
 
 Checked: `npx vitest run tests/repo`, every test passing.
 
+### 0.40 The session token
+
+2026-12-14 to 2026-12-18. Marked `[~]`: built and seen working, but
+the token's value reached a session's transcript and is to be
+regenerated, and that it cannot approve a deploy is to be tried at
+the first deploy that waits.
+
+Asked: Q38 (where the token lives: the project's
+`.claude/settings.local.json`, the recommendation), Q39 (every deploy
+waits for the owner's approval), Q40 (ask rules for the token's
+variable and file) and Q41 (the owner's stored login loses
+`delete_repo`); each answered with the recommendation.
+
+Found first, 2026-12-14: on the owner's PC git reaches github.com
+through `gh auth git-credential` (the owner's own git settings), and
+`gh` held only the owner's login, a classic token reaching every
+repository of the account, with `delete_repo` and `workflow`. Every
+session's push went through it.
+
+Made by the owner, 2026-12-18: a fine-grained token, resource owner
+the organisation, this repository only, Contents, Issues and Pull
+requests read and write, Metadata read, nothing else; expiring
+2027-12-19 (the `GitHub-Authentication-Token-Expiration` header). The
+owner pasted it into `.claude/settings.local.json` as
+`env.GH_TOKEN`, and set "Required reviewers" on `github-pages`.
+
+Seen in a session the same day, the token never printed:
+
+- `gh auth status`: the active login is `GH_TOKEN`; the stored login
+  is inactive. The session took the variable without a restart.
+- `gh auth git-credential get` hands git a token beginning
+  `github_pat_` (the prefix alone was printed).
+- 403 "Resource not accessible by personal access token" for the
+  repository's secrets, webhooks and Actions settings, each naming
+  the permission wanted (`secrets`, `repository_hooks`,
+  `administration`).
+- `git push -u origin task-0.40` succeeded with the token; the branch
+  was `main`'s commit, so no CI ran.
+- A probe branch whose one change was a comment line in
+  `.github/workflows/ci.yml`, made in a scratch worktree, was refused:
+  "refusing to allow a Personal Access Token to create or update
+  workflow `.github/workflows/ci.yml` without `workflow` scope". No
+  remote branch was made; the worktree and the local branch were
+  removed.
+- The environment through the API: `can_admins_bypass: false`; the
+  branch policy `main`; `required_reviewers` with one user,
+  `prevent_self_review: false`.
+
+Found on the way: when the owner saved the token, Claude Code showed
+the session the file's new contents, because that session had
+created the file. The value is in that session's transcript, on the
+PC and sent to Anthropic (security.md SEC-033). The fix is the
+owner's: regenerate the token with no session open, paste it, and
+land 0.40 from a new session. `usage.md` § The session token now says
+to paste with no session open.
+
+Tests added in `tests/repo/repo.test.ts`: the secret scan knows a
+fine-grained token, held to samples built in the test; every hit of
+every scan is printed by its first 11 characters alone; no scan
+reads a file git ignores (`ignoredBy`, SEC-034);
+`.claude/settings.local.json` ignored
+and not tracked; the tracked `.claude/settings.json` sets no
+environment, and holds the rules of Q40.
+
+Read by `security` on 2026-12-18 (security.md § The reading of
+2026-12-18 (0.40)): SEC-004 narrowed, not closed, since the stored
+login is still on the PC; SEC-033 and SEC-034 new; D3 built; D8 (b).
+
+Not shown: the token refused when it approves a waiting deploy (the
+probe, at the first deploy after 0.40, before the owner approves);
+`delete_repo` gone from the stored login; the regenerated token.
+
+Left: regenerate the token; drop `delete_repo`; before Phase 3,
+whether the stored login leaves the PC (Q41); renew the token before
+2027-12-19; delete the remote branch `task-0.40` once landed.
+
 ## Session log
 
 ### 2026-12-12

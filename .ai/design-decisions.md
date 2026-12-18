@@ -406,15 +406,25 @@ are the main session's choice: proposed)**
   for this repository only: contents, pull requests and issues; no
   workflows, administration, secrets or Pages; with an expiry. The
   owner creates it and keeps it out of the repository; sessions do not
-  use the owner's own login for this project. How a session is given
-  it is settled with 0.40.
+  use the owner's own login for this project. A session is given it
+  as `GH_TOKEN` in the project's `.claude/settings.local.json`, which
+  git ignores; `gh` and, through `gh`, git use it before the owner's
+  stored login (2026-12-14, Q38; built 2026-12-18, 0.40). Every
+  deploy waits for the owner's approval, which the token cannot give
+  (to verify at the first deploy that waits; Q39; security.md D8).
+  The ask rules also guard the token's file and its variable (Q40).
 - **Why.** The owner's login reaches every repository of the account,
   with the right to delete them; the ask rules are not a wall
   (SEC-008), and from Phase 3 sessions read strangers' text (T14).
 - **Cost.** A token to renew when it expires; workflows, settings and
-  Pages stay the owner's own to change.
+  Pages stay the owner's own to change; a click for every deploy; the
+  token in plain text in an ignored file; the owner's login still
+  stored on the PC (security.md SEC-004).
 - **Alternatives.** No credential within a session's reach, the owner
-  pushing; the owner's login behind the ask rules.
+  pushing; the owner's login behind the ask rules. For where the
+  token lives: a second Windows account for sessions; the token alone
+  on the PC (Q38). For the deploy: a rule that `main` takes changes
+  only through a pull request; no gate (Q39).
 
 ## 23. The threat model, agreed for Phases 0 to 2
 

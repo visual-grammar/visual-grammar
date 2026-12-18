@@ -17,7 +17,7 @@ team in `.claude/agents/`.
 
 ## Where things stand
 
-2026-12-13: **Phase 0** (foundation). The site has a home page, an
+2026-12-18: **Phase 0** (foundation). The site has a home page, an
 English and an Arabic language page, one topic page (English tenses)
 and the shell around them: a top bar with settings, a left pane of
 topics, a right pane of the page's sub-topics, both able to fold,
@@ -29,16 +29,22 @@ name Ramy Ezzat (0.25). The repository is public at
 `visual-grammar/visual-grammar` on GitHub since 2026-12-12 (0.13),
 pushed by the owner; the site is published at
 https://visual-grammar.github.io/visual-grammar/ by CI for every push
-to `main` that passes (0.15). The security
+to `main` that passes, once the owner approves it (0.15, Q39). The
+security
 review is done and the threat model agreed
 (0.12); the build and the preview refuse links and other hosts
 (0.42); the ask rules cover every shell tool (0.41); every page
 carries a content security policy the browsers are tested to obey
 (0.43); the build loads no file from outside `src/` into a script
 (0.44). CI passes on GitHub for every push to `main` and every pull
-request (0.14). Planned and not begun: the release's version in
-settings and a refresh button when a newer one is live (input-006,
-#25 proposed, 0.46 to 0.53). Next: the session token (0.40, Q32).
+request (0.14). Sessions reach GitHub with a fine-grained token for
+this repository only, `GH_TOKEN` in the ignored
+`.claude/settings.local.json`; it cannot push a workflow change, and
+every deploy waits for the owner's approval (0.40, #22). Planned and
+not begun: the release's version in settings and a refresh button
+when a newer one is live (input-006, #25 proposed, 0.46 to 0.53).
+Next: finish 0.40 (the token regenerated, a deploy that waits),
+then 0.46 to 0.48.
 See `.ai/plan.md`.
 
 ## Read these before changing anything

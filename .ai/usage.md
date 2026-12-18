@@ -175,12 +175,15 @@ under Actions. It compares screenshots with the Linux set in
 `screenshots-linux`; look at every picture; copy those to keep into
 that folder and commit them.
 
-A push to `main` that passes CI publishes the site: the deploy job
-puts on GitHub Pages the `dist/` that the browser tests ran on, at
+A push to `main` that passes CI publishes the site once the owner
+approves it: the deploy job waits, and the run's page under Actions
+shows "Review deployments", where the owner ticks `github-pages` and
+approves (since 2026-12-18, Q39). The job then puts on GitHub Pages
+the `dist/` that the browser tests ran on, at
 `https://visual-grammar.github.io/visual-grammar/` ([infra.md](infra.md)
 § Hosting). A pull request's run is checked and deploys nothing; what
 bounds a pull request that changes the workflow itself is in
-[security.md](security.md) SEC-015 and SEC-030. Nothing else
+[security.md](security.md) SEC-026 and SEC-030. Nothing else
 publishes the site, and nothing needs to be built or uploaded by
 hand.
 
@@ -193,3 +196,30 @@ Still by hand, because no test judges it:
 2. No input file changed: `npx vitest run tests/repo` holds each to
    the commit that first added it.
 3. Say what was not checked.
+
+## The session token
+
+Agent sessions reach GitHub with a fine-grained token for this
+repository only, not the owner's login ([infra.md](infra.md) § Agent
+sessions and GitHub; #22). The owner makes and renews it; a session
+never sees it typed into chat.
+
+1. On github.com, the owner's Settings, Developer settings, Personal
+   access tokens, Fine-grained tokens, Generate new token (or, to
+   renew, the token's page and "Regenerate token", which keeps its
+   settings).
+2. Resource owner: `visual-grammar`. Repository access: only
+   `visual-grammar/visual-grammar`. Repository permissions: Contents,
+   Issues and Pull requests read and write; Metadata read, which
+   GitHub adds. Nothing else, and no organisation permission. An
+   expiry: the organisation allows at most 366 days.
+3. In an editor, never in a session's chat, put it in
+   `.claude/settings.local.json`:
+   `{ "env": { "GH_TOKEN": "<the token>" } }`. Git ignores the file.
+   Do it with no session open: a session that has read or written
+   the file is shown its new contents.
+4. In a new session, `gh auth status` names `GH_TOKEN` as the active
+   login.
+
+A change to a workflow under `.github/workflows/` is refused to the
+token: the owner pushes it from their own terminal.
