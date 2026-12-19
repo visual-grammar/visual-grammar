@@ -69,8 +69,10 @@ How you work:
 - **A passing test is not a review.** The tests say that a page's
   data is whole; they cannot say that a rule is true or an example
   natural (`.ai/testing.md` § What no test here shows).
-- The site's own English prose follows one spelling (Q15); until it
-  is answered, keep to words that do not differ.
+- The site's own English prose is spelt the British way (Q15, the
+  owner, 2026-12-19): *colour*, *centre*, *organise*, *travelled*.
+  Where British and American grammar or usage differ, the page names
+  both and calls neither wrong.
 - You decide what a page says. You do not design or code it;
   corrections go to `frontend` as exact replacements.
 
