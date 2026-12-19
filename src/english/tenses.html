@@ -124,95 +124,6 @@ h2{font-size:26px;letter-spacing:-.01em;line-height:1.2}
 #tip.on{opacity:1;visibility:visible;transition:opacity .12s}
 #tip i{font-style:normal;opacity:.7}
 
-/* ---------- carousel ---------- */
-.car-bar{display:flex;align-items:center;justify-content:space-between;gap:12px;flex-wrap:wrap;margin-top:20px}
-.tabs{display:inline-flex;flex-wrap:wrap;max-width:100%;gap:2px;padding:3px;background:var(--surface);border:1px solid var(--border);border-radius:999px}
-.tabs button{font:inherit;font-size:14px;border:0;background:none;color:var(--ink-2);padding:6px 14px;border-radius:999px;cursor:pointer;white-space:nowrap}
-@media (max-width:360px){.tabs button{padding:6px 10px}}
-.tabs button:hover{color:var(--ink)}
-.tabs button[aria-selected="true"]{background:var(--ink);color:var(--surface)}
-.car-nav{display:flex;align-items:center;gap:10px;font-size:13px;color:var(--ink-2);font-variant-numeric:tabular-nums}
-.car-nav button{width:36px;height:36px;border-radius:50%;border:1px solid var(--border);background:var(--surface);color:var(--ink);
-  font-size:20px;line-height:1;cursor:pointer;display:grid;place-items:center;padding:0 0 2px}
-.car-nav button:hover:not(:disabled){background:var(--wash)}
-.car-nav button:disabled{opacity:.35;cursor:default}
-.car-track{position:relative;display:flex;gap:24px;align-items:flex-start;margin-top:16px;overflow-x:auto;overflow-y:hidden;
-  scroll-snap-type:x mandatory;overscroll-behavior-x:contain;scrollbar-width:none;transition:height .3s ease;cursor:grab}
-.car-track::-webkit-scrollbar{display:none}
-.car-track.dragging{scroll-snap-type:none;cursor:grabbing;user-select:none}
-.car-track.dragging a{pointer-events:none}
-.slide{flex:0 0 100%;min-width:0;scroll-snap-align:start;scroll-snap-stop:always}
-.slide > .panel:first-of-type{margin-top:0}
-.slide .panel + .panel{margin-top:16px}
-.slide-cap{color:var(--ink-2);font-size:15px;margin:0 0 14px;max-width:760px}
-.slide-cap b{color:var(--ink)}
-.dots{display:flex;justify-content:center;gap:6px;margin-top:16px}
-.dots button{width:8px;height:8px;padding:0;border:0;border-radius:4px;background:var(--axis);cursor:pointer;transition:width .2s}
-.dots button[aria-current="true"]{width:24px;background:var(--ink)}
-@media (prefers-reduced-motion: reduce){.car-track{transition:none}}
-
-/* ---------- arrow sketches (shared) ---------- */
-.sk{display:block;width:100%}
-.sk svg{display:block}
-.sk-axis{stroke:var(--ink-2);stroke-width:1.5}
-.sk-head{fill:var(--ink-2)}
-.sk-tick{stroke:var(--ink-2);stroke-width:1.5}
-.sk-lbl{font-size:11px;fill:var(--ink-2)}
-.sk-lbl.on{fill:var(--ink);font-weight:700}
-.sk-m line,.sk-m polyline{fill:none;stroke:var(--c);stroke-width:2.5;stroke-linecap:round;stroke-linejoin:round}
-.sk-m .wedge{stroke:var(--c);stroke-width:1.75;stroke-linejoin:round}
-.sk-m .wedge-bg{fill:var(--c);opacity:.16}
-.ico{flex:none}
-.ico .sk-m line,.ico .sk-m polyline{stroke-width:2}
-.ico .sk-m .wedge{stroke-width:1.5}
-.f-past{fill:var(--past)} .f-present{fill:var(--present)} .f-future{fill:var(--future)} .f-ink{fill:var(--ink)}
-.h-past{stroke:var(--past)} .h-present{stroke:var(--present)} .h-future{stroke:var(--future)} .h-ink{stroke:var(--ink)}
-.hatch line{stroke-width:1.6}
-
-/* ---------- slide 2: graphical overview board ---------- */
-.paper{padding:14px;background-image:repeating-linear-gradient(to bottom,transparent 0 23px,color-mix(in srgb,var(--grid) 75%,transparent) 23px 24px)}
-.board{display:grid;grid-template-columns:48px repeat(2,minmax(0,1fr));border:1.5px solid var(--axis);border-radius:10px;overflow:hidden}
-.board-side{grid-row:span 2;display:flex;align-items:center;justify-content:center;writing-mode:vertical-rl;transform:rotate(180deg);
-  font-size:16px;font-weight:750;letter-spacing:.18em;background:color-mix(in srgb,var(--c) 30%,transparent)}
-.board-cell{display:flex;flex-direction:column;align-items:center;gap:4px;padding:12px 12px 14px;min-width:0;text-decoration:none;
-  border-left:1px solid var(--axis);border-top:1px solid var(--grid)}
-.board-cell:hover,.board-cell:focus-visible{background:var(--wash);outline:none}
-.board .gs{border-top:1.5px solid var(--axis)}
-.board .g0{border-top:0}
-.mk{font-size:14.5px;font-weight:650;padding:2px 12px;border-radius:7px;background:color-mix(in srgb,var(--c) 28%,transparent);text-align:center}
-.say{font-size:14px;line-height:1.4;text-align:center;color:var(--ink-2)}
-.say u,.pat-f b{color:var(--ink);font-weight:600;text-decoration:underline;text-decoration-color:var(--c);text-decoration-thickness:2px;text-underline-offset:3px}
-@media (max-width:560px){
-  .paper{padding:8px}
-  .board{grid-template-columns:30px repeat(2,minmax(0,1fr))}
-  .board-side{font-size:12px;letter-spacing:.12em}
-  .board-cell{padding:10px 6px 12px}
-  .mk{font-size:12.5px;padding:2px 8px}
-  .say{font-size:12.5px}
-}
-
-/* ---------- slide 3: patterns ---------- */
-.pat{padding:4px 0 6px}
-.pat-h,.pat-row{display:grid;grid-template-columns:230px repeat(3,minmax(0,1fr));align-items:center}
-.pat-h{padding:10px 0 8px;font-size:12px;letter-spacing:.08em;text-transform:uppercase;font-weight:650}
-.pat-h > span{display:inline-flex;align-items:center;justify-content:center;gap:8px}
-.pat-row{border-top:1px solid var(--grid)}
-.pat-lbl{display:flex;align-items:center;gap:12px;padding:12px 16px 12px 20px}
-.pat-lbl b{display:block;font-size:15px}
-.pat-lbl span{display:block;font-size:13.5px;line-height:1.4;color:var(--ink-2)}
-.pat-cell{display:flex;flex-direction:column;align-items:center;gap:2px;padding:10px 12px 14px;min-width:0;text-decoration:none;
-  border-left:1px solid var(--grid);align-self:stretch;justify-content:center}
-.pat-cell:hover,.pat-cell:focus-visible{background:var(--wash);outline:none}
-.pat-f{font-size:14px;color:var(--ink-2);text-align:center}
-@media (max-width:760px){
-  .pat-h,.pat-row{grid-template-columns:repeat(3,minmax(0,1fr))}
-  .pat-h > span:first-child{display:none}
-  .pat-lbl{grid-column:1/-1;padding:12px 14px 2px}
-  .pat-cell{padding:6px 6px 12px}
-  .pat-row .pat-cell:nth-child(2){border-left:0}
-  .pat-f{font-size:12.5px}
-}
-
 /* ---------- matrix ---------- */
 .scroll{overflow-x:auto}
 table{border-collapse:collapse;width:100%;font-size:14.5px}
@@ -298,9 +209,7 @@ tbody th small{display:block;font-weight:400;color:var(--ink-2);font-size:13px;m
 footer{margin-top:56px;padding-top:18px;border-top:1px solid var(--border);font-size:13.5px;color:var(--ink-2);max-width:760px}
 
 @media print{
-  nav,.filters,#tip,#theme,.car-bar,.dots{display:none}
-  .car-track{display:block;height:auto!important;overflow:visible}
-  .slide{margin-bottom:28px;break-inside:avoid}
+  nav,.filters,#tip,#theme{display:none}
   body{background:#fff}
   .card,.note,.panel{break-inside:avoid}
 }
@@ -312,14 +221,6 @@ footer{margin-top:56px;padding-top:18px;border-top:1px solid var(--border);font-
 
 <svg width="0" height="0" style="position:absolute" aria-hidden="true"><defs>
   <marker id="arr" viewBox="0 0 8 8" refX="6.5" refY="4" markerWidth="7" markerHeight="7" orient="auto"><path class="arr" d="M0 0L8 4L0 8z"/></marker>
-  <marker id="ah-past" viewBox="0 0 10 10" refX="7" refY="5" markerWidth="10" markerHeight="10" markerUnits="userSpaceOnUse" orient="auto"><path class="f-past" d="M0 0L10 5L0 10z"/></marker>
-  <marker id="ah-present" viewBox="0 0 10 10" refX="7" refY="5" markerWidth="10" markerHeight="10" markerUnits="userSpaceOnUse" orient="auto"><path class="f-present" d="M0 0L10 5L0 10z"/></marker>
-  <marker id="ah-future" viewBox="0 0 10 10" refX="7" refY="5" markerWidth="10" markerHeight="10" markerUnits="userSpaceOnUse" orient="auto"><path class="f-future" d="M0 0L10 5L0 10z"/></marker>
-  <marker id="ah-ink" viewBox="0 0 10 10" refX="7" refY="5" markerWidth="7" markerHeight="7" markerUnits="userSpaceOnUse" orient="auto"><path class="f-ink" d="M0 0L10 5L0 10z"/></marker>
-  <pattern id="hatch-past" class="hatch" width="5" height="5" patternUnits="userSpaceOnUse" patternTransform="rotate(45)"><line class="h-past" x1="0" y1="0" x2="0" y2="5"/></pattern>
-  <pattern id="hatch-present" class="hatch" width="5" height="5" patternUnits="userSpaceOnUse" patternTransform="rotate(45)"><line class="h-present" x1="0" y1="0" x2="0" y2="5"/></pattern>
-  <pattern id="hatch-future" class="hatch" width="5" height="5" patternUnits="userSpaceOnUse" patternTransform="rotate(45)"><line class="h-future" x1="0" y1="0" x2="0" y2="5"/></pattern>
-  <pattern id="hatch-ink" class="hatch" width="4" height="4" patternUnits="userSpaceOnUse" patternTransform="rotate(45)"><line class="h-ink" x1="0" y1="0" x2="0" y2="4"/></pattern>
 </defs></svg>
 
 <!-- data-vg-standalone: the site shell hides this bar and shows its own -->
@@ -347,25 +248,7 @@ footer{margin-top:56px;padding-top:18px;border-top:1px solid var(--border);font-
 <!-- ======================= OVERVIEW ======================= -->
 <section class="block" id="overview">
   <h2>All twelve at a glance</h2>
-  <p class="sub">Three ways to look at the same twelve tenses. Swipe or drag sideways, or use the tabs and arrows.</p>
-
-  <div class="car" id="car" aria-roledescription="carousel" aria-label="Tense overviews">
-    <div class="car-bar">
-      <div class="tabs" role="tablist" aria-label="Choose a view">
-        <button type="button" role="tab" id="tab-0" aria-controls="slide-0" aria-selected="true">Timeline</button>
-        <button type="button" role="tab" id="tab-1" aria-controls="slide-1" aria-selected="false" tabindex="-1">Arrow sketch</button>
-        <button type="button" role="tab" id="tab-2" aria-controls="slide-2" aria-selected="false" tabindex="-1">Patterns</button>
-      </div>
-      <div class="car-nav">
-        <button type="button" class="prev" aria-label="Previous view">‹</button>
-        <span class="count" aria-live="polite">1 / 3</span>
-        <button type="button" class="next" aria-label="Next view">›</button>
-      </div>
-    </div>
-
-    <div class="car-track">
-    <div class="slide" id="slide-0" role="tabpanel" aria-labelledby="tab-0">
-  <p class="slide-cap">Every row uses the same axis, with <b>now</b> in the middle. Hover a row for its start and end; click it to jump to the details.</p>
+  <p class="sub">Every row uses the same axis, with <b>now</b> in the middle. Hover a row for its start and end; click it to jump to the details.</p>
   <div class="panel">
     <div class="legend">
       <div><svg width="46" height="18"><circle class="lg" cx="23" cy="9" r="6.5"/></svg><span><b>Dot</b> — one complete event</span></div>
@@ -383,22 +266,6 @@ footer{margin-top:56px;padding-top:18px;border-top:1px solid var(--border);font-
   </div>
 
   <div class="panel ov" id="ov"></div>
-    </div>
-
-    <div class="slide" id="slide-1" role="tabpanel" aria-labelledby="tab-1">
-      <p class="slide-cap">Each tense as an arrow on a past – present – future line, with one example using the verb <b>write</b>. Click a box for the details.</p>
-      <div class="panel"><div class="legend" id="shape-legend"></div></div>
-      <div class="panel paper"><div class="board" id="board"></div></div>
-    </div>
-
-    <div class="slide" id="slide-2" role="tabpanel" aria-labelledby="tab-2">
-      <p class="slide-cap">Read across a row: the shape stays the same and only slides from the past, to now, to the future. Learn four shapes and you know all twelve tenses.</p>
-      <div class="panel pat" id="pat"></div>
-    </div>
-    </div>
-
-    <div class="dots" id="dots"></div>
-  </div>
 </section>
 
 <!-- ======================= GRID ======================= -->

@@ -1655,6 +1655,66 @@ Next: if it comes again, copy its trace out of `test-results/`
 before running anything, and read when the request began against
 the worker's install and claim and the page's navigations.
 
+## Phase 1
+
+### 1.2 The tenses page: what its review found
+
+2026-12-19, the first part. The originality check of 1.1, by
+`designer`: of the fourteen images in `english/topics-research/`,
+two are tense charts. The page's "Arrow sketch" view followed one of
+them almost point for point: coloured bands with the times turned
+sideways, lined paper, two by two boxes per time, one shape per
+aspect (a straight arrow, a V, a slope, a hatched wedge) on a line
+with three ticks, the same order, and the verb *write* in the same
+sentence patterns, underlined. The note of 2026-12-12 that its
+drawings and sentences were the project's own did not hold. The
+"Patterns" view's grid, aspects by times, is the table most charts
+share, but every cell drew the same four shapes and its legend
+taught them. The "Timeline" view resembles neither chart. I looked
+at the sketch, the patterns and the chart side by side and saw the
+same.
+
+Decided by the owner, the same day: both views come off the page at
+once, Patterns until it is redrawn in the page's own marks (the
+designer's proposal, for later in 1.2). The designer also found the
+sketch claiming more than the grammar: it drew the present simple as
+one arrow at now beside a habit.
+
+Removed by `frontend` the same day: the two views, their tabs,
+arrows, counter and dots, the sentence that introduced three views,
+their markers and hatch patterns, their style, and the code and data
+only they used (`sketchSvg`, `iconSvg`, `SHAPES`, the `sk`, `write`
+and `vf` fields, `tenseAt`, the board and patterns markup). The
+built page went from 39,253 to 29,878 bytes, its script from 29,015
+to 20,962. Decided: the carousel went too, since with one view it
+would have left a tab, two dead arrows and a "1 / 1"; a Patterns
+view brings it back if it needs one. Decided: the timeline's own
+sentence leads the section, as the grid's does. Decided: the check
+that the built script carries nothing of the views sits in the DOM
+test, reading its source map, since a minified name would pass
+unseen and `tests/site/` holds rules.
+
+Tests: unit, each module exports only what is used and each tense
+only the fields the cards and timelines read; DOM, the overview as
+the timeline alone and nothing of the views on the page or in the
+built script; browser, one overview with no carousel in three
+engines, the keyboard stopping only at the twelve rows. Seventeen
+of the new tests fail on the old code. Coverage fell under the
+functions floor with the removed code; two tests of uncovered
+failure paths were added rather than the floor lowered
+([testing.md](testing.md) § Coverage). Ten Windows pictures taken
+again and looked at; I looked at the tenses page in light: the
+timeline alone under its heading.
+
+Checked: `npm test`, `frontend`'s second run, exit 0: Vitest 21
+files, 776 passed, coverage 96.82/95.01/96.66/96.51; Playwright 377
+passed, 36 skipped. Its first stopped at the functions floor. Mine:
+`npm run test:unit`, 21 files, 776 passed, the same coverage.
+
+Not shown: the public site, until the deploy; a screen reader. The
+repository's history keeps the code that drew the two views; no
+image of the chart was ever in it.
+
 ## Session log
 
 ### 2026-12-12

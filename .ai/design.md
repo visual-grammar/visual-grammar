@@ -555,18 +555,19 @@ On one axis with **now** in the middle:
 | Small dots | It repeats (a habit) |
 | Dashed link | It matters at that later moment |
 
-As a sketch, one shape per aspect, sliding along past, present,
-future:
-
-| Shape | Aspect | Means |
-|---|---|---|
-| Straight arrow | Simple | The whole event, at one moment |
-| V | Continuous | In progress around that moment |
-| Slope | Perfect | Completed before that moment |
-| Wedge | Perfect continuous | Going on up to that moment |
-
 Orange is past, green present, blue future; the row's label says the
 same in words.
+
+Until 2026-12-19 the overview also had two other views, "Arrow
+sketch" and "Patterns", drawing one shape per aspect (a straight
+arrow, a V, a slope, a hatched wedge). The designer found the sketch
+a near-copy of another person's chart in the research folder, its
+bands, boxes, shapes, order and verb, and the patterns drawn in that
+chart's shapes; the owner had both removed the same day (1.2). The
+page's own vocabulary is the one above. The overview is now the
+timeline alone: its sentence, its legend, a row per tense. A
+Patterns view drawn in the page's own marks, proposed by the
+designer, is for 1.2.
 
 ### Prepositions, quantity, conjunctions
 

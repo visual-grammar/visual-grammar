@@ -1,11 +1,10 @@
 /* The data of english/tenses.html: that it is whole and agrees with itself.
    These tests do not judge the English; they catch a slip of the hand. */
 import { describe, expect, it } from 'vitest';
-import {
-  BY_ID, EXTRA, GROUP_NOTE, SHAPES, T, TIME, TIMES, tenseAt, tenseById,
-} from '../../src/english/tenses/data.ts';
-import type { Aspect, Mark, Tense } from '../../src/english/tenses/data.ts';
-import { REF, SKPOS, Z } from '../../src/english/tenses/draw.ts';
+import * as data from '../../src/english/tenses/data.ts';
+import { BY_ID, GROUP_NOTE, T, TIME, TIMES, tenseById } from '../../src/english/tenses/data.ts';
+import type { Aspect, Mark } from '../../src/english/tenses/data.ts';
+import { Z } from '../../src/english/tenses/draw.ts';
 
 const ASPECTS: readonly Aspect[] = ['Simple', 'Continuous', 'Perfect', 'Perfect continuous'];
 const NOW = 50;
@@ -87,7 +86,7 @@ describe('the twelve tenses', () => {
   });
 
   it.each(T.map(t => [t.id, t] as const))('%s has every field, and none is empty', (_id, t) => {
-    for(const field of ['name', 'formula', 'sum', 'start', 'end', 'short', 'write', 'vf'] as const){
+    for(const field of ['name', 'formula', 'sum', 'start', 'end', 'short'] as const){
       expect(t[field].trim(), field).not.toBe('');
       expect(t[field], `${field} has no space at either end`).toBe(t[field].trim());
     }
@@ -118,11 +117,23 @@ describe('the twelve tenses', () => {
   it('do not repeat a signal word within a tense', () => {
     for(const t of T) expect(new Set(t.signals).size, t.id).toBe(t.signals.length);
   });
+
+  it('carry what the cards and the timelines show, and nothing of the overviews taken off on 2026-12-19', () => {
+    /* the Arrow sketch and Patterns views drew a shape (sk) and a "write" example (write, vf) for each tense */
+    const FIELDS = ['aspect', 'end', 'ex', 'formula', 'id', 'marks', 'name', 'short', 'signals', 'start', 'sum', 'time', 'uses', 'watch'];
+    for(const t of T) expect(Object.keys(t).sort(), t.id).toEqual(FIELDS);
+  });
+});
+
+describe('the data module', () => {
+  it('holds the tenses, their times and the way to find one; no shapes, sketches or "write" examples', () => {
+    expect(Object.keys(data).sort()).toEqual(['BY_ID', 'GROUP_NOTE', 'T', 'TIME', 'TIMES', 'tenseById']);
+  });
 });
 
 describe('the HTML inside the data', () => {
   /* The only tags the data uses: <b> for the verb form, <s> for a wrong
-     sentence struck out, <u> for the verb form in the "write" examples. */
+     sentence struck out. */
   it('is <b> alone in the short example, the uses and the three examples, and each has one', () => {
     for(const t of T){
       for(const s of [t.short, ...t.uses.map(u => u[1]), ...t.ex]){
@@ -137,22 +148,12 @@ describe('the HTML inside the data', () => {
     expect(T.some(t => t.watch.some(s => s.includes('<s>'))), 'a note strikes a wrong sentence out').toBe(true);
   });
 
-  it('is one <u> in the "write" example, around the bare verb form', () => {
-    for(const t of T){
-      expectMarkup(t.write, ['u']);
-      expect(tagsOf(t.write), t.id).toHaveLength(2);
-      expect(/<u>([^<]+)<\/u>/.exec(t.write)?.[1], t.id).toBe(t.vf);
-      expect(t.vf, `${t.id}: the verb is write`).toMatch(/\b(write|wrote|writing|written)$/);
-    }
-  });
-
   it('is nothing at all in the other strings', () => {
     for(const t of T){
-      const plain = [t.name, t.formula, t.sum, t.start, t.end, t.vf, ...t.uses.map(u => u[0]), ...t.signals,
+      const plain = [t.name, t.formula, t.sum, t.start, t.end, ...t.uses.map(u => u[0]), ...t.signals,
         ...t.marks.flatMap(m => 'label' in m ? [m.label] : [])];
       for(const s of plain) expectMarkup(s, []);
     }
-    for(const sh of SHAPES){ expectMarkup(sh.name, []); expectMarkup(sh.what, []); }
   });
 
   it('has no straight double quote where a string goes into an attribute', () => {
@@ -162,7 +163,7 @@ describe('the HTML inside the data', () => {
 
   it('writes apostrophes and quotation marks as curly ones', () => {
     for(const t of T){
-      const all = [t.name, t.formula, t.sum, t.start, t.end, t.short, t.write, ...t.uses.flat(), ...t.ex, ...t.signals, ...t.watch];
+      const all = [t.name, t.formula, t.sum, t.start, t.end, t.short, ...t.uses.flat(), ...t.ex, ...t.signals, ...t.watch];
       for(const s of all) expect(textOf(s), s).not.toMatch(/['"`]/);
     }
   });
@@ -237,49 +238,6 @@ describe('the marks of the timelines', () => {
   });
 });
 
-describe('the arrow sketches', () => {
-  it('have an entry for every tense and for nothing else', () => {
-    expect(Object.keys(EXTRA).sort()).toEqual(T.map(t => t.id).sort());
-  });
-
-  it('are carried by each tense as they are written in the table', () => {
-    for(const t of T){
-      const extra = EXTRA[t.id];
-      expect(t.sk).toEqual(extra.sk);
-      expect(t.write).toBe(extra.write);
-      expect(t.vf).toBe(extra.vf);
-    }
-  });
-
-  it('have one shape for each aspect', () => {
-    expect(SHAPES.map(sh => sh.aspect)).toEqual([...ASPECTS]);
-    expect(new Set(SHAPES.map(sh => sh.k)).size).toBe(4);
-    expect(SHAPES.map(sh => sh.k).sort()).toEqual(['diag', 'down', 'v', 'wedge']);
-    for(const sh of SHAPES){
-      expect(sh.name.trim()).not.toBe('');
-      expect(sh.what.trim()).not.toBe('');
-    }
-  });
-
-  it('draw each tense with the shape of its aspect', () => {
-    for(const t of T) expect(t.sk.k, t.id).toBe(SHAPES.find(sh => sh.aspect === t.aspect)?.k);
-  });
-
-  it('point at the tense\'s own time, and a slope or wedge starts before it', () => {
-    const places = Object.keys(SKPOS);
-    for(const t of T){
-      const sk = t.sk;
-      if(sk.k === 'down' || sk.k === 'v'){
-        expect(sk.t, t.id).toBe(REF[t.time]);
-      } else {
-        expect(places, t.id).toContain(sk.a);
-        expect(sk.b, t.id).toBe(REF[t.time]);
-        expect(SKPOS[sk.a], t.id).toBeLessThan(SKPOS[sk.b]);
-      }
-    }
-  });
-});
-
 describe('finding a tense', () => {
   it('by id: BY_ID holds the twelve and nothing else', () => {
     expect(Object.keys(BY_ID)).toEqual(T.map(t => t.id));
@@ -295,15 +253,5 @@ describe('finding a tense', () => {
     expect(tenseById('Past-Simple')).toBeUndefined();
     expect(tenseById(null)).toBeUndefined();
     expect(tenseById(undefined)).toBeUndefined();
-  });
-
-  it('by time and aspect', () => {
-    for(const t of T) expect(tenseAt(T, t.time, t.aspect)).toBe(t);
-  });
-
-  it('by time and aspect: says so when the list has no such tense', () => {
-    const noPerfect: Tense[] = T.filter(t => t.aspect !== 'Perfect');
-    expect(() => tenseAt(noPerfect, 'past', 'Perfect')).toThrow(/no past tense with the aspect "Perfect"/);
-    expect(() => tenseAt([], 'future', 'Simple')).toThrow(Error);
   });
 });

@@ -4,12 +4,11 @@
    Pure functions: data in, a string out. The strings in the data are
    authored, constant HTML and are written as they are. page.ts puts
    each result into its place in tenses.html. */
-import { GROUP_NOTE, TIME, TIMES, tenseAt } from './data.ts';
-import type { Aspect, Shape, Tense } from './data.ts';
-import { iconSvg } from './draw.ts';
+import { GROUP_NOTE, TIME, TIMES } from './data.ts';
+import type { Tense } from './data.ts';
 
 /* ---------- overview ---------- */
-/** View 1: a row for each tense, grouped by time. The empty .tl boxes are drawn by page.ts. */
+/** A row for each tense, grouped by time. The empty .tl boxes are drawn by page.ts. */
 export function overviewHtml(tenses: readonly Tense[]): string {
   let h = `<div class="ov-head"><span></span><span class="ticks"><span>PAST</span><span>NOW</span><span>FUTURE</span></span><span>EXAMPLE</span></div>`;
   for(const time of TIMES){
@@ -19,46 +18,6 @@ export function overviewHtml(tenses: readonly Tense[]): string {
     });
   }
   return h;
-}
-
-/* ---------- arrow sketches ---------- */
-/** View 2, the legend: each shape and what it means. */
-export function shapeLegendHtml(shapes: readonly Shape[]): string {
-  return shapes.map(sh =>
-    `<div>${iconSvg(sh.k)}<span><b>${sh.name}</b> — ${sh.what} <em>(${sh.aspect.toLowerCase()})</em></span></div>`).join('');
-}
-
-/** The order of the board's cells within a time. */
-export const BOARD_ORDER: readonly Aspect[] = ['Simple','Perfect','Continuous','Perfect continuous'];
-
-/* slide 2: graphical overview board */
-/** View 2, the board: for each time a heading and its four tenses. The empty .sk boxes are drawn by page.ts. */
-export function boardHtml(tenses: readonly Tense[]): string {
-  let bd = '';
-  TIMES.forEach((time, gi) => {
-    const gcls = gi === 0 ? 'g0' : 'gs';
-    bd += `<div class="board-side t-${time} ${gcls}">${TIME[time].toUpperCase()}</div>`;
-    BOARD_ORDER.forEach((aspect, i) => {
-      const t = tenseAt(tenses, time, aspect);
-      bd += `<a class="board-cell t-${time}${i < 2 ? ' ' + gcls : ''}" href="#${t.id}"><span class="mk">${t.name}</span><span class="sk" data-id="${t.id}"></span><span class="say">${t.write}</span></a>`;
-    });
-  });
-  return bd;
-}
-
-/* slide 3: patterns by aspect */
-/** View 3: a row for each shape, a column for each time. */
-export function patternsHtml(tenses: readonly Tense[], shapes: readonly Shape[]): string {
-  let pt = `<div class="pat-h"><span></span>${TIMES.map(time => `<span class="t-${time}"><i class="sw"></i>${TIME[time]}</span>`).join('')}</div>`;
-  shapes.forEach(sh => {
-    pt += `<div class="pat-row"><div class="pat-lbl">${iconSvg(sh.k)}<div><b>${sh.aspect}</b><span>${sh.name} — ${sh.what}</span></div></div>`;
-    TIMES.forEach(time => {
-      const t = tenseAt(tenses, time, sh.aspect);
-      pt += `<a class="pat-cell t-${time}" href="#${t.id}" title="${t.name}"><span class="sk" data-id="${t.id}"></span><span class="pat-f">I <b>${t.vf}</b></span></a>`;
-    });
-    pt += `</div>`;
-  });
-  return pt;
 }
 
 /* ---------- cards ---------- */
@@ -111,10 +70,4 @@ export function tenseGroupsHtml(tenses: readonly Tense[]): string {
 /** What the overview's tooltip says of a tense. */
 export function tipHtml(t: Pick<Tense, 'name' | 'start' | 'end'>): string {
   return `<b>${t.name}</b><br><i>Starts</i> ${t.start}<br><i>Ends</i> ${t.end}`;
-}
-
-/* ---------- carousel ---------- */
-/** One dot for each view of the carousel. */
-export function dotsHtml(views: number): string {
-  return Array.from({length: views}, (_, i) => `<button type="button" aria-label="Show view ${i+1}"></button>`).join('');
 }

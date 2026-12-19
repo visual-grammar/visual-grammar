@@ -161,6 +161,16 @@ describe('the request for release.json', () => {
     expect(pulled).toBeLessThan(6);
   });
 
+  it('gives a longer body up as no answer even when its stream will not be cancelled', async () => {
+    let cancelled = 0;
+    const stubborn = new ReadableStream<Uint8Array>({
+      pull(c) { c.enqueue(new Uint8Array(MAX_BYTES + 1)); },
+      cancel() { cancelled++; throw new Error('will not stop'); },
+    });
+    expect(await readCapped(new Response(stubborn), MAX_BYTES)).toBeNull();
+    expect(cancelled).toBe(1);
+  });
+
   it('is asked at most once a minute, and hourly', () => {
     expect([MINUTE, HOUR]).toEqual([60_000, 3_600_000]);
     expect(due(null, 0)).toBe(true);

@@ -2,7 +2,7 @@
    picture sits.
 
    Every string here is linguistic content. It is authored, constant
-   HTML: the <b>, <s> and <u> inside it are part of the content and are
+   HTML: the <b> and <s> inside it are part of the content and are
    written into the page as they are. Nothing here is computed. */
 
 export type Time = 'past' | 'present' | 'future';
@@ -28,18 +28,8 @@ export interface RefMark { k: 'ref'; x: number; label?: string; lv?: Level }
 export type Mark = BandMark | BarMark | LinkMark | HabitMark | PointMark | RefMark;
 export type MarkKind = Mark['k'];
 
-/** Places on the arrow sketch's line:
-    B = before the past moment, P = past, M = between past and now, N = now, F = future. */
-export type SketchPos = 'B' | 'P' | 'M' | 'N' | 'F';
-export type Sketch =
-  | { k: 'down'; t: SketchPos }
-  | { k: 'v'; t: SketchPos }
-  | { k: 'diag'; a: SketchPos; b: SketchPos }
-  | { k: 'wedge'; a: SketchPos; b: SketchPos };
-export type ShapeKind = Sketch['k'];
-
 /** What a tense's card and timeline say. */
-export interface TenseBase {
+export interface Tense {
   id: TenseId;
   time: Time;
   aspect: Aspect;
@@ -57,12 +47,6 @@ export interface TenseBase {
   signals: readonly string[];
   watch: readonly string[];
 }
-/** What the arrow-sketch views add: the shape, one "write" example, the bare verb form. */
-export interface TenseExtra { sk: Sketch; write: string; vf: string }
-export interface Tense extends TenseBase, TenseExtra {}
-
-export interface Shape { aspect: Aspect; k: ShapeKind; name: string; what: string }
-
 /* ---------- data ---------- */
 export const TIME: Readonly<Record<Time, string>> = {past:'Past', present:'Present', future:'Future'};
 /** The times in the order the page shows them: the keys of TIME. */
@@ -74,7 +58,8 @@ export const GROUP_NOTE: Readonly<Record<Time, string>> = {
 };
 /* marks: positions 0–100 on the axis, NOW = 50.
    k: band | bar | habit | point | ref | link ; lv: 0 / 1 = label row above, 'b' = below */
-const BASE: readonly TenseBase[] = [
+/** The twelve tenses, past to future. */
+export const T: readonly Tense[] = [
 /* ============ PAST ============ */
 { id:'past-simple', time:'past', aspect:'Simple', name:'Past simple',
   formula:`verb + -ed  (or irregular past form)`,
@@ -283,42 +268,10 @@ const BASE: readonly TenseBase[] = [
     `Stative verbs take the future perfect: I<b>’ll have known</b> her for ten years.`]
 }];
 
-/* arrow-sketch view: shape, one "write" example, and the bare verb form.
-   positions: B = before the past moment, P = past, M = between past and now, N = now, F = future */
-export const EXTRA: Readonly<Record<TenseId, TenseExtra>> = {
-  'past-simple':                {sk:{k:'down', t:'P'},        write:`I <u>wrote</u> a letter yesterday.`,                       vf:'wrote'},
-  'past-continuous':            {sk:{k:'v', t:'P'},           write:`I <u>was writing</u> a letter when you called.`,           vf:'was writing'},
-  'past-perfect':               {sk:{k:'diag', a:'B', b:'P'}, write:`I <u>had written</u> the letter before you called.`,       vf:'had written'},
-  'past-perfect-continuous':    {sk:{k:'wedge', a:'B', b:'P'},write:`I <u>had been writing</u> for an hour when you called.`,   vf:'had been writing'},
-  'present-simple':             {sk:{k:'down', t:'N'},        write:`I <u>write</u> a letter every week.`,                      vf:'write'},
-  'present-continuous':         {sk:{k:'v', t:'N'},           write:`I <u>am writing</u> a letter now.`,                        vf:'am writing'},
-  'present-perfect':            {sk:{k:'diag', a:'P', b:'N'}, write:`I <u>have written</u> the letter.`,                        vf:'have written'},
-  'present-perfect-continuous': {sk:{k:'wedge', a:'P', b:'N'},write:`I <u>have been writing</u> since 9 a.m.`,                  vf:'have been writing'},
-  'future-simple':              {sk:{k:'down', t:'F'},        write:`I <u>will write</u> the letter tomorrow.`,                 vf:'will write'},
-  'future-continuous':          {sk:{k:'v', t:'F'},           write:`I <u>will be writing</u> at 9 tonight.`,                   vf:'will be writing'},
-  'future-perfect':             {sk:{k:'diag', a:'N', b:'F'}, write:`I <u>will have written</u> it by Friday.`,                 vf:'will have written'},
-  'future-perfect-continuous':  {sk:{k:'wedge', a:'M', b:'F'},write:`By noon I <u>will have been writing</u> for three hours.`,  vf:'will have been writing'}
-};
-/** The twelve tenses, past to future, each with what the sketch views add. */
-export const T: readonly Tense[] = BASE.map(t => ({...t, ...EXTRA[t.id]}));
 /* A plain object, read by key as the page always has: see tenseById. */
 export const BY_ID: Readonly<Record<string, Tense>> = Object.fromEntries(T.map(t => [t.id, t]));
-
-export const SHAPES: readonly Shape[] = [
-  {aspect:'Simple',             k:'down',  name:'Straight arrow', what:'the whole event, at one moment'},
-  {aspect:'Continuous',         k:'v',     name:'V',              what:'in progress around that moment'},
-  {aspect:'Perfect',            k:'diag',  name:'Slope',          what:'completed before that moment'},
-  {aspect:'Perfect continuous', k:'wedge', name:'Wedge',          what:'going on up to that moment'}
-];
 
 /** The tense with this id, if there is one. */
 export function tenseById(id: string | null | undefined): Tense | undefined {
   return id === null || id === undefined ? undefined : BY_ID[id];
-}
-
-/** The tense at one place in the grid of times and aspects. */
-export function tenseAt(tenses: readonly Tense[], time: Time, aspect: Aspect): Tense {
-  const t = tenses.find(x => x.time === time && x.aspect === aspect);
-  if(!t) throw new Error(`tenses: no ${time} tense with the aspect "${aspect}"`);
-  return t;
 }

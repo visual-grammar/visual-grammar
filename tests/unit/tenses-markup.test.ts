@@ -1,11 +1,10 @@
 /* The parts of english/tenses.html that are made from the data, as text:
-   the overview's rows, the board, the patterns, the cards, the tooltip. */
+   the overview's rows, the cards, the tooltip. */
 import { describe, expect, it } from 'vitest';
-import { GROUP_NOTE, SHAPES, T, TIME, TIMES } from '../../src/english/tenses/data.ts';
+import { GROUP_NOTE, T, TIME, TIMES } from '../../src/english/tenses/data.ts';
 import type { Tense } from '../../src/english/tenses/data.ts';
-import {
-  BOARD_ORDER, boardHtml, cardHtml, dotsHtml, overviewHtml, patternsHtml, shapeLegendHtml, tenseGroupsHtml, tipHtml,
-} from '../../src/english/tenses/markup.ts';
+import * as markup from '../../src/english/tenses/markup.ts';
+import { cardHtml, overviewHtml, tenseGroupsHtml, tipHtml } from '../../src/english/tenses/markup.ts';
 
 /* ---------- reading the HTML back ---------- */
 interface El { name: string; attrs: Record<string, string>; kids: (El | string)[] }
@@ -98,112 +97,6 @@ describe('the overview', () => {
     expect(cls(none, 'ov-group')).toHaveLength(3);
     expect(cls(none, 'ov-row')).toHaveLength(0);
     expect(cls(parse(overviewHtml(T.filter(t => t.time === 'future'))), 'ov-row')).toHaveLength(4);
-  });
-});
-
-describe('the legend of shapes', () => {
-  it('has each shape with its icon, its name, what it means and its aspect', () => {
-    const entries = els(parse(shapeLegendHtml(SHAPES)));
-    expect(entries).toHaveLength(4);
-    entries.forEach((entry, i) => {
-      const sh = SHAPES[i];
-      expect(only(named(entry, 'svg')).attrs['class']).toBe('ico');
-      expect(text(only(named(entry, 'b')))).toBe(sh?.name);
-      expect(text(only(named(entry, 'em')))).toBe(`(${sh?.aspect.toLowerCase()})`);
-      expect(text(only(named(entry, 'span')))).toBe(`${sh?.name} — ${sh?.what} (${sh?.aspect.toLowerCase()})`);
-    });
-  });
-
-  it('is empty for no shapes', () => {
-    expect(shapeLegendHtml([])).toBe('');
-  });
-});
-
-describe('the board', () => {
-  const root = parse(boardHtml(T));
-
-  it('has each time in capitals, followed by its four tenses', () => {
-    expect(els(root).map(e => (e.attrs['class'] ?? '').split(' ')[0])).toEqual([
-      'board-side', 'board-cell', 'board-cell', 'board-cell', 'board-cell',
-      'board-side', 'board-cell', 'board-cell', 'board-cell', 'board-cell',
-      'board-side', 'board-cell', 'board-cell', 'board-cell', 'board-cell']);
-    expect(cls(root, 'board-side').map(s => [s.attrs['class'], text(s)])).toEqual([
-      ['board-side t-past g0', 'PAST'], ['board-side t-present gs', 'PRESENT'], ['board-side t-future gs', 'FUTURE']]);
-  });
-
-  it('orders a time\'s tenses simple, perfect, continuous, perfect continuous', () => {
-    expect(BOARD_ORDER).toEqual(['Simple', 'Perfect', 'Continuous', 'Perfect continuous']);
-    const want = TIMES.flatMap(time => BOARD_ORDER.map(aspect => T.find(t => t.time === time && t.aspect === aspect)?.id));
-    expect(cls(root, 'board-cell').map(c => c.attrs['href'])).toEqual(want.map(id => `#${id}`));
-    expect(new Set(want).size).toBe(12);
-  });
-
-  it('marks the first two cells of a time with the time\'s group class, and not the other two', () => {
-    expect(cls(root, 'board-cell').map(c => c.attrs['class'])).toEqual([
-      'board-cell t-past g0', 'board-cell t-past g0', 'board-cell t-past', 'board-cell t-past',
-      'board-cell t-present gs', 'board-cell t-present gs', 'board-cell t-present', 'board-cell t-present',
-      'board-cell t-future gs', 'board-cell t-future gs', 'board-cell t-future', 'board-cell t-future']);
-  });
-
-  it('gives each cell the name, an empty sketch box and the "write" example', () => {
-    for(const cell of cls(root, 'board-cell')){
-      const t = T.find(x => `#${x.id}` === cell.attrs['href']);
-      expect(cell.name).toBe('a');
-      expect(text(only(cls(cell, 'mk')))).toBe(t?.name);
-      expect(only(cls(cell, 'sk')).attrs).toEqual({ class: 'sk', 'data-id': t?.id });
-      expect(only(cls(cell, 'sk')).kids).toHaveLength(0);
-      expect(text(only(cls(cell, 'say')))).toBe(plain(t?.write ?? ''));
-      expect(text(only(named(cell, 'u')))).toBe(t?.vf);
-    }
-  });
-
-  it('cannot be made from a list that lacks a tense', () => {
-    expect(() => boardHtml([])).toThrow(/no past tense with the aspect "Simple"/);
-    expect(() => boardHtml(T.filter(t => t.id !== 'future-perfect'))).toThrow(/no future tense with the aspect "Perfect"/);
-  });
-});
-
-describe('the patterns', () => {
-  const root = parse(patternsHtml(T, SHAPES));
-
-  it('has a heading with the three times, then a row for each shape', () => {
-    expect(els(root).map(e => e.attrs['class'])).toEqual(['pat-h', 'pat-row', 'pat-row', 'pat-row', 'pat-row']);
-    const head = only(cls(root, 'pat-h'));
-    expect(els(head).map(s => [s.attrs['class'], text(s)])).toEqual([
-      [undefined, ''], ['t-past', 'Past'], ['t-present', 'Present'], ['t-future', 'Future']]);
-  });
-
-  it('labels each row with the shape\'s icon, the aspect and what the shape means', () => {
-    cls(root, 'pat-row').forEach((row, i) => {
-      const sh = SHAPES[i];
-      const label = only(cls(row, 'pat-lbl'));
-      expect(only(named(label, 'svg')).attrs['class']).toBe('ico');
-      expect(text(only(named(label, 'b')))).toBe(sh?.aspect);
-      expect(text(only(named(label, 'span')))).toBe(`${sh?.name} — ${sh?.what}`);
-    });
-  });
-
-  it('reads across a row from past to future: the same aspect at each time', () => {
-    cls(root, 'pat-row').forEach((row, i) => {
-      const cells = cls(row, 'pat-cell');
-      expect(cells.map(c => c.attrs['class'])).toEqual(['pat-cell t-past', 'pat-cell t-present', 'pat-cell t-future']);
-      cells.forEach((cell, j) => {
-        const t = T.find(x => x.time === TIMES[j] && x.aspect === SHAPES[i]?.aspect);
-        expect(cell.attrs).toEqual({ class: `pat-cell t-${t?.time}`, href: `#${t?.id}`, title: t?.name });
-        expect(only(cls(cell, 'sk')).attrs).toEqual({ class: 'sk', 'data-id': t?.id });
-        expect(text(only(cls(cell, 'pat-f')))).toBe(`I ${t?.vf}`);
-        expect(text(only(named(cell, 'b')))).toBe(t?.vf);
-      });
-    });
-  });
-
-  it('shows every tense once', () => {
-    expect(cls(root, 'pat-cell').map(c => c.attrs['href']).sort()).toEqual(T.map(t => `#${t.id}`).sort());
-  });
-
-  it('has only its heading for no shapes, and cannot be made from a list that lacks a tense', () => {
-    expect(els(parse(patternsHtml(T, []))).map(e => e.attrs['class'])).toEqual(['pat-h']);
-    expect(() => patternsHtml([], SHAPES)).toThrow(/no past tense/);
   });
 });
 
@@ -312,11 +205,8 @@ describe('the tooltip', () => {
   });
 });
 
-describe('the dots of the carousel', () => {
-  it('are one button for each view, each saying which view it shows', () => {
-    const dots = els(parse(dotsHtml(3)));
-    expect(dots.map(d => [d.name, d.attrs['type'], d.attrs['aria-label']])).toEqual([
-      ['button', 'button', 'Show view 1'], ['button', 'button', 'Show view 2'], ['button', 'button', 'Show view 3']]);
-    expect(dotsHtml(0)).toBe('');
+describe('the markup module', () => {
+  it('writes the overview, the cards and the tooltip; no legend of shapes, board, patterns or carousel since 2026-12-19', () => {
+    expect(Object.keys(markup).sort()).toEqual(['cardHtml', 'overviewHtml', 'tenseGroupsHtml', 'tipHtml']);
   });
 });

@@ -154,6 +154,20 @@ describe('the service worker', () => {
     await tick();
   });
 
+  it('still answers for a file of its list when the copy fails: the store will not open, or will not take it', async () => {
+    /* a failure left unhandled would fail this run, so settling is enough to show it is handled */
+    const fresh = (): Promise<Response> => Promise.resolve(new Response('fresh'));
+    const put = vi.fn(() => Promise.reject(new Error('quota')));
+    const shut = { open: () => Promise.reject(new Error('full')) } as unknown as CacheStorage;
+    const refusing = { open: () => Promise.resolve({ put }) } as unknown as CacheStorage;
+    for (const caches of [shut, refusing]) {
+      const res = await respond(get('index.html'), deps(caches, fresh));
+      expect(await res.text()).toBe('fresh');
+      await tick();
+    }
+    expect(put).toHaveBeenCalledOnce();
+  });
+
   it('serves the kept copy when the network fails, whatever the query string', async () => {
     const { caches } = fakeCaches({ 'vg-new': { 'english/tenses.html': 'kept' } });
     const res = await respond(get('english/tenses.html?from=app'), deps(caches));
