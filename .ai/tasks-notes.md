@@ -1157,9 +1157,18 @@ Read by `security` on 2026-12-18 (security.md § The reading of
 2026-12-18 (0.40)): SEC-004 narrowed, not closed, since the stored
 login is still on the PC; SEC-033 and SEC-034 new; D3 built; D8 (b).
 
-Not shown: the token refused when it approves a waiting deploy (the
-probe, at the first deploy after 0.40, before the owner approves);
-`delete_repo` gone from the stored login; the regenerated token.
+Seen 2026-12-19, at the first deploy after 0.40 (run 50475769050,
+commit `74a4dc4`): `deploy` waited for its reviewer once `test` had
+passed. Asked to approve it with the token (`POST
+.../pending_deployments`, the environment's id read without a token,
+the comment calling it a probe), GitHub answered 403, "Resource not
+accessible by personal access token", naming `deployments=write`; the
+deploy still waited. GitHub's `current_user_can_approve` said true,
+which is the owner as reviewer, not the token.
+
+Not shown: `delete_repo` gone from the stored login; the regenerated
+token (on 2026-12-19 the token still expired at 2027-12-19 18:04:24
+UTC, the one whose value leaked).
 
 Left: regenerate the token; drop `delete_repo`; before Phase 3,
 whether the stored login leaves the PC (Q41); renew the token before
@@ -1189,7 +1198,7 @@ Built for it: `tools/session-guard.ts`, a `PreToolUse` hook for both
 shell tools, refusing a push or a `gh` command when the session holds
 no fine-grained token, and always refusing the probe word. Seen
 2026-12-18: `echo session-guard-probe` refused in Bash and in
-PowerShell; `gh --version` let through in this session. 32 tests in
+PowerShell; `gh --version` let through in this session. 33 tests in
 `tests/unit/session-guard.test.ts`, the script run as Claude Code
 runs it among them.
 
@@ -1224,10 +1233,18 @@ failed on the coverage floor (lines, then functions), each for the
 guard's own script entry, which the tests run only in a child
 process; the entry was cut to one line and the floor left as it is.
 
+The first pull request taken the whole way, 2026-12-19: the session
+pushed `session-autonomy` and opened PR #2 unasked; its CI passed
+(run 50406040412, `test` 3m35s, `deploy` skipped); since it changes
+the rules, `main` waited for the owner's word, given on 2026-12-19;
+the repository tests passed (131), `main` was fast-forwarded to
+`74a4dc4` and pushed, and GitHub marked PR #2 merged. The deploy then
+waited for the owner (see 0.40).
+
 Open: Q44, a ruleset on `main` requiring CI's check, before Phase 3.
 
-Not shown: a refusal in a real session without the token; the first
-pull request taken the whole way.
+Not shown: a refusal in a real session without the token; the deploy
+of `74a4dc4` approved and live.
 
 ## Session log
 
