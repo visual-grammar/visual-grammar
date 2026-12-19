@@ -36,6 +36,22 @@ test('the topics open as a drawer over a dimmed page and close on Escape', async
   await expect(leftButton(page)).toBeFocused();
 });
 
+/* The strip of the bar between its buttons and its bottom border (y 42 to 47): an open
+   drawer's shadow once fell on it (0.23). Each side on a fresh page, since Escape gives
+   the bar's button back its focus ring, which reaches into the strip. */
+for (const side of ['left', 'right'] as const) {
+  test(`the ${side} drawer casts its shadow on the page only, never on the bar`, async ({ page }) => {
+    await open(page, TOPIC);
+    const width = page.viewportSize()?.width ?? 0;
+    const strip = (): Promise<Buffer> => page.screenshot({ clip: { x: 0, y: 42, width, height: 5 }, animations: 'disabled' });
+    const before = await strip();
+    await shell(page).locator(`.bar [aria-controls="${side}"]`).click();
+    await expect(page.locator('#vg-shell')).toHaveAttribute('drawer', side);
+    await expect.poll(() => onScreen(page, '.' + side)).toBe(true);
+    expect((await strip()).equals(before), 'the bar, unchanged by the drawer').toBe(true);
+  });
+}
+
 test('a closed drawer cannot be reached with the keyboard', async ({ page }) => {
   await open(page, TOPIC);
   expect(await shell(page).locator('.left').evaluate(el => (el as HTMLElement).inert)).toBe(true);

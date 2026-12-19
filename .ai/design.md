@@ -5,9 +5,11 @@ anatomy and the drawing vocabulary of each topic. Status as of
 2026-12-12: the shell, the tones and the tenses vocabulary are built;
 the other vocabularies are **(planned)**. The release line in settings
 and the refresh notice were designed on 2026-12-19 and built the same
-day (§ The release and the refresh notice). No contrast in
-this file has been measured by a person and no ratio is recorded
-(0.23, 1.3); what the automated rules hold is said under Tokens.
+day (§ The release and the refresh notice). The designer reviewed
+the shell on 2026-12-19 and its eight findings were fixed the same
+day (0.23). The chrome's text on every tone was measured then
+(§ Colour tones); every other pair waits for 1.3, and what the
+automated rules hold is said under Tokens.
 
 ## Principles
 
@@ -17,10 +19,12 @@ this file has been measured by a person and no ratio is recorded
    thing everywhere on a page, and across languages for the same
    topic where the grammar allows. The legend is on the page, next to
    the first drawing that uses it.
-3. **Colour means something or is absent.** The site's own chrome is
-   ink on paper. Colour is kept for what a drawing has to tell apart
-   (past, present, future), and never carries a meaning alone: shape,
-   position or a label carries it too.
+3. **Colour means something or is absent.** The page is ink on
+   paper. Colour is kept for what a drawing has to tell apart (past,
+   present, future), and never carries a meaning alone: shape,
+   position or a label carries it too. A colour tone, the reader's
+   choice, paints the chrome around the page and never the page
+   (§ Colour tones).
 4. **Whole first, then parts.** Every topic shows all of its items at
    a glance before any one in detail, so a reader sees the system.
 5. **Calm and noise free.** No decoration, no motion that does not
@@ -57,34 +61,42 @@ negative tracking; small capitals-style labels at 10.5 to 12 px with
 wide tracking. Corners: 14 px on cards and panels, 8 px on controls,
 full on pills.
 
-Contrast: no ratio is recorded. 1.3 measures every text and mark pair
-in both themes and records the numbers here; text must reach 4.5:1,
-marks and large text 3:1.
+Contrast: text must reach 4.5:1, marks and large text 3:1. The
+chrome's text on Plain and on every tone was measured on 2026-12-19
+(§ Colour tones, 0.23); 1.3 measures every other text and mark pair
+in both themes and records the numbers here. Worked out from the
+tokens, not measured: the compact rail's ticks, `--ink-2` on the
+page, 5.45:1 light and 7.17:1 dark (0.23).
 
 Since 2026-12-12 a browser test runs the accessibility rules of
 axe-core, its contrast rule among them, on every page in both themes
 and on the chrome in every tone, and fails on any violation
 ([testing.md](testing.md)). That rule judges text. It says nothing
-about a mark in a drawing, and whether it can judge text that sits
-on a gradient, as on a tone, is **(to verify, 0.23)**. Text on a tone
-is therefore worked out by a unit test,
+about a mark in a drawing, and text on a gradient, as on a tone, it
+leaves "incomplete" and never judges: on 2026-12-19 it left fifteen
+of the chrome's texts on Slate teal and on Aurora so, the reason
+`bgGradient`, and passed all thirty-three on Plain (0.23). Text on a
+tone is therefore worked out by a unit test,
 `tests/unit/tone-contrast.test.ts`: white text, white at 72% and
 the 12% wash against every colour each tone's gradient passes
-through, at 4.5:1, and the plain chrome's ink in both themes. Both
-tests are a floor under the text, not the measurement 1.3 asks for.
+through, at 4.5:1, the plain chrome's ink in both themes, and the
+path's slashes at 3:1; and it was measured from the pixels in 0.23.
 
 ## The shell
 
 Built 2026-12-12 ([architecture.md](architecture.md) § The shell as
 built), from the third input: a top bar with settings and theme, the
 topics on the left, the page's own sub-topics on the right, and both
-panes able to fold away. No designer has reviewed it (0.23).
+panes able to fold away. The designer reviewed every state from
+fifty pictures on 2026-12-19 and accepted it with eight fixes, made
+the same day (0.23; [tasks-notes.md](tasks-notes.md) § 0.23).
 Screenshots of the pages, settings, every tone and a phone with its
 drawer are kept and compared by a test; a picture that changes is a
 claim about the look and is reviewed like one
 ([testing.md](testing.md) § Screenshots).
 
-Wide, 1280 px and more, both panes open:
+Wide, both panes open (from 1560 px they start so; from 1280 px the
+right one starts compact):
 
 ```
 +---------------------------------------------------------------+
@@ -95,7 +107,7 @@ Wide, 1280 px and more, both panes open:
 |                |   the page                    | The grid     |
 | ENGLISH        |                               | In detail    |
 | # Overview     |                               |   Past simple|
-| - Tenses    <  |                               |   ...        |
+|▎- Tenses       |                               |   ...        |
 | . Prepositions |                               | Exceptions   |
 |     [planned]  |                               |              |
 | < Compact      |                               |              |
@@ -109,39 +121,55 @@ Both panes compact; the right one can also be hidden completely:
 +---------------------------------------------------------------+
 | [=] Visual Grammar / English / Tenses          [:=] [o] [≡]   |
 +----+-------------------------------------------------------+--+
-| EN |                                                       | -|
+| EN |                                                       | <|
 | #  |   the page                                            | -|
-| -< |                                                       | =|
-| .  |                                                       | -|
-| >  |                                                       |  |
+|▎-  |                                                       | -|
+| .  |                                                       | =|
+| >  |                                                       | -|
 +----+-------------------------------------------------------+--+
  56 px                                                      30 px
 ```
 
 Narrow: only the top bar; each pane is a drawer opened from its
-button in the bar.
+button in the bar, its shadow on the page side only.
 
 - **Top bar.** Left: the button that folds the left pane, the site's
-  name (home), the language and the topic as a path. Right: the
-  button that shows or hides the right pane, the theme button (it
-  steps system, light, dark, and its icon shows which), settings.
+  name (home), the language and the topic as a path, its slashes in
+  secondary ink at 80%. Right: the button that shows or hides the
+  right pane, the theme button (it steps system, light, dark, and its
+  icon shows which), settings.
 - **Left pane.** Open: language chips, then the topics with icon and
-  name; the current page has the washed row in bold; a planned topic
-  is grey with a "planned" tag and is not a link. Compact: a badge
-  with the language's code, then icons only, each with its name as a
-  tooltip; planned topics faded. A topic with no icon of its own
-  shows its first letter.
+  name; the current page has the washed row in bold and a 3 px bar
+  of the chrome's ink at its inline start (a logical inset, so it
+  mirrors right to left); a hovered row has the wash alone. A planned
+  topic is grey with a "planned" tag and is not a link. The current
+  language's chip is filled with ink. Compact: a badge with the
+  language's code, a link to the home page, then icons only, each
+  with its name as the browser's tooltip (`title`); the current icon
+  keeps its bar; planned topics faded. A topic with no icon of its
+  own shows its first letter.
 - **Right pane.** Open: the page's sections, their parts indented.
-  Compact: a tick per entry, long for a section and short for a part,
-  with its name as a tooltip; the current one is ink. Hidden: nothing
+  Compact: the chevron that opens it again, then a tick per entry,
+  each a 22 by 24 px target, long for a section and short for a part,
+  in `--ink-2`, `--ink` when hovered, `--ink` and 4 px thick when
+  current, with its name as the browser's tooltip; the rail scrolls,
+  with no scroll bar, when the window is too short. Hidden: nothing
   is left on screen but the button in the bar.
 - **Settings**, a panel under its button: Theme (System, Light, Dark);
-  Colour tone; Topics pane (Open, Compact); On this page (Open,
-  Compact, Hidden); App (Install); Version (built 2026-12-19, 0.50).
+  Colour tone; Topics pane (Open, Compact) and On this page (Open,
+  Compact, Hidden), offered only from 1280 px, where the panes dock;
+  App (Install when the browser offers it, otherwise a line on its
+  menu); Version (built 2026-12-19, 0.50). The pressed choice is
+  bold (650), as the shell marks what is current; its fill is 1.3's.
+  "Contribute" is not drawn while `site.repo` is empty (Q46).
 - **Keyboard.** The bar's buttons, then the left pane, are first in
   the tab order. A drawer is `inert` until opened; opening moves
   focus into it; Escape closes it, or the settings panel, and returns
-  focus to its button.
+  focus to its button. The focus ring is 2 px in the ink of what it
+  sits on, never the control's own colour: the chrome's ink in the
+  bar and the left pane, `--ink` in the right pane, settings and the
+  notice; drawn inside the button in the compact rail, and at no
+  offset, on 2 px of padding with 6 px corners, on the path's link.
 - A topic page's own bar is hidden inside the shell
   (`data-vg-standalone`).
 
@@ -166,14 +194,50 @@ The gradient is fixed to the window, so the bar and the pane show one
 continuous surface. On a tone: text `#ffffff`, secondary text white
 at 72%, hover and current fill white at 12%, borders white at 14%.
 The contrast of that text on every colour of each tone is worked out
-by a unit test and reaches 4.5:1; no person has measured it in a
-browser (0.23). See Tokens for what the automated tests do and do not
-show.
+by a unit test and reaches 4.5:1 (see Tokens for what the automated
+tests do and do not show), and was measured on 2026-12-19 (0.23):
+in Chromium on Windows at scale 1, each text of the top bar and the
+left pane laid, with its opacity, over the pixels its glyphs cover,
+at 1600 by 900 with both panes open, at 1440 by 900 with the left
+pane compact and with a row hovered, and in the 390 px drawer. On a
+tone light and dark gave the same numbers, since the chrome does not
+change with the theme. The lowest of each:
 
-Open points for the designer: every state of the compact panes; the
-tick rail's small targets; whether a tone should tint anything on the
-page; the home page has no drawing on it, which breaks principle 1;
-the language chips will not scale past a handful of languages.
+| Tone | Lowest | Where |
+|---|---|---|
+| Plain, light | 5.45:1 | the language in the path, `--ink-2` |
+| Plain, dark | 7.17:1 | the same |
+| Aurora | 6.73:1 | "العربية", white at 72%, in the drawer |
+| Slate teal | 6.74:1 | "Compact", white at 72% |
+| Nordic night | 6.81:1 | "Compact" |
+| Ember | 9.14:1 | "planned", in the drawer |
+| Forest | 7.55:1 | "Compact" |
+| Graphite | 8.11:1 | "Language", in the drawer |
+
+The path's slashes, hidden from screen readers and judged as marks
+at 3:1, measured 2.13:1 on Plain light at 55%; at 80% since 0.23,
+3.58:1 on Plain light, 4.92:1 on Plain dark and 4.98 to 6.54:1 on
+the tones, measured again after the fix, the text's numbers above
+unchanged.
+
+Settled in 0.23: a tone tints nothing on the page. The page is where
+colour means past, present and future, and Aurora's green and Ember's
+orange are close to `--present` and `--past`.
+
+Open points for the designer: the home page has no drawing on it,
+which breaks principle 1, and on a phone its languages start about
+650 px down; the designer proposes the languages above "Why
+pictures" and, above them, a small still excerpt of the tenses
+timeline with its legend, once 1.1 settles the tenses brief. The
+language chips will not scale past about six, two rows; past that,
+one button with the current language's native name opening a list
+in the pane, native and English names, with a filter (Phase 3).
+Ember's orange glow sits under the page, so on a desktop its chrome
+shows no orange, though its swatch does (1.3). The compact panes'
+tooltips are the browser's `title`, never shown on focus or touch
+(1.4). Whether iOS Safari joins the bar and the pane into one
+surface, since it ignores `background-attachment: fixed`, is **(to
+verify on a device, 0.24)**.
 
 ### The release and the refresh notice
 
@@ -181,7 +245,8 @@ the language chips will not scale past a handful of languages.
 input-006, Q36, Q37 and decision #25.** The architect's answers of
 2026-12-19 (0.46, #25) are folded in. Built as written, but for what
 "As built" lists at the end of this section. No designer has looked
-at it in a browser; the pictures below were looked at by `frontend`.
+at it in a browser; the pictures below were looked at by `frontend`,
+and by the designer in 0.23, who found the notice sound.
 
 **Purpose.** Settings says which release the reader has open, so that
 a fault can be reported against it, and whether a newer one is out.

@@ -163,22 +163,27 @@ this way hold there (seen 2026-12-13, 0.15).
 pane, the site's name, the language and the topic as a path; then a
 button for the right pane, a theme button that steps through system,
 light and dark, and a settings button. Settings holds the theme, the
-tone, the state of each pane, the app's install button, and the
-release (Version, built 2026-12-19, 0.50).
+tone, the state of each pane (offered only from 1280 px, where the
+panes dock, and kept in the document below it, 0.23), the app's
+install button, and the release (Version, built 2026-12-19, 0.50).
 
 **The left pane**, on a language's pages: a chip per language, then
 "Overview" and the language's topics. Open, 264 px with labels;
-compact, 56 px with icons only.
+compact, 56 px with icons only. The current page's row carries a
+3 px bar of the chrome's ink at its inline start, open and compact
+(0.23).
 
 **The right pane**, on a topic page: the page's sub-topics, read from
 its headings. Every `h2` and `h3` inside `<main>` that has an `id`, or
 is the first heading of a `section` or `article` that has one, becomes
 an entry; a page with fewer than two has no right pane. Open, 240 px;
-compact, a 30 px rail of ticks; hidden, nothing. The entry whose
-section is under the top bar is marked current. Before it moves, an
-entry sends the event `vg:navigate` on `document`, with the target's
-`id` in `detail`, so a page that hides parts of itself can show the
-target first.
+compact, a 30 px rail of ticks, each entry a 24 px tall link, the
+rail scrolling with no scroll bar when the window is too short and
+keeping its chevron to open the pane again (0.23); hidden, nothing.
+The entry whose section is under the top bar is marked current.
+Before it moves, an entry sends the event `vg:navigate` on
+`document`, with the target's `id` in `detail`, so a page that hides
+parts of itself can show the target first.
 
 **Room for the page.** The shell adds one small style to the
 document: a top margin on `<body>` for the bar, side margins as wide
@@ -191,7 +196,7 @@ gap; not in print (0.51).
 | Viewport | Panes |
 |---|---|
 | 1280 px and wider | Docked; `<body>` has margins for them. The right pane starts open from 1560 px, compact below |
-| Narrower | Both are drawers, `inert` until opened from the top bar, over a dimmed page; Escape or the dimmed area close them |
+| Narrower | Both are drawers, `inert` until opened from the top bar, over a dimmed page; Escape or the dimmed area close them; a drawer's shadow falls on the page only, clipped off the bar; settings do not offer the panes' states (0.23) |
 | Print | The shell is not printed; the margins are removed |
 
 A right-to-left layout of the shell is **(planned, 2.4)**.

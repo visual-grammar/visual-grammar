@@ -1517,6 +1517,112 @@ three; the ten passed when run again. Neither touches this change.
 The drift test's time is left as it is, since `tests/repo/` holds
 rules: to weigh, with the owner's word, if it fails again.
 
+### 0.23 The shell's design review
+
+2026-12-19. Fifty pictures of the local build, Chromium on Windows
+at scale 1: the tenses page at 1600, 1440, 1280 and 1024 px wide
+and on a 390 px phone, light and dark, with the panes open, compact,
+hidden and as drawers, settings open, the keyboard's focus, a
+hovered topic, and the home page on the phone; each of the six tones
+with the panes open on a light page, compact on a dark one, and as
+the phone's drawer. `designer` looked at all of them and at the
+kept screenshots, read the shell's styles, and reported once; it
+changed nothing.
+
+Measured: the text of the top bar and the left pane on Plain and on
+every tone, in both themes, at 1600 (both panes open), 1440 (the
+left pane compact; a row hovered) and 390 (the drawer). Each text's
+colour, with its opacity, was laid over the pixels its glyphs cover,
+read from a second picture with the text hidden; the lowest ratio
+of each tone is in [design.md](design.md) § Colour tones. Every
+text reached 4.5:1; the lowest was 5.45:1, on Plain light. The
+path's "/" separators, hidden from screen readers, measured 2.13:1
+on Plain light and 3.2 to 3.8:1 on the tones. The scripts were run
+once from the session's scratchpad and are not kept.
+
+Found: axe-core does not judge text on a tone. On Slate teal and on
+Aurora its contrast rule left fifteen of the chrome's texts
+"incomplete", the reason `bgGradient`, and judged none of them; on
+Plain it passed all thirty-three. The accessibility test fails on a
+violation only, so it holds nothing on a tone; the unit test
+`tone-contrast.test.ts` and this measurement do (design.md § Tokens,
+its "(to verify, 0.23)" settled).
+
+The review's findings, most important first: the compact right
+rail had lost its chevron, hidden with the heading's text, leaving
+an empty button in the tab order; the focus ring on the current
+language chip took the chip's own colour and could not be seen; in
+the compact topics pane the current topic and a hovered one looked
+the same; the rail's ticks were under 3:1 and their targets 13 px
+tall; settings offered the two panes' states on a phone, where they
+do nothing; the pressed choice in settings was barely marked; the
+path's separators faded and its focus ring touched them; an open
+drawer's shadow fell on the top bar. Its verdict: the shell's design
+accepted with those eight fixed.
+
+Fixed the same day by `frontend` (`src/shell/css.ts`, `shell.ts`):
+the heading's words alone are put away in the compact rail, so its
+chevron shows, its ring drawn inside the button; the focus ring
+takes the ink of what it sits on; the current topic carries a 3 px
+bar of the chrome's ink at its inline start, open and compact; the
+ticks are `--ink-2` (5.45:1 and 7.17:1, worked out), `--ink` hovered
+and `--ink` 4 px thick current, each link 24 px tall, the rail
+scrolling with no scroll bar; settings offers the panes' states only
+from 1280 px, in a group each, kept in the document; the pressed
+choice is bold; the slashes at 80%; the path's link on 2 px of
+padding the margin takes back, with 6 px corners and its ring at no
+offset; an open drawer's shadow clipped off the bar.
+
+Decided: the path's link has 2 px of padding, not the designer's
+4 px: with 4 px the ring, rendered, crossed the slashes. Decided: the
+rail has no scroll bar, since Windows' would take 17 of its 30 px;
+it scrolls by wheel and by focus. Decided: a hovered tick and the
+current one are both `--ink`, told apart by thickness (3 and 4 px):
+a hover is under the pointer and passes, and its name shows as the
+tooltip. Not done, as the designer graded them: a firmer edge on
+settings and the notice in dark (optional); Ember's glow (1.3); the
+tooltips drawn by the shell (1.4); the home page's drawing, after
+1.1; the language list past six languages (Phase 3); "Contribute"
+(Q46).
+
+Tests: DOM, the rail's chevron shown with the heading's words put
+away and the button opening the pane, and each pane's choice in its
+group, on a topic page wide and narrow, a language page and the home
+page; unit, the slashes at 3:1 on the plain chrome and every colour
+of every tone, and under it at the old .55; browser, in the three
+engines, the current topic's bar (open, compact, right to left) and
+none on a hovered row, the rail's chevron, ring and opening, the
+ticks' height, colours and 3:1, the rail scrolling a far entry into
+view at 1440 by 360, the ring's colour on the current chip (Plain
+light, dark, Slate teal) and in the right pane and settings (Ember),
+the path's ring clear of the slashes with nothing moved, the panes'
+groups shown at 1280 and hidden at 1279 and 390, the pressed choice
+bold, and the bar's pixels unchanged as each drawer opens. With the
+old `css.ts` put back, the sixteen new browser tests failed in
+Chromium.
+
+Pictures: eighteen of the twenty-one Windows screenshots taken again
+with `--update-snapshots=all`, each change being under the 1% that
+fails a picture; `frontend` looked at each as before, after and
+difference, and I looked at the compact rail on Slate teal,
+settings and the phone's drawer: the chevron back, the ticks darker
+at a 24 px pitch, the current bar, the bold choices. The Linux set
+is to be taken again by `screenshots.yml` on the branch before it
+lands.
+
+Checked: `npm test` three times on this code, the PC busy. The
+third, `frontend`'s, exit 0: typecheck, lint; Vitest 21 files, 831
+passed, coverage 97.17/95.54/96.57/97; Playwright 374 passed, 36
+skipped by design. The first, mine, exit 1 on one unchanged test in
+Firefox (`narrow.spec.ts`, four pages opened in turn): the worker
+"encountered an unexpected error" answering `apple-touch-icon.png`;
+fifteen runs of it alone passed. That is 0.55, not this change. The
+second, exit 1 in 7.3 minutes against the usual four, Firefox
+reporting its graphics failing: four tests ran out of time, none of
+them new; the four passed when run again. The contrast measured
+again on the fixed build: the text's numbers unchanged, the slashes
+as in design.md § Colour tones.
+
 ## Session log
 
 ### 2026-12-12

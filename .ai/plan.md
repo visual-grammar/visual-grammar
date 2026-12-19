@@ -59,13 +59,13 @@ The repository is public at
 https://github.com/visual-grammar/visual-grammar since 2026-12-12
 (0.13); the site is published at
 https://visual-grammar.github.io/visual-grammar/ since 2026-12-13 (0.15), by CI,
-which runs every test (0.14). The rebuilt shell has had no
-design review (0.23), and the app has not been installed on any
-device (0.24). No test says whether the grammar is
-right: the tenses page was drawn before this plan and no linguist has
-reviewed it; one of its three overview views was modelled on a chart
-in the research folder, which its review must weigh for originality
-(1.1). The owner approved the site in the preview (0.8). Inputs are
+which runs every test (0.14). The designer reviewed the rebuilt shell on
+2026-12-19 and its eight findings were fixed the same day (0.23); the
+app has not been installed on any device (0.24). No test says whether
+the grammar is right: the tenses page was drawn before this plan and no
+linguist has reviewed it; one of its three overview views was modelled
+on a chart in the research folder, which its review must weigh for
+originality (1.1). The owner approved the site in the preview (0.8). Inputs are
 held to their first commit (0.34). The security review is done and
 the threat model agreed (0.12, #23); the repository will live in an
 organisation of the project's own (#21), and sessions reach it with
@@ -115,7 +115,7 @@ small choices
 themselves, writing them down (0.54, Q42, Q43); PR #2 went the
 whole way on 2026-12-19, and PR #3 (0.46 to 0.51) the same day; the
 deploy that waited was approved by the owner and went live. Next:
-0.23, the shell's design review, under way; 0.52 ends once the
+0.55, the worker's error in Firefox under load; 0.52 ends once the
 owner tries the installed app, 0.40 and 0.54 once the token is
 regenerated.
 

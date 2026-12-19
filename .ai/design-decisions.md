@@ -203,8 +203,8 @@ is shared)**
   legend says.
 - **Cost.** Seven looks of the chrome to keep readable, in two
   themes. The contrast of their text is worked out by a unit test
-  against every colour of each gradient; no person has measured it
-  (0.23).
+  against every colour of each gradient, and was measured from the
+  pixels on 2026-12-19, every text at 4.5:1 or more (0.23).
 - **Alternatives.** A tone that also tints the page or its accents.
 
 ## 13. Installable, with an offline copy

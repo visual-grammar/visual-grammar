@@ -261,7 +261,7 @@ export function startShell(site: Site, tag: PageTag, release: Release): Shell {
       rightFold = on(h('button', { class: 'ib', type: 'button' }), 'click',
         () => setRight(rightState === 'open' ? 'compact' : 'open'));
       rightEl = h('aside', { class: 'right', id: 'right', 'aria-label': 'On this page' },
-        h('div', { class: 'head' }, h('span', { text: 'On this page' }), rightFold),
+        h('div', { class: 'head' }, h('span', { class: 'title', text: 'On this page' }), rightFold),
         h('nav', { class: 'toc', 'aria-label': 'Sub-topics' }, toc.map(t => {
           const a = h('a', { class: `l${t.level}`, href: '#' + t.id, title: t.text, text: t.text });
           links.set(t.id, a);
@@ -327,10 +327,11 @@ export function startShell(site: Site, tag: PageTag, release: Release): Shell {
         refreshers.push(() => b.setAttribute('aria-pressed', String((root.dataset.tone ?? '') === t.id)));
         return b;
       })),
-      lang ? h('h3', { text: 'Topics pane' }) : null,
-      lang ? seg<LeftState>('Topics pane', [['open', 'Open'], ['compact', 'Compact']], () => leftState, setLeft) : null,
-      hasToc ? h('h3', { text: 'On this page' }) : null,
-      hasToc ? seg<RightState>('On this page', [['open', 'Open'], ['compact', 'Compact'], ['hidden', 'Hidden']], () => rightState, setRight) : null,
+      /* the panes' own choices: shown only where the panes are docked (css.ts) */
+      lang ? h('div', { class: 'docked' }, h('h3', { text: 'Topics pane' }),
+        seg<LeftState>('Topics pane', [['open', 'Open'], ['compact', 'Compact']], () => leftState, setLeft)) : null,
+      hasToc ? h('div', { class: 'docked' }, h('h3', { text: 'On this page' }),
+        seg<RightState>('On this page', [['open', 'Open'], ['compact', 'Compact'], ['hidden', 'Hidden']], () => rightState, setRight)) : null,
       h('h3', { text: 'App' }),
       h('div', { class: 'stack' }, installButton('btn'), hint, installed,
         site.repo ? h('a', { class: 'btn', href: site.repo, text: 'Contribute' }) : null),

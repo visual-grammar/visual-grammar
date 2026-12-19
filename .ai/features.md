@@ -13,11 +13,11 @@ moves only with a ticked task ([tasks.md](tasks.md)). Status: **built**
 | Language search on the home page | built 2026-12-12 | 0.21 | Appears from nine languages; tried with the threshold lowered |
 | A page per language listing its topics | built 2026-12-12 | 0.3 | English, Arabic |
 | Top bar with the path, theme and settings | built 2026-12-12 | 0.19 | On every page |
-| Left pane: a language's topics | built 2026-12-12 | 0.3, 0.19 | Open or compact; a drawer below 1280 px |
-| Right pane: the page's sub-topics | built 2026-12-12 | 0.19 | Open, compact or hidden; read from the page's headings; marks the current one |
+| Left pane: a language's topics | built 2026-12-12 | 0.3, 0.19 | Open or compact, the current page marked with a bar; a drawer below 1280 px; design reviewed 2026-12-19 (0.23) |
+| Right pane: the page's sub-topics | built 2026-12-12 | 0.19 | Open, compact or hidden; read from the page's headings; marks the current one; the compact rail's targets 24 px tall, design reviewed 2026-12-19 (0.23) |
 | Planned topics shown as planned | built 2026-12-12 | 0.3 | A topic without an `href` |
 | Theme: system, light, dark, remembered | built 2026-12-12 | 0.3, 0.20 | |
-| Colour tones for the top bar and left pane | built 2026-12-12 | 0.20 | Six, and Plain; text contrast worked out by a unit test, not measured by a person (0.23) |
+| Colour tones for the top bar and left pane | built 2026-12-12 | 0.20 | Six, and Plain; text contrast worked out by a unit test and measured from the pixels on 2026-12-19, lowest 6.73:1 on a tone (0.23) |
 | Installable app | built 2026-12-12 | 0.21 | Chrome on the PC offered to install it; not installed on any device (0.24) |
 | Offline copy | built 2026-12-12 | 0.21, 0.31 | A browser test reads every page with the network off, in Chromium; not on a device (0.24) |
 | Works with no server, from a folder | built 2026-12-12 | 0.8, 0.31 | The built `dist/`, not `src/`; a browser test opens it from disk in Chromium |

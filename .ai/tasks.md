@@ -14,7 +14,7 @@
 - [x] 0.20 The look: a theme of system, light or dark, and six colour tones for the top bar and the left pane
 - [x] 0.21 The home page states the aim and has a language search for a long list; the site installs as an app with an offline copy
 - [x] 0.22 Write "a reference, not a course" into the docs and the language agents
-- [ ] 0.23 Design review of the rebuilt shell: every state of both panes and of settings; measure the text contrast on every tone
+- [x] 0.23 Design review of the rebuilt shell: every state of both panes and of settings; measure the text contrast on every tone
 - [ ] 0.24 Install the app on a desktop and on a phone; read it with no connection
 - [x] 0.8 The owner looks at the site and the plan; open the site from a folder on disk; record corrections
 - [x] 0.9 Settle the repository: its name and visibility, the licences, the research images (Q4 to Q6)
@@ -55,6 +55,7 @@
 - [x] 0.53 Say in `usage.md` and `conventions.md` when the release number is raised and by whom; set the first number
 - [~] 0.54 Sessions push their branches, open pull requests and move `main` once CI passes, behind a guard that needs the session token; small choices decided and written down (Q42, Q43)
 - [~] 0.40 A fine-grained token for this repository only, and sessions using it instead of the owner's login (Q23)
+- [ ] 0.55 The worker's error in Firefox under the whole suite's load: why a request fails between two pages, and the fix, so no test fails sometimes
 - [ ] 0.16 Phase exit: the site is public and checked; the owner has looked
 
 ## Phase 1: English

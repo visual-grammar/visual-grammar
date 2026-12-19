@@ -269,6 +269,25 @@ describe('a topic page, wide', () => {
     expect(q(s, '.right .head button').getAttribute('aria-label')).toBe('Compact “On this page”');
   });
 
+  /* 0.23: the rail's style once hid every span of the heading, the chevron's among them,
+     and left an empty button in the tab order */
+  it('keeps the chevron in the compact rail, where only the heading\'s words are put away, and opens again from it', () => {
+    const s = open('topic');
+    const fold = q(s, '.right .head button');
+    fold.click();
+    expect(root.dataset.vgRight).toBe('compact');
+    const title = q(s, '.right .head .title');
+    expect(title.textContent).toBe('On this page');
+    expect(getComputedStyle(title).display).toBe('none');
+    const ico = q(fold, '.ico');
+    expect(ico.querySelector('svg')).not.toBeNull();
+    expect(getComputedStyle(ico).display).toBe('inline-flex');
+    expect(fold.getAttribute('aria-label')).toBe('Open “On this page”');
+    fold.click();
+    expect(root.dataset.vgRight).toBe('open');
+    expect(getComputedStyle(q(s, '.right .head .title')).display).not.toBe('none');
+  });
+
   it('starts as the reader left it', () => {
     localStorage.setItem('vg-left', 'compact');
     localStorage.setItem('vg-right', 'hidden');
@@ -359,6 +378,19 @@ describe('settings', () => {
     expect(groups(open('topic'))).toEqual(['Theme', 'Colour tone', 'Topics pane', 'On this page', 'App', 'Version']);
     shell?.dispose();
     expect(groups(open('home'))).toEqual(['Theme', 'Colour tone', 'App', 'Version']);
+  });
+
+  /* the style hides these where the panes are drawers (a browser test holds that); they stay in the document */
+  it('keeps each pane\'s choice in a group of its own, its heading with it, at every width', () => {
+    const docked = (s: ShadowRoot): string[][] => all(s, '#settings .docked').map(d =>
+      [q(d, 'h3').textContent, q(d, '.seg').getAttribute('aria-label') ?? '']);
+    expect(docked(open('topic'))).toEqual([['Topics pane', 'Topics pane'], ['On this page', 'On this page']]);
+    shell?.dispose();
+    expect(docked(open('topic', { width: 390 }))).toEqual([['Topics pane', 'Topics pane'], ['On this page', 'On this page']]);
+    shell?.dispose();
+    expect(docked(open('lang'))).toEqual([['Topics pane', 'Topics pane']]);
+    shell?.dispose();
+    expect(docked(open('home'))).toEqual([]);
   });
 
   it('sets the theme, on <html>, on the shell and in storage', async () => {

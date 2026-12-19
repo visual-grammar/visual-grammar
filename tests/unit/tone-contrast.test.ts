@@ -44,8 +44,6 @@ describe('text on a tone', () => {
     expect(SHELL_CSS).toContain(':host([data-tone]){--c-ink:#ffffff;--c-ink-2:rgba(255,255,255,.72);');
   });
 
-  const tones = TONES.filter(t => t.id !== '');
-
   it.each(tones.map(t => [t.name, t] as const))('%s: white text reads on every part of it', (_name, tone) => {
     for (const g of grounds(tone)) expect(contrast(WHITE, g), g.join(',')).toBeGreaterThanOrEqual(AA);
   });
@@ -59,12 +57,14 @@ describe('text on a tone', () => {
   });
 });
 
-describe('text on the plain chrome and the page', () => {
-  const themes = [
-    { name: 'light', page: '#f9f9f9', surface: '#ffffff', ink: '#191919', ink2: '#666666' },
-    { name: 'dark', page: '#0b0b0b', surface: '#191919', ink: '#efefef', ink2: '#9c9c9c' },
-  ];
+/* the plain chrome is the page's own colour (css.ts) */
+const themes = [
+  { name: 'light', page: '#f9f9f9', surface: '#ffffff', ink: '#191919', ink2: '#666666' },
+  { name: 'dark', page: '#0b0b0b', surface: '#191919', ink: '#efefef', ink2: '#9c9c9c' },
+];
+const tones = TONES.filter(t => t.id !== '');
 
+describe('text on the plain chrome and the page', () => {
   it('is styled the way this test assumes', () => {
     for (const t of themes) expect(SHELL_CSS).toContain(`--page:${t.page};--surface:${t.surface};--ink:${t.ink};--ink-2:${t.ink2};`);
   });
@@ -74,5 +74,28 @@ describe('text on the plain chrome and the page', () => {
       expect(contrast(hex(t.ink), hex(ground))).toBeGreaterThanOrEqual(7);
       expect(contrast(hex(t.ink2), hex(ground)), `${t.ink2} on ${ground}`).toBeGreaterThanOrEqual(AA);
     }
+  });
+});
+
+/* The path's slashes are a mark, hidden from a screen reader: 3:1, the floor for marks.
+   At 55% they measured 2.13:1 on Plain light (0.23). */
+describe('the slashes of the path in the bar', () => {
+  const MARK = 3;
+
+  it('are styled the way this test assumes', () => {
+    expect(SHELL_CSS).toContain('.crumbs{display:flex;align-items:center;gap:7px;min-width:0;white-space:nowrap;color:var(--c-ink-2)}');
+    expect(SHELL_CSS).toContain('.crumbs .sep{opacity:.8}');
+  });
+
+  it.each(themes)('$name: secondary ink at 80% reads on the plain chrome', t => {
+    expect(contrast(over(hex(t.ink2), 0.8, hex(t.page)), hex(t.page))).toBeGreaterThanOrEqual(MARK);
+  });
+
+  it.each(tones.map(t => [t.name, t] as const))('%s: secondary white, dimmed again for the slashes, reads on every part of it', (_name, tone) => {
+    for (const g of grounds(tone)) expect(contrast(over(WHITE, 0.72 * 0.8, g), g), g.join(',')).toBeGreaterThanOrEqual(MARK);
+  });
+
+  it('did not at 55%, on Plain light, which is why it changed', () => {
+    expect(contrast(over(hex('#666666'), 0.55, hex('#f9f9f9')), hex('#f9f9f9'))).toBeLessThan(MARK);
   });
 });

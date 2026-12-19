@@ -49,8 +49,9 @@ installed app not yet (0.52).
 Sessions push their branches, open a pull request and move `main`
 once its CI passes, behind a guard that refuses a push without the
 token (0.54, Q42); small choices are decided and written down
-(Q43). Next: 0.23; 0.52 ends once the owner tries the installed
-app, 0.40 and 0.54 once the token is regenerated.
+(Q43). The designer reviewed the shell and its eight findings were
+fixed (0.23). Next: 0.55; 0.52 ends once the owner tries the
+installed app, 0.40 and 0.54 once the token is regenerated.
 See `.ai/plan.md`.
 
 ## Read these before changing anything
