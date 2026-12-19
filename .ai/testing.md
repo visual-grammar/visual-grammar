@@ -98,9 +98,11 @@ twenty-one for Windows, each looked at; the Linux six were taken by
 On 2026-12-19 (0.23) eighteen of the twenty-one were taken again
 for the design review's fixes, with `--update-snapshots=all`, since
 each change was under the 1% that fails a picture; each was looked
-at. So the comparison alone would not have caught the current
-topic's bar, the ticks, the bold choice, the ring's colour or the
-drawer's shadow; the browser tests above hold them.
+at, and CI passed with the old Linux set, so the comparison alone
+would not have caught the current topic's bar, the ticks, the bold
+choice, the ring's colour or the drawer's shadow; the browser tests
+above hold them. The Linux eighteen were taken again by
+`screenshots.yml` (run 50528531339) and looked at.
 After a change that is meant to be seen:
 `npm run test:visual:update`, then look at every picture that
 changed before keeping it. A changed picture is a claim about the

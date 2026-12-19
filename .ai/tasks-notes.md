@@ -1606,9 +1606,13 @@ with `--update-snapshots=all`, each change being under the 1% that
 fails a picture; `frontend` looked at each as before, after and
 difference, and I looked at the compact rail on Slate teal,
 settings and the phone's drawer: the chevron back, the ticks darker
-at a 24 px pitch, the current bar, the bold choices. The Linux set
-is to be taken again by `screenshots.yml` on the branch before it
-lands.
+at a 24 px pitch, the current bar, the bold choices. PR #7's CI
+passed with the old Linux pictures (374 passed, 36 skipped), each
+change being under 1%; the owner then ran `screenshots.yml` on the
+branch (run 50528531339), which changed the same eighteen and left
+the three others byte for byte. Their changed pixels lie in the bar,
+the left pane and the rail alone, at most 0.59% of a picture; I
+looked at each of the eighteen.
 
 Checked: `npm test` three times on this code, the PC busy. The
 third, `frontend`'s, exit 0: typecheck, lint; Vitest 21 files, 831
