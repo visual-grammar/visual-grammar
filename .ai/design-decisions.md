@@ -475,7 +475,8 @@ are the main session's choice: proposed)**
 **(accepted 2026-12-19, input-006, Q36, Q37, Q45; the three points
 left to the architect settled 2026-12-19, 0.46; built 2026-12-19,
 0.49 to 0.51, the first number 0.1.0 and who raises it set the same
-day, 0.53; not yet seen at the public address, 0.52)**
+day, 0.53; seen at the public address in Chrome 2026-12-19, the
+installed app not yet, 0.52)**
 
 - **Decision.** A release is a build that was published. It has a
   number, kept in `package.json` and raised by hand when a release
@@ -575,8 +576,10 @@ day, 0.53; not yet seen at the public address, 0.52)**
     the new release is fetched past the browser's cache and the
     worker's, whatever `Cache-Control` says. The host's own cache
     is GitHub's: whether a deploy empties it at once, so that
-    `release.json` and `assets/shell.js` change together, is to
-    verify at 0.52; if not, step (5) covers the gap.
+    `release.json` and `assets/shell.js` change together: at the
+    one edge read at 0.52, two minutes after a deploy, both were
+    new; whether every edge is emptied at once is not shown, and
+    if not, step (5) covers the gap.
   - *Where "closed" is remembered.* A fifth key on the device,
     `vg-release-closed`, holding the `commit` of the release whose
     button the reader closed. While the live release is that one,
@@ -631,7 +634,9 @@ day, 0.53; not yet seen at the public address, 0.52)**
   run git and keep a list of what it reads.
 - **Revisit.** When the worker's list passes about a megabyte, or
   when pages are kept only once read; when the site leaves GitHub
-  Actions (`GITHUB_SHA`); at 0.52, with what the host's cache did.
+  Actions (`GITHUB_SHA`). Revisited at 0.52: the host's cache
+  served the new `release.json` and shell together at the edge
+  read; nothing to change.
 
 ## A note on older entries
 

@@ -1439,7 +1439,7 @@ again exit 0 with the same counts.
 
 ### 0.52 Two builds at the public address
 
-2026-12-19, in progress. CI gives the build its commit: after the
+2026-12-19. CI gives the build its commit: after the
 deploy of `87d1367` (run 50499626785, live at 15:09:56 UTC),
 `release.json` at the public address read version 0.0.0 and commit
 `87d13670ecfd…`; after the deploy of `5dc87dc` (run 50504798676,
@@ -1460,6 +1460,33 @@ Decided: a page compares commits only (`isNewer`), so the deploy of
 this note's own commit is the next build; the page now at `5dc87dc`
 stays open to see it offered and refreshed. The installed app is
 the owner's to try, on their device.
+
+Seen: the deploy of `03a0b32` (run 50513712787) went live at
+18:05:56 UTC, on the owner's approval. The page left open at
+`5dc87dc`, loaded 93 minutes before, had asked for `release.json`
+four times (as it loaded, then 12, 88 and 93 minutes in, on its
+returns to view and its hour); at the last it showed the notice, "A
+new version is ready", Refresh and Close, at the bottom of the home
+page, and settings said "A new version is ready." beside "0.1.0 ·
+commit 5dc87dc". Refresh pressed: the page loaded again (navigation
+`reload`) on the new shell, "0.1.0 · commit 03a0b32" and "Up to
+date.", the notice hidden, under the worker, whose one cache now
+held thirteen files.
+
+GitHub's cache, read two minutes after the deploy: `release.json`,
+`assets/shell.js` and `sw.js` all carried the deploy's
+`Last-Modified`, 18:05:50 GMT, and `max-age=600`; `release.json` was
+a hit 76 s old at the edge, the other two misses, and `shell.js`
+named commit `03a0b32`. So at that edge the two files were new
+together. GitHub's `ETag` is the deploy's time and the file's size
+in hexadecimal (`6b26b221-48` for `release.json` at `5dc87dc`,
+`6b26c77e-48` at `03a0b32`), so every file's changes with every
+deploy, whether the file changed or not.
+
+Not shown: the installed app (the owner's, on their device); an edge
+other than the one that answered; whether a deploy empties GitHub's
+cache everywhere at once. If not, a page that Refresh brought back
+on the old shell shows the notice again (#25).
 
 ### 0.53 When the release number is raised
 

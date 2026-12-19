@@ -273,7 +273,9 @@ The site can be installed and read with no connection (#13).
   - `fetch` appears in `release.ts` alone among the shell's modules,
     held by `eslint.config.js` and `tests/repo/repo.test.ts`.
   - Whether a deploy empties the host's own cache at once, so that
-    `release.json` and the shell change together: to verify, 0.52.
+    `release.json` and the shell change together: at the one edge
+    read two minutes after a deploy, both were new (0.52); every
+    edge at once is not shown.
 
 To verify: installing on a phone, on iOS, and under a
 `/<repository>/` path (0.15, 0.24).

@@ -17,7 +17,7 @@ team in `.claude/agents/`.
 
 ## Where things stand
 
-2026-12-18: **Phase 0** (foundation). The site has a home page, an
+2026-12-19: **Phase 0** (foundation). The site has a home page, an
 English and an Arabic language page, one topic page (English tenses)
 and the shell around them: a top bar with settings, a left pane of
 topics, a right pane of the page's sub-topics, both able to fold,
@@ -44,12 +44,13 @@ every deploy waits for the owner's approval (0.40, #22). Settings
 shows the release, stamped by the build into `release.json`, and a
 page offers Refresh when the site serves another build (input-006,
 #25; 0.49 to 0.51, 2026-12-19); the number is 0.1.0, raised when
-the owner says (0.53); not yet seen at the public address (0.52).
+the owner says (0.53); seen at the public address in Chrome, the
+installed app not yet (0.52).
 Sessions push their branches, open a pull request and move `main`
 once its CI passes, behind a guard that refuses a push without the
 token (0.54, Q42); small choices are decided and written down
-(Q43). Next: 0.52; 0.40 and 0.54 end once the token is
-regenerated (the deploy that waited went live 2026-12-19).
+(Q43). Next: 0.23; 0.52 ends once the owner tries the installed
+app, 0.40 and 0.54 once the token is regenerated.
 See `.ai/plan.md`.
 
 ## Read these before changing anything

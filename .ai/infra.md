@@ -124,11 +124,14 @@ reuses a fresh script from its memory cache within one tab, which
 Refresh covers ([architecture.md](architecture.md) § The app). The
 browser tests build two releases of their own and serve them with
 `max-age=600` and an `ETag`, as Pages does (`tests/e2e/releases.ts`).
-To verify at 0.52, after a deploy: that the published
-`release.json` names the pushed commit; and whether the host's own
-cache (its `Age` and `X-Cache` headers on `release.json` and
-`assets/shell.js`) serves both files new at once, and whether each
-file's `ETag` changes with every deploy.
+Seen 2026-12-19 (0.52): the published `release.json` names the
+pushed commit, all forty digits. Two minutes after a deploy, the
+edge that answered served `release.json` and `assets/shell.js` new
+together (`X-Cache` a hit 76 s old and a miss); whether every edge
+is emptied at once is not shown. Every file carries the deploy's
+`Last-Modified`, and its `ETag` is that time and the file's size in
+hexadecimal, so each file's `ETag` changes with every deploy, the
+file changed or not.
 
 A browser that opened the preview keeps the worker for the preview's
 address until it is removed in the browser's site settings.
