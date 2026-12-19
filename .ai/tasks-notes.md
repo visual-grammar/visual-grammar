@@ -1435,6 +1435,35 @@ The test now waits for the rise to end before measuring, its
 allowance unchanged; 20 runs in each engine passed, and `npm test`
 again exit 0 with the same counts.
 
+### 0.53 When the release number is raised
+
+2026-12-19. [conventions.md](conventions.md) § 5 says when the
+number is raised and by whom, [usage.md](usage.md) § Raise the
+release number how; `package.json` and `package-lock.json` say 0.1.0,
+written by `npm version 0.1.0 --no-git-tag-version --ignore-scripts`,
+which changed the three version lines and nothing else.
+
+Decided: the first number is 0.1.0: the first release to show one,
+with a 0 in front while no page is reviewed. Decided: the owner says
+when a release deserves a name, a session proposing it at a
+phase's end; it is raised alone in a small pull request, since a
+change to `package.json` waits for the owner's word anyway, rather
+than in every task's pull request, which would make each of those
+wait. The middle number counts new pages, languages and features,
+the last fixes alone; 1.0.0 is the owner's to call.
+
+Checked: `npm test` exit 0 on the third run: typecheck, lint; Vitest
+21 files, 819 passed, coverage 97.17/95.56/96.57/97; Playwright 322
+passed, 36 skipped by design. The first run failed one repository
+test on time: `tests/repo/drift.test.ts`, "holds a new input only
+once it is committed", took 8.5 s against Vitest's 5 s, though all
+seven pass alone in about 5 s, three times over. The second failed
+ten browser tests in Firefox and WebKit on time, with Firefox
+reporting its graphics failing, in 7.1 minutes against the usual
+three; the ten passed when run again. Neither touches this change.
+The drift test's time is left as it is, since `tests/repo/` holds
+rules: to weigh, with the owner's word, if it fails again.
+
 ## Session log
 
 ### 2026-12-12

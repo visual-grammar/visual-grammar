@@ -117,6 +117,17 @@ Through the `commit` skill, once the repository exists (0.10).
   compares the last deployed commit with the one waiting (the
   repository's address, then `/compare/<deployed>...<waiting>`), so
   that the owner approves what they have seen.
+- The release number in `package.json` (#25) is raised when a release
+  deserves a name, and the owner says when: a session proposes it
+  when a phase ends or the owner asks, and raises it alone in a small
+  pull request, which waits for the owner's word as any change to
+  `package.json` does. The middle number counts new pages, languages
+  and features, and sets the last back to 0; the last counts fixes
+  alone. The first stays 0 until the owner calls 1.0.0. A change no
+  reader sees (documents, tests, tools, CI) raises nothing. Every
+  build also shows its commit, so builds that share a number are
+  still told apart. How: [usage.md](usage.md) § Raise the release
+  number.
 - Only the owner merges a pull request from anyone else (Phase 3).
 - Work on a branch; the very first commit goes on `main`.
 - Subject: imperative, under about 70 characters ("Add the English

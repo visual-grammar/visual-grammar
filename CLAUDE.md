@@ -43,13 +43,13 @@ this repository only, `GH_TOKEN` in the ignored
 every deploy waits for the owner's approval (0.40, #22). Settings
 shows the release, stamped by the build into `release.json`, and a
 page offers Refresh when the site serves another build (input-006,
-#25; 0.49 to 0.51, 2026-12-19); not yet seen at the public address
-(0.52), and the number stays 0.0.0 until 0.53.
+#25; 0.49 to 0.51, 2026-12-19); the number is 0.1.0, raised when
+the owner says (0.53); not yet seen at the public address (0.52).
 Sessions push their branches, open a pull request and move `main`
 once its CI passes, behind a guard that refuses a push without the
 token (0.54, Q42); small choices are decided and written down
-(Q43). Next: 0.52 and 0.53; 0.40 and 0.54 end once the
-token is regenerated and the waiting deploy is live.
+(Q43). Next: 0.52; 0.40 and 0.54 end once the token is
+regenerated (the deploy that waited went live 2026-12-19).
 See `.ai/plan.md`.
 
 ## Read these before changing anything

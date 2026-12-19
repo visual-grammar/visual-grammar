@@ -98,8 +98,8 @@ it, with three musts for the build, and the designer drew it: #25 is
 accepted. The same day the build began stamping each release (0.49),
 and settings shows it, with a notice and Refresh when the site serves
 another build (0.50, 0.51), tried with two builds served on the PC.
-Left: two releases at the public address (0.52) and the first number
-(0.53).
+The first number, 0.1.0, and who raises it were set the same day
+(0.53). Left: two releases at the public address (0.52).
 
 Since 2026-12-18 sessions reach GitHub with a fine-grained token for
 this repository only, kept in an ignored settings file (0.40, Q38),
@@ -111,9 +111,9 @@ branches, open a pull request and move `main` once its CI passes,
 behind a guard that refuses a push without the token, and decide
 small choices
 themselves, writing them down (0.54, Q42, Q43); PR #2 went the
-whole way on 2026-12-19. Next: 0.52 and 0.53, once 0.46 to 0.51 are
-on `main`; 0.40 and 0.54 are ticked once the token is
-regenerated and the waiting deploy is live.
+whole way on 2026-12-19, and PR #3 (0.46 to 0.51) the same day; the
+deploy that waited was approved by the owner and went live. Next:
+0.52; 0.40 and 0.54 are ticked once the token is regenerated.
 
 ## The phases
 

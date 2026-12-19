@@ -473,8 +473,9 @@ are the main session's choice: proposed)**
 ## 25. The site says which release it is, and offers the next
 
 **(accepted 2026-12-19, input-006, Q36, Q37, Q45; the three points
-left to the architect settled 2026-12-19, 0.46; nothing of it is
-built)**
+left to the architect settled 2026-12-19, 0.46; built 2026-12-19,
+0.49 to 0.51, the first number 0.1.0 and who raises it set the same
+day, 0.53; not yet seen at the public address, 0.52)**
 
 - **Decision.** A release is a build that was published. It has a
   number, kept in `package.json` and raised by hand when a release

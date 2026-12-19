@@ -1,6 +1,6 @@
 {
   "name": "visual-grammar",
-  "version": "0.0.0",
+  "version": "0.1.0",
   "private": true,
   "description": "A graphical reference for the grammar of spoken languages.",
   "type": "module",

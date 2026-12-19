@@ -34,7 +34,7 @@ moves only with a ticked task ([tasks.md](tasks.md)). Status: **built**
 | Topic template | planned | 1.9 | |
 | Licence files | built 2026-12-12 | 0.25 | MIT in `LICENSE`, CC BY-SA 4.0 in `LICENSE-CONTENT` |
 | `CONTRIBUTING.md`, templates, the licences said on the site | planned | 3.1 to 3.4 | |
-| The release's number and build in settings | built 2026-12-19 | 0.49, 0.50, 0.53 | #25; a number raised by hand, and the commit; "Up to date" or "A new version is ready" with Refresh; the number stays 0.0.0 until 0.53 |
+| The release's number and build in settings | built 2026-12-19 | 0.49, 0.50, 0.53 | #25; a number raised by hand, and the commit; "Up to date" or "A new version is ready" with Refresh; 0.1.0 since 2026-12-19, raised when the owner says ([conventions.md](conventions.md) § 5) |
 | A refresh button when a newer release is live | built 2026-12-19 | 0.46 to 0.48, 0.51, 0.52 | #25; asked as the page opens, back in view and hourly; stays until pressed or closed; tried with two builds served on the PC, not yet at the public address (0.52) |
 | Search across topics | backlog | B.1 | |
 

@@ -144,6 +144,21 @@ node tools/make-icons.ts
 It needs nothing installed and writes the four icons to
 `src/assets/icons/`. Then build.
 
+## Raise the release number
+
+When the owner says a release deserves a name
+([conventions.md](conventions.md) § 5), on a branch of its own:
+
+```
+npm version 0.2.0 --no-git-tag-version --ignore-scripts
+```
+
+It writes the number into `package.json` and `package-lock.json`
+together, makes no tag and runs no script. Then `npm test`: the
+built site's test checks that `release.json` carries the new number,
+and `npm run build` prints it. CI adds the commit. The number has
+been 0.1.0 since 2026-12-19 (0.53).
+
 ## Check
 
 ```
