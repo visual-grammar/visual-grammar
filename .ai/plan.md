@@ -91,19 +91,25 @@ caches (0.46), `security` weighs the first request the site makes of
 its own accord (0.47), and the designer draws it (0.48). Then the
 build's stamp, settings, the button, and two releases seen at the
 public address (0.49 to 0.53). These are Phase 0 tasks and its exit
-(0.16) waits for them.
+(0.16) waits for them. On 2026-12-19 the architect settled the
+check (a file `release.json`, fetched past every cache; Refresh step
+by step; a fifth key for a closed notice, Q45), `security` weighed
+it, with three musts for the build, and the designer drew it: #25 is
+accepted.
 
 Since 2026-12-18 sessions reach GitHub with a fine-grained token for
 this repository only, kept in an ignored settings file (0.40, Q38),
 and every deploy waits for the owner's approval (Q39); 0.40 ends
 once the token, whose value reached a session's transcript, is
-regenerated, and a deploy has waited and refused the token's
-approval. Since the same day sessions push their branches, open a
-pull request and move `main` once its CI passes, behind a guard that
-refuses a push without the token, and decide small choices
-themselves, writing them down (0.54, Q42, Q43). Next: those two
-finished, then the sixth input's first three tasks (0.46 to 0.48),
-each by its own agent, before anything of it is built.
+regenerated (the owner's, later); a deploy waited and refused the
+token's approval on 2026-12-19. Since 2026-12-18 sessions push their
+branches, open a pull request and move `main` once its CI passes,
+behind a guard that refuses a push without the token, and decide
+small choices
+themselves, writing them down (0.54, Q42, Q43); PR #2 went the
+whole way on 2026-12-19. Next: build the sixth input, 0.49 to 0.51,
+then 0.52 and 0.53; 0.40 and 0.54 are ticked once the token is
+regenerated and the waiting deploy is live.
 
 ## The phases
 

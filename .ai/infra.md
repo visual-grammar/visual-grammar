@@ -106,7 +106,25 @@ the name. A build that changes any file has a new name; the worker
 of the new build keeps its own copy of the whole site at install and
 drops the older `vg-` caches when it takes over. The worker asks the
 network first, so a reader who is online gets a published change
-with nothing else done.
+with nothing else done, once the browser's own copy expires: Pages
+sends `Cache-Control: max-age=600`, and the worker asks through that
+cache (security.md SEC-032).
+
+**(planned, #25, 0.49 to 0.52; settled 2026-12-19)** The release.
+The build stamps `package.json`'s version and the commit into the
+shell and into `release.json` ([architecture.md](architecture.md)
+§ The build). The commit comes from `GITHUB_SHA`, which GitHub
+Actions sets for every step, so `ci.yml` does not change for it;
+both builds of a run read the same value, and a build on the PC
+made with the variable set by hand reproduces a published one. The
+worker will ask past the browser's cache, `reload` at install and
+`no-cache` for each answer, and the shell fetches `release.json`
+with `no-store`, so `max-age` no longer delays a release in the
+browser. To verify at 0.52, after a deploy: that the published
+`release.json` names the pushed commit; and whether the host's own
+cache (its `Age` and `X-Cache` headers on `release.json` and
+`assets/shell.js`) serves both files new at once, and whether each
+file's `ETag` changes with every deploy.
 
 A browser that opened the preview keeps the worker for the preview's
 address until it is removed in the browser's site settings.

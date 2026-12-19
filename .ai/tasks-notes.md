@@ -1246,6 +1246,68 @@ Open: Q44, a ruleset on `main` requiring CI's check, before Phase 3.
 Not shown: a refusal in a real session without the token; the deploy
 of `74a4dc4` approved and live.
 
+### 0.46 How a page learns of a newer release
+
+2026-12-19. `architect`, one pass. Settled in
+[design-decisions.md](design-decisions.md) #25 and the planned parts
+of architecture.md (§ The build, § The app, § What is kept) and
+infra.md (§ The app): the build stamps `{ version, commit }` from
+`package.json` and `GITHUB_SHA` (`null` in a local build) into the
+shell and into `release.json`; the shell fetches that file
+`no-store`, never through the worker, after load, when shown again
+and hourly in view; Refresh is `update()`, at most ten seconds for
+the new worker, a `reload` fetch of the page's own files, then
+`location.reload()`; the worker fetches `reload` at install and
+`no-cache` for each answer (SEC-032's fix); a closed notice is kept
+in a fifth key, `vg-release-closed`. Asked: Q45, answered the same
+day with the recommendation; #25 accepted.
+
+Not shown: whether GitHub's own cache changes `release.json` and the
+shell together at a deploy (0.52); a navigation copied with
+`no-cache` in the three engines (the browser tests, 0.51).
+
+### 0.47 Security weighs the timed request
+
+2026-12-19. `security`, one pass: security.md § The reading of
+2026-12-19 (0.47), against the Fetch and Service Worker texts. The
+content security policy needs no change. Opened SEC-036 (Info, what
+the host learns), SEC-037 (Low, the shell's reading of the file and
+the key) and SEC-038 (Low, the worker's `no-cache` copy and its
+tests). SEC-032 closes once 0.51 is built and read again. Musts for
+the build: the worker never keeps or answers `release.json`, off the
+build's offline list with a site test, and answers only under its
+own scope; a request that cannot be copied with `no-cache` falls
+back to the request itself, never to the stored copy, and the newest
+page test also runs in Firefox; the shell's check of the file and
+the key, with a 1 KB cap and exact patterns, and `fetch` in one
+module only, held by lint and a repository test.
+
+### 0.48 The release line and the refresh notice, designed
+
+2026-12-19. `designer`, one pass: design.md § The release and the
+refresh notice, (planned): the words of every state, settings and the
+notice side by side; where the notice sits (between the panes, under
+an open drawer's backdrop, above a phone's bottom edge); focus order,
+Escape, one polite announcement; mirroring in Arabic; reduced motion;
+contrast in both themes and every tone, computed, not measured in a
+browser; hidden in print. Only `settings.png` changes among the
+screenshots, its stamp fixed in the test.
+
+Decided (by the designer): an ink-on-paper notice that keeps the same
+colours in every tone, not a dark pill needing new colours; "Close"
+as a word, since the shell has no close icon.
+
+Decided, folding in 0.46: no "Checking…" state; no "Refresh failed"
+state, since Refresh always loads the page again and a page still on
+the old release shows the notice again; a local build asks nothing,
+since its own commit is `null` and no release can be told newer; a
+closed notice stays closed on the next page (Q45).
+
+Decided: 0.46 to 0.51 go to `main` in one pull request, with the
+notes of 2026-12-19 for 0.40 and 0.54, so that the owner approves one
+deploy, not one for each reading; the branch `task-0.46` began from
+those notes.
+
 ## Session log
 
 ### 2026-12-12

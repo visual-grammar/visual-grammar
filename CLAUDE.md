@@ -40,14 +40,14 @@ carries a content security policy the browsers are tested to obey
 request (0.14). Sessions reach GitHub with a fine-grained token for
 this repository only, `GH_TOKEN` in the ignored
 `.claude/settings.local.json`; it cannot push a workflow change, and
-every deploy waits for the owner's approval (0.40, #22). Planned and
-not begun: the release's version in settings and a refresh button
-when a newer one is live (input-006, #25 proposed, 0.46 to 0.53).
+every deploy waits for the owner's approval (0.40, #22). Designed, not
+built: the release's version in settings and a refresh button when a
+newer one is live (input-006, #25 accepted 2026-12-19; 0.49 to 0.53).
 Sessions push their branches, open a pull request and move `main`
 once its CI passes, behind a guard that refuses a push without the
 token (0.54, Q42); small choices are decided and written down
-(Q43). Next: finish 0.40 and 0.54 (the owner's settings, a new
-token, a deploy that waits), then 0.46 to 0.48.
+(Q43). Next: 0.49 to 0.53; 0.40 and 0.54 end once the
+token is regenerated and the waiting deploy is live.
 See `.ai/plan.md`.
 
 ## Read these before changing anything

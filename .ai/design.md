@@ -3,9 +3,11 @@
 The look of Visual Grammar: the principles, the tokens, the shell's
 anatomy and the drawing vocabulary of each topic. Status as of
 2026-12-12: the shell, the tones and the tenses vocabulary are built;
-the other vocabularies are **(planned)**. No contrast in this file has
-been measured by a person and no ratio is recorded (0.23, 1.3); what
-the automated rules hold is said under Tokens.
+the other vocabularies are **(planned)**. The release line in settings
+and the refresh notice were designed on 2026-12-19 and are
+**(planned)** (§ The release and the refresh notice). No contrast in
+this file has been measured by a person and no ratio is recorded
+(0.23, 1.3); what the automated rules hold is said under Tokens.
 
 ## Principles
 
@@ -135,7 +137,7 @@ button in the bar.
   is left on screen but the button in the bar.
 - **Settings**, a panel under its button: Theme (System, Light, Dark);
   Colour tone; Topics pane (Open, Compact); On this page (Open,
-  Compact, Hidden); App (Install).
+  Compact, Hidden); App (Install); Version **(planned, 0.50)**.
 - **Keyboard.** The bar's buttons, then the left pane, are first in
   the tab order. A drawer is `inert` until opened; opening moves
   focus into it; Escape closes it, or the settings panel, and returns
@@ -172,6 +174,257 @@ Open points for the designer: every state of the compact panes; the
 tick rail's small targets; whether a tone should tint anything on the
 page; the home page has no drawing on it, which breaks principle 1;
 the language chips will not scale past a handful of languages.
+
+### The release and the refresh notice
+
+**(planned; designed 2026-12-19 in 0.48, from input-006, Q36, Q37
+and decision #25; to be built in 0.50 and 0.51.)** The architect's
+answers of 2026-12-19 (0.46, #25) are folded in.
+
+**Purpose.** Settings says which release the reader has open, so that
+a fault can be reported against it, and whether a newer one is out.
+When a newer one is found, a small notice floats at the bottom of the
+page with Refresh. It stays until pressed or closed. Once closed it
+does not come back for that release, and settings goes on offering
+Refresh (Q37). A later release than the one closed brings it back.
+It has no colour, no icon and no motion beyond its entrance: the
+words carry every state.
+
+#### The words, state by state
+
+| State | Settings, under "Version" | The notice | Heard, once |
+|---|---|---|---|
+| First check not answered yet | The release line; the status line empty, keeping its height | None | Nothing |
+| A release, up to date | `0.4.0 · commit 3f9c2ab`, then "Up to date." | None | Nothing |
+| A newer release is ready | The release line, then "A new version is ready." [Refresh] | "A new version is ready" [Refresh] [Close] | "A new version is ready. Refresh is at the bottom of the page and in Settings." |
+| The notice closed | As above: settings still offers Refresh | None, until a later release | Nothing |
+| Refreshing | [Refreshing…], not pressable | [Refreshing…], not pressable | "Refreshing." |
+| A local build (asks nothing) | `0.4.0 · local build`, then "A local build, not a release: nothing to check." | None | Nothing |
+| Opened from a file | The release line, then "Opened from a file: there is no site to check." | None | Nothing |
+| Offline | The release line, then "Offline: could not check for a new version." | None | Nothing |
+| Check failed while online | The release line, then "Could not check for a new version." | None | Nothing |
+
+- **No "Checking…" state.** A check is one small request. A word
+  that flashes on every visit is noise. The status line keeps its
+  last answer until the next one comes. Checks run after the page
+  loads, when it is shown again and hourly while in view (#25).
+- **No "Refresh failed" state.** Refresh always ends by loading the
+  page again (#25); if the host still serves the old release, the new
+  page finds it so and the notice comes back.
+- **The release line.** The number exactly as in `package.json`, with
+  no "v". A middle dot, hidden from screen readers. Then "commit" and
+  the first seven characters of the commit, in lower case, as git
+  shortens it. The line is plain, selectable text, not a link, with no
+  date (Q36) and no full commit. If a build knows no commit, the line
+  shows the number alone. The number is in `--ink` at the panel's
+  control size; the rest is in `--ink-2` at its note size, with
+  tabular figures, in the shell's own font (no monospace face is
+  added).
+- **The new release's number is not shown.** The notice is for every
+  newer build (Q36), and most builds keep the number, so "0.4.0 is
+  ready" would often name the number already running.
+- The ellipsis is the single character "…". All text is in sentence
+  case. Settings' notes end with a full stop, as its notes do today;
+  the notice's one line has none.
+
+#### Settings
+
+A last section, "Version", after App. It uses the panel's own `h3`,
+`.note`, `.stack` and `.btn`. Refresh here is the ordinary outlined
+`.btn`, the same weight as Install. It sits on the status line's row
+and wraps under it if the panel is narrow.
+
+```
+| APP                                |
+| [v Install as an app] [Contribute] |
+|                                    |
+| VERSION                            |
+| 0.4.0 · commit 3f9c2ab             |
+| A new version is ready.  [Refresh] |
++------------------------------------+
+```
+
+#### The notice
+
+Wide, both panes open. It is centred on the page column, between the
+docked panes at their current widths (open, compact or hidden; on the
+home page, the whole width):
+
+```
++----------------+--------------------------------------------------+------------+
+| topics         |  the page                                        | ON THIS    |
+|                |                                                  | PAGE       |
+|                |   +------------------------------------------+   |            |
+|                |   | A new version is ready  [Refresh]  Close |   |            |
+|                |   +------------------------------------------+   |            |
+|                |                                                  |            |
++----------------+--------------------------------------------------+------------+
+                        float gap above the window's bottom edge
+```
+
+Narrow: as wide as its content, never wider than the window less the
+side inset each side. At 390 px it holds one line, as above. Narrower,
+the message wraps first. Below about ten characters' width for the
+message, the two buttons drop to a second line at the end (320 px
+drawn):
+
+```
++----------------------------------------+
+| [=] Visual Grammar / Tenses  [:=][o][≡]|
++----------------------------------------+
+|  the page                              |
+|                                        |
+| +------------------------------------+ |
+| | A new version is ready             | |
+| |                   [Refresh]  Close | |
+| +------------------------------------+ |
++----------------------------------------+
+   float gap + safe-area inset above the bottom edge
+```
+
+A phone with a drawer open: the notice stays in place under the
+drawers' backdrop. It is dimmed and `inert`, so neither a finger nor
+the keyboard reaches it, and it is back as soon as the drawer closes.
+Settings, when open, lies above it.
+
+```
++-----------------------------+--------+
+| topics drawer (toned)       |/ dim //|
+|                             |////////|
+|                             |//+-----|
+|                             |//| A n…|  <- under the backdrop, inert
++-----------------------------+--+-----+
+```
+
+- **Anatomy.** A panel: `--surface`, a 1 px `--border`, the corner of
+  cards and panels, and the settings panel's shadow. The shell's text
+  size. The message is in `--ink` and takes the free width. Refresh
+  has the `.btn` shape, filled `--ink` with its label in `--surface`.
+  It also has a transparent 1 px border, so that forced colours (high
+  contrast) still draw its edge. Its minimum width fits
+  "Refreshing…", so the button does not jump when the word changes.
+  Close has the `.btn` shape with no fill or border, its label in
+  `--ink-2`. Gaps are the `.stack` gap.
+- **Stacking.** Fixed, above the page and the docked panes, below the
+  top bar, the backdrop, the drawers and settings: a layer of its own
+  between the panes (40) and the bar (60).
+- **Room.** While the notice shows, `<html>` gets a bottom scroll
+  padding and `<body>` a bottom padding, each equal to the notice's
+  height plus twice the float gap. The page's last line can then
+  scroll clear of it, and a focused link is never hidden under it
+  (WCAG 2.4.11). Both go when the notice goes, and in print.
+- **States.** *Hidden*: no newer release; closed for this release;
+  opened from a file; a local build; print. *Shown*: as drawn.
+  *Hover*: Refresh's label is underlined and its fill is unchanged (a
+  wash would not show on ink). Close gets the `--wash` fill and an
+  `--ink` label. *Focus*: a 2 px `--ink` ring, offset 2 px, on both
+  buttons. It is set as `--ink` and not as the shell's
+  `currentColor`, which on Refresh is the surface colour and would
+  vanish against the panel. *Refreshing*: the word changes, with
+  `aria-disabled="true"`. Colours stay the same: the word says it,
+  and no greyed-out text drops below 4.5:1.
+
+New measures, as constants beside the pane sizes in
+`src/shell/panes.ts`:
+
+| Measure | Value | Why |
+|---|---|---|
+| Float gap | 16 px, plus `env(safe-area-inset-bottom)` | Clear of the bottom edge and a phone's home bar |
+| Side inset | 10 px | The settings panel's inset from the window's edge |
+| Rise | 8 px | The entrance's travel |
+| Layer | 50 | Between the docked panes (40) and the bar (60) |
+
+#### Keyboard, screen reader, motion
+
+- **Focus order.** The notice is a region named "New version" in the
+  shell's shadow root, after the right pane and settings. The shell
+  stands first in `<body>`, so the notice comes before the page's own
+  content: the bar, the left pane, the right pane, then Refresh, then
+  Close. Its appearance never moves focus. In settings, Refresh is
+  the last stop.
+- **Keys.** Enter or Space presses either button. Escape closes the
+  notice when focus is inside it, and never from elsewhere: Escape
+  already closes settings and drawers. A notice closed from the
+  keyboard sends focus to the settings button, where Refresh is still
+  offered. Closed with a pointer, it moves no focus.
+- **Heard.** One polite status (`role="status"`), visually hidden. It
+  sits in the shell's shadow root from the start, so that it is in
+  the accessibility tree before any text arrives. The visible notice
+  is not itself live, and buttons are never read as part of an
+  announcement. The status speaks once per release found, not on each
+  later check, and not at all for a release whose notice was closed.
+  Refresh is described by the message (`aria-describedby`), so
+  tabbing to it reads "Refresh, button, A new version is ready". The
+  Close button's name is "Close the notice", which begins with its
+  visible word. In settings, the release line reads "Version, heading;
+  0.4.0 commit 3f9c2ab". Whether a status inside a shadow root is
+  spoken by NVDA and VoiceOver is **(to verify)**: axe-core cannot
+  show it.
+- **Motion.** The notice comes in with a fade and a rise, on the
+  drawers' transition, and leaves at once. Under
+  `prefers-reduced-motion` it just appears. Refreshing has no
+  spinner: the word is the state.
+
+#### Directions
+
+The notice and the line use logical properties only (inline start
+and end, `gap`). On a right-to-left page they mirror. The notice's
+order runs message, Refresh, Close from the inline start, so on an
+Arabic page the message sits at the right and Close at the left. The
+notice stays centred on the page column wherever the panes are, so it
+does not move (the shell's right-to-left layout: 2.4). In the release
+line, the number and the commit are each isolated with `dir="ltr"`,
+so they never reorder inside right-to-left text. The line still runs
+number, then commit, from the inline start. The words stay English
+until the shell has an interface in another language, which no task
+plans.
+
+```
+right to left:   +------------------------------------------+
+                 | Close  [Refresh]  A new version is ready |
+                 +------------------------------------------+
+```
+
+#### Tones, themes, contrast
+
+Tones change nothing here. Settings and the notice are on the theme's
+paper in every tone, as settings is today, and the notice never
+overlaps the toned chrome: it is centred between the docked panes,
+and under the backdrop when a drawer is open. Ratios are computed
+from the token values with the WCAG formula (2026-12-19). No one has
+measured them in a browser (1.3). They hold in all seven tones.
+
+| Pair | Light | Dark | Target |
+|---|---|---|---|
+| Message, number: `--ink` on `--surface` | 17.6:1 | 15.3:1 | 4.5 |
+| Refresh label: `--surface` on `--ink` | 17.6:1 | 15.3:1 | 4.5 |
+| Commit, notes, Close: `--ink-2` on `--surface` | 5.7:1 | 6.4:1 | 4.5 |
+| Close and settings Refresh hovered: `--ink` on `--wash` over `--surface` | 16.0:1 | 13.0:1 | 4.5 |
+| Focus ring and Refresh's fill against the panel: `--ink` on `--surface` | 17.6:1 | 15.3:1 | 3 |
+| The panel's edge: `--border` against `--page` | 1.2:1 | 1.5:1 | none |
+
+The panel's edge is as soft as the settings panel's. It is a
+container, not a control: the shadow and the ink Refresh mark it. In
+dark the shadow barely shows, so whether the notice stands out
+enough over the tenses page's cards is to be judged on the new
+screenshots.
+
+#### Print and screenshots
+
+- **Print.** Hidden. The whole shell already is (`#vg-shell`), and
+  the bottom room added for the notice is removed.
+- **Screenshots.** Of the kept pictures, only `settings.png` should
+  change: it gains the Version section. Its stamp must be fixed in
+  the test (a set number and commit), and its status settled before
+  the picture is taken, or the picture changes with every commit.
+  No other kept picture may show the notice. New pictures, proposed
+  for 0.51: the notice on the tenses page wide, in light and in dark;
+  on a 390 px phone; the same phone with the topics drawer open over
+  it; settings in the "ready" state.
+
+**Not in it.** A "Check now" button, a list of what changed, the new
+release's number, an icon (the shell has no close or refresh icon, and
+this design adds none: Close is a word), colour, a spinner.
 
 ## Home and language pages
 

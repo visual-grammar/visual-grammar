@@ -64,6 +64,16 @@ dist/                         the built site; never committed
    list of every other published file and a cache name made from
    their contents.
 
+**(planned, #25, 0.49; settled 2026-12-19)** The release stamp. The
+build reads `version` from `package.json` (three numbers, or it
+stops) and the commit from `GITHUB_SHA`, which GitHub Actions sets
+for every step (40 lowercase hex digits, or it stops); without that
+variable it is a local build and the commit is `null`. It gives
+`{ version, commit }` to the shell's bundle as the constant
+`__RELEASE__`, and writes the same, one line of JSON, to
+`release.json` at the root of `dist/`, which is not on the worker's
+list. No date is stamped, so the same commit builds the same site.
+
 Each script is one classic file (no module is loaded at run time),
 minified, with a source map beside it. A script may load only files
 under `src/`, none in `topics-research/`, and none that names a
@@ -198,7 +208,13 @@ The site can be installed and read with no connection (#13).
   published file, so the whole site is there offline after one
   visit. It answers the site's own `GET` requests from the network
   and keeps what it got; only when the network fails does it answer
-  from the copy. A reader who is online never gets an old page.
+  from the copy. A reader who is online gets no page older than the
+  browser's own cache holds: the host lets it keep a file ten
+  minutes, and the worker asks through that cache (security.md
+  SEC-032). **(planned, #25, 0.51)** It asks past it: each file of
+  the list at install with `cache: 'reload'`, each answer with
+  `cache: 'no-cache'`; then a reader who is online never gets an old
+  page.
 - A page that was never kept, asked for offline, sends the reader to
   the home page.
 - The cache is named `vg-` and a hash of the build's files. A new
@@ -209,10 +225,32 @@ The site can be installed and read with no connection (#13).
   browser offers installation (`beforeinstallprompt`); elsewhere
   settings says where the browser keeps its own install command.
 
-- **(planned, #25, 0.46 to 0.52)** Settings will show the release: a
-  number and the commit it was built from. A page that stays open
-  will ask the site for a newer release and float a refresh button
-  when there is one. How it asks is not settled (0.46).
+- **(planned, #25, 0.49 to 0.52; settled 2026-12-19, 0.46)** The
+  release.
+  - Settings shows the running release, from `__RELEASE__`: its
+    number and commit, or that it is a local build (0.50).
+  - A page served over `http` or `https` fetches `release.json`
+    after `load`, when it is shown again, and hourly while in view,
+    never twice in a minute, with `cache: 'no-store'`,
+    `credentials: 'omit'`, `referrerPolicy: 'no-referrer'` and
+    `redirect: 'error'`. The worker does not answer that address.
+    A file that fails or does not match the shape counts as no
+    answer. A page opened from a folder asks nothing.
+  - When the live `commit` is not `null` and differs from the
+    running one, the button floats, unless the reader closed it for
+    that commit (`vg-release-closed`); settings offers Refresh
+    either way (0.51).
+  - Refresh: `update()` on the site's registration, then up to ten
+    seconds for its new worker to be active (it already skips
+    waiting and claims the pages); the page's own address and its
+    scripts and style sheets from the site fetched again with
+    `cache: 'reload'`, at most twenty and ten seconds; then
+    `location.reload()`. If the host was behind and the page still
+    runs the old release, the button shows again; only a press
+    reloads.
+  - The worker is registered with `updateViaCache: 'none'`.
+  - Whether a deploy empties the host's own cache at once, so that
+    `release.json` and the shell change together: to verify, 0.52.
 
 To verify: installing on a phone, on iOS, and under a
 `/<repository>/` path (0.15, 0.24).
@@ -223,6 +261,16 @@ Four display choices in `localStorage`: `vg-theme`, `vg-tone`,
 `vg-left`, `vg-right`. And the offline copy of the site's own files.
 Nothing else: no cookie, no identifier, nothing sent anywhere. Tests
 hold this.
+
+**(planned, #25, 0.51)** A fifth key, `vg-release-closed`: the
+commit of the release whose floating button the reader closed. It
+is used only when it is 40 hex digits, and removed at the first
+check that finds the running release live, so it exists only while
+the reader runs a release older than one they closed. It names a
+public commit, the same for every reader. `sessionStorage` stays
+empty. The tests that hold four keys (unit, DOM and browser) then
+hold five. What is sent: the request for `release.json`, to the site
+itself, with no cookie, no referrer and nothing in its address.
 
 ## The contract a topic page keeps
 

@@ -472,9 +472,9 @@ are the main session's choice: proposed)**
 
 ## 25. The site says which release it is, and offers the next
 
-**(proposed, 2026-12-13, input-006, Q36, Q37; the way a page learns
-of a newer release, and how a refresh is sure to get it, are for the
-architect: 0.46)**
+**(accepted 2026-12-19, input-006, Q36, Q37, Q45; the three points
+left to the architect settled 2026-12-19, 0.46; nothing of it is
+built)**
 
 - **Decision.** A release is a build that was published. It has a
   number, kept in `package.json` and raised by hand when a release
@@ -498,29 +498,139 @@ architect: 0.46)**
   (0.47). Somebody must raise the number, or it says nothing. The
   commit of every build is shown to every reader; the repository is
   public, so it tells nothing new.
-- **Open for the architect (0.46).** Three things. *How a page
-  learns*: a small file fetched past every cache, as waypoint reads
-  its own page (works in every browser, with or without the
-  worker); or the service worker's own check for a new worker, as
-  desk-dock does (no new request of the page's own, but nothing
-  where no worker runs). *Whether Refresh gets the new release*: the
-  shell is served under one name, the host lets a browser keep it
-  for some minutes, and the worker fetches through the browser's
-  cache, so a reload just after a release could bring the old shell
-  back and the button with it (to verify). *Where "closed" is
-  remembered*: every other page the reader opens is fetched anew and
-  so is the new release already, which may make memory in the page
-  enough; a fifth key on the device would change
-  [architecture.md](architecture.md) § What is kept on a reader's
-  device, and its tests.
+- **Settled by the architect (0.46, 2026-12-19).** Three points were
+  left open on 2026-12-13: how a page learns, whether Refresh is
+  sure to get the new release, where "closed" is remembered. All of
+  it is **(planned)**: 0.49 to 0.51 build it.
+  - *The stamp.* A release is `{ version, commit }`: `version` is
+    `package.json`'s, three numbers (`^\d+\.\d+\.\d+$`, or the build
+    stops); `commit` is the 40 lowercase hex digits of
+    `GITHUB_SHA`, which GitHub Actions sets for every step, so CI
+    needs no change to its workflow. Without that variable the
+    build is a **local build** and `commit` is `null`; a malformed
+    one stops the build. `tools/build.ts` gives it to the shell's
+    bundle as a compile-time constant (`__RELEASE__`, read in
+    `src/shell/main.ts` alone and passed to `startShell`, so the DOM
+    tests pass their own), and writes it to `release.json` at the
+    root of `dist/`. No date or time is stamped: a build stays the
+    same for the same commit, which SEC-031 and every check of a
+    published file against a PC's build lean on (such a build is
+    made with `GITHUB_SHA` set by hand).
+  - *The file.* `release.json`, one line:
+    `{"version":"0.1.0","commit":"<40 hex digits>"}`, `commit`
+    `null` for a local build. Every published shell reads it for as
+    long as it runs, in installed apps and offline copies too, so
+    its name and fields are kept: a field is only ever added, a
+    shell ignores fields it does not know, and a change no old shell
+    could read is a new file, written beside this one. It is not on
+    the worker's list and is not kept offline.
+  - *How a page learns.* The shell fetches `release.json` itself,
+    with `cache: 'no-store'`, `credentials: 'omit'`,
+    `referrerPolicy: 'no-referrer'` and `redirect: 'error'`, and
+    the worker does not answer that one address, so the request
+    goes to the host past the browser's cache and the worker's, and
+    tells the host no page's address. It asks after the page's
+    `load`, when the page is shown again (`visibilitychange`, and
+    `pageshow` from the back-forward cache), and every hour while it
+    is in view; never twice within a minute; the hourly timer stops
+    while the page is hidden. A file that is not `ok`, not JSON, or
+    whose fields do not match the shapes above counts as no answer:
+    nothing is shown and nothing retried until the next of those
+    moments. A newer release is one whose `commit` is not `null` and
+    differs from the running one: another build, not a later one, so
+    a published step back is offered too. A page opened from a
+    folder asks nothing; where no worker runs, the check works the
+    same.
+  - *What Refresh does.* (1) The button and settings show it busy;
+    another press does nothing. (2) If the site's registration
+    exists (`getRegistration` on the site's root), `update()`, then
+    wait, at most ten seconds, until no worker of it is installing
+    or waiting. The worker keeps what it does today: `skipWaiting()`
+    once installed and `clients.claim()` once active. No waiting
+    worker is added: network first already gives an open page the
+    new files, so a worker that takes over at once mixes nothing
+    that the network does not. (3) Fetch again, with
+    `cache: 'reload'`, the page's own address and every script and
+    style sheet of the site that the page loads, at most twenty
+    addresses and ten seconds, failures ignored, so that the
+    browser's cache holds the new files where no worker runs or the
+    update failed. (4) `location.reload()`. (5) At open the new page
+    asks as always; if it still runs the old release, the host
+    itself was behind, and the button shows again. Nothing reloads
+    but a reader's press, so nothing loops.
+  - *Which request carries which cache mode.* `release.json`:
+    `no-store`, from the page, not answered by the worker. `sw.js`:
+    registered with `updateViaCache: 'none'`; the default,
+    `'imports'`, already fetches the worker's own script past the
+    browser's cache (MDN, read 2026-12-19), and `'none'` says so in
+    the code. At install, each file of the build's list:
+    `new Request(url, { cache: 'reload' })`. Each answer, navigations
+    included: `new Request(req, { cache: 'no-cache' })`, revalidated
+    with the host every time (SEC-032's fix, folded in here); the
+    Fetch standard turns a navigation so copied into a same-origin
+    request instead of refusing it (web-platform tests say so; to
+    verify in the three engines, which the browser tests do as they
+    navigate through the worker). Refresh's step (3): `reload`. So
+    the new release is fetched past the browser's cache and the
+    worker's, whatever `Cache-Control` says. The host's own cache
+    is GitHub's: whether a deploy empties it at once, so that
+    `release.json` and `assets/shell.js` change together, is to
+    verify at 0.52; if not, step (5) covers the gap.
+  - *Where "closed" is remembered.* A fifth key on the device,
+    `vg-release-closed`, holding the `commit` of the release whose
+    button the reader closed. While the live release is that one,
+    the button does not float, in this tab, another open tab (the
+    shell hears the `storage` event) or a page opened later; settings
+    still offers Refresh. The shell removes the key at the first
+    check that finds the running release live, so it exists only
+    while the reader runs a release older than one they closed. It
+    is used only when it is 40 hex digits (T11). Where storage is
+    refused, closing lasts for the page. Memory in the page alone
+    would be enough wherever the worker runs, since every page
+    opened after a release is fetched anew; it is not across open
+    tabs, nor where no worker runs, where the browser's cache can
+    bring the old shell back for ten minutes, and Q37 says closed
+    does not come back.
 - **Not in it.** No list of what changed, no notification outside
   the page, no check from a page opened from a folder, where there
-  is no site to ask.
+  is no site to ask. No new worker fetched in the background before
+  the reader presses Refresh.
+- **Cost, of 0.46's choices.** `release.json` is an interface between
+  every published shell and every later build, kept for as long as
+  old copies run. Every deploy is a release: the commit is in the
+  shell, so even a change to the documentation alone gives a new
+  cache name, the button to every open page, and every reader's
+  worker the whole site again (61,680 bytes on 2026-12-14; on this
+  host every file has to come again anyway, its `ETag` changing with
+  each deploy (to verify)). The owner's approval of each deploy is
+  what keeps them few. Each answer of the worker is now a request to
+  the host, most of them answered "not modified". A fifth key:
+  [architecture.md](architecture.md) § What is kept on a reader's
+  device, and the unit, DOM and browser tests that hold four keys.
+  The contract a topic page keeps does not change.
+- **Asks.** Accepting #25 as settled here: (a) recommended, as
+  written; (b) the same, with "closed" remembered by the page alone,
+  no fifth key, the button able to come back in another open tab,
+  or for ten minutes where no worker runs.
 - **Alternatives.** The number alone, the button only when it
   changes; the date and commit with no number (Q36). A button shown
   for a few seconds; one that cannot be closed (Q37). A check every
   five minutes, as waypoint does: its pages are consoles in view all
-  day, a reference page is not.
+  day, a reference page is not. The worker's own check for a new
+  `sw.js`, as desk-dock does: nothing where no worker runs, and the
+  page would learn the new number only through messages with the
+  worker, a second shared mechanism. A query string on
+  `release.json` to pass the host's cache too: the file could then
+  name a release whose shell the host does not serve yet, and every
+  press of Refresh would bring the button back. A worker that waits
+  until the reader presses Refresh: a message between page and
+  worker, for no gain while the worker goes to the network first.
+  The commit of the last change under `src/` instead of the build's,
+  so that a change to documentation is no release: the build would
+  run git and keep a list of what it reads.
+- **Revisit.** When the worker's list passes about a megabyte, or
+  when pages are kept only once read; when the site leaves GitHub
+  Actions (`GITHUB_SHA`); at 0.52, with what the host's cache did.
 
 ## A note on older entries
 
