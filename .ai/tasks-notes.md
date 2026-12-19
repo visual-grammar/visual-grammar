@@ -1428,6 +1428,13 @@ skipped by design (one more: the WebKit skip). The six screenshots
 exist for Windows only until "Screenshots for Linux" is run on the
 branch; CI compares with those.
 
+PR #3's first CI run (50490853498) failed the five new pictures,
+missing for Linux, and one place test in Firefox: the gap under the
+notice measured 1.007 px off, the notice caught in its 0.2 s rise.
+The test now waits for the rise to end before measuring, its
+allowance unchanged; 20 runs in each engine passed, and `npm test`
+again exit 0 with the same counts.
+
 ## Session log
 
 ### 2026-12-12

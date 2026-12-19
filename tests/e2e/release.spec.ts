@@ -13,6 +13,10 @@ const status = (page: Page): Locator => settings(page).locator('.status');
 const line = (page: Page): Locator => settings(page).locator('.rel');
 const short = (r: typeof A): string => (r.commit ?? '').slice(0, 7);
 const hasWorker = (browserName: string): boolean => browserName !== 'webkit';
+/* the notice rises into place; where it sits is measured once it has */
+const risen = async (page: Page): Promise<void> => {
+  await notice(page).evaluate(el => Promise.all(el.getAnimations().map(a => a.finished)));
+};
 
 async function violations(page: Page): Promise<string[]> {
   const result = await new AxeBuilder({ page }).withTags(['wcag2a', 'wcag2aa', 'wcag21a', 'wcag21aa']).analyze();
@@ -147,6 +151,7 @@ test('sits on the page column between the docked panes, clear of the bottom edge
   releases.serve('a', 'b');
   await open(page, TOPIC);
   await expect(notice(page)).toBeVisible();
+  await risen(page);
   const size = page.viewportSize()!;
   const box = (await notice(page).boundingBox())!;
   /* both panes open at 1700 px: 264 px on the left, 240 px on the right */
