@@ -1308,6 +1308,38 @@ notes of 2026-12-19 for 0.40 and 0.54, so that the owner approves one
 deploy, not one for each reading; the branch `task-0.46` began from
 those notes.
 
+### 0.49 The build stamps a release
+
+2026-12-19. `tools/build.ts` reads `package.json`'s version and
+`GITHUB_SHA` (`releaseOf`, `currentRelease`) before it empties
+anything, so a malformed stamp leaves the folder as it was; it gives
+`{ version, commit }` to the shell's bundle as `__RELEASE__` and
+writes it, one line, to `release.json`, which `offlineFiles` leaves
+off the worker's list (security's first must, in part: the worker's
+own refusal comes with 0.51). `src/shell/main.ts` alone reads the
+constant and hands it to `startShell`, which keeps it as
+`shell.release` (`src/shell/release.ts`). The build says
+"release 0.0.0, a local build" or "commit <7 digits>"; seen both
+ways on the PC, with `GITHUB_SHA` set by hand to the branch's
+commit.
+
+Tests: unit, every malformed version and commit refused, the version
+read from `package.json`, the whole build into a temporary folder with
+a commit, and a malformed commit leaving that folder as it was; built
+site, `release.json` one line with the version and CI's commit (none
+locally), off the worker's list, the same stamp in the shell, and
+only the shell's entry naming the constant; `.json` is now a kind of
+file the site holds, scanned for other hosts like the rest; DOM, the
+shell keeps the release it was given.
+
+`build()` takes the folder to build into, so that it is tested whole:
+the first `npm test` failed on the line floor (93.99%), the new lines
+being inside `build()`, which ran only in the test setup.
+
+Checked: `npm test` exit 0: typecheck, lint; Vitest 20 files, 744
+passed, coverage 96.9/95.02/97.02/96.42; Playwright 284 passed, 35
+skipped by design.
+
 ## Session log
 
 ### 2026-12-12

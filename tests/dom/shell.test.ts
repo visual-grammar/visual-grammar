@@ -1,6 +1,7 @@
 // @vitest-environment happy-dom
 import { afterEach, beforeEach, describe, expect, it, vi } from 'vitest';
 import { SITE, type Site } from '../../src/site-data.ts';
+import type { Release } from '../../src/shell/release.ts';
 import { startShell, type PageTag, type Shell } from '../../src/shell/shell.ts';
 
 /* happy-dom gives the test a window with no layout. Its size and address are set here. */
@@ -24,12 +25,15 @@ const tags: Record<'home' | 'lang' | 'topic', PageTag> = {
   topic: { src: BASE + 'assets/shell.js', lang: 'en', topic: 'tenses', page: null },
 };
 
+/* a published release, as CI stamps it; a local build's commit is null */
+const RELEASE: Release = { version: '1.2.3', commit: '3f9c2ab'.padEnd(40, '0') };
+
 let shell: Shell | null = null;
-function open(kind: keyof typeof tags, opts: { width?: number; site?: Site; body?: string; url?: string } = {}): ShadowRoot {
+function open(kind: keyof typeof tags, opts: { width?: number; site?: Site; body?: string; url?: string; release?: Release } = {}): ShadowRoot {
   env.setViewport({ width: opts.width ?? 1700, height: 900 });
   env.setURL(opts.url ?? BASE + (kind === 'home' ? 'index.html' : kind === 'lang' ? 'arabic/index.html' : 'english/tenses.html'));
   document.body.innerHTML = opts.body ?? (kind === 'topic' ? TOPIC_BODY : '<main id="app"></main>');
-  shell = startShell(opts.site ?? SITE, tags[kind]);
+  shell = startShell(opts.site ?? SITE, tags[kind], opts.release ?? RELEASE);
   return shell.host!.shadowRoot!;
 }
 const root = document.documentElement;
@@ -66,6 +70,15 @@ describe('on every page', () => {
     expect(document.querySelectorAll('#vg-shell')).toHaveLength(1);
     expect(s.mode).toBe('open');
     expect(root.classList.contains('vg-shell')).toBe(true);
+  });
+
+  it('keeps the release it was started as, a published one or a local build', () => {
+    open('home');
+    expect(shell?.release).toEqual(RELEASE);
+    shell?.dispose();
+    const local: Release = { version: '1.2.3', commit: null };
+    open('home', { release: local });
+    expect(shell?.release).toEqual(local);
   });
 
   it('has a top bar with the site\'s name linking home, the theme and settings', () => {
@@ -109,7 +122,7 @@ describe('on every page', () => {
     env.setURL(BASE + 'index.html');
     document.body.innerHTML = '<main id="app"></main>';
     const state = vi.spyOn(document, 'readyState', 'get').mockReturnValue('loading');
-    shell = startShell(SITE, tags.home);
+    shell = startShell(SITE, tags.home, RELEASE);
     expect(shell.host).toBeNull();
     expect(root.classList.contains('vg-shell')).toBe(true);
     state.mockRestore();
@@ -174,7 +187,7 @@ describe('a language page', () => {
     const warn = vi.spyOn(console, 'warn').mockImplementation(() => undefined);
     env.setURL(BASE + 'x/index.html');
     document.body.innerHTML = '<main id="app"></main>';
-    shell = startShell(SITE, { ...tags.lang, lang: 'xx' });
+    shell = startShell(SITE, { ...tags.lang, lang: 'xx' }, RELEASE);
     expect(warn).toHaveBeenCalledWith('shell: no language "xx" in the site map');
     expect(shell.host?.shadowRoot?.querySelector('.bar')).not.toBeNull();
     expect(shell.host?.shadowRoot?.querySelector('.left')).toBeNull();

@@ -3,17 +3,20 @@
    - every file under src/ that is not TypeScript is copied as it is;
    - src/shell/main.ts becomes assets/shell.js;
    - a .ts file beside an .html file of the same name becomes that page's .js;
+   - the release, package.json's version and the commit in GITHUB_SHA (null in
+     a local build), goes into the shell and into release.json (#25);
    - src/sw.ts becomes sw.js, and is told the name of this build's cache and
      the list of files to keep for reading offline;
    - a script may read only files under src/: anything else stops the build.
 
    Run: node tools/build.ts */
 import { createHash } from 'node:crypto';
-import { cp, mkdir, readdir, readFile, realpath, rm } from 'node:fs/promises';
+import { cp, mkdir, readdir, readFile, realpath, rm, writeFile } from 'node:fs/promises';
 import { existsSync } from 'node:fs';
 import { dirname, join, relative, resolve, sep } from 'node:path';
 import { fileURLToPath } from 'node:url';
 import { build as esbuild, type BuildOptions, type Plugin } from 'esbuild';
+import type { Release } from '../src/shell/release.ts';
 
 export const ROOT = resolve(dirname(fileURLToPath(import.meta.url)), '..');
 export const SRC = join(ROOT, 'src');
@@ -114,53 +117,88 @@ export function cacheName(hashes: readonly string[]): string {
 }
 
 /** What the service worker keeps for reading offline: every published file a
-    browser can ask for. Not source maps, not the worker itself, and not files
-    whose name starts with a dot, which a host may refuse to serve. */
+    browser can ask for. Not source maps, not the worker itself, not
+    release.json, which a page asks the host for past every cache (#25), and not
+    files whose name starts with a dot, which a host may refuse to serve. */
 export function offlineFiles(files: readonly string[]): string[] {
-  return files.filter(f => !f.endsWith('.map') && f !== 'sw.js' && !f.split('/').some(part => part.startsWith('.')));
+  return files.filter(f => !f.endsWith('.map') && f !== 'sw.js' && f !== RELEASE_FILE
+    && !f.split('/').some(part => part.startsWith('.')));
+}
+
+/** The file a page reads to learn which release the site now serves (#25). */
+export const RELEASE_FILE = 'release.json';
+
+/** The release a build stamps (#25): package.json's version, three numbers, and
+    the commit GitHub Actions names in GITHUB_SHA. Without that variable it is a
+    local build, whose commit is null. Anything malformed stops the build. */
+export function releaseOf(version: unknown, sha: string | undefined): Release {
+  if (typeof version !== 'string' || !/^\d+\.\d+\.\d+$/.test(version)) {
+    throw new Error(`package.json: the version ${JSON.stringify(version)} is not three numbers`);
+  }
+  if (sha === undefined) return { version, commit: null };
+  if (!/^[0-9a-f]{40}$/.test(sha)) throw new Error(`GITHUB_SHA ${JSON.stringify(sha)} is not 40 lowercase hex digits`);
+  return { version, commit: sha };
+}
+
+/** The release of a build made now, from the project's package.json and the environment. */
+export async function currentRelease(): Promise<Release> {
+  const pkg: unknown = JSON.parse(await readFile(join(ROOT, 'package.json'), 'utf8'));
+  const version = typeof pkg === 'object' && pkg !== null && 'version' in pkg ? pkg.version : undefined;
+  return releaseOf(version, process.env['GITHUB_SHA']);
 }
 
 export interface BuildResult {
   files: string[];
   cache: string;
+  release: Release;
 }
 
-export async function build(): Promise<BuildResult> {
-  await rm(DIST, { recursive: true, force: true });
-  await mkdir(DIST, { recursive: true });
+/** What a build says when it is done. */
+export function summary(r: BuildResult, ms: number): string {
+  const stamp = r.release.commit === null ? 'a local build' : `commit ${r.release.commit.slice(0, 7)}`;
+  return `built ${r.files.length} files into dist/ in ${ms} ms (release ${r.release.version}, ${stamp}; cache ${r.cache})`;
+}
+
+/** Builds the site into `out`, which is emptied first: `dist/` unless a test names another folder. */
+export async function build(out: string = DIST): Promise<BuildResult> {
+  /* before anything is removed: a malformed stamp stops the build with the folder as it was */
+  const release = await currentRelease();
+  await rm(out, { recursive: true, force: true });
+  await mkdir(out, { recursive: true });
 
   const src = await listFiles(SRC);
   for (const f of src.filter(f => !f.endsWith('.ts'))) {
-    await mkdir(dirname(join(DIST, f)), { recursive: true });
-    await cp(join(SRC, f), join(DIST, f));
+    await mkdir(dirname(join(out, f)), { recursive: true });
+    await cp(join(SRC, f), join(out, f));
   }
 
   const common = scriptOptions(SRC);
 
   const scripts: Record<string, string> = { 'assets/shell': join(SRC, 'shell', 'main.ts') };
   for (const f of pageEntries(src)) scripts[f.slice(0, -3)] = join(SRC, f);
-  await esbuild({ ...common, entryPoints: scripts, outdir: DIST });
+  await esbuild({ ...common, entryPoints: scripts, outdir: out, define: { __RELEASE__: JSON.stringify(release) } });
+  await writeFile(join(out, RELEASE_FILE), JSON.stringify(release) + '\n');
 
   /* the service worker is built last: it carries the list of everything else */
-  const files = offlineFiles(await listFiles(DIST));
+  const files = offlineFiles(await listFiles(out));
   const hashes: string[] = [];
   for (const f of files) {
-    hashes.push(f, createHash('sha256').update(await readFile(join(DIST, f))).digest('hex'));
+    hashes.push(f, createHash('sha256').update(await readFile(join(out, f))).digest('hex'));
   }
   const cache = cacheName(hashes);
   if (existsSync(join(SRC, 'sw.ts'))) {
     await esbuild({
       ...common,
       entryPoints: { sw: join(SRC, 'sw.ts') },
-      outdir: DIST,
+      outdir: out,
       define: { __CACHE__: JSON.stringify(cache), __PRECACHE__: JSON.stringify(files) },
     });
   }
-  return { files: await listFiles(DIST), cache };
+  return { files: await listFiles(out), cache, release };
 }
 
 if (process.argv[1] && resolve(process.argv[1]) === fileURLToPath(import.meta.url)) {
   const t = Date.now();
   const r = await build();
-  console.log(`built ${r.files.length} files into dist/ in ${Date.now() - t} ms (cache ${r.cache})`);
+  console.log(summary(r, Date.now() - t));
 }

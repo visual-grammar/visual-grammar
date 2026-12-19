@@ -5,7 +5,7 @@ import { tmpdir } from 'node:os';
 import { join, relative, resolve, sep } from 'node:path';
 import { build as esbuild } from 'esbuild';
 import { afterAll, beforeAll, describe, expect, it } from 'vitest';
-import { cacheName, listFiles, offlineFiles, pageEntries, scriptOptions, staysInside } from '../../tools/build.ts';
+import { RELEASE_FILE, build, cacheName, currentRelease, listFiles, offlineFiles, pageEntries, releaseOf, scriptOptions, staysInside, summary } from '../../tools/build.ts';
 import { LOCAL, TYPES, createStaticServer, hostAllowed, listenLocal, resolvePath } from '../../tools/serve.ts';
 import { ROOT } from '../helpers/repo.ts';
 
@@ -147,8 +147,69 @@ describe('the build\'s rules', () => {
   });
 
   it('keeps offline everything a browser can ask for, and nothing else', () => {
-    const files = ['.nojekyll', 'index.html', 'sw.js', 'sw.js.map', 'assets/shell.js', 'assets/shell.js.map', 'a/.hidden/x.html'];
+    const files = ['.nojekyll', 'index.html', 'sw.js', 'sw.js.map', 'assets/shell.js', 'assets/shell.js.map', 'a/.hidden/x.html', 'release.json'];
     expect(offlineFiles(files)).toEqual(['index.html', 'assets/shell.js']);
+    expect(RELEASE_FILE).toBe('release.json');
+  });
+
+  it('stamps a release from three numbers and a full commit, or a local build without one', () => {
+    const sha = 'a1b2c3d4e5'.repeat(4);
+    expect(releaseOf('0.1.0', sha)).toEqual({ version: '0.1.0', commit: sha });
+    expect(releaseOf('12.0.34', undefined)).toEqual({ version: '12.0.34', commit: null });
+  });
+
+  it.each([
+    ['no version', undefined], ['a number', 1], ['a "v"', 'v0.1.0'], ['two numbers', '0.1'],
+    ['a pre-release', '0.1.0-beta'], ['a line break', '0.1.0\n'],
+  ])('stops the build for a version that is not three numbers: %s', (_name, version) => {
+    expect(() => releaseOf(version, undefined)).toThrow(/version .* is not three numbers/);
+  });
+
+  it.each([
+    ['empty', ''], ['short', 'a1b2c3d'], ['upper case', 'A1B2C3D4E5'.repeat(4)], ['41 digits', 'a'.repeat(41)],
+    ['not hex', 'g'.repeat(40)],
+  ])('stops the build for a commit that is not 40 lowercase hex digits: %s', (_name, sha) => {
+    expect(() => releaseOf('0.1.0', sha)).toThrow(/GITHUB_SHA .* is not 40 lowercase hex digits/);
+  });
+
+  it('reads the version from package.json and the commit from GITHUB_SHA', async () => {
+    const pkg = JSON.parse(readFileSync(join(ROOT, 'package.json'), 'utf8')) as { version: string };
+    const before = process.env['GITHUB_SHA'];
+    try {
+      delete process.env['GITHUB_SHA'];
+      expect(await currentRelease()).toEqual({ version: pkg.version, commit: null });
+      process.env['GITHUB_SHA'] = 'f'.repeat(40);
+      expect(await currentRelease()).toEqual({ version: pkg.version, commit: 'f'.repeat(40) });
+    } finally {
+      if (before === undefined) delete process.env['GITHUB_SHA'];
+      else process.env['GITHUB_SHA'] = before;
+    }
+  });
+
+  it('builds the whole site into a folder it is given, stamped with CI\'s commit, and says so', async () => {
+    const out = mkdtempSync(join(tmpdir(), 'vg-build-'));
+    const before = process.env['GITHUB_SHA'];
+    const sha = '0123456789abcdef'.repeat(3).slice(0, 40);
+    try {
+      process.env['GITHUB_SHA'] = sha;
+      const r = await build(out);
+      expect(r.release.commit).toBe(sha);
+      expect(JSON.parse(readFileSync(join(out, RELEASE_FILE), 'utf8'))).toEqual(r.release);
+      expect(readFileSync(join(out, 'assets', 'shell.js'), 'utf8')).toContain(sha);
+      expect(r.files).toContain('sw.js');
+      expect(readFileSync(join(out, 'sw.js'), 'utf8')).toContain(r.cache);
+      expect(summary(r, 12)).toBe(`built ${r.files.length} files into dist/ in 12 ms (release ${r.release.version}, commit 0123456; cache ${r.cache})`);
+      expect(summary({ ...r, release: { ...r.release, commit: null } }, 3)).toContain(', a local build;');
+
+      writeFileSync(join(out, 'kept.txt'), 'x');
+      process.env['GITHUB_SHA'] = 'not a commit';
+      await expect(build(out)).rejects.toThrow(/GITHUB_SHA/);
+      expect(existsSync(join(out, 'kept.txt'))).toBe(true);
+    } finally {
+      if (before === undefined) delete process.env['GITHUB_SHA'];
+      else process.env['GITHUB_SHA'] = before;
+      rmSync(out, { recursive: true, force: true });
+    }
   });
 
   it('names the cache from the files, so any change renames it', () => {

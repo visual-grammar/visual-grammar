@@ -4,8 +4,8 @@ import { dirname, join, posix } from 'node:path';
 import { describe, expect, it } from 'vitest';
 import { SITE } from '../../src/site-data.ts';
 import { pagesOf } from '../../src/shell/site.ts';
-import { offlineFiles } from '../../tools/build.ts';
-import { DIST, read, walk } from '../helpers/repo.ts';
+import { RELEASE_FILE, offlineFiles } from '../../tools/build.ts';
+import { DIST, ROOT, read, walk } from '../helpers/repo.ts';
 
 /** The one content security policy every page carries (security.md SEC-002, decision #24).
     Inline style stays allowed: the tenses page, the shell's own styles and the drawings use it. */
@@ -18,7 +18,7 @@ const POLICY = [
 const files = walk('dist').map(f => f.slice('dist/'.length));
 const text = (f: string): string => readFileSync(join(DIST, f), 'utf8');
 const pages = files.filter(f => f.endsWith('.html'));
-const textFiles = files.filter(f => /\.(html|css|js|map|webmanifest)$/.test(f));
+const textFiles = files.filter(f => /\.(html|css|js|json|map|webmanifest)$/.test(f));
 
 /* every src, href and url() of a page */
 function references(html: string): string[] {
@@ -49,7 +49,7 @@ describe('what is published', () => {
     expect(files.filter(f => f.endsWith('.ts'))).toEqual([]);
     expect(files.filter(f => f.includes('topics-research'))).toEqual([]);
     const kinds = new Set(files.map(f => f.slice(f.lastIndexOf('.'))));
-    expect([...kinds].sort()).toEqual(['.css', '.html', '.js', '.map', '.nojekyll', '.png', '.webmanifest']);
+    expect([...kinds].sort()).toEqual(['.css', '.html', '.js', '.json', '.map', '.nojekyll', '.png', '.webmanifest']);
   });
 
   it('has no page outside the site map and no language folder without its page', () => {
@@ -186,6 +186,25 @@ describe('the app', () => {
     expect(sw).toMatch(/"vg-[0-9a-f]{12}"/);
     expect(sw).not.toContain('__CACHE__');
     expect(sw).not.toContain('__PRECACHE__');
+  });
+
+  it('stamps the release into release.json, one line, at the root, and keeps it out of the worker\'s list', () => {
+    const pkg = JSON.parse(readFileSync(join(ROOT, 'package.json'), 'utf8')) as { version: string };
+    const raw = text(RELEASE_FILE);
+    expect(raw).toMatch(/^[^\n]*\n$/);
+    expect(JSON.parse(raw)).toStrictEqual({ version: pkg.version, commit: process.env['GITHUB_SHA'] ?? null });
+    expect(offlineFiles(files)).not.toContain(RELEASE_FILE);
+    expect(text('sw.js')).not.toContain(RELEASE_FILE);
+  });
+
+  it('stamps the same release into the shell, and only the shell\'s entry reads it', () => {
+    const release = JSON.parse(text(RELEASE_FILE)) as { version: string; commit: string | null };
+    const shell = text('assets/shell.js');
+    expect(shell).not.toContain('__RELEASE__');
+    expect(shell).toContain(JSON.stringify(release.version));
+    if (release.commit !== null) expect(shell).toContain(JSON.stringify(release.commit));
+    const readers = walk('src').filter(f => f.endsWith('.ts') && read(f).includes('__RELEASE__'));
+    expect(readers).toEqual(['src/shell/main.ts']);
   });
 
   it('serves the worker from the site\'s root, so that its scope is the whole site', () => {

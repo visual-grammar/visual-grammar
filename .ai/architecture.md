@@ -64,7 +64,7 @@ dist/                         the built site; never committed
    list of every other published file and a cache name made from
    their contents.
 
-**(planned, #25, 0.49; settled 2026-12-19)** The release stamp. The
+**Built 2026-12-19 (0.49, #25).** The release stamp. The
 build reads `version` from `package.json` (three numbers, or it
 stops) and the commit from `GITHUB_SHA`, which GitHub Actions sets
 for every step (40 lowercase hex digits, or it stops); without that

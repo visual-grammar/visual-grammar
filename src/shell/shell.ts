@@ -11,6 +11,7 @@ import { renderHome, renderLanguage, type PageTools } from './pages.ts';
 import { ROOMY, TOP, WIDE, initialLeft, initialRight, type LeftState, type RightState } from './panes.ts';
 import { findLanguage, findTopic } from './site.ts';
 import { KEYS, createStore } from './store.ts';
+import type { Release } from './release.ts';
 import { pickCurrent, readToc, type TocEntry } from './toc.ts';
 
 /** What a page says about itself on its shell tag. */
@@ -25,6 +26,8 @@ export interface PageTag {
 export interface Shell {
   /** The element whose shadow root holds everything the shell draws; null until the page is ready. */
   readonly host: HTMLElement | null;
+  /** The release this shell was built as (#25). */
+  readonly release: Release;
   /** Takes the shell away again: its elements, its listeners, its marks on <html>. */
   dispose(): void;
 }
@@ -37,7 +40,7 @@ interface InstallPrompt extends Event {
 
 type Segment<T extends string> = readonly [value: T, text: string, icon?: IconId];
 
-export function startShell(site: Site, tag: PageTag): Shell {
+export function startShell(site: Site, tag: PageTag, release: Release): Shell {
   const root = document.documentElement;
   const listeners = new AbortController();
   const { signal } = listeners;
@@ -385,6 +388,7 @@ export function startShell(site: Site, tag: PageTag): Shell {
 
   return {
     get host() { return host; },
+    release,
     dispose() {
       listeners.abort();
       lookObserver.disconnect();
