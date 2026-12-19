@@ -1627,6 +1627,34 @@ them new; the four passed when run again. The contrast measured
 again on the fixed build: the text's numbers unchanged, the slashes
 as in design.md § Colour tones.
 
+### 0.55 The worker's error in Firefox
+
+2026-12-19, open. Seen once, in a full `npm test` for 0.23: in
+Firefox, `narrow.spec.ts`'s test of four pages at 320 px with wider
+letters took 15.4 s against about 2, and its watch caught "Failed to
+load `assets/icons/apple-touch-icon.png`. A ServiceWorker intercepted
+the request and encountered an unexpected error", from `sw.js`. No
+process of Firefox reported a fault in that run. Its trace was lost:
+the next run empties `test-results/`.
+
+Tried, none of which brought it back: that test alone, fifteen
+times; forty times with ten workers at once; a script opening the
+four pages in turn in Firefox under the worker, ninety-six times
+waiting for each page to load and ninety-six leaving each page as
+soon as it began. Firefox gives other words when the worker's answer
+rejects ("rejected with") or is an error response ("passed an Error
+Response"), so `respond()` (`src/sw-core.ts`), which falls back to
+the kept copy and then to an error response, is not shown to be at
+fault. The icon is linked by the shell at run time
+(`src/shell/shell.ts`), and Firefox fetches an `apple-touch-icon` with
+its own icon loader rather than as the page's own request; a load of
+that kind cut short, or a body failing midway under load, would give
+these words. Neither is shown.
+
+Next: if it comes again, copy its trace out of `test-results/`
+before running anything, and read when the request began against
+the worker's install and claim and the page's navigations.
+
 ## Session log
 
 ### 2026-12-12
