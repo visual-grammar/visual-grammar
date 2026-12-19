@@ -212,6 +212,20 @@ describe('the build\'s rules', () => {
     }
   });
 
+  it('stamps a release a test gives it, held to the same rules, so the browser tests can build two releases', async () => {
+    const out = mkdtempSync(join(tmpdir(), 'vg-build-'));
+    try {
+      const r = await build(out, { version: '0.4.0', commit: 'b'.repeat(40) });
+      expect(r.release).toEqual({ version: '0.4.0', commit: 'b'.repeat(40) });
+      expect(readFileSync(join(out, RELEASE_FILE), 'utf8')).toBe(`{"version":"0.4.0","commit":"${'b'.repeat(40)}"}\n`);
+      expect((await build(out, { version: '0.4.0', commit: null })).release.commit).toBeNull();
+      await expect(build(out, { version: 'v1', commit: null })).rejects.toThrow(/not three numbers/);
+      await expect(build(out, { version: '0.4.0', commit: 'B'.repeat(40) })).rejects.toThrow(/not 40 lowercase hex digits/);
+    } finally {
+      rmSync(out, { recursive: true, force: true });
+    }
+  });
+
   it('names the cache from the files, so any change renames it', () => {
     const a = cacheName(['index.html', 'aaa']);
     expect(a).toMatch(/^vg-[0-9a-f]{12}$/);

@@ -249,8 +249,16 @@ describe('the source', () => {
     const code = read(f).replace(/\/\*[\s\S]*?\*\/|\/\/.*$/gm, '');
     expect(code).not.toMatch(/\bXMLHttpRequest\b|\bWebSocket\b|\bEventSource\b|\bsendBeacon\b|\bimportScripts\b|\bdocument\.cookie\b|\bindexedDB\b|\beval\s*\(|\bnew Function\b/);
     if (f !== 'src/shell/shell.ts') expect(code).not.toMatch(/\blocalStorage\b|\bsessionStorage\b/);
-    if (!/^src\/(sw|sw-core)\.ts$/.test(f)) expect(code).not.toMatch(/\bfetch\s*\(/);
+    if (!/^src\/(sw|sw-core|shell\/release)\.ts$/.test(f)) expect(code).not.toMatch(/\bfetch\b/);
     if (f !== 'src/shell/shell.ts') expect(code).not.toMatch(/serviceWorker/);
+  });
+
+  it('asks the network from one module of the shell, which the lint rule holds too (security.md SEC-037)', () => {
+    const askers = src.filter(f => /\bfetch\b/.test(read(f).replace(/\/\*[\s\S]*?\*\/|\/\/.*$/gm, '')));
+    expect(askers.sort()).toEqual(['src/shell/release.ts', 'src/sw-core.ts', 'src/sw.ts']);
+    const lint = read('eslint.config.js');
+    expect(lint).toContain("const ASKERS = ['src/shell/release.ts', 'src/sw.ts', 'src/sw-core.ts'];");
+    expect(lint).toMatch(/ignores: ASKERS,\s*rules: \{\s*'no-restricted-globals': \['error', \.\.\.globals, \{ name: 'fetch'/);
   });
 
   it('suppresses no type error and uses no `any`', () => {

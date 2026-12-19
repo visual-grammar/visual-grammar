@@ -141,7 +141,9 @@ Everything it draws is inside the shadow root of one element,
 | `panes.ts` | The panes' sizes and starting states |
 | `toc.ts` | A page's sub-topics, and which one is current |
 | `dom.ts` | The element builder and the icons |
-| `store.ts` | The four display choices on the reader's device |
+| `store.ts` | The four display choices on the reader's device, and the closed release |
+| `release.ts` | A release; reading `release.json`; Refresh's steps. The one module of the shell that may `fetch` (#25, security.md SEC-037) |
+| `version.ts` | The release in settings, the refresh notice, the one polite status, and when a page asks |
 | `css.ts` | The two style sheets, as text |
 
 **The look.** Before the page is drawn it reads the reader's choices
@@ -161,7 +163,8 @@ this way hold there (seen 2026-12-13, 0.15).
 pane, the site's name, the language and the topic as a path; then a
 button for the right pane, a theme button that steps through system,
 light and dark, and a settings button. Settings holds the theme, the
-tone, the state of each pane, and the app's install button.
+tone, the state of each pane, the app's install button, and the
+release (Version, built 2026-12-19, 0.50).
 
 **The left pane**, on a language's pages: a chip per language, then
 "Overview" and the language's topics. Open, 264 px with labels;
@@ -180,7 +183,10 @@ target first.
 **Room for the page.** The shell adds one small style to the
 document: a top margin on `<body>` for the bar, side margins as wide
 as the docked panes, and a rule hiding anything marked
-`data-vg-standalone`.
+`data-vg-standalone`. While the refresh notice shows, `<html>` carries
+`data-vg-notice` and `--vg-notice-h`, and gets a bottom scroll padding
+and `<body>` a bottom padding of the notice's height and twice its
+gap; not in print (0.51).
 
 | Viewport | Panes |
 |---|---|
@@ -206,15 +212,21 @@ The site can be installed and read with no connection (#13).
 - `sw.js` is the service worker, registered by the shell when the site
   is served over `http` or `https`. At install it keeps every
   published file, so the whole site is there offline after one
-  visit. It answers the site's own `GET` requests from the network
-  and keeps what it got; only when the network fails does it answer
-  from the copy. A reader who is online gets no page older than the
-  browser's own cache holds: the host lets it keep a file ten
-  minutes, and the worker asks through that cache (security.md
-  SEC-032). **(planned, #25, 0.51)** It asks past it: each file of
-  the list at install with `cache: 'reload'`, each answer with
-  `cache: 'no-cache'`; then a reader who is online never gets an old
-  page.
+  visit. It answers the site's own `GET` requests under its own
+  scope from the network, and keeps a copy only of the site's root
+  and the files of its list, stored without their query; only when
+  the network fails does it answer from the copy. It never answers
+  or keeps `release.json`. **Built 2026-12-19 (0.51).** It asks past
+  the browser's cache: each file of the list at install with
+  `cache: 'reload'`, each answer with `new Request(req, { cache:
+  'no-cache' })`, revalidated with the host; a request the engine
+  will not copy so goes as it came, never to the kept copy
+  (SEC-038). A page opened online after a deploy, in a tab of its
+  own, runs the new shell (browser test, Chromium and Firefox).
+  Within one tab Chromium reuses a fresh script from its memory
+  cache without asking the worker (seen 2026-12-19), so a page
+  opened there within the host's ten minutes can run the old shell;
+  its check then offers Refresh.
 - A page that was never kept, asked for offline, sends the reader to
   the home page.
 - The cache is named `vg-` and a hash of the build's files. A new
@@ -225,30 +237,41 @@ The site can be installed and read with no connection (#13).
   browser offers installation (`beforeinstallprompt`); elsewhere
   settings says where the browser keeps its own install command.
 
-- **(planned, #25, 0.49 to 0.52; settled 2026-12-19, 0.46)** The
-  release.
+- **Built 2026-12-19 (0.50, 0.51; settled 2026-12-19, 0.46)** The
+  release (`src/shell/release.ts`, `src/shell/version.ts`).
   - Settings shows the running release, from `__RELEASE__`: its
-    number and commit, or that it is a local build (0.50).
-  - A page served over `http` or `https` fetches `release.json`
-    after `load`, when it is shown again, and hourly while in view,
-    never twice in a minute, with `cache: 'no-store'`,
-    `credentials: 'omit'`, `referrerPolicy: 'no-referrer'` and
-    `redirect: 'error'`. The worker does not answer that address.
-    A file that fails or does not match the shape counts as no
-    answer. A page opened from a folder asks nothing.
+    number and short commit, or that it is a local build, and under
+    it what the last check found (0.50).
+  - A page served over `http` or `https` from a published build
+    fetches `release.json` after `load`, when it is shown again
+    (`visibilitychange`, and `pageshow` from the back-forward
+    cache), and hourly while in view, never twice in a minute nor
+    two at once, with `cache: 'no-store'`, `credentials: 'omit'`,
+    `referrerPolicy: 'no-referrer'` and `redirect: 'error'`, given
+    up after ten seconds. Known offline, it asks nothing. The body
+    is read to at most 1 KB, then parsed inside `try`: a plain
+    object whose `version` matches `^\d+\.\d+\.\d+$` (at most 32
+    characters) and whose `commit` is `null` or matches
+    `^[0-9a-f]{40}$`; anything else counts as no answer. Nothing of
+    the file is put on the page. A local build and a page opened
+    from a folder ask nothing.
   - When the live `commit` is not `null` and differs from the
-    running one, the button floats, unless the reader closed it for
-    that commit (`vg-release-closed`); settings offers Refresh
-    either way (0.51).
-  - Refresh: `update()` on the site's registration, then up to ten
-    seconds for its new worker to be active (it already skips
-    waiting and claims the pages); the page's own address and its
-    scripts and style sheets from the site fetched again with
-    `cache: 'reload'`, at most twenty and ten seconds; then
-    `location.reload()`. If the host was behind and the page still
-    runs the old release, the button shows again; only a press
-    reloads.
+    running one, the notice floats, unless the reader closed it for
+    that commit (`vg-release-closed`, or in this page where storage
+    is refused); settings offers Refresh either way (0.51). Another
+    tab's closing reaches this one through the `storage` event.
+  - Refresh: `update()` on the site's registration, only when its
+    scope is the site's root, then up to ten seconds until no worker
+    of it is installing or waiting (it already skips waiting and
+    claims the pages); the page's own address and its scripts and
+    style sheets under the site's root fetched again with
+    `cache: 'reload'` and no referrer, read whole, at most twenty
+    and ten seconds; then `location.reload()`. If the host was
+    behind and the page still runs the old release, the notice
+    shows again; only a press reloads (browser test).
   - The worker is registered with `updateViaCache: 'none'`.
+  - `fetch` appears in `release.ts` alone among the shell's modules,
+    held by `eslint.config.js` and `tests/repo/repo.test.ts`.
   - Whether a deploy empties the host's own cache at once, so that
     `release.json` and the shell change together: to verify, 0.52.
 
@@ -262,15 +285,18 @@ Four display choices in `localStorage`: `vg-theme`, `vg-tone`,
 Nothing else: no cookie, no identifier, nothing sent anywhere. Tests
 hold this.
 
-**(planned, #25, 0.51)** A fifth key, `vg-release-closed`: the
-commit of the release whose floating button the reader closed. It
-is used only when it is 40 hex digits, and removed at the first
-check that finds the running release live, so it exists only while
-the reader runs a release older than one they closed. It names a
-public commit, the same for every reader. `sessionStorage` stays
-empty. The tests that hold four keys (unit, DOM and browser) then
-hold five. What is sent: the request for `release.json`, to the site
-itself, with no cookie, no referrer and nothing in its address.
+**Built 2026-12-19 (0.51, #25).** A fifth key, `vg-release-closed`:
+the commit of the release whose floating notice the reader closed.
+It is used only when it is 40 lowercase hex digits, in the store and
+in the `storage` event alike, and removed at the first check that
+finds the running release live, so it exists only while the reader
+runs a release older than one they closed. It names a public commit,
+the same for every reader. `sessionStorage` stays empty. The unit and
+DOM tests hold five keys, the fifth a full commit; the browser test
+of closing holds that it is the only key a close adds. What is sent:
+the request for `release.json`, to the site itself, with no cookie,
+no referrer and nothing in its address; and each answer of the
+worker, now revalidated with the host.
 
 ## The contract a topic page keeps
 

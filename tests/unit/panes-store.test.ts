@@ -89,7 +89,7 @@ describe('the store', () => {
     expect(refuse).toHaveBeenCalledTimes(3);
   });
 
-  it('uses four keys and no more', () => {
-    expect(Object.values(KEYS).sort()).toEqual(['vg-left', 'vg-right', 'vg-theme', 'vg-tone']);
+  it('uses five keys and no more: the four display choices and the closed release (#25)', () => {
+    expect(Object.values(KEYS).sort()).toEqual(['vg-left', 'vg-release-closed', 'vg-right', 'vg-theme', 'vg-tone']);
   });
 });

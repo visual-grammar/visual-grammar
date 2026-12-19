@@ -194,7 +194,11 @@ describe('the app', () => {
     expect(raw).toMatch(/^[^\n]*\n$/);
     expect(JSON.parse(raw)).toStrictEqual({ version: pkg.version, commit: process.env['GITHUB_SHA'] ?? null });
     expect(offlineFiles(files)).not.toContain(RELEASE_FILE);
-    expect(text('sw.js')).not.toContain(RELEASE_FILE);
+    /* the worker names it once, to leave it alone (security.md SEC-037's first must), and never in its list */
+    const sw = text('sw.js');
+    const list = JSON.parse(/\[("[^\]]*")\]/.exec(sw)?.[0] ?? '[]') as string[];
+    expect(list).not.toContain(RELEASE_FILE);
+    expect(sw.split(JSON.stringify(RELEASE_FILE))).toHaveLength(2);
   });
 
   it('stamps the same release into the shell, and only the shell\'s entry reads it', () => {

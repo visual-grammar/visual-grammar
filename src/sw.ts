@@ -10,6 +10,7 @@ declare const __PRECACHE__: string[];
 const deps: SwDeps = {
   cacheName: __CACHE__,
   precache: __PRECACHE__,
+  scope: self.registration.scope,
   home: new URL('index.html', self.registration.scope).href,
   caches: self.caches,
   fetch: req => self.fetch(req),
@@ -22,5 +23,5 @@ self.addEventListener('activate', e => {
   e.waitUntil(activate(deps).then(() => self.clients.claim()));
 });
 self.addEventListener('fetch', e => {
-  if (handles(e.request, self.location.origin)) e.respondWith(respond(e.request, deps));
+  if (handles(e.request, deps.scope)) e.respondWith(respond(e.request, deps));
 });

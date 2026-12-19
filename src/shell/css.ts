@@ -1,12 +1,20 @@
 /* The shell's two style sheets. */
-import { LEFT, LEFT_COMPACT, RIGHT, RIGHT_COMPACT, TOP, WIDE } from './panes.ts';
+import { FLOAT_GAP, LEFT, LEFT_COMPACT, NOTICE_LAYER, RIGHT, RIGHT_COMPACT, RISE, SIDE_INSET, TOP, WIDE } from './panes.ts';
+
+/** The notice's distance from the window's bottom edge. */
+const GAP = `(${FLOAT_GAP}px + env(safe-area-inset-bottom, 0px))`;
 
 /* Added to the document. The page only has to make room: a top margin for the
-   bar, side margins for docked panes. */
+   bar, side margins for docked panes, and while the refresh notice shows, room
+   under the page's last line for it to scroll clear (WCAG 2.4.11). */
 export const PAGE_CSS = `
 html.vg-shell{scroll-padding-top:${TOP + 4}px}
 html.vg-shell body{margin-top:${TOP}px}
 html.vg-shell [data-vg-standalone]{display:none !important}
+@media screen{
+  html.vg-shell[data-vg-notice]{scroll-padding-bottom:calc(var(--vg-notice-h, 0px) + 2 * ${GAP})}
+  html.vg-shell[data-vg-notice] body{padding-bottom:calc(var(--vg-notice-h, 0px) + 2 * ${GAP})}
+}
 @media ${WIDE}{
   html[data-vg-left="open"] body{margin-left:${LEFT}px}
   html[data-vg-left="compact"] body{margin-left:${LEFT_COMPACT}px}
@@ -42,7 +50,7 @@ button{font:inherit;color:inherit}
 .ico{display:inline-flex;flex:none}
 .letter{width:18px;height:18px;align-items:center;justify-content:center;font-size:12px;font-weight:700;border:1.5px solid currentColor;border-radius:5px}
 .chrome{background-color:var(--c-color);background-image:var(--c-image);background-attachment:fixed;color:var(--c-ink)}
-.bar,.left,.right,.pop{font:14px/1.4 system-ui,-apple-system,"Segoe UI",sans-serif;text-align:start}
+.bar,.left,.right,.pop,.notice{font:14px/1.4 system-ui,-apple-system,"Segoe UI",sans-serif;text-align:start}
 
 /* ---- top bar ---- */
 .bar{position:fixed;z-index:60;top:0;left:0;right:0;height:${TOP}px;display:flex;align-items:center;gap:2px;padding:0 10px;
@@ -107,6 +115,28 @@ a.item[aria-current]{background:var(--c-wash);font-weight:650}
   color:var(--ink);background:var(--surface);border:1px solid var(--border)}
 .btn:hover{background:var(--wash)}
 .stack{display:flex;flex-wrap:wrap;gap:8px;align-items:center}
+.btn[aria-disabled="true"]{cursor:default}
+.rel{margin:0 0 6px;font-size:13px;color:var(--ink-2);font-variant-numeric:tabular-nums}
+.rel .num{font-size:13.5px;color:var(--ink)}
+.status{min-height:1.4em}
+
+/* ---- the refresh notice: centred on the page column, between the docked panes ---- */
+.notice{--nl:0px;--nr:0px;position:fixed;z-index:${NOTICE_LAYER};bottom:calc${GAP};
+  left:calc(var(--nl) + ${SIDE_INSET}px);right:calc(var(--nr) + ${SIDE_INSET}px);width:fit-content;margin-inline:auto;
+  display:flex;flex-wrap:wrap;align-items:center;gap:8px;padding-block:8px;padding-inline:14px 8px;
+  background:var(--surface);color:var(--ink);border:1px solid var(--border);border-radius:14px;box-shadow:0 14px 44px rgba(0,0,0,.24);
+  animation:vg-rise .2s ease}
+.notice p{flex:1 1 10ch;min-width:10ch;margin:0}
+.notice .acts{display:flex;gap:8px;margin-inline-start:auto}
+.notice button{font-size:13.5px;padding:7px 12px;border-radius:9px;cursor:pointer;border:1px solid transparent}
+.notice .go{min-width:calc(11ch + 26px);background:var(--ink);color:var(--surface)}
+.notice .go:hover{text-decoration:underline}
+.notice .x{background:none;color:var(--ink-2)}
+.notice .x:hover{background:var(--wash);color:var(--ink)}
+.notice button:focus-visible{outline:2px solid var(--ink);outline-offset:2px}
+.notice button[aria-disabled="true"]{cursor:default;text-decoration:none}
+@keyframes vg-rise{from{opacity:0;transform:translateY(${RISE}px)}}
+.sr{position:absolute;width:1px;height:1px;margin:-1px;padding:0;overflow:hidden;clip-path:inset(50%);white-space:nowrap;border:0}
 
 .backdrop{display:none}
 
@@ -130,6 +160,11 @@ a.item[aria-current]{background:var(--c-wash);font-weight:650}
   :host([data-right="compact"]) .toc a.l3::after{width:8px}
   :host([data-right="compact"]) .toc a:hover::after{background:var(--ink-2)}
   :host([data-right="compact"]) .toc a[aria-current]::after{background:var(--ink)}
+  /* the page column, for the notice */
+  :host([data-left="open"]) .notice{--nl:${LEFT}px}
+  :host([data-left="compact"]) .notice{--nl:${LEFT_COMPACT}px}
+  :host([data-right="open"]) .notice{--nr:${RIGHT}px}
+  :host([data-right="compact"]) .notice{--nr:${RIGHT_COMPACT}px}
 }
 @media not all and ${WIDE}{
   /* both panes become drawers */
@@ -141,5 +176,5 @@ a.item[aria-current]{background:var(--c-wash);font-weight:650}
   .backdrop{display:block;position:fixed;inset:${TOP}px 0 0 0;z-index:65;background:rgba(0,0,0,.38);opacity:0;pointer-events:none;transition:opacity .2s ease}
   :host([drawer]) .backdrop{opacity:1;pointer-events:auto}
 }
-@media (prefers-reduced-motion: reduce){.left,.right,.backdrop{transition:none}}
+@media (prefers-reduced-motion: reduce){.left,.right,.backdrop{transition:none}.notice{animation:none}}
 `;

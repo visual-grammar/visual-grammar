@@ -80,7 +80,7 @@ push to `main` and every pull request since 2026-12-13 (0.14).
 The site is published by CI for every push to `main` that passes,
 once the owner approves the deploy (0.15; Q39, since 2026-12-18).
 
-The sixth input is planned and not begun (0.45, #25, proposed):
+The sixth input is being built (0.45, #25):
 settings will show the release, a number raised by hand with the
 commit it was built from (Q36); a page that stays open will ask the
 site for a newer release as it opens, when it comes back into view
@@ -95,7 +95,11 @@ public address (0.49 to 0.53). These are Phase 0 tasks and its exit
 check (a file `release.json`, fetched past every cache; Refresh step
 by step; a fifth key for a closed notice, Q45), `security` weighed
 it, with three musts for the build, and the designer drew it: #25 is
-accepted.
+accepted. The same day the build began stamping each release (0.49),
+and settings shows it, with a notice and Refresh when the site serves
+another build (0.50, 0.51), tried with two builds served on the PC.
+Left: two releases at the public address (0.52) and the first number
+(0.53).
 
 Since 2026-12-18 sessions reach GitHub with a fine-grained token for
 this repository only, kept in an ignored settings file (0.40, Q38),
@@ -107,8 +111,8 @@ branches, open a pull request and move `main` once its CI passes,
 behind a guard that refuses a push without the token, and decide
 small choices
 themselves, writing them down (0.54, Q42, Q43); PR #2 went the
-whole way on 2026-12-19. Next: build the sixth input, 0.49 to 0.51,
-then 0.52 and 0.53; 0.40 and 0.54 are ticked once the token is
+whole way on 2026-12-19. Next: 0.52 and 0.53, once 0.46 to 0.51 are
+on `main`; 0.40 and 0.54 are ticked once the token is
 regenerated and the waiting deploy is live.
 
 ## The phases

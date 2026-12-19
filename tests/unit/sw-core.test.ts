@@ -1,9 +1,10 @@
 import { describe, expect, it, vi } from 'vitest';
-import { CACHE_PREFIX, activate, handles, install, respond, type SwDeps } from '../../src/sw-core.ts';
+import { CACHE_PREFIX, activate, handles, install, keptAt, respond, revalidating, type SwDeps } from '../../src/sw-core.ts';
 
 /* A cache store with the few methods the worker uses. */
 function fakeCaches(initial: Record<string, Record<string, string>> = {}) {
   const stores = new Map<string, Map<string, Response>>();
+  const added: Request[] = [];
   for (const [name, entries] of Object.entries(initial)) {
     stores.set(name, new Map(Object.entries(entries).map(([k, v]) => [k, new Response(v)])));
   }
@@ -16,7 +17,10 @@ function fakeCaches(initial: Record<string, Record<string, string>> = {}) {
     if (!m) { m = new Map(); stores.set(name, m); }
     const store = m;
     const cache = {
-      addAll: (list: string[]) => { for (const u of list) store.set(u, new Response('fetched ' + u)); return Promise.resolve(); },
+      addAll: (list: Request[]) => {
+        for (const r of list) { added.push(r); store.set(urlOf(r), new Response('fetched ' + r.url)); }
+        return Promise.resolve();
+      },
       put: (r: RequestInfo | URL, res: Response) => { store.set(urlOf(r), res); return Promise.resolve(); },
       match: (r: RequestInfo | URL) => Promise.resolve(store.get(urlOf(r))?.clone()),
     };
@@ -27,11 +31,11 @@ function fakeCaches(initial: Record<string, Record<string, string>> = {}) {
     keys: () => Promise.resolve([...stores.keys()]),
     delete: (name: string) => Promise.resolve(stores.delete(name)),
   } as unknown as CacheStorage;
-  return { caches, stores };
+  return { caches, stores, added };
 }
 
 const deps = (c: CacheStorage, fetch: SwDeps['fetch'] = () => Promise.reject(new Error('offline'))): SwDeps =>
-  ({ cacheName: 'vg-new', precache: ['index.html', 'assets/shell.js'], home: 'https://site.test/index.html', caches: c, fetch });
+  ({ cacheName: 'vg-new', precache: ['index.html', 'assets/shell.js'], scope: 'https://site.test/', home: 'https://site.test/index.html', caches: c, fetch });
 const get = (path: string, init: RequestInit = {}): Request => new Request('https://site.test/' + path, init);
 const tick = (): Promise<void> => new Promise(r => setTimeout(r, 0));
 
@@ -39,7 +43,17 @@ describe('the service worker', () => {
   it('keeps the whole site at install, the root included', async () => {
     const { caches, stores } = fakeCaches();
     await install(deps(caches));
-    expect([...(stores.get('vg-new')?.keys() ?? [])]).toEqual(['./', 'index.html', 'assets/shell.js']);
+    expect([...(stores.get('vg-new')?.keys() ?? [])]).toEqual(['', 'index.html', 'assets/shell.js']);
+  });
+
+  it('asks for every file at install past the browser\'s cache, at its full address under the scope (SEC-032)', async () => {
+    const { caches, added } = fakeCaches();
+    await install({ ...deps(caches), scope: 'https://site.test/vg/', home: 'https://site.test/vg/index.html' });
+    expect(added.map(r => [r.url, r.cache])).toEqual([
+      ['https://site.test/vg/', 'reload'],
+      ['https://site.test/vg/index.html', 'reload'],
+      ['https://site.test/vg/assets/shell.js', 'reload'],
+    ]);
   });
 
   it('fails the install when a file cannot be kept, so a half copy is never used', async () => {
@@ -55,12 +69,64 @@ describe('the service worker', () => {
   });
 
   it('answers only this site\'s own GET requests', () => {
-    const origin = 'https://site.test';
-    expect(handles({ method: 'GET', url: 'https://site.test/english/tenses.html' }, origin)).toBe(true);
-    expect(handles({ method: 'POST', url: 'https://site.test/x' }, origin)).toBe(false);
-    expect(handles({ method: 'GET', url: 'https://elsewhere.test/x' }, origin)).toBe(false);
-    expect(handles({ method: 'GET', url: 'http://site.test/x' }, origin)).toBe(false);
-    expect(handles({ method: 'GET', url: 'not a url' }, origin)).toBe(false);
+    const scope = 'https://site.test/';
+    expect(handles({ method: 'GET', url: 'https://site.test/english/tenses.html' }, scope)).toBe(true);
+    expect(handles({ method: 'POST', url: 'https://site.test/x' }, scope)).toBe(false);
+    expect(handles({ method: 'GET', url: 'https://elsewhere.test/x' }, scope)).toBe(false);
+    expect(handles({ method: 'GET', url: 'http://site.test/x' }, scope)).toBe(false);
+    expect(handles({ method: 'GET', url: 'not a url' }, scope)).toBe(false);
+    expect(handles({ method: 'GET', url: 'https://site.test/x' }, 'not a scope')).toBe(false);
+  });
+
+  it('answers nothing outside its own scope, where another site of the origin lives (SEC-007)', () => {
+    const scope = 'https://owner.test/visual-grammar/';
+    expect(handles({ method: 'GET', url: 'https://owner.test/visual-grammar/index.html' }, scope)).toBe(true);
+    expect(handles({ method: 'GET', url: 'https://owner.test/visual-grammar/' }, scope)).toBe(true);
+    expect(handles({ method: 'GET', url: 'https://owner.test/other-site/index.html' }, scope)).toBe(false);
+    expect(handles({ method: 'GET', url: 'https://owner.test/visual-grammar-2/index.html' }, scope)).toBe(false);
+    expect(handles({ method: 'GET', url: 'https://owner.test/index.html' }, scope)).toBe(false);
+  });
+
+  it('never answers release.json, with or without a query, so a page always asks the host (#25)', () => {
+    const scope = 'https://owner.test/visual-grammar/';
+    expect(handles({ method: 'GET', url: 'https://owner.test/visual-grammar/release.json' }, scope)).toBe(false);
+    expect(handles({ method: 'GET', url: 'https://owner.test/visual-grammar/release.json?x=1#y' }, scope)).toBe(false);
+    expect(handles({ method: 'GET', url: 'https://owner.test/visual-grammar/english/release.json' }, scope)).toBe(true);
+  });
+
+  it('asks the network for each answer revalidated with the host (SEC-032)', async () => {
+    const { caches } = fakeCaches();
+    const fetch = vi.fn((r: Request) => Promise.resolve(new Response(r.cache)));
+    const res = await respond(get('index.html'), deps(caches, fetch));
+    expect(await res.text()).toBe('no-cache');
+    expect(revalidating(get('a.html', { cache: 'force-cache' })).cache).toBe('no-cache');
+  });
+
+  it('sends a request it cannot copy as it came, to the network and never to the kept copy (SEC-038)', async () => {
+    const { caches } = fakeCaches({ 'vg-new': { 'index.html': 'kept' } });
+    /* not a real Request: the engine's copy throws, as an engine that refused a navigation's copy would */
+    const odd = { url: 'https://site.test/index.html', mode: 'navigate', method: 'GET' } as Request;
+    expect(revalidating(odd)).toBe(odd);
+    const fetch = vi.fn(() => Promise.resolve(new Response('fresh')));
+    const res = await respond(odd, deps(caches, fetch));
+    expect(await res.text()).toBe('fresh');
+    expect(fetch).toHaveBeenCalledExactlyOnceWith(odd);
+  });
+
+  it('keeps a copy only of the root and the files of its list, without the query (SEC-012)', async () => {
+    const d = deps(fakeCaches().caches);
+    expect(keptAt('https://site.test/index.html?utm=x#top', d)).toBe('https://site.test/index.html');
+    expect(keptAt('https://site.test/', d)).toBe('https://site.test/');
+    expect(keptAt('https://site.test/english/unknown.html', d)).toBeNull();
+    expect(keptAt('https://site.test/release.json', d)).toBeNull();
+    expect(keptAt('not a url', d)).toBeNull();
+    const { caches, stores } = fakeCaches();
+    const fetch = vi.fn(() => Promise.resolve(new Response('page')));
+    await respond(get('index.html?1'), deps(caches, fetch));
+    await respond(get('index.html?2'), deps(caches, fetch));
+    await respond(get('script.js?3'), deps(caches, fetch));
+    await tick();
+    expect([...(stores.get('vg-new')?.keys() ?? [])]).toEqual(['index.html']);
   });
 
   it('asks the network first and keeps what it got', async () => {

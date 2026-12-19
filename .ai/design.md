@@ -4,8 +4,8 @@ The look of Visual Grammar: the principles, the tokens, the shell's
 anatomy and the drawing vocabulary of each topic. Status as of
 2026-12-12: the shell, the tones and the tenses vocabulary are built;
 the other vocabularies are **(planned)**. The release line in settings
-and the refresh notice were designed on 2026-12-19 and are
-**(planned)** (§ The release and the refresh notice). No contrast in
+and the refresh notice were designed on 2026-12-19 and built the same
+day (§ The release and the refresh notice). No contrast in
 this file has been measured by a person and no ratio is recorded
 (0.23, 1.3); what the automated rules hold is said under Tokens.
 
@@ -137,7 +137,7 @@ button in the bar.
   is left on screen but the button in the bar.
 - **Settings**, a panel under its button: Theme (System, Light, Dark);
   Colour tone; Topics pane (Open, Compact); On this page (Open,
-  Compact, Hidden); App (Install); Version **(planned, 0.50)**.
+  Compact, Hidden); App (Install); Version (built 2026-12-19, 0.50).
 - **Keyboard.** The bar's buttons, then the left pane, are first in
   the tab order. A drawer is `inert` until opened; opening moves
   focus into it; Escape closes it, or the settings panel, and returns
@@ -177,9 +177,11 @@ the language chips will not scale past a handful of languages.
 
 ### The release and the refresh notice
 
-**(planned; designed 2026-12-19 in 0.48, from input-006, Q36, Q37
-and decision #25; to be built in 0.50 and 0.51.)** The architect's
-answers of 2026-12-19 (0.46, #25) are folded in.
+**Built 2026-12-19 (0.50, 0.51); designed the same day in 0.48, from
+input-006, Q36, Q37 and decision #25.** The architect's answers of
+2026-12-19 (0.46, #25) are folded in. Built as written, but for what
+"As built" lists at the end of this section. No designer has looked
+at it in a browser; the pictures below were looked at by `frontend`.
 
 **Purpose.** Settings says which release the reader has open, so that
 a fault can be reported against it, and whether a newer one is out.
@@ -425,6 +427,30 @@ screenshots.
 **Not in it.** A "Check now" button, a list of what changed, the new
 release's number, an icon (the shell has no close or refresh icon, and
 this design adds none: Close is a word), colour, a spinner.
+
+**As built (2026-12-19).** In `src/shell/version.ts`, its styles in
+`src/shell/css.ts`, its measures in `src/shell/panes.ts`. Where the
+design left a choice, or two lines differed:
+
+- A local build's line is `0.4.0 · local build`, as the table has it,
+  not the number alone.
+- A local build and a page from a file each ask nothing; a local
+  build opened from a file says it is a local build.
+- Known offline (`navigator.onLine` false), the page asks nothing and
+  says "Offline: …". A check that gets no answer after a newer
+  release was found keeps "A new version is ready."; after "Up to
+  date." it says it could not check.
+- Refresh's least width is `11ch` and its padding, which holds
+  "Refreshing…" in the system fonts seen; not measured per font.
+- A close is "from the keyboard" when its click has no pointer behind
+  it (`detail` 0).
+- The pictures kept: `settings.png` (up to date) and, new,
+  `settings-ready.png`, `notice-light.png`, `notice-dark.png`,
+  `notice-phone.png` and `notice-phone-drawer.png`, all taken on a
+  build stamped `0.4.0` and commit `3f9c2ab…` by the test. At 390 px
+  the notice holds one line, as drawn. In dark, the panel's edge over
+  the tenses page's cards is soft, as foreseen; it reads by its
+  shadow and the light Refresh (to be judged by the designer).
 
 ## Home and language pages
 

@@ -32,7 +32,11 @@ export default defineConfig({
     {
       name: 'firefox',
       use: { ...devices['Desktop Firefox'], viewport: { width: 1700, height: 900 } },
-      testIgnore: [/visual\.spec/, /offline\.spec/, /folder\.spec/],
+      /* the offline copy runs here too, since Firefox runs the worker and a navigation
+         it copies with no-cache must reach the network (security.md SEC-038); but
+         Playwright cannot switch Firefox's worker offline, so not what needs that */
+      testIgnore: [/visual\.spec/, /folder\.spec/],
+      grepInvert: /@network-off/,
     },
     {
       name: 'webkit',

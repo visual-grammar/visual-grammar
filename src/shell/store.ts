@@ -1,6 +1,7 @@
-/* The reader's display choices, kept on their device. A browser may refuse
-   storage (private windows, a file opened from disk in some browsers): the
-   site then works without remembering. */
+/* The reader's display choices, kept on their device, and the one release
+   whose notice they closed (#25). A browser may refuse storage (private
+   windows, a file opened from disk in some browsers): the site then works
+   without remembering. */
 
 export interface Store {
   get(key: string): string | null;
@@ -13,6 +14,8 @@ export const KEYS = {
   tone: 'vg-tone',
   left: 'vg-left',
   right: 'vg-right',
+  /** The commit of the release whose notice the reader closed: 40 hex digits, or absent. */
+  closed: 'vg-release-closed',
 } as const;
 
 export function createStore(storage: () => Pick<Storage, 'getItem' | 'setItem' | 'removeItem'>): Store {

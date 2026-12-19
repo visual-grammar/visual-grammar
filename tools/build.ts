@@ -159,10 +159,12 @@ export function summary(r: BuildResult, ms: number): string {
   return `built ${r.files.length} files into dist/ in ${ms} ms (release ${r.release.version}, ${stamp}; cache ${r.cache})`;
 }
 
-/** Builds the site into `out`, which is emptied first: `dist/` unless a test names another folder. */
-export async function build(out: string = DIST): Promise<BuildResult> {
+/** Builds the site into `out`, which is emptied first: `dist/` unless a test names
+    another folder. A test may give the release to stamp, held to the same rules;
+    otherwise it is package.json's and the environment's. */
+export async function build(out: string = DIST, stamp?: Release): Promise<BuildResult> {
   /* before anything is removed: a malformed stamp stops the build with the folder as it was */
-  const release = await currentRelease();
+  const release = stamp ? releaseOf(stamp.version, stamp.commit ?? undefined) : await currentRelease();
   await rm(out, { recursive: true, force: true });
   await mkdir(out, { recursive: true });
 

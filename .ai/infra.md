@@ -106,21 +106,25 @@ the name. A build that changes any file has a new name; the worker
 of the new build keeps its own copy of the whole site at install and
 drops the older `vg-` caches when it takes over. The worker asks the
 network first, so a reader who is online gets a published change
-with nothing else done, once the browser's own copy expires: Pages
-sends `Cache-Control: max-age=600`, and the worker asks through that
-cache (security.md SEC-032).
+with nothing else done. Pages sends `Cache-Control: max-age=600`;
+since 0.51 the worker asks past that cache (below).
 
-**(planned, #25, 0.49 to 0.52; settled 2026-12-19)** The release.
-The build stamps `package.json`'s version and the commit into the
-shell and into `release.json` ([architecture.md](architecture.md)
-§ The build). The commit comes from `GITHUB_SHA`, which GitHub
-Actions sets for every step, so `ci.yml` does not change for it;
-both builds of a run read the same value, and a build on the PC
-made with the variable set by hand reproduces a published one. The
-worker will ask past the browser's cache, `reload` at install and
-`no-cache` for each answer, and the shell fetches `release.json`
-with `no-store`, so `max-age` no longer delays a release in the
-browser. To verify at 0.52, after a deploy: that the published
+**The release (#25).** Built 2026-12-19: the stamp (0.49), settings'
+release line (0.50), the check and the notice (0.51). The build
+stamps `package.json`'s version and the commit into the shell and
+into `release.json` ([architecture.md](architecture.md) § The build).
+The commit comes from `GITHUB_SHA`, which GitHub Actions sets for
+every step, so `ci.yml` does not change for it; both builds of a run
+read the same value, and a build on the PC made with the variable
+set by hand reproduces a published one. The worker asks past the
+browser's cache, `reload` at install and `no-cache` for each answer,
+and the shell fetches `release.json` with `no-store`, so `max-age`
+no longer delays a release in the browser, except that Chromium
+reuses a fresh script from its memory cache within one tab, which
+Refresh covers ([architecture.md](architecture.md) § The app). The
+browser tests build two releases of their own and serve them with
+`max-age=600` and an `ETag`, as Pages does (`tests/e2e/releases.ts`).
+To verify at 0.52, after a deploy: that the published
 `release.json` names the pushed commit; and whether the host's own
 cache (its `Age` and `X-Cache` headers on `release.json` and
 `assets/shell.js`) serves both files new at once, and whether each

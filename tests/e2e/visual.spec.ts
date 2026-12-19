@@ -1,10 +1,21 @@
 /* Pictures of the site, compared with the ones kept beside this file. Chromium
    only, and one set per operating system, because text is drawn differently
    on each. After a change that is meant to be seen: npm run test:visual:update,
-   then look at every picture that changed. */
-import { TOPIC, choose, expect, gear, leftButton, open, settings, test } from './fixtures.ts';
+   then look at every picture that changed.
+
+   Settings and the refresh notice are taken on a build the test makes itself,
+   with a set number and commit (releases.ts), its status settled first, so a
+   new version or commit changes no picture. No other picture shows them. */
+import type { Page } from '@playwright/test';
+import { TOPIC, choose, expect, gear, leftButton, open, settings, shell, test } from './fixtures.ts';
+import { test as onTwoBuilds } from './releases.ts';
 
 test.use({ viewport: { width: 1440, height: 900 }, deviceScaleFactor: 1 });
+onTwoBuilds.use({ viewport: { width: 1440, height: 900 }, deviceScaleFactor: 1 });
+
+const noticeShown = async (page: Page): Promise<void> => {
+  await expect(shell(page).locator('.notice')).toBeVisible();
+};
 
 for (const scheme of ['dark', 'light'] as const) {
   test(`home, ${scheme}`, async ({ page }) => {
@@ -45,10 +56,41 @@ test('both panes compact, on a tone', async ({ page }) => {
   await expect(page).toHaveScreenshot('tenses-compact-slate-teal.png');
 });
 
-test('settings', async ({ page }) => {
+onTwoBuilds('settings', async ({ page, releases }) => {
+  releases.serve('a');
   await open(page, TOPIC);
   await gear(page).click();
+  await expect(settings(page).locator('.status')).toHaveText('Up to date.');
   await expect(settings(page)).toHaveScreenshot('settings.png');
+});
+
+onTwoBuilds('settings, a new version ready', async ({ page, releases }) => {
+  releases.serve('a', 'b');
+  await open(page, TOPIC);
+  await gear(page).click();
+  await expect(settings(page).locator('.status')).toHaveText('A new version is ready.');
+  await expect(settings(page)).toHaveScreenshot('settings-ready.png');
+});
+
+for (const scheme of ['light', 'dark'] as const) {
+  onTwoBuilds(`the refresh notice on the tenses page, ${scheme}`, async ({ page, releases }) => {
+    await page.emulateMedia({ colorScheme: scheme });
+    releases.serve('a', 'b');
+    await open(page, TOPIC);
+    await noticeShown(page);
+    await expect(page).toHaveScreenshot(`notice-${scheme}.png`);
+  });
+}
+
+onTwoBuilds('the refresh notice on a phone, and under its drawer', async ({ page, releases }) => {
+  await page.setViewportSize({ width: 390, height: 800 });
+  releases.serve('a', 'b');
+  await open(page, TOPIC);
+  await noticeShown(page);
+  await expect(page).toHaveScreenshot('notice-phone.png');
+  await leftButton(page).click();
+  await expect(page.locator('#vg-shell')).toHaveAttribute('drawer', 'left');
+  await expect(page).toHaveScreenshot('notice-phone-drawer.png');
 });
 
 for (const tone of ['aurora', 'slate-teal', 'nordic-night', 'ember', 'forest', 'graphite']) {

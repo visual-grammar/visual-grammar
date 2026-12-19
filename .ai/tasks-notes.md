@@ -1340,6 +1340,94 @@ Checked: `npm test` exit 0: typecheck, lint; Vitest 20 files, 744
 passed, coverage 96.9/95.02/97.02/96.42; Playwright 284 passed, 35
 skipped by design.
 
+### 0.50 Settings shows the release
+
+2026-12-19, built by `frontend` with 0.51, since the status line
+needs the check. Settings has a Version section
+(`src/shell/version.ts`): the release line, the number and the
+short commit or "local build", each isolated left to right; under
+it what the last check found ("Up to date.", "A new version is
+ready." with Refresh, a local build, a file, offline, or no
+answer), as design.md § The release and the refresh notice draws
+it. A local build and a page opened from a file ask nothing.
+
+Tests: DOM, the section in every status, the line for a published
+and a local build, Refresh shown only for a newer release; unit,
+`firstStatus` and `nextStatus`, no answer never taking away a
+release already found; screenshots `settings.png` (changed: the new
+section) and `settings-ready.png`, both on a build the test makes
+with a set number and commit (`tests/e2e/releases.ts`), so a new
+version or commit changes no picture. Looked at both pictures.
+
+Decided: `build()` also takes a release to stamp, held to the same
+rules as `package.json`'s and CI's, so that a browser test can serve
+two builds; no other picture shows the release.
+
+### 0.51 A page asks for a newer release
+
+2026-12-19. The check (`src/shell/release.ts`, the one shell module
+that calls `fetch`, held by `eslint.config.js` and a repository
+test): `release.json` under the site's root with `no-store`, no
+cookie, no referrer, no redirect, an end after ten seconds; the body
+read to at most 1 KB, then exact patterns, nothing of it put on the
+page. It goes after load, on return to view and hourly in view,
+never twice in a minute. A newer release floats the notice at the
+bottom of the page column with Refresh and Close; one polite
+announcement; Escape inside closes it and hands focus to settings;
+it is inert under an open drawer and not printed. Closed, the
+commit is kept in `vg-release-closed`, which the `storage` event
+carries to other tabs and which is removed once the page is up to
+date. Refresh: the worker's `update()`, at most ten seconds; at most
+twenty of the page's own files fetched again with `reload`, at most
+ten seconds; then the page loads again. The worker answers only
+under its own scope, never `release.json`, asks each answer with
+`no-cache` (falling back to the request as it came, never to the
+kept copy), installs with `reload`, and keeps only the root and the
+files of its list.
+
+Tests: unit, hostile files (an HTML page, an array, a megabyte,
+upper-case hex, 41 digits, `__proto__`), the request's options, the
+cap, the timing, Refresh's order and limits, the worker's scope,
+modes and fallback; DOM, the notice, the key and the `storage`
+event, the keyboard; browser, two builds served in turn: the notice
+within the hour and Refresh bringing the new shell in, a page opened
+after a deploy running the new shell though the browser's cache
+holds the old (SEC-032), a host still behind, closing across tabs
+and pages, the keyboard, the place on desktop and phone, print, and
+the accessibility rules; screenshots of the notice in light and
+dark, on a phone, and under the drawer. Looked at all four.
+
+Decided: offline.spec runs in Firefox too, where Playwright runs the
+worker, so the newest-page test holds there (SEC-038); the two tests
+that switch the worker's network off are tagged `@network-off` and
+left out in Firefox, where Playwright cannot do that. The browser
+test of a page opened after a deploy skips WebKit, whose Playwright
+build runs no worker, and says so in its own text. 0.49's site test
+now finds `release.json` once in `sw.js`, where the worker refuses
+it.
+
+Not shown: within one tab Chromium may run an old shell from its
+memory past the worker for a page opened in the host's ten minutes;
+Refresh mends it (architecture.md § The app). Speech from a screen
+reader; GitHub's own cache (0.52). Nothing opened by hand: the six
+pictures were looked at instead, at 1440 by 900 light and dark and
+at 390 by 800.
+
+Reviewed: `security` read 0.50 and 0.51 as built, once, the same
+day (security.md § The reading of 2026-12-19 (0.50, 0.51)): SEC-032,
+SEC-037 and SEC-038 closed, with the worker's scope (SEC-007) and
+list (SEC-012); no new finding. SEC-036 stays in view (Info): its
+later step, a check on return to view only after ten minutes, is not
+built; #25 keeps one minute. The memory cache above is written into
+T9; a page module that imports `release.ts` is added to SEC-010's
+list for 3.6.
+
+Checked: `npm test` exit 0: typecheck, lint; Vitest 21 files, 819
+passed, coverage 97.17/95.56/96.57/97; Playwright 322 passed, 36
+skipped by design (one more: the WebKit skip). The six screenshots
+exist for Windows only until "Screenshots for Linux" is run on the
+branch; CI compares with those.
+
 ## Session log
 
 ### 2026-12-12

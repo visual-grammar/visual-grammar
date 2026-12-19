@@ -27,6 +27,8 @@ const tags: Record<'home' | 'lang' | 'topic', PageTag> = {
 
 /* a published release, as CI stamps it; a local build's commit is null */
 const RELEASE: Release = { version: '1.2.3', commit: '3f9c2ab'.padEnd(40, '0') };
+/* the commit of another build, which the site serves once it is published */
+const NEWER = '0123456789abcdef0123456789abcdef01234567';
 
 let shell: Shell | null = null;
 function open(kind: keyof typeof tags, opts: { width?: number; site?: Site; body?: string; url?: string; release?: Release } = {}): ShadowRoot {
@@ -51,16 +53,27 @@ const segButton = (s: ShadowRoot, group: string, text: string): HTMLElement => {
 };
 const key = (k: string): void => { document.dispatchEvent(new KeyboardEvent('keydown', { key: k, bubbles: true })); };
 
+/* The site's release.json, as the shell's one request reads it: by default the
+   running release, so every page here is up to date unless a test says otherwise. */
+let live: () => Promise<Response>;
+const asked = vi.fn<(url: string, init: RequestInit) => Promise<Response>>(() => live());
+const serve = (r: Release): void => { live = () => Promise.resolve(new Response(JSON.stringify(r) + '\n')); };
+
 beforeEach(() => {
   localStorage.clear();
   delete root.dataset.theme;
   delete root.dataset.tone;
   document.head.innerHTML = '';
+  serve(RELEASE);
+  asked.mockClear();
+  vi.stubGlobal('fetch', asked);
 });
 afterEach(() => {
   shell?.dispose();
   shell = null;
+  vi.useRealTimers();
   vi.restoreAllMocks();
+  vi.unstubAllGlobals();
 });
 
 describe('on every page', () => {
@@ -343,9 +356,9 @@ describe('settings', () => {
 
   it('has the groups a topic page needs, and fewer on the home page', () => {
     const groups = (s: ShadowRoot): string[] => all(s, '#settings h3').map(h => h.textContent);
-    expect(groups(open('topic'))).toEqual(['Theme', 'Colour tone', 'Topics pane', 'On this page', 'App']);
+    expect(groups(open('topic'))).toEqual(['Theme', 'Colour tone', 'Topics pane', 'On this page', 'App', 'Version']);
     shell?.dispose();
-    expect(groups(open('home'))).toEqual(['Theme', 'Colour tone', 'App']);
+    expect(groups(open('home'))).toEqual(['Theme', 'Colour tone', 'App', 'Version']);
   });
 
   it('sets the theme, on <html>, on the shell and in storage', async () => {
@@ -431,14 +444,17 @@ describe('settings', () => {
     expect([root.dataset.vgRight, localStorage.getItem('vg-right')]).toEqual(['compact', 'compact']);
   });
 
-  it('keeps nothing on the device but the four display choices', async () => {
+  it('keeps nothing on the device but the four display choices, and the release whose notice was closed', async () => {
+    serve({ version: '1.2.4', commit: NEWER });
     const s = open('topic');
     segButton(s, 'Theme', 'Dark').click();
     all(s, '.tones .tone')[1]!.click();
     segButton(s, 'Topics pane', 'Compact').click();
     segButton(s, 'On this page', 'Hidden').click();
     await tick();
-    expect(Object.keys(localStorage).sort()).toEqual(['vg-left', 'vg-right', 'vg-theme', 'vg-tone']);
+    q(s, '.notice .x').click();
+    expect(Object.keys(localStorage).sort()).toEqual(['vg-left', 'vg-release-closed', 'vg-right', 'vg-theme', 'vg-tone']);
+    expect(localStorage.getItem('vg-release-closed')).toMatch(/^[0-9a-f]{40}$/);
     expect(document.cookie).toBe('');
   });
 
@@ -553,7 +569,7 @@ describe('the app', () => {
     vi.spyOn(window, 'matchMedia').mockImplementation(query =>
       query.includes('display-mode') ? Object.defineProperty(real(query), 'matches', { value: true }) : real(query));
     const s = open('home');
-    const notes = all(s, '#settings .note');
+    const notes = all(s, '#settings .note:not(.status)');
     expect(notes.map(n => n.hidden)).toEqual([true, false]);
     expect(notes[1]!.textContent).toBe('You are using the installed app.');
   });
@@ -565,7 +581,7 @@ describe('the app', () => {
       open('topic');
       expect(register).not.toHaveBeenCalled();
       window.dispatchEvent(new Event('load'));
-      expect(register).toHaveBeenCalledExactlyOnceWith(BASE + 'sw.js');
+      expect(register).toHaveBeenCalledExactlyOnceWith(BASE + 'sw.js', { updateViaCache: 'none' });
     } finally {
       Reflect.deleteProperty(navigator, 'serviceWorker');
     }
@@ -581,6 +597,377 @@ describe('the app', () => {
     } finally {
       Reflect.deleteProperty(navigator, 'serviceWorker');
     }
+  });
+});
+
+describe('the release (#25)', () => {
+  const status = (s: ShadowRoot): string => q(s, '#settings .status').textContent;
+  const notice = (s: ShadowRoot): HTMLElement => q(s, '.notice');
+  const heard = (s: ShadowRoot): string => q(s, '[role="status"]').textContent;
+  const setGo = (s: ShadowRoot): HTMLButtonElement => q(s, '#settings .stack:last-child button') as HTMLButtonElement;
+  /* a click as a pointer makes it (detail 1), or as Enter or Space do (detail 0) */
+  const press = (b: HTMLElement, detail = 1): void => { b.dispatchEvent(new MouseEvent('click', { bubbles: true, composed: true, detail })); };
+  const newer: Release = { version: '1.2.3', commit: NEWER };
+  const withNav = (value: object): void => { Object.defineProperty(navigator, 'serviceWorker', { value, configurable: true }); };
+
+  afterEach(() => {
+    Reflect.deleteProperty(navigator, 'serviceWorker');
+    Reflect.deleteProperty(document, 'visibilityState');
+    Reflect.deleteProperty(document, 'readyState');
+  });
+
+  it('shows the running release last in settings: the number, a hidden dot, the short commit', async () => {
+    const s = open('topic');
+    await tick();
+    const line = q(s, '#settings .rel');
+    expect(line.textContent).toBe('1.2.3 · commit 3f9c2ab');
+    expect(all(line, '[dir="ltr"]').map(x => x.textContent)).toEqual(['1.2.3', '3f9c2ab']);
+    expect(all(line, '[aria-hidden="true"]').map(x => x.textContent)).toEqual([' · ']);
+    expect(line.previousElementSibling?.textContent).toBe('Version');
+    expect(status(s)).toBe('Up to date.');
+    expect(notice(s).hidden).toBe(true);
+    /* Refresh is the last stop in settings, and hidden when there is nothing to fetch */
+    expect(all(s, '#settings button').at(-1)).toBe(setGo(s));
+    expect(setGo(s).hidden).toBe(true);
+  });
+
+  it('asks once, as the page is ready, for release.json under the site\'s root, past every cache, with no cookie or referrer', async () => {
+    open('topic');
+    await tick();
+    expect(asked).toHaveBeenCalledOnce();
+    const [url, init] = asked.mock.calls[0]!;
+    expect(url).toBe(BASE + 'release.json');
+    expect([init.cache, init.credentials, init.referrerPolicy, init.redirect]).toEqual(['no-store', 'omit', 'no-referrer', 'error']);
+  });
+
+  it('asks after the page\'s load when it starts before that', async () => {
+    Object.defineProperty(document, 'readyState', { value: 'interactive', configurable: true });
+    const s = open('home');
+    await tick();
+    expect(asked).not.toHaveBeenCalled();
+    expect(status(s)).toBe('');
+    window.dispatchEvent(new Event('load'));
+    await tick();
+    expect(asked).toHaveBeenCalledOnce();
+    expect(status(s)).toBe('Up to date.');
+  });
+
+  it('keeps the status line empty until the first answer comes', async () => {
+    live = () => new Promise(() => undefined);
+    const s = open('home');
+    await tick();
+    expect(status(s)).toBe('');
+    expect(q(s, '#settings .status').isConnected).toBe(true);
+  });
+
+  it('asks nothing in a local build, and says so', async () => {
+    const s = open('topic', { release: { version: '1.2.3', commit: null } });
+    window.dispatchEvent(new Event('load'));
+    await tick();
+    expect(q(s, '#settings .rel').textContent).toBe('1.2.3 · local build');
+    expect(status(s)).toBe('A local build, not a release: nothing to check.');
+    expect(asked).not.toHaveBeenCalled();
+  });
+
+  it('asks nothing from a page opened from a file, and says so', async () => {
+    const s = open('home', { url: 'file:///C:/site/index.html' });
+    await tick();
+    expect(status(s)).toBe('Opened from a file: there is no site to check.');
+    expect(asked).not.toHaveBeenCalled();
+  });
+
+  it('says it could not check, online or offline, and asks nothing while offline', async () => {
+    live = () => Promise.resolve(new Response('<h1>File not found</h1>', { status: 404 }));
+    let s = open('home');
+    await tick();
+    expect(status(s)).toBe('Could not check for a new version.');
+    shell?.dispose();
+    asked.mockClear();
+    vi.spyOn(navigator, 'onLine', 'get').mockReturnValue(false);
+    s = open('home');
+    await tick();
+    expect(status(s)).toBe('Offline: could not check for a new version.');
+    expect(asked).not.toHaveBeenCalled();
+  });
+
+  it('counts a hostile release.json as no answer, and shows nothing of it', async () => {
+    for (const body of ['[1]', `{"version":"9.9.9","commit":"${NEWER.toUpperCase()}"}`, `{"version":"<img src=x>","commit":"${NEWER}"}`, 'x'.repeat(2048)]) {
+      live = () => Promise.resolve(new Response(body));
+      const s = open('home');
+      await tick();
+      expect(status(s), body.slice(0, 20)).toBe('Could not check for a new version.');
+      expect(notice(s).hidden).toBe(true);
+      expect(s.querySelectorAll('img')).toHaveLength(0);
+      shell?.dispose();
+    }
+    /* a good file: still nothing of it on the page, not even its number */
+    serve({ version: '9.9.9', commit: NEWER });
+    const s = open('home');
+    await tick();
+    expect(notice(s).hidden).toBe(false);
+    const text = [...s.children].map(x => x.textContent).join(' ');
+    expect(text).not.toContain('9.9.9');
+    expect(text).not.toContain(NEWER.slice(0, 7));
+  });
+
+  it('floats the notice for another build, offers Refresh in settings, and says so once', async () => {
+    serve(newer);
+    const s = open('topic');
+    await tick();
+    const n = notice(s);
+    expect(n.hidden).toBe(false);
+    expect(n.getAttribute('aria-label')).toBe('New version');
+    expect(n.tagName).toBe('SECTION');
+    expect(q(n, 'p').textContent).toBe('A new version is ready');
+    const [go, x] = all(n, 'button');
+    expect([go!.textContent, go!.getAttribute('aria-describedby'), q(s, '#' + go!.getAttribute('aria-describedby')!).textContent])
+      .toEqual(['Refresh', 'notice-msg', 'A new version is ready']);
+    expect([x!.textContent, x!.getAttribute('aria-label')]).toEqual(['Close', 'Close the notice']);
+    expect(n.hasAttribute('aria-live') || n.getAttribute('role') === 'status').toBe(false);
+    expect(status(s)).toBe('A new version is ready.');
+    expect(setGo(s).hidden).toBe(false);
+    expect(heard(s)).toBe('A new version is ready. Refresh is at the bottom of the page and in Settings.');
+    /* the status sits in the shadow root from the start, after the notice in the order of the root */
+    const kids = [...s.children];
+    expect(kids.indexOf(q(s, '[role="status"]'))).toBeGreaterThan(kids.indexOf(n));
+    expect(kids.indexOf(n)).toBeGreaterThan(kids.indexOf(q(s, '#settings')));
+    expect(kids.indexOf(n)).toBeGreaterThan(kids.indexOf(q(s, '.right')));
+    /* the page makes room under its last line */
+    expect(root.dataset.vgNotice).toBe('');
+  });
+
+  it('asks again when shown, never twice within a minute, hourly while in view, and not while hidden', async () => {
+    vi.useFakeTimers({ toFake: ['setTimeout', 'clearTimeout', 'setInterval', 'clearInterval', 'Date'] });
+    const s = open('home');
+    await vi.advanceTimersByTimeAsync(0);
+    expect(asked).toHaveBeenCalledTimes(1);
+    document.dispatchEvent(new Event('visibilitychange'));
+    await vi.advanceTimersByTimeAsync(0);
+    expect(asked).toHaveBeenCalledTimes(1);
+    await vi.advanceTimersByTimeAsync(60_000);
+    document.dispatchEvent(new Event('visibilitychange'));
+    await vi.advanceTimersByTimeAsync(0);
+    expect(asked).toHaveBeenCalledTimes(2);
+    /* hourly, from the last time it was shown */
+    serve(newer);
+    await vi.advanceTimersByTimeAsync(3_600_000);
+    expect(asked).toHaveBeenCalledTimes(3);
+    expect(notice(s).hidden).toBe(false);
+    /* hidden: the hourly timer stops */
+    Object.defineProperty(document, 'visibilityState', { value: 'hidden', configurable: true });
+    document.dispatchEvent(new Event('visibilitychange'));
+    await vi.advanceTimersByTimeAsync(3 * 3_600_000);
+    expect(asked).toHaveBeenCalledTimes(3);
+    /* back from the back-forward cache */
+    Object.defineProperty(document, 'visibilityState', { value: 'visible', configurable: true });
+    const pageshow = (persisted: boolean): Event => Object.assign(new Event('pageshow'), { persisted });
+    window.dispatchEvent(pageshow(false));
+    await vi.advanceTimersByTimeAsync(0);
+    expect(asked).toHaveBeenCalledTimes(3);
+    window.dispatchEvent(pageshow(true));
+    await vi.advanceTimersByTimeAsync(0);
+    expect(asked).toHaveBeenCalledTimes(4);
+  });
+
+  it('never asks twice at once', async () => {
+    vi.useFakeTimers({ toFake: ['setTimeout', 'clearTimeout', 'setInterval', 'clearInterval', 'Date'] });
+    live = () => new Promise(() => undefined);
+    open('home');
+    await vi.advanceTimersByTimeAsync(2 * 60_000);
+    document.dispatchEvent(new Event('visibilitychange'));
+    await vi.advanceTimersByTimeAsync(0);
+    expect(asked).toHaveBeenCalledTimes(1);
+  });
+
+  it('keeps a release already found when a later check gets no answer', async () => {
+    vi.useFakeTimers({ toFake: ['setTimeout', 'clearTimeout', 'setInterval', 'clearInterval', 'Date'] });
+    serve(newer);
+    const s = open('home');
+    await vi.advanceTimersByTimeAsync(0);
+    live = () => Promise.reject(new TypeError('offline'));
+    await vi.advanceTimersByTimeAsync(3_600_000);
+    expect(asked).toHaveBeenCalledTimes(2);
+    expect([status(s), notice(s).hidden]).toEqual(['A new version is ready.', false]);
+    /* the site serves this page's own release again: up to date */
+    serve(RELEASE);
+    await vi.advanceTimersByTimeAsync(3_600_000);
+    expect([status(s), notice(s).hidden, setGo(s).hidden]).toEqual(['Up to date.', true, true]);
+  });
+
+  it('closes with a pointer for that release: kept on the device, focus left alone, Refresh still in settings', async () => {
+    vi.useFakeTimers({ toFake: ['setTimeout', 'clearTimeout', 'setInterval', 'clearInterval', 'Date'] });
+    serve(newer);
+    const s = open('topic');
+    await vi.advanceTimersByTimeAsync(0);
+    const x = all(notice(s), 'button')[1]!;
+    x.focus();
+    press(x);
+    expect(notice(s).hidden).toBe(true);
+    expect(localStorage.getItem('vg-release-closed')).toBe(NEWER);
+    expect(s.activeElement).not.toBe(q(s, '[aria-controls="settings"]'));
+    expect([status(s), setGo(s).hidden]).toEqual(['A new version is ready.', false]);
+    expect(root.dataset.vgNotice).toBeUndefined();
+    /* the same release found again: it stays away, and nothing more is said */
+    const said = heard(s);
+    await vi.advanceTimersByTimeAsync(3_600_000);
+    expect(asked).toHaveBeenCalledTimes(2);
+    expect([notice(s).hidden, heard(s)]).toEqual([true, said]);
+    /* a later release brings it back, and says so */
+    q(s, '[role="status"]').textContent = '';
+    serve({ version: '1.3.0', commit: 'f'.repeat(40) });
+    await vi.advanceTimersByTimeAsync(3_600_000);
+    expect(notice(s).hidden).toBe(false);
+    expect(heard(s)).toBe('A new version is ready. Refresh is at the bottom of the page and in Settings.');
+  });
+
+  it('closes from the keyboard with focus sent to settings, where Refresh is still offered', async () => {
+    serve(newer);
+    const s = open('topic');
+    await tick();
+    press(all(notice(s), 'button')[1]!, 0);
+    expect(notice(s).hidden).toBe(true);
+    expect(s.activeElement).toBe(q(s, '[aria-controls="settings"]'));
+  });
+
+  it('closes on Escape only with focus inside it, and Escape elsewhere leaves it', async () => {
+    serve(newer);
+    const s = open('topic');
+    await tick();
+    const gear = q(s, '[aria-controls="settings"]');
+    gear.click();
+    key('Escape');
+    expect([q(s, '#settings').hidden, notice(s).hidden]).toEqual([true, false]);
+    key('Escape');
+    expect(notice(s).hidden).toBe(false);
+    all(notice(s), 'button')[0]!.focus();
+    key('Escape');
+    expect(notice(s).hidden).toBe(true);
+    expect(s.activeElement).toBe(gear);
+    expect(localStorage.getItem('vg-release-closed')).toBe(NEWER);
+  });
+
+  it('goes when another tab closes it, and only for a full commit of the release it shows', async () => {
+    serve(newer);
+    const s = open('home');
+    await tick();
+    const from = (k: string | null, v: string | null): void => { window.dispatchEvent(new StorageEvent('storage', { key: k, newValue: v })); };
+    from('vg-release-closed', NEWER.toUpperCase());
+    from('vg-release-closed', 'f'.repeat(40));
+    from('vg-theme', NEWER);
+    from(null, null);
+    expect(notice(s).hidden).toBe(false);
+    from('vg-release-closed', NEWER);
+    expect(notice(s).hidden).toBe(true);
+    /* the other tab later removes the key: closed stays closed here */
+    from('vg-release-closed', null);
+    expect(notice(s).hidden).toBe(true);
+  });
+
+  it('stays away on a page opened later, saying nothing; a key that is not a full commit is not used', async () => {
+    serve(newer);
+    localStorage.setItem('vg-release-closed', NEWER);
+    let s = open('home');
+    await tick();
+    expect([notice(s).hidden, heard(s), status(s), setGo(s).hidden]).toEqual([true, '', 'A new version is ready.', false]);
+    shell?.dispose();
+    localStorage.setItem('vg-release-closed', NEWER + '0');
+    s = open('home');
+    await tick();
+    expect(notice(s).hidden).toBe(false);
+  });
+
+  it('removes the key at the first check that finds the running release live', async () => {
+    localStorage.setItem('vg-release-closed', NEWER);
+    open('home');
+    await tick();
+    expect(localStorage.getItem('vg-release-closed')).toBeNull();
+  });
+
+  it('closes for the page where the browser refuses storage', async () => {
+    vi.useFakeTimers({ toFake: ['setTimeout', 'clearTimeout', 'setInterval', 'clearInterval', 'Date'] });
+    serve(newer);
+    const refuse = vi.fn(() => { throw new Error('denied'); });
+    vi.stubGlobal('localStorage', { getItem: refuse, setItem: refuse, removeItem: refuse });
+    const s = open('home');
+    await vi.advanceTimersByTimeAsync(0);
+    expect(notice(s).hidden).toBe(false);
+    refuse.mockClear();
+    press(all(notice(s), 'button')[1]!);
+    expect(refuse).toHaveBeenCalled();
+    expect(notice(s).hidden).toBe(true);
+    await vi.advanceTimersByTimeAsync(3_600_000);
+    expect(asked).toHaveBeenCalledTimes(2);
+    expect(notice(s).hidden).toBe(true);
+  });
+
+  it('refreshes once on a press: busy in both places, said once, the site\'s worker updated, then the page loaded', async () => {
+    serve(newer);
+    const update = vi.fn(() => Promise.resolve());
+    const getRegistration = vi.fn(() => Promise.resolve({ scope: BASE, installing: null, waiting: null, update }));
+    withNav({ register: () => Promise.resolve(), getRegistration });
+    const reload = vi.spyOn(location, 'reload').mockImplementation(() => undefined);
+    const s = open('topic');
+    await tick();
+    asked.mockClear();
+    const go = all(notice(s), 'button')[0]!;
+    go.click();
+    for (const b of [go, setGo(s)]) expect([b.textContent, b.getAttribute('aria-disabled')]).toEqual(['Refreshing…', 'true']);
+    expect(heard(s)).toBe('Refreshing.');
+    go.click();
+    setGo(s).click();
+    await vi.waitFor(() => { expect(reload).toHaveBeenCalledOnce(); });
+    expect(getRegistration).toHaveBeenCalledExactlyOnceWith(BASE);
+    expect(update).toHaveBeenCalledOnce();
+    /* the page's own address, fetched again past the browser's cache */
+    expect(asked.mock.calls.map(([u, init]) => [u, init.cache])).toEqual([[BASE + 'english/tenses.html', 'reload']]);
+    await tick();
+    expect(reload).toHaveBeenCalledOnce();
+  });
+
+  it('refreshes from settings after the notice was closed, with no worker to update', async () => {
+    serve(newer);
+    const reload = vi.spyOn(location, 'reload').mockImplementation(() => undefined);
+    const s = open('home');
+    await tick();
+    press(all(notice(s), 'button')[1]!);
+    setGo(s).click();
+    expect(setGo(s).textContent).toBe('Refreshing…');
+    await vi.waitFor(() => { expect(reload).toHaveBeenCalledOnce(); });
+  });
+
+  it('lies out of reach under an open drawer, and comes back when it closes', async () => {
+    serve(newer);
+    const s = open('topic', { width: 820 });
+    await tick();
+    expect(notice(s).inert).toBe(false);
+    q(s, '[aria-controls="left"]').click();
+    expect(notice(s).inert).toBe(true);
+    key('Escape');
+    expect(notice(s).inert).toBe(false);
+  });
+
+  it('measures its room again when the window changes, and takes it all away with the shell', async () => {
+    serve(newer);
+    open('topic');
+    await tick();
+    expect(root.style.getPropertyValue('--vg-notice-h')).toBe('0px');
+    window.dispatchEvent(new Event('resize'));
+    expect(root.dataset.vgNotice).toBe('');
+    shell?.dispose();
+    shell = null;
+    expect(root.dataset.vgNotice).toBeUndefined();
+    expect(root.style.getPropertyValue('--vg-notice-h')).toBe('');
+  });
+
+  it('asks nothing more, and draws nothing, once the shell is taken away', async () => {
+    let answer: (r: Response) => void = () => undefined;
+    live = () => new Promise(r => { answer = r; });
+    open('home');
+    shell?.dispose();
+    shell = null;
+    answer(new Response(JSON.stringify(newer)));
+    await tick();
+    expect(root.dataset.vgNotice).toBeUndefined();
   });
 });
 

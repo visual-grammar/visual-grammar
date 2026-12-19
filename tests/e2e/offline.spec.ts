@@ -1,5 +1,7 @@
-/* The offline copy. Chromium only: it is the engine whose service worker
-   Playwright can drive, and where the network can be switched off. */
+/* The offline copy, in Chromium and Firefox, the engines where Playwright
+   runs the site's worker. Only in Chromium can it switch the worker's network
+   off: the tests that need that are tagged, and Firefox leaves them out
+   (playwright.config.ts). */
 import { PAGES, expect, open, shell, test } from './fixtures.ts';
 
 const ready = (page: import('@playwright/test').Page): Promise<void> => page.evaluate(async () => {
@@ -27,7 +29,7 @@ test('one visit keeps the whole site, in one cache named for the build', async (
   expect(sw).toContain(kept.names[0]!);
 });
 
-test('every page opens with no connection, drawn and working', async ({ page, context }) => {
+test('every page opens with no connection, drawn and working', { tag: '@network-off' }, async ({ page, context }) => {
   await open(page, 'index.html');
   await ready(page);
   await context.setOffline(true);
@@ -41,7 +43,7 @@ test('every page opens with no connection, drawn and working', async ({ page, co
   await context.setOffline(false);
 });
 
-test('a page it never kept falls back to the home page when offline', async ({ page, context, watch }) => {
+test('a page it never kept falls back to the home page when offline', { tag: '@network-off' }, async ({ page, context, watch }) => {
   await open(page, 'index.html');
   await ready(page);
   await context.setOffline(true);

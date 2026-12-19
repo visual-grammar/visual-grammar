@@ -49,8 +49,8 @@
 - [x] 0.47 Security weighs a request the site makes on a timer: what the host learns, the policy, the worker; before it is built (#25)
 - [x] 0.48 Design the version line in settings and the refresh button: every state, both themes, every tone, a phone, an open drawer, print
 - [x] 0.49 The build stamps a release: the number from `package.json` and the commit, into the shell and into one small file; local builds say so; with tests
-- [ ] 0.50 Settings shows the release, and "Up to date" or "A new version is ready" with Refresh; with tests
-- [ ] 0.51 A page asks for a newer release as it opens, back in view and hourly in view; the floating button, Refresh and close; unit, DOM, browser, accessibility and screenshot tests
+- [x] 0.50 Settings shows the release, and "Up to date" or "A new version is ready" with Refresh; with tests
+- [x] 0.51 A page asks for a newer release as it opens, back in view and hourly in view; the floating button, Refresh and close; unit, DOM, browser, accessibility and screenshot tests
 - [ ] 0.52 CI gives the build its commit; publish two builds and see the button and the refresh at the public address, in a browser and in the installed app
 - [ ] 0.53 Say in `usage.md` and `conventions.md` when the release number is raised and by whom; set the first number
 - [~] 0.54 Sessions push their branches, open pull requests and move `main` once CI passes, behind a guard that needs the session token; small choices decided and written down (Q42, Q43)

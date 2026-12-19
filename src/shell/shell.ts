@@ -1,5 +1,6 @@
 /* The shell: the look (theme and tone), the top bar, the two panes, the app
-   install, and the two generated pages (home, language).
+   install, the release and its refresh notice, and the two generated pages
+   (home, language).
 
    Everything the shell draws lives in one shadow root, so a topic page's own
    CSS cannot leak into it and it cannot leak into the page. */
@@ -13,6 +14,7 @@ import { findLanguage, findTopic } from './site.ts';
 import { KEYS, createStore } from './store.ts';
 import type { Release } from './release.ts';
 import { pickCurrent, readToc, type TocEntry } from './toc.ts';
+import { createVersion, type Version } from './version.ts';
 
 /** What a page says about itself on its shell tag. */
 export interface PageTag {
@@ -113,7 +115,8 @@ export function startShell(site: Site, tag: PageTag, release: Release): Shell {
   const served = location.protocol === 'http:' || location.protocol === 'https:';
   if (served) intoHead(h('link', { rel: 'manifest', href: to('manifest.webmanifest') }));
   if (served && 'serviceWorker' in navigator) {
-    on(window, 'load', () => { navigator.serviceWorker.register(to('sw.js')).catch(() => undefined); });
+    /* 'none' says in the code what the default already does for sw.js: asked past the browser's cache (#25) */
+    on(window, 'load', () => { navigator.serviceWorker.register(to('sw.js'), { updateViaCache: 'none' }).catch(() => undefined); });
   }
   let installEvent: InstallPrompt | null = null;
   const standalone = (): boolean => matchMedia('(display-mode: standalone)').matches ||
@@ -161,6 +164,7 @@ export function startShell(site: Site, tag: PageTag, release: Release): Shell {
   root.classList.add('vg-shell');
   intoHead(h('style', { text: PAGE_CSS }));
   applyPanes();
+  let version: Version | null = null;
 
   function mountShell(): void {
     const el = h('div', { id: 'vg-shell' });
@@ -176,6 +180,8 @@ export function startShell(site: Site, tag: PageTag, release: Release): Shell {
     function applyInert(): void {
       if (leftEl) leftEl.inert = !wide.matches && !isOpen('left');
       if (rightEl) rightEl.inert = !wide.matches && !isOpen('right');
+      /* under an open drawer's backdrop the notice is dimmed, and out of reach */
+      version?.setInert(!wide.matches && el.hasAttribute('drawer'));
     }
     function setDrawer(which: 'left' | 'right' | null, from?: HTMLElement | null): void {
       if (which) { lastFocus = from ?? lastFocus; el.setAttribute('drawer', which); }
@@ -299,6 +305,17 @@ export function startShell(site: Site, tag: PageTag, release: Release): Shell {
       installed.hidden = !standalone();
       hint.hidden = standalone() || installEvent !== null || !served;
     });
+    /* ---- the release, in settings and in the notice (#25) ---- */
+    const v = createVersion({
+      release, root: base.href, served, store, on, focusSettings: () => { gear.focus(); },
+      registration: async () => 'serviceWorker' in navigator ? navigator.serviceWorker.getRegistration(base.href) : undefined,
+      assets: () => [...document.querySelectorAll<HTMLScriptElement | HTMLLinkElement>('script[src], link[rel~="stylesheet"][href]')]
+        .map(x => x instanceof HTMLScriptElement ? x.src : x.href),
+      reload: () => { location.reload(); },
+    });
+    version = v;
+    on(window, 'storage', e => { const s = e as StorageEvent; v.stored(s.key, s.newValue); });
+
     const pop = h('div', { class: 'pop', id: 'settings', role: 'dialog', 'aria-label': 'Settings', hidden: true },
       h('h3', { text: 'Theme' }),
       seg<Mode>('Theme', MODES.map(m => [m.id, m.name, m.icon] as const), mode, setMode),
@@ -316,7 +333,8 @@ export function startShell(site: Site, tag: PageTag, release: Release): Shell {
       hasToc ? seg<RightState>('On this page', [['open', 'Open'], ['compact', 'Compact'], ['hidden', 'Hidden']], () => rightState, setRight) : null,
       h('h3', { text: 'App' }),
       h('div', { class: 'stack' }, installButton('btn'), hint, installed,
-        site.repo ? h('a', { class: 'btn', href: site.repo, text: 'Contribute' }) : null));
+        site.repo ? h('a', { class: 'btn', href: site.repo, text: 'Contribute' }) : null),
+      v.section);
     const setPop = (open: boolean): void => {
       pop.hidden = !open;
       gear.setAttribute('aria-expanded', String(open));
@@ -327,6 +345,7 @@ export function startShell(site: Site, tag: PageTag, release: Release): Shell {
     const backdrop = on(h('div', { class: 'backdrop' }), 'click', () => setDrawer(null));
     on(document, 'keydown', e => {
       if ((e as KeyboardEvent).key !== 'Escape') return;
+      if (v.escape()) return;
       if (!pop.hidden) { setPop(false); gear.focus(); }
       else if (el.hasAttribute('drawer')) setDrawer(null);
     });
@@ -369,7 +388,7 @@ export function startShell(site: Site, tag: PageTag, release: Release): Shell {
     });
 
     el.attachShadow({ mode: 'open' }).append(h('style', { text: SHELL_CSS }), bar,
-      ...[leftEl, rightEl].filter(x => x !== null), pop, backdrop);
+      ...[leftEl, rightEl].filter(x => x !== null), pop, v.notice, backdrop, v.heard);
     document.body.prepend(el);
     applyPanes();
     syncLook();
@@ -392,6 +411,7 @@ export function startShell(site: Site, tag: PageTag, release: Release): Shell {
     dispose() {
       listeners.abort();
       lookObserver.disconnect();
+      version?.stop();
       host?.remove();
       host = null;
       for (const a of added) a.remove();
