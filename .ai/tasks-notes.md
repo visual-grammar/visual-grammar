@@ -1164,7 +1164,9 @@ passed. Asked to approve it with the token (`POST
 the comment calling it a probe), GitHub answered 403, "Resource not
 accessible by personal access token", naming `deployments=write`; the
 deploy still waited. GitHub's `current_user_can_approve` said true,
-which is the owner as reviewer, not the token.
+which is the owner as reviewer, not the token. The owner approved it
+the same day and it went live at 10:27:50 UTC; each deploy since
+has gone live on the owner's approval (0.52).
 
 Not shown: `delete_repo` gone from the stored login; the regenerated
 token (on 2026-12-19 the token still expired at 2027-12-19 18:04:24
@@ -1434,6 +1436,30 @@ notice measured 1.007 px off, the notice caught in its 0.2 s rise.
 The test now waits for the rise to end before measuring, its
 allowance unchanged; 20 runs in each engine passed, and `npm test`
 again exit 0 with the same counts.
+
+### 0.52 Two builds at the public address
+
+2026-12-19, in progress. CI gives the build its commit: after the
+deploy of `87d1367` (run 50499626785, live at 15:09:56 UTC),
+`release.json` at the public address read version 0.0.0 and commit
+`87d13670ecfd…`; after the deploy of `5dc87dc` (run 50504798676,
+live at 16:34:48 UTC), version 0.1.0 and commit `5dc87dc7813d…`,
+the full forty digits each time. GitHub served it with HTTP 200,
+`Cache-Control: max-age=600` and `Age: 0` a minute after the deploy;
+the shell asks it with `no-store`, past the browser's cache.
+
+In Chrome, a page of the public site opened at `87d1367` read
+"0.0.0 · commit 87d1367" and "Up to date." in settings, under the
+worker (scope `/visual-grammar/`). Before its next check it was
+loaded again by hand, after the second deploy, on the home page; it
+ran the new shell, "0.1.0 · commit 5dc87dc" and "Up to date.", the
+notice hidden. So a page opened after a deploy got the new build;
+the notice and Refresh in a page left open were not seen.
+
+Decided: a page compares commits only (`isNewer`), so the deploy of
+this note's own commit is the next build; the page now at `5dc87dc`
+stays open to see it offered and refreshed. The installed app is
+the owner's to try, on their device.
 
 ### 0.53 When the release number is raised
 
