@@ -1172,3 +1172,146 @@ yet*; and the foot's note on terminology.
 recommended. After `frontend` has made them, the page is reviewed again,
 and it counts as reviewed only when the owner has read it (decision
 #10).
+
+## Follow-up 2026-12-20
+
+For task 1.2, by `linguist-english`: rulings on the marks `designer`
+drew from findings 10 to 13 and 31 ([design.md](../../design.md)
+§ Drawing vocabularies → Tenses), and on wording `frontend` found and
+left. Since the review, the "Arrow sketch" and "Patterns" views were
+removed (Q47), so findings 8 and 21 fall away, with the arrow sketch's
+line in finding 15.
+
+Each answer: agree, amend or refuse, the reason, and the words that
+change, in the review's form. "Now" is the text in the worktree on
+2026-12-20. Positions and the kinds of mark are the designer's; only the
+words and the rings are given here.
+
+**1. The ring's one name, "moment": agree.** A ring is labelled "past
+moment" or "future moment"; a ring at now has no label, since the axis's
+NOW names that place. This replaces the label "now" that finding 31
+proposed for the present perfect: two names for one place say nothing
+more. "The moment it is seen from" is the brief's reference time, and
+"it" is the action, as in the legend's "it repeats" and "it matters".
+
+```
+tenses.html  Now: <span><b>Ring</b> — the moment we are talking about</span>
+             New: <span><b>Ring</b> — the moment it is seen from</span>
+present-perfect marks  Now: {k:'ref',x:50,label:'now',lv:1}
+                       New: {k:'ref',x:50}
+```
+
+The optional change to the future perfect's use "Complete before a
+future deadline": refused. The use is a deadline (*by Friday*); "moment"
+names the ring, and a use names a meaning. The line stays.
+
+**2. The thin bar: agree with the mark; amend its words.** "True now
+and more widely" overstates a state that holds now and no longer (*I
+want a coffee*), which finding 2 brought into the present simple. The
+words should match its card's Starts, "It holds now, and often in
+general". The brief's own sentence under Present simple → Meaning, "true
+now and more widely", is amended by this follow-up to "true now, and
+often more widely".
+
+```
+Legend, new entry  New: <span><b>Thin bar</b> — not limited in time: it holds now, and often in general</span>
+```
+
+Its label: see 12.
+
+**3. The span: agree, with the designer's words.** It says what finding
+13 asked: the dot's time lies somewhere in the stretch, and the form
+does not fix it.
+
+```
+Legend, new entry  New: <span><b>Span</b> — at some time in this stretch; the form does not say when</span>
+```
+
+**4. The span on the past perfect: agree.** The form does not fix the
+earlier event's time. Unlike the present perfect, the past perfect can
+take a stated time (*the train had left at six*), but a span says only
+that the form does not say when, which holds for both. No words change.
+
+**5. A ring at now on the present continuous and the present perfect
+continuous: agree.** Each is seen from now, as the brief's table says;
+with the ring, every continuous, perfect and perfect continuous form
+marks its moment the same way, and the simple forms, which need none,
+have none. No label (1).
+
+```
+present-continuous marks          add: {k:'ref',x:50}
+present-perfect-continuous marks  add: {k:'ref',x:50}
+```
+
+**6. The future simple's dot: agree to keep it; the span refused.** The
+simple aspect views the event as one whole at its own time, and that
+time is most often given (*tomorrow*, *at six*). A span ends at a ring,
+and the future simple has no moment it is seen from, so a span would
+add a claim the form does not make. What the dot claims should be said
+in words: the card's Starts, and the brief's table (Future simple,
+Start), become "after now, often at a stated time".
+
+```
+future-simple start  Now: After now.
+                     New: After now, often at a stated time.
+```
+
+**7. Hard starts on the perfect continuous bars: agree.** Their central
+use is how long, from a start that *for* or *since* gives, and the page
+now says that a picture shows the form's central use (the tenses
+section's sentence, finding 32). No card says the start is not stated.
+No words change.
+
+**8. The grid's caption: amend, if the owner wants the strips in the
+grid.** The meaning is right; the sentences are made shorter, as
+content.md asks, with "differently" for the plainer word.
+
+```
+tenses.html, after the grid's sentence
+New: <p class="sub">Each cell carries the form’s drawing from the overview, on the same axis, with <b>now</b> in the middle. Across a row each aspect keeps its marks and the time moves them. The simple row is the exception: “simple” does not mean the same in each time, so the present simple is drawn differently.</p>
+```
+
+**9. "Never with a finished time": amend.** It gives no order, but it is
+the twin of the note's line, which now reads "does not go with"; one
+rule should read the same in both places.
+
+```
+present-perfect watch[0]  Now: Never with a finished time: <s>I have seen her yesterday</s> → I <b>saw</b> her yesterday.
+                          New: Not with a finished time: <s>I have seen her yesterday</s> → I <b>saw</b> her yesterday.
+```
+
+**10. "A plan you already have takes be going to": amend.** It speaks to
+the reader, and it makes *will* for a plan sound wrong, where the brief
+says it is a difference of meaning, not an error.
+
+```
+future-simple watch[1]  Now: A plan you already have takes <b>be going to</b>: I<b>’m going to visit</b> my parents this weekend.
+                        New: A plan already made more often takes <b>be going to</b> or the present continuous: I<b>’m going to visit</b> my parents this weekend. With <b>will</b>, the decision is made while speaking.
+```
+
+**11. "Fixed future arrangements": amend.** The card and the note on the
+four futures should name the use in the same words.
+
+```
+present-continuous uses[3][0]  Now: Fixed future arrangements
+                               New: Arrangements already made, usually with a time
+```
+
+**12. The present simple's label: amend.** Words on a drawing name a
+mark's role, and the legend's words for the two marks under this label
+are "it repeats" and "not limited in time". "Generally true" fits the
+habit drawn, but not the legend, and not finding 2's states now.
+
+```
+present-simple marks, label  Now: label:'repeats · generally true'
+                             New: label:'repeats · not limited in time'
+```
+
+Also, for `frontend` if wanted: the comment on `RefMark` in `data.ts`
+still says "the moment we are talking about". It is not a word on the
+page.
+
+**Verdict of the follow-up.** The answers above are the linguist's.
+None reopens a closed finding. The marks are looked at again once 1.2
+has built them, and the page still waits on the owner's reading
+(decision #10).

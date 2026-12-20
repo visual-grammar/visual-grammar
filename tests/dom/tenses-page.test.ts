@@ -120,6 +120,24 @@ const REVIEW = {
   /* the wrong sentences it added, struck out */
   struck: [/* 3 */ 'This bag is belonging to me', /* 28 */ 'I live here since 2019', /* 29 */ 'When have you arrived?'],
 };
+/* The linguist's follow-up of 2026-12-20 (same file, § Follow-up 2026-12-20), by the number
+   of its answer. The labels of 1 and 12 are held by tests/unit/tenses-data.test.ts. */
+const FOLLOW_UP = {
+  gone: [
+    /* 1 */ 'the moment we are talking about',
+    /* 6 */ 'After now.',
+    /* 9 */ 'Never with a finished time',
+    /* 10 */ 'A plan you already have',
+    /* 11 */ 'Fixed future arrangements'],
+  added: [
+    /* 1 */ 'Ring — the moment it is seen from',
+    /* 2 */ 'Thin bar — not limited in time: it holds now, and often in general',
+    /* 3 */ 'Span — at some time in this stretch; the form does not say when',
+    /* 6 */ 'After now, often at a stated time.',
+    /* 8 */ 'Each cell carries the form’s drawing from the overview, on the same axis, with now in the middle. Across a row each aspect keeps its marks and the time moves them. The simple row is the exception: “simple” does not mean the same in each time, so the present simple is drawn differently.',
+    /* 9 */ 'Not with a finished time: I have seen her yesterday → I saw her yesterday.',
+    /* 10 */ 'A plan already made more often takes be going to or the present continuous: I’m going to visit my parents this weekend. With will, the decision is made while speaking.'],
+};
 /** Those of the words that are in a text: a short list to read when a test fails, not the whole text. */
 const foundIn = (text: string, words: readonly string[]): string[] => words.filter(w => text.includes(w));
 /** Those of the words that are not in a text. */
@@ -226,7 +244,40 @@ describe('the page as it is written', () => {
     expect(must('h2', overview).textContent).toBe('All twelve at a glance');
     expect(must('.sub', overview).textContent).toBe(
       'Every row uses the same axis, with now in the middle. Hover a row for its start and end; click it to jump to the details.');
-    expect(list('.legend > div', overview).map(d => must('b', d).textContent)).toEqual(['Dot', 'Bar', 'Fading end', 'Ring', 'Small dots', 'Dashed link']);
+    expect(list('.legend > div', overview).map(d => must('b', d).textContent)).toEqual(
+      ['Dot', 'Bar', 'Thin bar', 'Fading end', 'Small dots', 'Ring', 'Span', 'Dashed link']);
+  });
+
+  it('says in its legend what each mark means, in the linguist\'s words (design.md, the follow-up of 2026-12-20)', () => {
+    expect(list('.legend > div').map(d => must('span', d).textContent)).toEqual([
+      'Dot — one complete event',
+      'Bar — an action that lasts',
+      'Thin bar — not limited in time: it holds now, and often in general',
+      'Fading end — not finished, or the edge is not stated',
+      'Small dots — it repeats (habit)',
+      'Ring — the moment it is seen from',
+      'Span — at some time in this stretch; the form does not say when',
+      'Dashed link — it matters at that later moment']);
+    /* each with its icon, all of one size */
+    for(const d of list('.legend > div')){
+      const icon = must('svg', d);
+      expect([icon.getAttribute('width'), icon.getAttribute('height')]).toEqual(['46', '18']);
+    }
+  });
+
+  it('draws the legend\'s new icons as the marks are drawn: a thin bar fading at both ends, a span over a dot', () => {
+    const icon = (name: string): HTMLElement => {
+      const d = list('.legend > div').find(x => must('b', x).textContent === name);
+      if(!d) throw new Error(`no ${name} in the legend`);
+      return must('svg', d);
+    };
+    const thin = list('rect', icon('Thin bar'));
+    expect(thin.map(r => r.getAttribute('height'))).toEqual(['4', '4', '4', '4', '4', '4', '4']);
+    expect(thin.map(r => r.getAttribute('opacity'))).toEqual(['.18', '.34', '.55', null, '.55', '.34', '.18']);
+    const span = icon('Span');
+    expect(list('path', span).map(p => [p.getAttribute('fill'), p.getAttribute('stroke')])).toEqual([['none', 'currentColor']]);
+    expect(list('circle.lg', span)).toHaveLength(1);
+    expect(list('rect', span).map(r => r.getAttribute('opacity'))).toEqual(['.55', '.34', '.18']);
   });
 
   it('has none of the views taken off, nor their carousel, nor their marks, nor their words', () => {
@@ -322,11 +373,60 @@ describe('the page after its language review of 2026-12-19', () => {
     expect(list('#tense-root .card').map(c => list('h4', c)[0]?.textContent)).toEqual(T.map(() => 'Used for'));
   });
 
+  it('no longer says what the follow-up of 2026-12-20 took off', () => {
+    expect(foundIn(read(), FOLLOW_UP.gone)).toEqual([]);
+  });
+
+  it('says what the follow-up put in its place', () => {
+    expect(missingIn(read(), FOLLOW_UP.added)).toEqual([]);
+    /* the present continuous card names the use as the note on the four futures does (follow-up 11) */
+    expect(list('#present-continuous .uses li').map(li => li.firstChild?.textContent)).toContain('Arrangements already made, usually with a time');
+    /* the grid's caption follows its sentence (follow-up 8) */
+    expect(list('#grid > .sub').map(p => p.textContent.slice(0, 32))).toEqual(['Read down the left column to cho', 'Each cell carries the form’s dra']);
+  });
+
   it('keeps will in a reported question, as the last line of the note on when and if', () => {
     const note = list('#exceptions .note').find(n => must('h3', n).textContent === 'No “will” after when, if, until');
     if(!note) throw new Error('the page has no note on will after when and if');
     expect(list('li', note).map(li => li.textContent.split(' ').slice(0, 2).join(' '))).toEqual([
       'I’ll call', 'If it', 'I’ll wait', 'Applies after:', 'Will stays']);
+  });
+});
+
+describe('the grid, with each form\'s drawing in its cell (Q51)', () => {
+  const cells = (): HTMLElement[] => list('.mx td a');
+
+  it('leaves in each cell, first, an empty compact box for its own tense alone', () => {
+    expect(cells()).toHaveLength(12);
+    for(const a of cells()){
+      const id = (a.getAttribute('href') ?? '').slice(1);
+      expect(list('.tl', a).map(b => [b.tagName.toLowerCase(), b.className, b.dataset['id'], b.innerHTML]), id).toEqual([['span', 'tl compact', id, '']]);
+      expect(a.firstElementChild, id).toBe(must('.tl', a));
+    }
+  });
+
+  it('has the strip of the overview drawn in each cell, at the cell\'s width', () => {
+    Object.assign(layout, { compact: 180, tl: 560 });
+    init(document);
+    for(const a of cells()){
+      const t = tenseById((a.getAttribute('href') ?? '').slice(1));
+      if(!t) throw new Error('a cell names no tense');
+      expect(must('.tl', a).innerHTML, t.id).toBe(written(timelineSvg(t, 180, true)));
+    }
+  });
+
+  it('keeps a cell\'s link named by its formula and its example: the strip is hidden and says nothing', () => {
+    Object.assign(layout, { compact: 180, tl: 560 });
+    init(document);
+    for(const a of cells()){
+      expect(a.textContent, a.getAttribute('href') ?? '').toBe(`${must('code', a).textContent}${must('.eg', a).textContent}`);
+      expect(must('.tl svg', a).getAttribute('aria-hidden')).toBe('true');
+    }
+  });
+
+  it('keeps the style the designer gave the cells: a gap under the strip and a focus ring in ink', () => {
+    expect(STYLE).toContain('.mx td a .tl{');
+    expect(STYLE).toMatch(/\.mx td a:focus-visible\{outline:2px solid var\(--ink\);outline-offset:0\}/);
   });
 });
 
@@ -375,7 +475,7 @@ describe('the overview', () => {
 describe('the drawings', () => {
   it('are not drawn in a box that has no width', () => {
     init(document);
-    expect(list('.tl').length).toBe(12 + 12 + 2);
+    expect(list('.tl').length).toBe(12 + 12 + 12 + 2);
     for(const box of list('.tl')) expect(box.innerHTML).toBe('');
   });
 
@@ -388,8 +488,8 @@ describe('the drawings', () => {
     }
     /* and the two the page itself asks for, in "Present perfect or past simple?" */
     expect(list('#exceptions .tl').map(b => must('svg', b).getAttribute('width'))).toEqual(['560', '560']);
-    expect(list('.tl svg')).toHaveLength(26);
-    expect(list('svg')).toHaveLength(26 + 1 + 6);       /* and the page's own: its marker's, and the legend's six */
+    expect(list('.tl svg')).toHaveLength(38);
+    expect(list('svg')).toHaveLength(38 + 1 + 8);       /* and the page's own: its marker's, and the legend's eight */
   });
 
   it('are drawn again when their box changes width, and left alone when it does not', () => {
@@ -413,7 +513,7 @@ describe('the drawings', () => {
     Object.assign(layout, { compact: 0, tl: 0 });
     resize();
     expect(must('#past-perfect .tl svg').getAttribute('width')).toBe('560');
-    expect(list('.tl svg')).toHaveLength(26);
+    expect(list('.tl svg')).toHaveLength(38);
   });
 
   it('are watched for every timeline box, and only a box that names a tense is drawn in', () => {
@@ -423,7 +523,7 @@ describe('the drawings', () => {
     expect(must('#stray').innerHTML).toBe('kept');
     expect(must('#bare').innerHTML).toBe('kept');
     const watched = FakeResizeObserver.all.flatMap(o => o.seen);
-    expect(watched).toHaveLength(26 + 2);
+    expect(watched).toHaveLength(38 + 2);
     expect(watched.every(el => el.matches('.tl'))).toBe(true);
   });
 

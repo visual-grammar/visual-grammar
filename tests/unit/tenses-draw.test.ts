@@ -56,7 +56,7 @@ function expectNumbersAreNumbers(tags: readonly Tag[]): void {
     for(const [k, v] of Object.entries(t.attrs)){
       if(['class', 'aria-hidden', 'marker-end', 'text-anchor'].includes(k)) continue;
       expect(v, `${t.name} ${k}="${v}"`).toMatch(k === 'd' || k === 'viewBox'
-        ? /^[MQlvz\d\s.,-]+$/
+        ? /^[MQHVlvz\d\s.,-]+$/
         : /^-?\d*\.?\d+$/);
     }
   }
@@ -141,13 +141,17 @@ describe('the timeline', () => {
       }));
   });
 
-  it('paints a point as a ring-edged dot in the colour of its time; a big one is 2 px wider', () => {
+  it('paints a point as a ring-edged dot in the colour of its time, of one size: 7 in full, 5.5 compact', () => {
     const p = only(cls(parse(timelineSvg(tense('future', [{ k: 'point', x: 50 }]), 552, false)), 'ring'));
     expect(p.name).toBe('circle');
     expect(p.attrs).toEqual({ class: 'm-future ring', cx: '276', cy: '62', r: '7' });
-    expect(num(only(cls(parse(timelineSvg(tense('past', [{ k: 'point', x: 50, big: 1 }]), 552, false)), 'ring')), 'r')).toBe(9);
     expect(num(only(cls(parse(timelineSvg(tense('past', [{ k: 'point', x: 50 }]), 220, true)), 'ring')), 'r')).toBe(5.5);
-    expect(num(only(cls(parse(timelineSvg(tense('past', [{ k: 'point', x: 50, big: 1 }]), 220, true)), 'ring')), 'r')).toBe(7.5);
+    /* and every tense's dots are that size: the big dot is retired */
+    for(const t of T.filter(x => x.marks.some(m => m.k === 'point'))){
+      const dots = (compact: boolean): number[] => cls(parse(timelineSvg({ time: t.time, marks: t.marks.filter(m => m.k === 'point') }, 552, compact)), 'ring').map(d => num(d, 'r'));
+      expect(new Set(dots(false)), t.id).toEqual(new Set([7]));
+      expect(new Set(dots(true)), t.id).toEqual(new Set([5.5]));
+    }
   });
 
   it('paints a ref as a ring, 1 px smaller than a point', () => {
@@ -176,12 +180,42 @@ describe('the timeline', () => {
     for(const r of both.slice(1)) expect(r.attrs).toMatchObject({ class: 'm-present', y: '55', height: '14', rx: '2' });
   });
 
-  it('paints a band as a faint bar that fades at both ends', () => {
+  it('paints a band as the thin bar: 4 px high on the axis, at full strength, fading at both ends in the bar\'s rhythm', () => {
     const tags = parse(timelineSvg(tense('present', [{ k: 'band', a: 6, b: 94 }]), 552, false));
-    expect(only(named(tags, 'g')).attrs).toEqual({ opacity: '.38' });
+    expect(named(tags, 'g'), 'no group, so no faintness').toHaveLength(0);
     const rects = named(tags, 'rect');
     expect(rects).toHaveLength(7);
-    expect(rects[0]?.attrs).toEqual({ class: 'm-present', x: '56', y: '55', width: '440', height: '14', rx: '4' });
+    expect(rects[0]?.attrs).toEqual({ class: 'm-present', x: '56', y: '60', width: '440', height: '4', rx: '2' });
+    /* from 56 leftwards and from 496 rightwards: pieces of 7, 5 and 3 px, 3 px apart */
+    expect(rects.slice(1).map(r => [num(r, 'x'), num(r, 'width'), r.attrs['opacity']])).toEqual([
+      [46, 7, '0.55'], [38, 5, '0.34'], [32, 3, '0.18'], [499, 7, '0.55'], [509, 5, '0.34'], [517, 3, '0.18']]);
+    for(const r of rects.slice(1)) expect(r.attrs).toMatchObject({ class: 'm-present', y: '60', height: '4', rx: '2' });
+    /* the same 4 px when compact, on its axis at 15 */
+    const small = named(parse(timelineSvg(tense('present', [{ k: 'band', a: 6, b: 94 }]), 220, true)), 'rect');
+    expect(small[0]?.attrs).toEqual({ class: 'm-present', x: '22', y: '13', width: '176', height: '4', rx: '2' });
+    for(const r of small) expect([r.attrs['y'], r.attrs['height']]).toEqual(['13', '4']);
+  });
+
+  it('paints a span as a hairline above the axis, ticking down at its later end to a ring there', () => {
+    const tags = parse(timelineSvg(tense('present', [{ k: 'span', a: 20, b: 50, fl: 1 }, { k: 'ref', x: 50 }]), 552, false));
+    /* from 126 to 276, 12 above the axis (62); the tick to 54, 1 px clear of the ring's edge */
+    expect(only(cls(tags, 'span')).attrs).toEqual({ class: 'span', d: 'M126 50H276V54' });
+    expect(only(cls(tags, 'span')).name).toBe('path');
+    const ring = only(cls(tags, 'ref'));
+    expect(num(ring, 'cy') - num(ring, 'r') - 1, 'the ring\'s outer edge').toBe(55);
+    /* its earlier end fades in the bar's rhythm, 1.5 px high, centred on the hairline */
+    expect(cls(tags, 'span-f').map(r => [r.name, num(r, 'x'), num(r, 'width'), r.attrs['opacity']])).toEqual([
+      ['rect', 116, 7, '0.55'], ['rect', 108, 5, '0.34'], ['rect', 102, 3, '0.18']]);
+    for(const r of cls(tags, 'span-f')) expect(r.attrs).toMatchObject({ y: '49.3', height: '1.5', rx: '0.8' });
+    /* compact: 11 above its axis (15), the tick to 8.5 */
+    expect(only(cls(parse(timelineSvg(tense('present', [{ k: 'span', a: 20, b: 50, fl: 1 }]), 220, true)), 'span')).attrs['d']).toBe('M50 4H110V8.5');
+  });
+
+  it('gives a span whose start is stated a tick at that end too, and no fading pieces', () => {
+    const tags = parse(timelineSvg(tense('past', [{ k: 'span', a: 20, b: 50 }]), 552, false));
+    expect(only(cls(tags, 'span')).attrs['d']).toBe('M126 54V50H276V54');
+    expect(cls(tags, 'span-f')).toHaveLength(0);
+    expect(named(tags, 'rect')).toHaveLength(0);
   });
 
   it('paints a habit as one small dot for each time it happens', () => {
@@ -199,12 +233,13 @@ describe('the timeline', () => {
     expect(compact.attrs).toEqual({ class: 'link', d: 'M38 23Q60 41 82 23' });
   });
 
-  it('paints the kinds in one order whatever order the data gives them in: band, bar, link, habit, point, ref', () => {
-    expect(Object.entries(Z).sort((a, b) => a[1] - b[1]).map(e => e[0])).toEqual(['band', 'bar', 'link', 'habit', 'point', 'ref']);
+  it('paints the kinds in one order whatever order the data gives them in: band, bar, span, link, habit, point, ref', () => {
+    expect(Object.entries(Z).sort((a, b) => a[1] - b[1]).map(e => e[0])).toEqual(['band', 'bar', 'span', 'link', 'habit', 'point', 'ref']);
     const marks: Mark[] = [
-      { k: 'ref', x: 80 }, { k: 'point', x: 70 }, { k: 'habit', xs: [60] }, { k: 'link', a: 10, b: 80 }, { k: 'bar', a: 30, b: 40 }, { k: 'band', a: 5, b: 95 }];
+      { k: 'ref', x: 80 }, { k: 'point', x: 70 }, { k: 'habit', xs: [60] }, { k: 'link', a: 10, b: 80 }, { k: 'span', a: 65, b: 80 },
+      { k: 'bar', a: 30, b: 40 }, { k: 'band', a: 5, b: 95 }];
     const svg = timelineSvg(tense('past', marks), 552, false);
-    const places = ['<g opacity', 'x="176"', 'class="link"', 'cx="326"', 'cx="376"', 'class="ref"'].map(s => svg.indexOf(s));
+    const places = ['height="4"', 'x="176"', 'class="span"', 'class="link"', 'cx="326"', 'cx="376"', 'class="ref"'].map(s => svg.indexOf(s));
     expect(places.every(p => p > 0)).toBe(true);
     expect([...places].sort((a, b) => a - b)).toEqual(places);
     /* and the same picture when the data is the other way round */
@@ -239,7 +274,8 @@ describe('the timeline', () => {
   });
 
   it('writes no label for a mark that has none', () => {
-    const marks: Mark[] = [{ k: 'band', a: 5, b: 95 }, { k: 'bar', a: 30, b: 40 }, { k: 'point', x: 70 }, { k: 'ref', x: 80 }, { k: 'link', a: 70, b: 80 }, { k: 'habit', xs: [10] }];
+    const marks: Mark[] = [{ k: 'band', a: 5, b: 95 }, { k: 'bar', a: 30, b: 40 }, { k: 'point', x: 70 }, { k: 'ref', x: 80 }, { k: 'link', a: 70, b: 80 },
+      { k: 'habit', xs: [10] }, { k: 'span', a: 60, b: 80, fl: 1 }];
     expect(cls(parse(timelineSvg(tense('past', marks), 552, false)), 'lbl')).toHaveLength(0);
   });
 
@@ -272,12 +308,13 @@ describe('the timeline', () => {
       const tags = parse(timelineSvg(t, 640, false));
       const count = (k: Mark['k']): number => t.marks.filter(m => m.k === k).length;
       const dots = t.marks.reduce((n, m) => n + (m.k === 'habit' ? m.xs.length : m.k === 'point' ? 1 : 0), 0);
-      const fades = t.marks.reduce((n, m) => n + (m.k === 'band' ? 6 : m.k === 'bar' ? 3 * ((m.fl ?? 0) + (m.fr ?? 0)) : 0), 0);
+      const fades = t.marks.reduce((n, m) => n + (m.k === 'band' ? 6 : m.k === 'bar' ? 3 * ((m.fl ?? 0) + (m.fr ?? 0)) : m.k === 'span' ? 3 * (m.fl ?? 0) : 0), 0);
       expect(cls(tags, 'ring'), `${t.id}: dots`).toHaveLength(dots);
       expect(cls(tags, 'ref'), `${t.id}: rings`).toHaveLength(count('ref'));
       expect(cls(tags, 'link'), `${t.id}: links`).toHaveLength(count('link'));
-      expect(named(tags, 'g'), `${t.id}: bands`).toHaveLength(count('band'));
-      expect(named(tags, 'rect'), `${t.id}: bars and fading ends`).toHaveLength(count('bar') + count('band') + fades);
+      expect(cls(tags, 'span'), `${t.id}: spans`).toHaveLength(count('span'));
+      expect(named(tags, 'g'), `${t.id}: no group`).toHaveLength(0);
+      expect(named(tags, 'rect'), `${t.id}: bars, thin bars and fading ends`).toHaveLength(count('bar') + count('band') + fades);
       /* and all of them in the colour of the tense's time */
       for(const x of tags){
         const c = x.attrs['class'] ?? '';
@@ -285,6 +322,129 @@ describe('the timeline', () => {
       }
       expect(cls(tags, `m-${t.time}`).length, t.id).toBeGreaterThan(0);
     }
+  });
+});
+
+describe('the twelve, as drawn (.ai/design.md § Drawing vocabularies → Tenses, 2026-12-20)', () => {
+  /* what each card's drawing holds: dots (with a habit's small ones), rings, spans, links,
+     bars, thin bars, and the pieces of their fading ends */
+  const DRAWN: Readonly<Record<string, readonly [number, number, number, number, number, number, number]>> = {
+    'past-simple':                [1, 0, 0, 0, 0, 0, 0],
+    'past-continuous':            [0, 1, 0, 0, 1, 0, 6],
+    'past-perfect':               [1, 1, 1, 1, 0, 0, 3],
+    'past-perfect-continuous':    [0, 1, 0, 0, 1, 0, 3],
+    'present-simple':             [6, 0, 0, 0, 0, 1, 6],
+    'present-continuous':         [0, 1, 0, 0, 1, 0, 6],
+    'present-perfect':            [1, 1, 1, 1, 0, 0, 3],
+    'present-perfect-continuous': [0, 1, 0, 0, 1, 0, 3],
+    'future-simple':              [1, 0, 0, 0, 0, 0, 0],
+    'future-continuous':          [0, 1, 0, 0, 1, 0, 6],
+    'future-perfect':             [1, 1, 1, 1, 0, 0, 3],
+    'future-perfect-continuous':  [0, 1, 0, 0, 1, 0, 3],
+  };
+
+  it.each(T.map(t => [t.id, t] as const))('%s', (id, t) => {
+    for(const compact of [false, true]){
+      const tags = parse(timelineSvg(t, 640, compact));
+      const rects = named(tags, 'rect');
+      const whole = rects.filter(r => r.attrs['opacity'] === undefined);
+      expect([
+        cls(tags, 'ring').length, cls(tags, 'ref').length, cls(tags, 'span').length, cls(tags, 'link').length,
+        whole.filter(r => r.attrs['height'] !== '4').length, whole.filter(r => r.attrs['height'] === '4').length,
+        rects.length - whole.length,
+      ], `${id}, ${compact ? 'compact' : 'full'}`).toEqual(DRAWN[id]);
+    }
+  });
+
+  it('has a row for each tense and no other', () => {
+    expect(Object.keys(DRAWN)).toEqual(T.map(t => t.id));
+  });
+});
+
+/* A fading end says the edge is not stated; past the now line it would say the action may
+   reach the present. So it never crosses the now line unless its own mark reaches now
+   (decided 2026-12-20, 1.2). A mark wholly before now has its later fade cut at the line,
+   one wholly after now its earlier fade; one that reaches now is left as it is. */
+describe('a fading end and the now line', () => {
+  /** The strips' widths on the page, measured in Chromium on 2026-12-20: the overview's at
+      320, 390 and 1440 px, the grid's cells narrow and wide, the cards' and the two drawings'
+      of "Present perfect or past simple?" at the same window widths. */
+  const COMPACT = [140, 210, 544, 168, 194, 204], FULL = [234, 304, 497, 246, 316, 522];
+
+  /** Every fading piece of a mark that lies wholly on one side of now and that crosses the
+      now line, as [tense, width, x, right edge]. None is the rule. */
+  function crossings(t: Pick<Tense, 'time' | 'marks'>, W: number, compact: boolean): number[][] {
+    const tags = parse(timelineSvg(t, W, compact));
+    const axis = only(cls(tags, 'axis'));
+    const X = (v: number): number => num(axis, 'x1') + v / 100 * (num(axis, 'x2') - num(axis, 'x1'));
+    const now = num(only(cls(tags, 'now')), 'x1');
+    const pieces = named(tags, 'rect').filter(r => r.attrs['opacity'] !== undefined).map(r => [num(r, 'x'), num(r, 'x') + num(r, 'width')]);
+    const out: number[][] = [];
+    for(const m of t.marks){
+      if(m.k !== 'bar' && m.k !== 'band' && m.k !== 'span') continue;
+      for(const [x0, x1] of pieces){
+        if(x0 === undefined || x1 === undefined) continue;
+        if(m.b < 50 && x0 >= X(m.b) - 0.05 && x1 > now) out.push([W, x0, x1]);
+        if(m.a > 50 && x1 <= X(m.a) + 0.05 && x0 < now) out.push([W, x0, x1]);
+      }
+    }
+    return out;
+  }
+
+  it.each(T.map(t => [t.id, t] as const))('%s: stays on its side of now at every width the page draws it', (_id, t) => {
+    for(const W of COMPACT) expect(crossings(t, W, true), `compact at ${W}`).toEqual([]);
+    for(const W of FULL) expect(crossings(t, W, false), `full at ${W}`).toEqual([]);
+  });
+
+  it('stays on its side of now at any width, for any tense', () => {
+    fc.assert(fc.property(fc.integer({ min: 60, max: 3000 }), fc.constantFrom(...T), fc.boolean(), (W, t, compact) => {
+      expect(crossings(t, W, compact)).toEqual([]);
+    }));
+  });
+
+  it('cuts the later fade of a bar wholly before now short of the line: a piece shortened, the rest dropped', () => {
+    /* compact at 140: the axis from 10 to 130, now at 70; the bar ends at 58 */
+    const tags = parse(timelineSvg(tense('past', [{ k: 'bar', a: 12, b: 40, fr: 1 }]), 140, true));
+    expect(named(tags, 'rect').slice(1).map(r => [num(r, 'x'), num(r, 'width'), r.attrs['opacity']])).toEqual([[61, 7, '0.55']]);
+    /* at 180 the bar ends at 74 and now is at 90: the second piece, from 87, is cut 1 px short of the line, to 2 px */
+    const cut = parse(timelineSvg(tense('past', [{ k: 'bar', a: 12, b: 40, fr: 1 }]), 180, true));
+    expect(named(cut, 'rect').slice(1).map(r => [num(r, 'x'), num(r, 'width'), r.attrs['opacity']])).toEqual([[77, 7, '0.55'], [87, 2, '0.34']]);
+  });
+
+  it('cuts the earlier fade of a bar wholly after now, and of a thin bar or a span there', () => {
+    const pieces = (m: Mark, W: number): number[][] =>
+      named(parse(timelineSvg(tense('future', [m]), W, true)), 'rect').filter(r => r.attrs['opacity'] !== undefined).map(r => [num(r, 'x'), num(r, 'width')]);
+    /* at 140, now at 70: the bar starts at 84.4; its first piece, 74.4 to 81.4, stays; the second would end at 71.4 and is dropped */
+    expect(pieces({ k: 'bar', a: 62, b: 90, fl: 1 }, 140)).toEqual([[74.4, 7]]);
+    expect(pieces({ k: 'band', a: 62, b: 90 }, 140).filter(p => (p[0] ?? 0) < 84.4)).toEqual([[74.4, 7]]);
+    expect(pieces({ k: 'span', a: 62, b: 90, fl: 1 }, 140)).toEqual([[74.4, 7]]);
+  });
+
+  it('leaves alone a mark that reaches now, and a strip wide enough for the whole fade', () => {
+    const widths = (m: Mark, W: number, compact: boolean): number[] =>
+      named(parse(timelineSvg(tense('present', [m]), W, compact)), 'rect').filter(r => r.attrs['opacity'] !== undefined).map(r => num(r, 'width'));
+    expect(widths({ k: 'bar', a: 36, b: 64, fl: 1, fr: 1 }, 140, true), 'across now').toEqual([7, 5, 3, 7, 5, 3]);
+    expect(widths({ k: 'bar', a: 20, b: 50, fr: 1 }, 140, true), 'up to now: it may go on').toEqual([7, 5, 3]);
+    for(const t of T){
+      const all = (W: number, compact: boolean): number[] => named(parse(timelineSvg(t, W, compact)), 'rect').filter(r => r.attrs['opacity'] !== undefined).map(r => num(r, 'width'));
+      for(const [W, compact] of [[544, true], [497, false], [640, false]] as const){
+        expect(all(W, compact).every(w => [7, 5, 3].includes(w)), `${t.id} at ${W}`).toBe(true);
+      }
+    }
+  });
+
+  /* the pieces of the fading ends in the overview's strip at 320 px (140 wide), worked out by
+     hand: the past continuous keeps one of its three later pieces, the past perfect
+     continuous two (the second cut to 2.8 px), the future continuous one of its earlier three */
+  it('leaves these pieces in the overview\'s strip on the narrowest phone', () => {
+    const fades = (t: Tense): number => named(parse(timelineSvg(t, 140, true)), 'rect').filter(r => r.attrs['opacity'] !== undefined).length;
+    expect(Object.fromEntries(T.map(t => [t.id, fades(t)]))).toEqual({
+      'past-simple': 0, 'past-continuous': 4, 'past-perfect': 3, 'past-perfect-continuous': 2,
+      'present-simple': 6, 'present-continuous': 6, 'present-perfect': 3, 'present-perfect-continuous': 3,
+      'future-simple': 0, 'future-continuous': 4, 'future-perfect': 3, 'future-perfect-continuous': 3,
+    });
+    const ppc = named(parse(timelineSvg(get('past-perfect-continuous'), 140, true)), 'rect').filter(r => r.attrs['opacity'] !== undefined);
+    expect(ppc.map(r => [num(r, 'x'), num(r, 'width')])).toEqual([[56.2, 7], [66.2, 2.8]]);
   });
 });
 

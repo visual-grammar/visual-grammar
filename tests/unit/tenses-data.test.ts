@@ -3,7 +3,7 @@
 import { describe, expect, it } from 'vitest';
 import * as data from '../../src/english/tenses/data.ts';
 import { BY_ID, GROUP_NOTE, T, TIME, TIMES, tenseById } from '../../src/english/tenses/data.ts';
-import type { Aspect, Mark } from '../../src/english/tenses/data.ts';
+import type { Aspect, Mark, Time } from '../../src/english/tenses/data.ts';
 import { Z } from '../../src/english/tenses/draw.ts';
 
 const ASPECTS: readonly Aspect[] = ['Simple', 'Continuous', 'Perfect', 'Perfect continuous'];
@@ -37,7 +37,7 @@ function expectMarkup(s: string, allowed: readonly string[]): void {
 /** The positions a mark uses on the 0–100 axis. */
 function positions(m: Mark): number[] {
   switch(m.k){
-    case 'band': case 'bar': case 'link': return [m.a, m.b];
+    case 'band': case 'bar': case 'span': case 'link': return [m.a, m.b];
     case 'habit': return [...m.xs];
     case 'point': case 'ref': return [m.x];
   }
@@ -172,8 +172,8 @@ describe('the HTML inside the data', () => {
 describe('the marks of the timelines', () => {
   const kinds = Object.keys(Z);
 
-  it('are of the six kinds the drawing knows', () => {
-    expect(kinds.sort()).toEqual(['band', 'bar', 'habit', 'link', 'point', 'ref']);
+  it('are of the seven kinds the drawing knows', () => {
+    expect(kinds.sort()).toEqual(['band', 'bar', 'habit', 'link', 'point', 'ref', 'span']);
     for(const t of T) for(const m of t.marks) expect(kinds, `${t.id}: ${m.k}`).toContain(m.k);
     /* and every kind is used by some tense */
     expect([...new Set(T.flatMap(t => t.marks.map(m => m.k)))].sort()).toEqual(kinds);
@@ -194,7 +194,7 @@ describe('the marks of the timelines', () => {
   it('run left to right: a stretch starts before it ends, a habit\'s dots go forward', () => {
     for(const t of T){
       for(const m of t.marks){
-        if(m.k === 'band' || m.k === 'bar' || m.k === 'link') expect(m.a, `${t.id}: ${m.k}`).toBeLessThan(m.b);
+        if(m.k === 'band' || m.k === 'bar' || m.k === 'span' || m.k === 'link') expect(m.a, `${t.id}: ${m.k}`).toBeLessThan(m.b);
         if(m.k === 'habit'){
           expect(m.xs.length, t.id).toBeGreaterThan(1);
           expect([...m.xs].sort((a, b) => a - b), t.id).toEqual([...m.xs]);
@@ -210,7 +210,9 @@ describe('the marks of the timelines', () => {
         if('lv' in m) expect([0, 1, 'b'], `${t.id}: lv`).toContain(m.lv);
         if('label' in m) expect(m.label.trim(), `${t.id}: label`).not.toBe('');
         if(m.k === 'bar'){ expect([undefined, 1]).toContain(m.fl); expect([undefined, 1]).toContain(m.fr); }
-        if(m.k === 'point') expect([undefined, 1]).toContain(m.big);
+        if(m.k === 'span') expect([undefined, 1]).toContain(m.fl);
+        /* the dot has one size since 2026-12-20: the big dot ("short event") is retired */
+        expect('big' in m, `${t.id}: ${m.k} is big`).toBe(false);
       }
     }
   });
@@ -238,6 +240,56 @@ describe('the marks of the timelines', () => {
   });
 });
 
+/* How the marks combine (.ai/design.md § Drawing vocabularies → Tenses, by the designer,
+   2026-12-20, for 1.2; agreed by the linguist's follow-up the same day). */
+describe('the marks, as they combine', () => {
+  const of = <K extends Mark['k']>(t: { marks: readonly Mark[] }, k: K): Extract<Mark, { k: K }>[] =>
+    t.marks.filter((m): m is Extract<Mark, { k: K }> => m.k === k);
+  const form = (time: Time, aspect: Aspect): { id: string; marks: readonly Mark[] } => {
+    const t = T.find(x => x.time === time && x.aspect === aspect);
+    if(!t) throw new Error(`no ${time} ${aspect}`);
+    return t;
+  };
+
+  it('lay a span over exactly one dot, ending at a ring', () => {
+    const spans = T.flatMap(t => of(t, 'span').map(s => [t, s] as const));
+    expect(spans.map(([t]) => t.id), 'the forms that do not fix the dot\'s time').toEqual(['past-perfect', 'present-perfect', 'future-perfect']);
+    for(const [t, s] of spans){
+      expect(of(t, 'point').filter(p => s.a < p.x && p.x < s.b).length, `${t.id}: dots under the span`).toBe(1);
+      expect(of(t, 'ref').map(r => r.x), `${t.id}: a ring at the span's end`).toContain(s.b);
+    }
+  });
+
+  it('leave now empty of small dots, and leave a ring at now unnamed: the axis names it', () => {
+    for(const t of T){
+      for(const h of of(t, 'habit')) expect(h.xs, t.id).not.toContain(NOW);
+      for(const r of of(t, 'ref')) if(r.x === NOW) expect(r.label, `${t.id}: the ring at now`).toBeUndefined();
+    }
+  });
+
+  it('give one ring to every form seen from a moment, and none to a simple form', () => {
+    for(const t of T) expect(of(t, 'ref').length, t.id).toBe(t.aspect === 'Simple' ? 0 : 1);
+  });
+
+  it('draw the perfect and the perfect continuous of a time over the same stretch, to the ring', () => {
+    for(const time of TIMES){
+      const span = of(form(time, 'Perfect'), 'span'), bar = of(form(time, 'Perfect continuous'), 'bar');
+      expect(span, `${time} perfect: one span`).toHaveLength(1);
+      expect(bar, `${time} perfect continuous: one bar`).toHaveLength(1);
+      expect([span[0]?.a, span[0]?.b], time).toEqual([bar[0]?.a, bar[0]?.b]);
+      expect(of(form(time, 'Perfect continuous'), 'ref').map(r => r.x), time).toEqual([bar[0]?.b]);
+    }
+  });
+
+  it('end a perfect continuous bar hard at its start and fading after its ring: it may go on (finding 10)', () => {
+    for(const time of TIMES) for(const b of of(form(time, 'Perfect continuous'), 'bar')) expect([b.fl, b.fr], time).toEqual([undefined, 1]);
+  });
+
+  it('fade both ends of a continuous bar, whose edges are not stated (finding 10)', () => {
+    for(const time of TIMES) for(const b of of(form(time, 'Continuous'), 'bar')) expect([b.fl, b.fr], time).toEqual([1, 1]);
+  });
+});
+
 /* The language review of 2026-12-19 (.ai/languages/english/tenses.md, § Review 2026-12-19).
    The rest of what it changed, as a reader reads it, is held by tests/dom/tenses-page.test.ts. */
 describe('the data after its language review of 2026-12-19', () => {
@@ -246,11 +298,16 @@ describe('the data after its language review of 2026-12-19', () => {
   const strings = [...TIMES.map(time => GROUP_NOTE[time]), ...T.flatMap(t => [t.name, t.formula, t.sum, t.start, t.end, t.short,
     ...t.uses.flat(), ...t.ex, ...t.signals, ...t.watch, ...labels(t.id)])];
 
-  it('names the rings as the other rings are named, and the bar of the present perfect continuous "up to now" (findings 9, 31)', () => {
-    expect(labels('present-perfect')).toEqual(['at some time', 'now']);
+  it('names a ring "past moment" or "future moment", and the bar of the present perfect continuous "up to now" (findings 9, 31; follow-up 1)', () => {
+    /* the ring at now has no label since the follow-up of 2026-12-20: the axis's NOW names that place */
+    expect(labels('present-perfect')).toEqual(['at some time']);
     expect(labels('future-perfect')).toEqual(['done', 'future moment']);
     expect(labels('present-perfect-continuous')).toEqual(['up to now']);
-    expect(T.flatMap(t => labels(t.id)).filter(l => ['started earlier, still going', 'result now', 'deadline'].includes(l))).toEqual([]);
+    expect(T.flatMap(t => labels(t.id)).filter(l => ['started earlier, still going', 'result now', 'deadline', 'now', 'short event'].includes(l))).toEqual([]);
+  });
+
+  it('names the present simple\'s marks by the legend\'s words: it repeats, not limited in time (follow-up 12)', () => {
+    expect(labels('present-simple')).toEqual(['repeats · not limited in time']);
   });
 
   it('says "base form", never "base verb" (finding 26)', () => {

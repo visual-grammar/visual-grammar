@@ -1655,6 +1655,20 @@ Next: if it comes again, copy its trace out of `test-results/`
 before running anything, and read when the request began against
 the worker's install and claim and the page's navigations.
 
+2026-12-20, a second sight, in CI on PR #9 (run 50624821597, first
+attempt): in Firefox, `narrow.spec.ts`'s "no page scrolls sideways at
+768 px" ran out of its 30 s in `page.goto('arabic/index.html')`. Its
+trace was kept from the run's report. The home page and the English
+page loaded in turn as usual, the English page's files answered in no
+time, as from the worker; then the navigation to the Arabic page began
+and no request for it was ever recorded, nor any later event. The
+second attempt passed. This is not the apple-touch-icon error of
+2026-12-19, but it fits the same place: a navigation the worker takes
+and never answers. `respond()` goes to the network first with no time
+limit, so a fetch that hangs inside the worker holds the page until
+the test's time runs out. Next: whether a time limit on the worker's
+network fetch, falling back to the kept copy, ends both.
+
 ## Phase 1
 
 ### 1.1 Tenses: the brief, the language review, the site's spelling

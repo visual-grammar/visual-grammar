@@ -12,20 +12,23 @@ export type TenseId = `${Time}-${'simple' | 'continuous' | 'perfect' | 'perfect-
 /** The row a mark's label is written on: 0 or 1 above the axis, 'b' below it. */
 export type Level = 0 | 1 | 'b';
 
-/** A faint bar behind the others: true over a stretch, with both ends fading. */
+/** A thin bar: not limited in time. Both ends fade. */
 export interface BandMark { k: 'band'; a: number; b: number; label?: string; lv?: Level }
 /** An action that lasts from a to b; fl / fr fade the left / right end. */
 export interface BarMark { k: 'bar'; a: number; b: number; fl?: 1; fr?: 1; label?: string; lv?: Level }
+/** A hairline over one dot: the dot happens at some time between a and b; the form does
+    not say when. fl fades the earlier end; the later end is a tick down to the ring at b. */
+export interface SpanMark { k: 'span'; a: number; b: number; fl?: 1 }
 /** A dashed arc from a to b: what happened at a matters at b. */
 export interface LinkMark { k: 'link'; a: number; b: number }
 /** Small dots: the action repeats. */
 export interface HabitMark { k: 'habit'; xs: readonly number[] }
 /** One complete event. */
-export interface PointMark { k: 'point'; x: number; big?: 1; label?: string; lv?: Level }
-/** A ring: the moment we are talking about. */
+export interface PointMark { k: 'point'; x: number; label?: string; lv?: Level }
+/** A ring: the moment it is seen from. */
 export interface RefMark { k: 'ref'; x: number; label?: string; lv?: Level }
 
-export type Mark = BandMark | BarMark | LinkMark | HabitMark | PointMark | RefMark;
+export type Mark = BandMark | BarMark | SpanMark | LinkMark | HabitMark | PointMark | RefMark;
 export type MarkKind = Mark['k'];
 
 /** What a tense's card and timeline say. */
@@ -57,7 +60,7 @@ export const GROUP_NOTE: Readonly<Record<Time, string>> = {
   future:'After now, or seen from a moment that has not come yet.'
 };
 /* marks: positions 0–100 on the axis, NOW = 50.
-   k: band | bar | habit | point | ref | link ; lv: 0 / 1 = label row above, 'b' = below */
+   k: band | bar | span | habit | point | ref | link ; lv: 0 / 1 = label row above, 'b' = below */
 /** The twelve tenses, past to future. */
 export const T: readonly Tense[] = [
 /* ============ PAST ============ */
@@ -84,7 +87,7 @@ export const T: readonly Tense[] = [
   sum:`An action already in progress at a moment in the past.`,
   start:`Before a moment in the past.`, end:`Not stated — it was still going on at that moment.`,
   short:`I <b>was working</b> at 9 p.m.`,
-  marks:[{k:'bar',a:10,b:38,fl:1,fr:1,label:'in progress'},{k:'point',x:26,big:1,label:'short event'}],
+  marks:[{k:'bar',a:12,b:40,fl:1,fr:1,label:'in progress'},{k:'ref',x:26,label:'past moment'}],
   uses:[
     [`In progress at a past time`,`At 8 p.m. I <b>was cooking</b>.`],
     [`A long action interrupted by a short one`,`I <b>was walking</b> home when it started to rain.`],
@@ -101,7 +104,7 @@ export const T: readonly Tense[] = [
   sum:`The earlier of two past events — “the past of the past”.`,
   start:`Before another moment in the past.`, end:`Finished before that moment.`,
   short:`When she arrived, I <b>had</b> already <b>left</b>.`,
-  marks:[{k:'point',x:14,label:'earlier event'},{k:'ref',x:36,label:'past moment',lv:1},{k:'link',a:14,b:36}],
+  marks:[{k:'span',a:6,b:36,fl:1},{k:'point',x:21,label:'earlier event'},{k:'ref',x:36,label:'past moment',lv:1},{k:'link',a:21,b:36}],
   uses:[
     [`The earlier of two past events`,`The train <b>had left</b> when we arrived.`],
     [`Experience up to a past moment`,`I <b>had</b> never <b>flown</b> before that trip.`],
@@ -118,7 +121,7 @@ export const T: readonly Tense[] = [
   sum:`An action that was going on for some time up to a moment in the past.`,
   start:`Before a moment in the past.`, end:`Up to that past moment, or until just before it. It may have gone on after.`,
   short:`I <b>had been working</b> for hours when she called.`,
-  marks:[{k:'bar',a:9,b:36,label:'lasting until then'},{k:'ref',x:36,label:'past moment'}],
+  marks:[{k:'bar',a:6,b:36,fr:1,label:'lasting until then'},{k:'ref',x:36,label:'past moment'}],
   uses:[
     [`How long, up to a past moment`,`She <b>had been waiting</b> for two hours when the bus came.`],
     [`The cause of a past situation`,`He was tired because he <b>had been working</b> all night.`]],
@@ -134,7 +137,7 @@ export const T: readonly Tense[] = [
   sum:`Habits, facts, permanent situations, and states that hold now. Nothing marks it as temporary.`,
   start:`Not stated. It holds now, and often in general.`, end:`Not stated. Nothing says it will stop.`,
   short:`I <b>work</b> every day.`,
-  marks:[{k:'band',a:6,b:94,label:'repeats · generally true'},{k:'habit',xs:[12,27,42,58,73,88]}],
+  marks:[{k:'band',a:6,b:94,label:'repeats · not limited in time'},{k:'habit',xs:[12,27,42,58,73,88]}],
   uses:[
     [`Habits and routines`,`I <b>drink</b> coffee every morning.`],
     [`Facts and general truths`,`Water <b>boils</b> at 100 °C.`],
@@ -154,12 +157,12 @@ export const T: readonly Tense[] = [
   sum:`Something happening right now, or temporary around now.`,
   start:`Before now. When is not stated.`, end:`Not finished. Seen as temporary.`,
   short:`I <b>am working</b> right now.`,
-  marks:[{k:'bar',a:37,b:60,fr:1,label:'in progress'}],
+  marks:[{k:'bar',a:36,b:64,fl:1,fr:1,label:'in progress'},{k:'ref',x:50}],
   uses:[
     [`Happening at this moment`,`Shh — the baby <b>is sleeping</b>.`],
     [`Temporary situations`,`I<b>’m staying</b> with a friend this week.`],
     [`Changing situations`,`Prices <b>are rising</b>.`],
-    [`Fixed future arrangements`,`I<b>’m meeting</b> Sam at five.`],
+    [`Arrangements already made, usually with a time`,`I<b>’m meeting</b> Sam at five.`],
     [`Frequent habits, with “always” (often a complaint)`,`He<b>’s always losing</b> his keys.`]],
   ex:[`I <b>am reading</b> a great book.`,`They <b>aren’t listening</b>.`,`<b>Is</b> it <b>raining</b>?`],
   signals:['now','right now','at the moment','currently','today','this week','Look!'],
@@ -172,7 +175,7 @@ export const T: readonly Tense[] = [
   sum:`A past action or state that is connected to now.`,
   start:`At some time before now. The exact time is not said.`, end:`The action may be over, but its result or its time period reaches now.`,
   short:`I <b>have finished</b> my work.`,
-  marks:[{k:'point',x:26,label:'at some time'},{k:'ref',x:50,label:'now',lv:1},{k:'link',a:26,b:50}],
+  marks:[{k:'span',a:20,b:50,fl:1},{k:'point',x:35,label:'at some time'},{k:'ref',x:50},{k:'link',a:35,b:50}],
   uses:[
     [`A past action with a result now`,`I<b>’ve lost</b> my keys. (I can’t get in.)`],
     [`Life experience, no time given`,`She <b>has been</b> to Japan twice.`],
@@ -182,7 +185,7 @@ export const T: readonly Tense[] = [
   ex:[`I <b>have finished</b> the report.`,`He <b>hasn’t called</b> yet.`,`<b>Have</b> you ever <b>eaten</b> sushi?`],
   signals:['just','already','yet','ever','never','for','since','so far','this week'],
   watch:[
-    `Never with a finished time: <s>I have seen her yesterday</s> → I <b>saw</b> her yesterday.`,
+    `Not with a finished time: <s>I have seen her yesterday</s> → I <b>saw</b> her yesterday.`,
     `<b>for</b> + a length (for two years), <b>since</b> + a starting point (since 2022).`,
     `“She<b>’s been</b> to Paris” (and came back) vs “She<b>’s gone</b> to Paris” (still there).`,
     `A question with <b>when</b> asks for a finished time: <s>When have you arrived?</s> → When <b>did</b> you <b>arrive</b>?`]
@@ -192,7 +195,7 @@ export const T: readonly Tense[] = [
   sum:`An activity that started in the past and has continued up to now.`,
   start:`In the past.`, end:`Continues up to now. It may go on, or it has only just stopped.`,
   short:`I <b>have been working</b> since 8 a.m.`,
-  marks:[{k:'bar',a:20,b:50,fr:1,label:'up to now'}],
+  marks:[{k:'bar',a:20,b:50,fr:1,label:'up to now'},{k:'ref',x:50}],
   uses:[
     [`How long, up to now`,`I<b>’ve been waiting</b> for an hour.`],
     [`Just stopped, with a visible result`,`You’re out of breath — <b>have</b> you <b>been running</b>?`],
@@ -207,7 +210,7 @@ export const T: readonly Tense[] = [
 { id:'future-simple', time:'future', aspect:'Simple', name:'Future simple',
   formula:`will + base form`,
   sum:`A future event seen as one whole: a prediction, a promise, or a decision made while speaking.`,
-  start:`After now.`, end:`Not specified. The event is seen as a whole.`,
+  start:`After now, often at a stated time.`, end:`Not specified. The event is seen as a whole.`,
   short:`I <b>will work</b> tomorrow.`,
   marks:[{k:'point',x:76,label:'will happen'}],
   uses:[
@@ -219,7 +222,7 @@ export const T: readonly Tense[] = [
   signals:['tomorrow','next week','soon','in 2030','I think','probably'],
   watch:[
     `No <b>will</b> in a time or condition clause (after when, if, until, as soon as): <s>when I will arrive</s> → when I <b>arrive</b>.`,
-    `A plan you already have takes <b>be going to</b>: I<b>’m going to visit</b> my parents this weekend.`,
+    `A plan already made more often takes <b>be going to</b> or the present continuous: I<b>’m going to visit</b> my parents this weekend. With <b>will</b>, the decision is made while speaking.`,
     `In British English, <b>shall</b> with I / we makes offers and suggestions: <b>Shall</b> I open the window? American English more often says <b>Should</b> I…? or <b>Do you want me to</b>…?`]
 },
 { id:'future-continuous', time:'future', aspect:'Continuous', name:'Future continuous',
@@ -243,7 +246,7 @@ export const T: readonly Tense[] = [
   sum:`Something that will be complete before a moment in the future.`,
   start:`Any time before a future moment — it may already have started.`, end:`Finished before that future moment.`,
   short:`I <b>will have finished</b> by Friday.`,
-  marks:[{k:'point',x:66,label:'done'},{k:'ref',x:86,label:'future moment',lv:1},{k:'link',a:66,b:86}],
+  marks:[{k:'span',a:36,b:86,fl:1},{k:'point',x:61,label:'done'},{k:'ref',x:86,label:'future moment',lv:1},{k:'link',a:61,b:86}],
   uses:[
     [`Complete before a future deadline`,`By Friday I<b>’ll have finished</b> the report.`],
     [`A state measured at a future point`,`Next month we<b>’ll have been</b> married for ten years.`],
@@ -259,7 +262,7 @@ export const T: readonly Tense[] = [
   sum:`How long something will have been going on at a moment in the future.`,
   start:`Before a future moment — often already in the past.`, end:`Continues up to that future moment, and may go on.`,
   short:`By June I <b>will have been working</b> here for a year.`,
-  marks:[{k:'bar',a:36,b:86,label:'lasting until then'},{k:'ref',x:86,label:'future moment'}],
+  marks:[{k:'bar',a:36,b:86,fr:1,label:'lasting until then'},{k:'ref',x:86,label:'future moment'}],
   uses:[
     [`How long, up to a future moment`,`In June I<b>’ll have been working</b> here for five years.`],
     [`The cause of a future state`,`She’ll be tired — she<b>’ll have been travelling</b> all day.`]],

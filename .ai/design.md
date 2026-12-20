@@ -540,23 +540,314 @@ conjunctions, two rings joined by a line.
 Built in the English tenses page, before this document: the markup
 and style in `src/english/tenses.html` (first named
 `english-tenses.html`), the marks drawn by
-`src/english/tenses/draw.ts` from the data in `data.ts`. No linguist
-has yet checked that each mark says what the tense means (1.1), and
-no test can.
+`src/english/tenses/draw.ts` from the data in `data.ts`. The
+linguist's brief of 2026-12-19 says what a drawing of each form may
+claim, and its review found marks that said more than the grammar
+(findings 9 to 13) and the rings named three ways (31)
+([languages/english/tenses.md](languages/english/tenses.md)). The
+designer answered them on 2026-12-20 for 1.2, from the code and the
+kept pictures, with no browser. What follows is the vocabulary as
+designed then. A change from the page as built is marked
+**(planned)** until it is built; words marked \* wait on the
+linguist. No test can say that a mark says what a form means: the
+linguist looks again once 1.2 is built.
 
-On one axis with **now** in the middle:
+#### The marks
 
-| Mark | Means |
+One axis, with **now** in the middle and a dotted line through it. A
+full drawing (a card) names the axis PAST, NOW and FUTURE under it;
+a compact strip (a row of the overview) has no words and no
+arrowheads.
+
+| Mark | What it is | Means | Never to be confused with |
+|---|---|---|---|
+| Dot | A filled circle on the axis, in the time's colour; one size | One complete event, at that time | The ring (hollow, in ink); small dots (smaller, several) |
+| Bar | A thick rounded bar on the axis, in the time's colour | An action that lasts | The thin bar (a third as thick) |
+| Thin bar **(planned)** | A bar 4 px thick on the axis, in the time's colour, at full strength | Not limited in time: true now and more widely | The bar (its thickness); the axis (grey, 1.5 px, end to end, with an arrowhead) |
+| Fading end | The end of a bar, a thin bar or a span broken into three pieces, each shorter and fainter | The edge is not stated: not finished, or the start not given | Small dots (round, even, at full strength); a hard end, which says the edge is there |
+| Small dots | Small circles evenly spaced along the axis, in the time's colour, none on now | It repeats (a habit) | The dot (one, larger); a fading end |
+| Ring | A hollow circle on the axis, in `--ink` | The moment the form is seen from: a past moment, now or a future moment | The dot (filled, in colour) |
+| Span **(planned)** | A hairline in `--ink-2` above the axis, over one dot; its earlier end fades, its later end is a short tick down to a ring | The dot under it happens at some time in this stretch; the form does not say when | The thin bar (on the axis, in colour); the dashed link (dashed, curved, under the axis); the axis |
+| Dashed link | A dashed curve in `--ink-2` under the axis, from a dot to a ring; in full size an arrowhead at the ring | What happened at the dot matters at the ring | The span (solid, straight, above the axis) |
+
+Retired **(planned)**: the pale bar, the present simple's band at
+38% of its time's colour, and the big dot, the past continuous's
+"short event". The pale bar was in no legend; read by the legend it
+said "a bar with fading ends", an action that lasts. It also lay at
+1.45:1 on the surface in light and 1.87:1 in dark (worked out from
+the tokens): a mark under 3:1 by design, and likely lost on paper
+(finding 12). The big dot was a second size of dot that no legend
+named (finding 11). With it gone the dot has one size.
+
+#### How the marks combine
+
+- The marks of the situation (dot, bar, thin bar, small dots and
+  their fading ends) take the colour of the form's time: orange
+  past, green present, blue future. The frame and the structure
+  (axis, now line, ring, span, link) are in ink or secondary ink.
+  The row's label and the group's heading say the time in words.
+- A hard end says the edge is there; a fading end, that it is not
+  stated. Each means the same on a bar, a thin bar and a span.
+- A dot at a place on the axis says its time is fixed (the brief).
+  Where the form does not fix it, the dot is under a span
+  (finding 13).
+- A ring marks the moment of every form seen from one: the
+  continuous, the perfect and the perfect continuous, in each time;
+  at now for the present ones, as the brief's "reference moment:
+  now" (**planned** for the present continuous and the present
+  perfect continuous). The simple forms have none: the brief needs
+  none for the past and future simple, and the present simple's now
+  is the now line. A ring at now has no label, since the axis's NOW
+  names that place (**planned**); elsewhere it is labelled "past
+  moment" or "future moment" (31).
+- A span is over one dot and ends at a ring. A dashed link runs
+  from a dot to a ring, the earlier to the later.
+- In each time the perfect and the perfect continuous are drawn
+  over the same stretch, so that the two can be compared: an event
+  at some time in it, or the activity over it (**planned**).
+- Small dots leave now empty: a habit is not said to be happening as
+  one speaks.
+- Each aspect keeps its marks in all three times and the time moves
+  them, except the simple: "simple" does not mean the same in each
+  time (the brief), so the present simple is drawn otherwise. The
+  future perfect forms reach back before now, as the brief says
+  they may.
+- A past form with no past time (an unreal condition, a wish,
+  politeness, reported speech) is never drawn on the axis, where its
+  place would be false. The page says it in words.
+- Words on a drawing are the linguist's. They name a mark's role
+  ("in progress", "past moment"), never a rule.
+
+#### The legend, as on the page
+
+Above the overview, four to a row when wide and one to a row when
+narrow, then the three colour keys under a hairline, as built. The
+icons are drawn in ink; the name is in `--ink`, the words in
+`--ink-2`. The order and the two new entries are **(planned)**.
+
+| Icon | Words |
 |---|---|
-| Dot | One complete event |
-| Bar | An action that lasts |
-| Fading end | Not finished, or the edge is not stated |
-| Ring | The moment being talked about |
-| Small dots | It repeats (a habit) |
-| Dashed link | It matters at that later moment |
+| A dot | **Dot** — one complete event |
+| A bar | **Bar** — an action that lasts |
+| A thin bar, both ends fading | **Thin bar** — not limited in time: true now and more widely\* |
+| A bar, one end fading | **Fading end** — not finished, or the edge is not stated |
+| Four small dots | **Small dots** — it repeats (habit) |
+| A ring | **Ring** — the moment it is seen from\* (as built: "the moment we are talking about") |
+| A hairline over a dot, fading at its start, a tick at its end | **Span** — at some time in this stretch; the form does not say when\* |
+| A dashed curve | **Dashed link** — it matters at that later moment |
 
-Orange is past, green present, blue future; the row's label says the
-same in words.
+#### The twelve, as drawn
+
+Positions are 0 to 100 on the axis, now at 50.
+
+| Form | Drawn as | Status, 2026-12-20 |
+|---|---|---|
+| Past simple | A dot at 24 | Built |
+| Past continuous | A bar from 12 to 40, both ends fading; a ring at 26, "past moment" | **Planned**: the ring for the big dot (11); the bar centred on it |
+| Past perfect | A span from 6, fading, to the ring at 36, "past moment"; a dot at 21, "earlier event"; a link from it to the ring | **Planned**: the span (13, and the brief's "the time need not be known") |
+| Past perfect continuous | A bar from 6 to the ring at 36, fading after it | **Planned**: the fading end (10); the bar from 6 |
+| Present simple | A thin bar from 6 to 94, both ends fading; small dots at 12, 27, 42, 58, 73, 88 | **Planned**: the thin bar for the pale bar (12) |
+| Present continuous | A bar from 36 to 64, both ends fading; a ring at now | **Planned**: the fading start (10); the ring; the bar centred on now |
+| Present perfect | A span from 20, fading, to the ring at now; a dot at 35, "at some time"; a link to the ring | **Planned**: the span (13); the ring's label goes (31) |
+| Present perfect continuous | A bar from 20 to the ring at now, fading after it, "up to now" | Label applied in 1.2 (9); the ring **planned** |
+| Future simple | A dot at 76 | Built; asked of the linguist (below) |
+| Future continuous | A bar from 62 to 90, both ends fading; a ring at 76 | Built |
+| Future perfect | A span from 36, fading, to the ring at 86, "future moment"; a dot at 61, "done"; a link to the ring | **Planned**: the span (13); the label applied in 1.2 (31) |
+| Future perfect continuous | A bar from 36 to the ring at 86, fading after it | **Planned**: the fading end (10) |
+
+The perfect continuous forms keep a hard start. Their central use is
+how long, from a start that *for* or *since* gives; the brief allows
+a start "stated or not", and a picture shows the central use (its
+simplification 3). The future simple keeps its dot at a place,
+though the brief gives it only "after now": the simple forms view an
+event as a whole at its own time, often given (*tomorrow*). Whether
+it should take a span from now is asked of the linguist
+(2026-12-20).
+
+#### Tried on the hard cases
+
+The present perfect has the most uses. Its picture draws the result
+now and experience: a span whose start fades, as *ever* has none.
+News would be a short span just before now; a state up to now, a bar
+from a hard start to the ring at now; a period not over (*this
+week*), a span with a hard start over small dots. The vocabulary has
+the marks for each, and the page draws the central use and says so.
+The future perfect as an assumption about the past (*he'll have
+found it*) lies inside its span, which reaches back before now. Uses
+that leave the axis are not drawn: the present perfect in a time
+clause about the future, the present simple for a timetable or a
+story. A past form with no past time is never drawn.
+
+#### Sizes
+
+Constants in `draw.ts`, not tokens: the page keeps its own (#7).
+
+| Measure | Full | Compact |
+|---|---|---|
+| Height; the axis from the top | 134; 62 | 34; 15 |
+| Bar | 14 high | 10 high |
+| Thin bar **(planned)** | 4 high, ends rounded | 4 high |
+| Dot; ring; small dot, radius | 7; 6; 5.5 | 5.5; 4.5; 4.5 |
+| Span **(planned)** | 1.5 hairline, 12 above the axis; its tick down to 1 above the ring | 11 above the axis |
+| Fading pieces | 7, 5 and 3 long, 3 apart, at 55, 34 and 18% | The same |
+
+#### Contrast
+
+Worked out on 2026-12-20 from the token values with the WCAG
+formula, against `--surface`; not measured in a browser (1.3).
+
+| Mark | Light | Dark | Target |
+|---|---|---|---|
+| Past marks, `--past` | 2.88:1 | 5.30:1 | 3 |
+| Present marks, `--present` | 2.54:1 | 5.82:1 | 3 |
+| Future marks, `--future` | 4.13:1 | 5.12:1 | 3 |
+| Ring, `--ink` | 17.6:1 | 15.3:1 | 3 |
+| Span, link, now line, `--ink-2` | 5.7:1 | 6.4:1 | 3 |
+| The retired pale bar, `--present` at 38% | 1.45:1 | 1.87:1 | 3 |
+
+In light, every past and present mark is under 3:1, the old ones as
+much as the new: the tokens are 1.3's. The thin bar, being thin,
+needs it most. The fading pieces are fainter by design; their
+meaning should rest on their broken shape, which a reader sees even
+where the faintest piece is lost, so 1.3 checks that the first piece
+reaches 3:1.
+
+#### The overview
+
+**Purpose.** All twelve forms at a glance (principle 4): a row each,
+grouped by time, every strip on the same axis, with the form's name
+and, from 900 px, an example.
+
+```
+wide                                                          as built
++--------------------------------------------------------------------+
+|                  PAST              NOW            FUTURE   EXAMPLE |
+| ■ PAST                                                             |
+|   Past simple     ──────●───────────┊──────────────────  I worked  |
+|   Past continuous ┄▬▬▬▬▬○▬▬▬▬▬┄     ┊                    I was ... |
+|   ...                                                              |
+| ■ PRESENT                                                          |
++--------------------------------------------------------------------+
+   230 px name     the strip                             330 px example
+
+narrow, below 520 px                                         planned
++------------------------------------+
+|                         NOW        |
+|               PAST          FUTURE |
+| ■ PAST                             |
+| Past simple   ──●──────┊────────── |
+| Past          ┄▬▬○▬▬┄  ┊           |
+| continuous                         |
++------------------------------------+
+   138 px name  the strip: 128 px at 320, 198 px at 390
+```
+
+- **Empty.** The page's script draws the overview; before it runs
+  the panel is empty (as built).
+- **Hover.** The row takes `--wash`, and a tooltip by the pointer
+  gives the form's name, Starts and Ends, in `--surface` on `--ink`
+  (as built).
+- **Focus (planned).** The wash, and a 2 px `--ink` ring inside the
+  row's edge, as the shell's ring: the ink of what it sits on. It is
+  inset because the panel clips what lies outside it. The tooltip
+  shows under the row. As built the ring is turned off
+  (`outline:none`) and only the faint wash shows.
+- **Current.** None. A row is a link; the card it leads to is
+  outlined in its time's colour when it is the target (as built).
+- **Keyboard.** Tab stops at the twelve rows, past to future; Enter
+  goes to the card. Escape does not hide the tooltip: for 1.4
+  (WCAG 1.4.13).
+- **Heard.** Each row is a link named by its form and its example;
+  the strips are hidden. A card's drawing is an image named by its
+  Starts and Ends.
+- **The head on a phone (planned).** Below 520 px it runs on two
+  lines: NOW over the now line, then PAST at the start and FUTURE at
+  the end. On one line at 320 px NOW and FUTURE overlap by about
+  6 px (worked out from the CSS). The second line also keeps them
+  apart under larger text.
+- **Motion (planned).** Under `prefers-reduced-motion` the page
+  jumps to a card at once and the tooltip comes and goes without its
+  fade. As built, `scroll-behavior:smooth` and the fade ignore the
+  setting, against principle 5.
+- **Print.** The tooltip and the filters are hidden (as built); the
+  strips print, and their shapes carry the meaning without colour.
+- **Tokens.** `--surface`, `--wash`, `--ink`, `--ink-2`, `--axis`,
+  `--grid` and the three time colours; no new one.
+
+#### Patterns
+
+**Weighed 2026-12-20; proposed, waiting on the owner.** The owner had
+Patterns removed "until it is redrawn in the page's own marks"
+(Q47). As a view of its own it would add nothing: the overview
+already draws every form on one axis, and the grid already sets
+aspect against time. The one thing neither shows is an aspect's
+marks side by side across the three times, which is where the
+system is seen, and where the simple row breaks it. That needs no
+second view, toggle, tabs or carousel: each cell of the grid takes
+the overview's strip of its form, above its formula and its example.
+Recommended to the owner: Patterns does not come back as a view; the
+grid takes its drawings. Nothing in them comes from the research
+chart: they are the page's own marks, with no band, arrow, V, slope
+or wedge, and in compact size not even the link's arrowhead.
+
+```
++---------------------+------------------+------------------+------------------+
+| WHAT DO YOU WANT TO | ■ PAST           | ■ PRESENT        | ■ FUTURE         |
+| SAY?                |                  |                  |                  |
++---------------------+------------------+------------------+------------------+
+| Simple              | ───●────┊─────── | ┄━●━●━●┊●━●━●━┄  | ───────┊──●───── |
+| A fact, a habit, or | verb + -ed / ... | base form (+ -s) | will + base form |
+| one complete event  | I worked         | I work           | I will work      |
++---------------------+------------------+------------------+------------------+
+| Continuous ...      | ┄▬▬○▬▬┄ ┊        |      ┄▬▬○▬▬┄     |        ┊ ┄▬▬○▬▬┄ |
+```
+
+- Each cell stays one link to its card. The strip is the overview's,
+  from the same function, hidden from screen readers, so a reader
+  hears what is heard today.
+- Narrow: as built, the table scrolls sideways in its panel, each
+  cell at least 200 px wide and its strip about 180. Setting the
+  row's label above its three cells would leave each strip about
+  100 px at 390 px, too small for a span or the present simple's
+  small dots, and would need the table's roles set by hand; it is
+  not done.
+- States: hover, the wash (as built); focus, the rows' 2 px `--ink`
+  ring; empty, before the script runs, the formula and the example
+  alone.
+- The legend is the overview's, just above; there is no second one.
+- The grid's sentence gains a caption\*, drafted for the linguist:
+  "Each cell carries the form's drawing from the overview, on the
+  same axis with now in the middle. Across a row the aspect keeps
+  its marks and the time moves them, except in the simple row:
+  'simple' does not mean the same in each time, so the present
+  simple is drawn otherwise."
+- No kept picture shows the grid. A new one, the grid wide in light,
+  is kept once it is built.
+
+#### Pictures that should change (1.2)
+
+From these marks, besides the words `frontend` changes: in
+`tenses-light.png`, `tenses-dark.png`, `tenses-compact-slate-teal.png`,
+`notice-light.png` and `notice-dark.png`, the legend (eight entries,
+the new order) and the rows in view (the past continuous's ring, the
+past perfect's span, the fading end after the past perfect
+continuous's ring); in `notice-phone.png`, the legend at 390 px; in
+`card-present-perfect.png`, the span, the dot at 35, a shorter link,
+no label at the ring. `phone-drawer.png` and
+`notice-phone-drawer.png` may move a little behind the drawer. No
+other picture should change. Proposed new ones: the overview at
+320 px in light (the head on two lines, the spans legible), and the
+present simple's card (the thin bar).
+
+#### Directions
+
+Every mark is defined by its earlier and its later end, not by left
+and right: a span fades at its earlier end and ticks at its later; a
+link runs from the earlier to the later. A timeline that runs the
+other way on an Arabic page (Q11, 2.3) mirrors every mark with its
+axis, and the words on a drawing keep their own direction.
+
+#### The views removed
 
 Until 2026-12-19 the overview also had two other views, "Arrow
 sketch" and "Patterns", drawing one shape per aspect (a straight
@@ -565,9 +856,8 @@ a near-copy of another person's chart in the research folder, its
 bands, boxes, shapes, order and verb, and the patterns drawn in that
 chart's shapes; the owner had both removed the same day (1.2). The
 page's own vocabulary is the one above. The overview is now the
-timeline alone: its sentence, its legend, a row per tense. A
-Patterns view drawn in the page's own marks, proposed by the
-designer, is for 1.2.
+timeline alone: its sentence, its legend, a row per tense. What
+became of Patterns is under Patterns above.
 
 ### Prepositions, quantity, conjunctions
 

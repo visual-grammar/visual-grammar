@@ -53,6 +53,7 @@ A number is never reused.
 | Q48 | Which varieties of English does the tenses page describe (1.1, the brief's scope)? | British and American, naming where they differ, the scope saying others are not covered; also Australian, Indian, Irish and others where they differ | 2026-12-19: British and American (the recommendation) | languages/english/tenses.md § Scope |
 | Q49 | How much of conditionals, wishes and reported speech does the tenses page cover (1.1)? | Only where a past form carries no past time, as an exception of the tense system, a full treatment being a topic of its own; a full treatment on the tenses page | 2026-12-19: only the past-form point (the recommendation) | languages/english/tenses.md § Scope |
 | Q50 | How are irregular verbs shown on the tenses page (1.1)? | The twenty common verbs and one line on British and American forms (*got / gotten*, *learnt / learned*); a fuller table | 2026-12-19: the twenty and one line (the recommendation) | languages/english/tenses.md § Irregular verbs |
+| Q51 | The tenses page's Patterns view was removed until redrawn in the page's own marks (Q47). The designer found a separate view would repeat the timeline and the grid; its one gain, each aspect's marks across the three times, comes from the timeline's small drawing in each of the grid's twelve cells. What happens? | Drawings in the grid's cells, no Patterns view; a separate Patterns section after the grid; neither, the grid stays words | 2026-12-20: drawings in the grid (the recommendation) | [design.md](design.md) § Tenses |
 
 ## Open
 

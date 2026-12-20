@@ -46,6 +46,31 @@ test('a tense card', async ({ page }) => {
   await expect(page.locator('#present-perfect')).toHaveScreenshot('card-present-perfect.png');
 });
 
+/* The marks of 1.2 (design.md § Drawing vocabularies → Tenses): the thin bar where it is
+   faintest, in light; the overview where it is narrowest, with its head on two lines; the
+   grid with a strip in each cell. The shell is hidden, as for the card above. */
+test('the present simple\'s card, light', async ({ page }) => {
+  await page.emulateMedia({ colorScheme: 'light' });
+  await open(page, TOPIC);
+  await page.locator('#vg-shell').evaluate(el => { el.style.visibility = 'hidden'; });
+  await expect(page.locator('#present-simple')).toHaveScreenshot('card-present-simple-light.png');
+});
+
+test('the overview at 320 px, light', async ({ page }) => {
+  await page.setViewportSize({ width: 320, height: 800 });
+  await page.emulateMedia({ colorScheme: 'light' });
+  await open(page, TOPIC);
+  await page.locator('#vg-shell').evaluate(el => { el.style.visibility = 'hidden'; });
+  await expect(page.locator('#ov')).toHaveScreenshot('overview-320-light.png');
+});
+
+test('the grid, light', async ({ page }) => {
+  await page.emulateMedia({ colorScheme: 'light' });
+  await open(page, TOPIC);
+  await page.locator('#vg-shell').evaluate(el => { el.style.visibility = 'hidden'; });
+  await expect(page.locator('#grid .panel')).toHaveScreenshot('grid-light.png');
+});
+
 test('both panes compact, on a tone', async ({ page }) => {
   await page.emulateMedia({ colorScheme: 'light' });
   await open(page, TOPIC);

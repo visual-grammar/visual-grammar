@@ -89,6 +89,8 @@ h2{font-size:26px;letter-spacing:-.01em;line-height:1.2}
 .ring{stroke:var(--surface);stroke-width:2}
 .ref{fill:var(--surface);stroke:var(--ink);stroke-width:2}
 .link{fill:none;stroke:var(--ink-2);stroke-width:1.5;stroke-dasharray:4 3}
+.span{fill:none;stroke:var(--ink-2);stroke-width:1.5}
+.span-f{fill:var(--ink-2)}
 .arr{fill:var(--ink-2)}
 .lbl{font-size:12px;fill:var(--ink);paint-order:stroke;stroke:var(--surface);stroke-width:4px;stroke-linejoin:round}
 .cap{font-size:10.5px;letter-spacing:.08em;font-weight:650;fill:var(--ink-2)}
@@ -104,7 +106,8 @@ h2{font-size:26px;letter-spacing:-.01em;line-height:1.2}
   height:30px;border-top:1px solid var(--grid);color:var(--ink)}
 .ov-group span{display:inline-flex;gap:8px;align-items:center}
 .ov-row{text-decoration:none;height:34px}
-.ov-row:hover,.ov-row:focus-visible{background:var(--wash);outline:none}
+.ov-row:hover,.ov-row:focus-visible{background:var(--wash)}
+.ov-row:focus-visible{outline:2px solid var(--ink);outline-offset:-2px}
 .ov-name{padding:0 12px 0 38px;font-size:14.5px;font-weight:550;white-space:nowrap}
 .ov-ex{padding:0 20px;font-size:14px;color:var(--ink-2);white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
 .ov-ex b{color:var(--ink)}
@@ -117,6 +120,9 @@ h2{font-size:26px;letter-spacing:-.01em;line-height:1.2}
   .ov-head,.ov-row,.ov-group{grid-template-columns:138px minmax(0,1fr)}
   .ov-name{padding-left:14px;font-size:12.5px;white-space:normal;line-height:1.15}
   .ov-group{padding:0 14px}
+  /* the head on two lines: NOW over the now line, then PAST and FUTURE at the ends */
+  .ov-head .ticks{padding-top:1.6em}
+  .ov-head .ticks span:nth-child(2){top:0}
 }
 #tip{position:fixed;z-index:50;pointer-events:none;max-width:300px;background:var(--ink);color:var(--surface);
   font-size:13px;line-height:1.4;padding:9px 11px;border-radius:9px;opacity:0;visibility:hidden;transition:opacity .12s,visibility 0s .12s;
@@ -135,6 +141,9 @@ tbody th small{display:block;font-weight:400;color:var(--ink-2);font-size:13px;m
 .mx td{min-width:200px}
 .mx td a{display:block;text-decoration:none;margin:-8px -10px;padding:8px 10px;border-radius:9px}
 .mx td a:hover{background:var(--wash)}
+.mx td a:focus-visible{outline:2px solid var(--ink);outline-offset:0}
+/* the drawing takes no part in the cell's width, so that the cell can narrow and the drawing follow it */
+.mx td a .tl{margin-bottom:6px;contain:inline-size}
 .mx code{display:block;font:inherit;font-size:13px;color:var(--ink-2)}
 .mx .eg{display:block;margin-top:2px;font-size:15.5px}
 .foot{padding:12px 16px;border-top:1px solid var(--grid);font-size:13px;color:var(--ink-2)}
@@ -206,6 +215,11 @@ tbody th small{display:block;font-weight:400;color:var(--ink-2);font-size:13px;m
 .irr div b{font-weight:600;color:var(--ink)}
 .irr div:first-child{border-top:0}
 
+@media (prefers-reduced-motion: reduce){
+  html{scroll-behavior:auto}
+  #tip,#tip.on{transition:none}
+}
+
 footer{margin-top:56px;padding-top:18px;border-top:1px solid var(--border);font-size:13.5px;color:var(--ink-2);max-width:760px}
 
 @media print{
@@ -253,9 +267,11 @@ footer{margin-top:56px;padding-top:18px;border-top:1px solid var(--border);font-
     <div class="legend">
       <div><svg width="46" height="18"><circle class="lg" cx="23" cy="9" r="6.5"/></svg><span><b>Dot</b> — one complete event</span></div>
       <div><svg width="46" height="18"><rect class="lg" x="4" y="3" width="38" height="12" rx="4"/></svg><span><b>Bar</b> — an action that lasts</span></div>
+      <div><svg width="46" height="18"><rect class="lg" x="1" y="7" width="2" height="4" rx="1" opacity=".18"/><rect class="lg" x="5" y="7" width="3" height="4" rx="1" opacity=".34"/><rect class="lg" x="10" y="7" width="4" height="4" rx="1" opacity=".55"/><rect class="lg" x="16" y="7" width="14" height="4" rx="2"/><rect class="lg" x="32" y="7" width="4" height="4" rx="1" opacity=".55"/><rect class="lg" x="38" y="7" width="3" height="4" rx="1" opacity=".34"/><rect class="lg" x="43" y="7" width="2" height="4" rx="1" opacity=".18"/></svg><span><b>Thin bar</b> — not limited in time: it holds now, and often in general</span></div>
       <div><svg width="46" height="18"><rect class="lg" x="2" y="3" width="24" height="12" rx="4"/><rect class="lg" x="29" y="3" width="6" height="12" rx="2.5" opacity=".55"/><rect class="lg" x="37" y="3" width="4" height="12" rx="2" opacity=".34"/><rect class="lg" x="43" y="3" width="3" height="12" rx="1.5" opacity=".18"/></svg><span><b>Fading end</b> — not finished, or the edge is not stated</span></div>
-      <div><svg width="46" height="18"><circle cx="23" cy="9" r="6" fill="none" stroke="currentColor" stroke-width="2"/></svg><span><b>Ring</b> — the moment we are talking about</span></div>
       <div><svg width="46" height="18"><circle class="lg" cx="7" cy="9" r="3.5"/><circle class="lg" cx="18" cy="9" r="3.5"/><circle class="lg" cx="29" cy="9" r="3.5"/><circle class="lg" cx="40" cy="9" r="3.5"/></svg><span><b>Small dots</b> — it repeats (habit)</span></div>
+      <div><svg width="46" height="18"><circle cx="23" cy="9" r="6" fill="none" stroke="currentColor" stroke-width="2"/></svg><span><b>Ring</b> — the moment it is seen from</span></div>
+      <div><svg width="46" height="18"><rect class="lg" x="9" y="3.25" width="3" height="1.5" rx=".75" opacity=".55"/><rect class="lg" x="5" y="3.25" width="2" height="1.5" rx=".75" opacity=".34"/><rect class="lg" x="1.5" y="3.25" width="1.5" height="1.5" rx=".75" opacity=".18"/><path d="M14 4H41V10" fill="none" stroke="currentColor" stroke-width="1.5"/><circle class="lg" cx="27" cy="12" r="4.5"/></svg><span><b>Span</b> — at some time in this stretch; the form does not say when</span></div>
       <div><svg width="46" height="18"><path d="M5 4 Q23 22 41 4" fill="none" stroke="currentColor" stroke-width="1.5" stroke-dasharray="4 3"/></svg><span><b>Dashed link</b> — it matters at that later moment</span></div>
     </div>
     <div class="keys">
@@ -272,6 +288,7 @@ footer{margin-top:56px;padding-top:18px;border-top:1px solid var(--border);font-
 <section class="block" id="grid">
   <h2>The grid: pick a time, pick an aspect</h2>
   <p class="sub">Read down the left column to choose <em>what you want to say</em>, then across to choose <em>when</em>. The same verb, <b>work</b>, in all twelve forms.</p>
+  <p class="sub">Each cell carries the form’s drawing from the overview, on the same axis, with <b>now</b> in the middle. Across a row each aspect keeps its marks and the time moves them. The simple row is the exception: “simple” does not mean the same in each time, so the present simple is drawn differently.</p>
   <div class="panel scroll">
     <table class="mx">
       <thead><tr>
@@ -282,21 +299,21 @@ footer{margin-top:56px;padding-top:18px;border-top:1px solid var(--border);font-
       </tr></thead>
       <tbody>
         <tr><th>Simple<small>A fact, a habit, or one complete event</small></th>
-          <td><a href="#past-simple"><code>verb + -ed / irregular</code><span class="eg">I <b>worked</b></span></a></td>
-          <td><a href="#present-simple"><code>base form (+ -s)</code><span class="eg">I <b>work</b></span></a></td>
-          <td><a href="#future-simple"><code>will + base form</code><span class="eg">I <b>will work</b></span></a></td></tr>
+          <td><a href="#past-simple"><span class="tl compact" data-id="past-simple"></span><code>verb + -ed / irregular</code><span class="eg">I <b>worked</b></span></a></td>
+          <td><a href="#present-simple"><span class="tl compact" data-id="present-simple"></span><code>base form (+ -s)</code><span class="eg">I <b>work</b></span></a></td>
+          <td><a href="#future-simple"><span class="tl compact" data-id="future-simple"></span><code>will + base form</code><span class="eg">I <b>will work</b></span></a></td></tr>
         <tr><th>Continuous<small>In progress at that moment — unfinished, temporary</small></th>
-          <td><a href="#past-continuous"><code>was / were + -ing</code><span class="eg">I <b>was working</b></span></a></td>
-          <td><a href="#present-continuous"><code>am / is / are + -ing</code><span class="eg">I <b>am working</b></span></a></td>
-          <td><a href="#future-continuous"><code>will be + -ing</code><span class="eg">I <b>will be working</b></span></a></td></tr>
+          <td><a href="#past-continuous"><span class="tl compact" data-id="past-continuous"></span><code>was / were + -ing</code><span class="eg">I <b>was working</b></span></a></td>
+          <td><a href="#present-continuous"><span class="tl compact" data-id="present-continuous"></span><code>am / is / are + -ing</code><span class="eg">I <b>am working</b></span></a></td>
+          <td><a href="#future-continuous"><span class="tl compact" data-id="future-continuous"></span><code>will be + -ing</code><span class="eg">I <b>will be working</b></span></a></td></tr>
         <tr><th>Perfect<small>Completed before that moment, and it still matters then</small></th>
-          <td><a href="#past-perfect"><code>had + p.p.</code><span class="eg">I <b>had worked</b></span></a></td>
-          <td><a href="#present-perfect"><code>have / has + p.p.</code><span class="eg">I <b>have worked</b></span></a></td>
-          <td><a href="#future-perfect"><code>will have + p.p.</code><span class="eg">I <b>will have worked</b></span></a></td></tr>
+          <td><a href="#past-perfect"><span class="tl compact" data-id="past-perfect"></span><code>had + p.p.</code><span class="eg">I <b>had worked</b></span></a></td>
+          <td><a href="#present-perfect"><span class="tl compact" data-id="present-perfect"></span><code>have / has + p.p.</code><span class="eg">I <b>have worked</b></span></a></td>
+          <td><a href="#future-perfect"><span class="tl compact" data-id="future-perfect"></span><code>will have + p.p.</code><span class="eg">I <b>will have worked</b></span></a></td></tr>
         <tr><th>Perfect continuous<small>In progress up to that moment — the focus is on how long</small></th>
-          <td><a href="#past-perfect-continuous"><code>had been + -ing</code><span class="eg">I <b>had been working</b></span></a></td>
-          <td><a href="#present-perfect-continuous"><code>have / has been + -ing</code><span class="eg">I <b>have been working</b></span></a></td>
-          <td><a href="#future-perfect-continuous"><code>will have been + -ing</code><span class="eg">I <b>will have been working</b></span></a></td></tr>
+          <td><a href="#past-perfect-continuous"><span class="tl compact" data-id="past-perfect-continuous"></span><code>had been + -ing</code><span class="eg">I <b>had been working</b></span></a></td>
+          <td><a href="#present-perfect-continuous"><span class="tl compact" data-id="present-perfect-continuous"></span><code>have / has been + -ing</code><span class="eg">I <b>have been working</b></span></a></td>
+          <td><a href="#future-perfect-continuous"><span class="tl compact" data-id="future-perfect-continuous"></span><code>will have been + -ing</code><span class="eg">I <b>will have been working</b></span></a></td></tr>
       </tbody>
     </table>
     <div class="foot"><b>p.p.</b> = past participle (worked, gone, seen) · <b>-ing</b> = present participle (working, going) · “Continuous” is also called “progressive”.</div>

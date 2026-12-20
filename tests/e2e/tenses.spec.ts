@@ -85,3 +85,84 @@ test('reads in both themes: the ink changes with the paper', async ({ page }) =>
   expect(light[0]).not.toBe(dark[0]);
   expect(light[1]).not.toBe(dark[1]);
 });
+
+/* ---------- the marks and the grid's drawings (1.2, design.md § Drawing vocabularies → Tenses) ---------- */
+
+/** The outline a focused element shows, and the ink it should be in. */
+const ring = (page: import('@playwright/test').Page, sel: string): Promise<{ style: string; width: string; colour: string; ink: string }> =>
+  page.locator(sel).evaluate(el => {
+    const cs = getComputedStyle(el);
+    return { style: cs.outlineStyle, width: cs.outlineWidth, colour: cs.outlineColor, ink: getComputedStyle(document.body).color };
+  });
+
+test('a row of the overview that takes the focus shows a solid 2 px ring in ink', async ({ page }) => {
+  const row = '#ov .ov-row[data-id="past-perfect"]';
+  await page.locator(row).focus();
+  await expect(page.locator(row)).toBeFocused();
+  const r = await ring(page, row);
+  expect([r.style, r.width, r.colour]).toEqual(['solid', '2px', r.ink]);
+});
+
+test('a cell of the grid that takes the focus shows a solid 2 px ring in ink', async ({ page }) => {
+  const cell = '.mx a[href="#present-perfect"]';
+  await page.locator(cell).focus();
+  await expect(page.locator(cell)).toBeFocused();
+  const r = await ring(page, cell);
+  expect([r.style, r.width, r.colour]).toEqual(['solid', '2px', r.ink]);
+});
+
+test('moves smoothly and fades its tooltip, unless the reader asks for less motion', async ({ page }) => {
+  const motion = (): Promise<[string, string]> => page.evaluate(() => {
+    const tip = document.getElementById('tip');
+    return [getComputedStyle(document.documentElement).scrollBehavior, tip ? getComputedStyle(tip).transitionDuration : ''];
+  });
+  const [scroll, fade] = await motion();
+  expect(scroll).toBe('smooth');
+  expect(fade).not.toBe('0s');
+  await page.emulateMedia({ reducedMotion: 'reduce' });
+  expect(await motion()).toEqual(['auto', '0s']);
+  await page.locator('#ov .ov-row').first().focus();
+  await expect(page.locator('#tip')).toHaveClass(/\bon\b/);
+  expect(await page.locator('#tip').evaluate(el => getComputedStyle(el).transitionDuration)).toBe('0s');
+});
+
+test('keeps the overview\'s NOW clear of PAST and FUTURE on the narrowest phone', async ({ page }) => {
+  await page.setViewportSize({ width: 320, height: 800 });
+  const boxes = await page.locator('#ov .ov-head .ticks > span').evaluateAll(els => els.map(e => {
+    const r = e.getBoundingClientRect();
+    return { text: e.textContent, x: r.x, y: r.y, w: r.width, h: r.height };
+  }));
+  expect(boxes.map(b => b.text)).toEqual(['PAST', 'NOW', 'FUTURE']);
+  for (const b of boxes) expect(b.w * b.h, b.text).toBeGreaterThan(0);
+  const [past, now, future] = boxes;
+  const meet = (a: typeof now, b: typeof now): boolean =>
+    !!a && !!b && a.x < b.x + b.w && b.x < a.x + a.w && a.y < b.y + b.h && b.y < a.y + a.h;
+  expect(meet(now, future), 'NOW and FUTURE').toBe(false);
+  expect(meet(now, past), 'NOW and PAST').toBe(false);
+  expect(await page.evaluate(() => document.documentElement.scrollWidth > window.innerWidth + 1)).toBe(false);
+});
+
+for (const width of [320, 390]) {
+  test(`scrolls the grid sideways in its panel, never the page, at ${width} px`, async ({ page }) => {
+    await page.setViewportSize({ width, height: 800 });
+    await expect(page.locator('.mx td a .tl svg')).toHaveCount(12);
+    expect(await page.evaluate(() => document.documentElement.scrollWidth > window.innerWidth + 1), 'the page').toBe(false);
+    const panel = page.locator('#grid .panel.scroll');
+    expect(await panel.evaluate(el => el.scrollWidth > el.clientWidth + 1), 'the grid\'s panel').toBe(true);
+    /* and every strip is drawn at its cell's width, none wider */
+    const misfits = await page.locator('.mx td a .tl').evaluateAll(els => els
+      .map(e => [e.getAttribute('data-id'), Math.abs((e.querySelector('svg')?.getBoundingClientRect().width ?? 0) - e.clientWidth)] as const)
+      .filter(([, d]) => d > 1));
+    expect(misfits).toEqual([]);
+  });
+}
+
+test('draws the grid\'s strips again, narrower, when the window narrows', async ({ page }) => {
+  const strip = page.locator('.mx a[href="#past-perfect"] .tl');
+  const width = (): Promise<number> => strip.evaluate(e => e.querySelector('svg')?.getBoundingClientRect().width ?? 0);
+  await expect.poll(width).toBeGreaterThan(0);
+  const before = await width();
+  await page.setViewportSize({ width: 800, height: 900 });
+  await expect.poll(width).toBeLessThan(before - 20);
+  expect(Math.abs(await width() - await strip.evaluate(e => e.clientWidth))).toBeLessThanOrEqual(1);
+});

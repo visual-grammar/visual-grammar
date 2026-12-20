@@ -8,12 +8,18 @@ import type { Level, MarkKind, Tense } from './data.ts';
 
 /* ---------- timeline drawing ---------- */
 /** The order the marks are painted in: a later kind lies over an earlier one. */
-export const Z: Readonly<Record<MarkKind, number>> = {band:0, bar:1, link:2, habit:3, point:4, ref:5};
+export const Z: Readonly<Record<MarkKind, number>> = {band:0, bar:1, span:2, link:3, habit:4, point:5, ref:6};
 /** Rounds to one decimal place. */
 export const f1 = (n: number): number => Math.round(n*10)/10;
 
-/** The pieces a fading end is made of: width and opacity, nearest first. */
+/** The pieces a fading end is made of: width and opacity, nearest first. A bar, a thin
+    bar and a span share them, each at its own height. */
 const FADE: readonly (readonly [number, number])[] = [[7,.55],[5,.34],[3,.18]];
+/** The thin bar's height, in both sizes; the span's hairline, and its fading pieces. */
+const THIN = 4, HAIR = 1.5;
+/** How far short of the now line a cut fading end stops (half the line's 1.5 px, rounded
+    up), and the shortest piece worth drawing once cut. */
+const NOW_CLEAR = 1, MIN_PIECE = 1;
 
 interface Label { x: number; text: string; lv: Level }
 
@@ -30,11 +36,20 @@ export function timelineSvg(t: Pick<Tense, 'time' | 'marks'>, W: number, compact
   if(!compact) s += `<path class="axis-head" d="M${X(100)+7} ${ax}l-8 -4.5v9z"/>`;
   s += `<line class="now" x1="${X(50)}" y1="${compact?0:8}" x2="${X(50)}" y2="${compact?H:H-26}"/>`;
 
-  const fade = (x: number, dir: 1 | -1): string => {
+  /* Where a fading end must stop: a fade says the edge is not stated, and past the now
+     line it would say the action may reach the present. So a mark wholly before now has
+     its later fade cut short of the line, one wholly after now its earlier fade; a mark
+     that reaches now is left as it is. */
+  const stop = (m: { a: number; b: number }, dir: 1 | -1): number =>
+    dir > 0 ? (m.b < 50 ? X(50) - NOW_CLEAR : Infinity) : (m.a > 50 ? X(50) + NOW_CLEAR : -Infinity);
+  /* the pieces of a fading end: from x outwards (dir) up to the stop, h high, centred on y;
+     a piece the stop cuts is shortened, or left out when too short to see */
+  const fade = (x: number, dir: 1 | -1, h: number, cls: string, end: number, y: number = ax): string => {
     let out = '', pos = x + dir*3;
     FADE.forEach(([w,o]) => {
-      const x0 = dir > 0 ? pos : pos - w;
-      out += `<rect class="${c}" x="${f1(x0)}" y="${ax-bh/2}" width="${w}" height="${bh}" rx="2" opacity="${o}"/>`;
+      const x0 = dir > 0 ? pos : Math.max(pos - w, end), x1 = dir > 0 ? Math.min(pos + w, end) : pos;
+      if(x1 - x0 >= MIN_PIECE)
+        out += `<rect class="${cls}" x="${f1(x0)}" y="${f1(y-h/2)}" width="${f1(x1-x0)}" height="${h}" rx="${f1(Math.min(2, h/2))}" opacity="${o}"/>`;
       pos += dir*(w+3);
     });
     return out;
@@ -43,15 +58,23 @@ export function timelineSvg(t: Pick<Tense, 'time' | 'marks'>, W: number, compact
   [...t.marks].sort((a,b) => Z[a.k]-Z[b.k]).forEach(m => {
     switch(m.k){
       case 'band':
-        s += `<g opacity=".38"><rect class="${c}" x="${X(m.a)}" y="${ax-bh/2}" width="${f1(X(m.b)-X(m.a))}" height="${bh}" rx="4"/>${fade(X(m.a),-1)}${fade(X(m.b),1)}</g>`;
+        s += `<rect class="${c}" x="${X(m.a)}" y="${ax-THIN/2}" width="${f1(X(m.b)-X(m.a))}" height="${THIN}" rx="${THIN/2}"/>`
+           + fade(X(m.a), -1, THIN, c, stop(m, -1)) + fade(X(m.b), 1, THIN, c, stop(m, 1));
         if(m.label) labels.push({x:(m.a+m.b)/2, text:m.label, lv:m.lv ?? 0});
         break;
       case 'bar':
         s += `<rect class="${c}" x="${X(m.a)}" y="${ax-bh/2}" width="${f1(X(m.b)-X(m.a))}" height="${bh}" rx="4"/>`;
-        if(m.fl) s += fade(X(m.a), -1);
-        if(m.fr) s += fade(X(m.b), 1);
+        if(m.fl) s += fade(X(m.a), -1, bh, c, stop(m, -1));
+        if(m.fr) s += fade(X(m.b), 1, bh, c, stop(m, 1));
         if(m.label) labels.push({x:(m.a+m.b)/2, text:m.label, lv:m.lv ?? 'b'});
         break;
+      case 'span': {
+        /* the hairline above the axis; its later end a tick down, clear of the ring there */
+        const y = ax - (compact ? 11 : 12), yt = f1(ax - rP - 1);
+        s += `<path class="span" d="M${X(m.a)} ${m.fl ? '' : `${yt}V`}${y}H${X(m.b)}V${yt}"/>`;
+        if(m.fl) s += fade(X(m.a), -1, HAIR, 'span-f', stop(m, -1), y);
+        break;
+      }
       case 'link': {
         const y0 = ax + (compact ? 8 : 11), yc = ax + (compact ? 26 : 42);
         s += `<path class="link" d="M${X(m.a)} ${y0}Q${f1((X(m.a)+X(m.b))/2)} ${yc} ${X(m.b)} ${y0}"${compact?'':' marker-end="url(#arr)"'}/>`;
@@ -61,7 +84,7 @@ export function timelineSvg(t: Pick<Tense, 'time' | 'marks'>, W: number, compact
         m.xs.forEach(x => s += `<circle class="${c} ring" cx="${X(x)}" cy="${ax}" r="${rH}"/>`);
         break;
       case 'point':
-        s += `<circle class="${c} ring" cx="${X(m.x)}" cy="${ax}" r="${m.big ? rP+2 : rP}"/>`;
+        s += `<circle class="${c} ring" cx="${X(m.x)}" cy="${ax}" r="${rP}"/>`;
         if(m.label) labels.push({x:m.x, text:m.label, lv:m.lv ?? 0});
         break;
       case 'ref':
