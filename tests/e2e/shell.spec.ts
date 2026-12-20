@@ -168,6 +168,48 @@ test.describe('the compact rail (0.23)', () => {
   });
 });
 
+test.describe('the topics pane (1.3)', () => {
+  /* half faded, a planned topic's icon was its only sign in the compact pane, at 2.07:1 on Plain light */
+  for (const width of [1280, 1700]) {
+    test(`draws no planned topic when compact, and lists each with its tag when open again, at ${width} px`, async ({ page }) => {
+      await page.setViewportSize({ width, height: 900 });
+      await startWith(page, { 'vg-left': 'compact' });
+      await open(page, TOPIC);
+      const planned = shell(page).locator('.left nav span.item');
+      await expect(planned).toHaveCount(3);
+      for (const p of await planned.all()) await expect(p).toBeHidden();
+      const topics = shell(page).locator('.left nav a.item');
+      await expect(topics).toHaveCount(2);
+      for (const a of await topics.all()) await expect(a).toBeVisible();
+      await shell(page).locator('.left .fold').click();
+      expect((await bodyMargins(page))[2]).toBe('264px');
+      for (const p of await planned.all()) {
+        await expect(p).toBeVisible();
+        await expect(p.locator('.tag')).toBeVisible();
+        await expect(p.locator('.tag')).toHaveText('planned');
+      }
+    });
+  }
+
+  /* it kept its secondary ink on the hover's wash, 4.95:1 on Plain light, the lowest text measured */
+  for (const look of [{ scheme: 'light', tone: null }, { scheme: 'dark', tone: null }, { scheme: 'light', tone: 'slate-teal' }] as const) {
+    test(`writes "Compact" in secondary ink, and in the chrome's ink when hovered, ${look.scheme}${look.tone ? ' on ' + look.tone : ''}`, async ({ page }) => {
+      await page.emulateMedia({ colorScheme: look.scheme });
+      if (look.tone) await startWith(page, { 'vg-tone': look.tone });
+      await open(page, TOPIC);
+      /* the chrome's ink is the pane's own colour, its secondary ink the heading's over the topics */
+      const [ink = ''] = await css(shell(page).locator('.left'), ['color']);
+      const [ink2 = ''] = await css(shell(page).locator('.left .cap').first(), ['color']);
+      expect(ink).not.toBe(ink2);
+      const fold = shell(page).locator('.left .fold');
+      await page.mouse.move(700, 600);
+      expect(await css(fold, ['color'])).toEqual([ink2]);
+      await fold.hover();
+      await expect.poll(async () => (await css(fold, ['color']))[0]).toBe(ink);
+    });
+  }
+});
+
 test.describe('the focus ring (0.23)', () => {
   /* it was currentColor: on the current chip, the surface's colour, unseen on Plain light */
   for (const look of [{ scheme: 'light', tone: null }, { scheme: 'dark', tone: null }, { scheme: 'light', tone: 'slate-teal' }] as const) {

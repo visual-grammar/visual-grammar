@@ -182,3 +182,49 @@ test('draws the grid\'s strips again, narrower, when the window narrows', async 
   await expect.poll(async () => Math.abs(await width() - await cell())).toBeLessThanOrEqual(1);
   expect(await width()).toBeLessThan(before - 1);
 });
+
+/* ---------- the filters (1.3, design.md § Tenses → The filters, and → Contrast) ---------- */
+
+/* The filters had no focus style of their own and took the browser's ring, which on the pressed
+   button is the colour of its ink fill: 1.00:1, unseen. "All 12" is pressed when the page opens,
+   and it is the first filter the keyboard reaches. */
+for (const scheme of ['light', 'dark'] as const) {
+  test(`rings a focused filter, pressed or not, with 2 px of ink 2 px out from its pill, ${scheme}`, async ({ page }) => {
+    await page.emulateMedia({ colorScheme: scheme });
+    for (const [f, pressed] of [['all', 'true'], ['past', 'false']] as const) {
+      const button = page.locator(`.filters button[data-f="${f}"]`);
+      await button.focus();
+      expect(await button.evaluate(el => el.matches(':focus-visible')), `${f}: shown as focused`).toBe(true);
+      const r = await button.evaluate(el => {
+        const cs = getComputedStyle(el);
+        return { pressed: el.getAttribute('aria-pressed'), style: cs.outlineStyle, width: cs.outlineWidth, offset: cs.outlineOffset, colour: cs.outlineColor, ink: getComputedStyle(document.body).color };
+      });
+      expect(r, f).toEqual({ pressed, style: 'solid', width: '2px', offset: '2px', colour: r.ink, ink: r.ink });
+    }
+  });
+
+  /* in dark a time's swatch met the pale ink of the pressed fill at 2.63 to 2.99:1 */
+  test(`rings the swatch of a pressed time in the surface, and no other swatch, ${scheme}`, async ({ page }) => {
+    await page.emulateMedia({ colorScheme: scheme });
+    await page.locator('.filters button[data-f="past"]').click();
+    await expect(page.locator('.filters button[data-f="past"]')).toHaveAttribute('aria-pressed', 'true');
+    const rings = await page.locator('.filters button[data-f]:not([data-f="all"])').evaluateAll(els => els.map(b => ({
+      f: b.getAttribute('data-f'),
+      /* the pressed button's label is in the surface's colour, as its ring is */
+      label: getComputedStyle(b).color,
+      shadow: getComputedStyle(b.querySelector('.sw') ?? b).boxShadow,
+    })));
+    const [past, present, future] = rings;
+    expect(past?.shadow).toBe(`${past?.label ?? ''} 0px 0px 0px 2px`);
+    expect([present?.shadow, future?.shadow]).toEqual(['none', 'none']);
+    const surface = await page.evaluate(() => {
+      const probe = document.createElement('i');
+      probe.style.color = 'var(--surface)';
+      document.body.append(probe);
+      const c = getComputedStyle(probe).color;
+      probe.remove();
+      return c;
+    });
+    expect(past?.label).toBe(surface);
+  });
+}

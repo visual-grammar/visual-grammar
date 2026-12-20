@@ -12,14 +12,18 @@ export const Z: Readonly<Record<MarkKind, number>> = {band:0, bar:1, span:2, lin
 /** Rounds to one decimal place. */
 export const f1 = (n: number): number => Math.round(n*10)/10;
 
-/** The pieces a fading end is made of: width and opacity, nearest first. A bar, a thin
-    bar and a span share them, each at its own height. */
-const FADE: readonly (readonly [number, number])[] = [[7,.55],[5,.34],[3,.18]];
+/** The pieces a fading end is made of, nearest first: each piece's width, and the gap
+    before it. Each is shorter and further out than the one before, 24 px in all, and
+    each is at its mark's full strength: the fade says "not stated" by its broken shape,
+    never by faintness (design.md § Tenses → Contrast, 1.3). A bar, a thin bar and a span
+    share them, each at its own height. */
+const FADE: readonly (readonly [number, number])[] = [[6,3],[4,4],[2,5]];
 /** The thin bar's height, in both sizes; the span's hairline, and its fading pieces. */
 const THIN = 4, HAIR = 1.5;
 /** How far short of the now line a cut fading end stops (half the line's 1.5 px, rounded
-    up), and the shortest piece worth drawing once cut. */
-const NOW_CLEAR = 1, MIN_PIECE = 1;
+    up), and the shortest piece worth drawing once cut: narrower, a piece at full strength
+    lies across two half-covered pixels at half its contrast. */
+const NOW_CLEAR = 1, MIN_PIECE = 2;
 
 interface Label { x: number; text: string; lv: Level }
 
@@ -42,15 +46,19 @@ export function timelineSvg(t: Pick<Tense, 'time' | 'marks'>, W: number, compact
      that reaches now is left as it is. */
   const stop = (m: { a: number; b: number }, dir: 1 | -1): number =>
     dir > 0 ? (m.b < 50 ? X(50) - NOW_CLEAR : Infinity) : (m.a > 50 ? X(50) + NOW_CLEAR : -Infinity);
-  /* the pieces of a fading end: from x outwards (dir) up to the stop, h high, centred on y;
-     a piece the stop cuts is shortened, or left out when too short to see */
+  /* the pieces of a fading end: from x outwards (dir), each after its gap, up to the stop,
+     h high, centred on y, each with the class "fade" and no opacity; a piece the stop cuts
+     is shortened, or left out when too short to see */
   const fade = (x: number, dir: 1 | -1, h: number, cls: string, end: number, y: number = ax): string => {
-    let out = '', pos = x + dir*3;
-    FADE.forEach(([w,o]) => {
+    let out = '', pos = x;
+    FADE.forEach(([w,g]) => {
+      pos += dir*g;
       const x0 = dir > 0 ? pos : Math.max(pos - w, end), x1 = dir > 0 ? Math.min(pos + w, end) : pos;
-      if(x1 - x0 >= MIN_PIECE)
-        out += `<rect class="${cls}" x="${f1(x0)}" y="${f1(y-h/2)}" width="${f1(x1-x0)}" height="${h}" rx="${f1(Math.min(2, h/2))}" opacity="${o}"/>`;
-      pos += dir*(w+3);
+      /* judged at the width it is drawn, so that a piece cut to 2 px is not lost to 1.9999 */
+      const width = f1(x1 - x0);
+      if(width >= MIN_PIECE)
+        out += `<rect class="${cls} fade" x="${f1(x0)}" y="${f1(y-h/2)}" width="${width}" height="${h}" rx="${f1(Math.min(2, h/4))}"/>`;
+      pos += dir*w;
     });
     return out;
   };

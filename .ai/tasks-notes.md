@@ -1887,6 +1887,75 @@ review, follow-up and second review, and above all the calls of
 variety and register (*shall*, *gotten*, *didn't used to*, the shift
 in reported speech, *I'm loving it*, *if I were / was*).
 
+### 1.3 Contrast of every colour pair
+
+Measured 2026-12-20 by `tester`, in Chromium 160 at scale 1, with
+axe-core 4.14.1 and the pixels of the pictures, on `dist/` from main
+1ee8206: home, English, Arabic and tenses, light and dark, at 1440
+and 390 px, the whole page; the shell in six views on each tone and
+Plain; hover and focus, the tooltip, settings and the notice; the
+tenses page with the shell blocked. 5,426 axe passes, no violation,
+1,268 it could not judge, each measured from the pixels instead (on
+the nodes axe did judge, the two agree, median 0.00, largest 0.17).
+No text fails anywhere. What failed, under 3:1: the light past and
+present on the tenses page (2.88, 2.54), as marks, swatches, bullets
+and a target card's outline; every fading piece in both themes; the
+legend's fainter pieces; the axis; the compact pane's planned icons
+at half strength (2.07, 2.58); the time swatches on the pressed
+filter in dark; and the pressed filter's focus ring, the browser's,
+the colour of its fill (1.00, invisible in the pictures). Two lows
+of 0.23 were taken while the drawer still slid in: Aurora 6.73 and
+Graphite 8.11 are right, both passing. The tones leave the page
+alone, every colour and every picture. The full report and its
+scripts are kept outside the repository, in the session's scratchpad.
+
+The designer chose the fixes the same day (design.md § Tokens,
+§ Tenses → Contrast, The filters, § The shell): light `--past`
+`#ea580c` and `--present` `#00957a`, at least 3.24 on every ground;
+the fading end redrawn, not raised: three pieces at full strength,
+shorter and further apart, so its meaning rests on its broken shape;
+the legend's icons in full ink; the axis kept as the frame, not held
+to 3:1; a 2 px ring of the page's ink round a focused filter, and a
+ring of `--surface` round a pressed filter's swatch; "Compact" in
+the chrome's ink when hovered; a `--ink-2` edge on the search box.
+Decided (Q43, for the owner to overturn): the compact pane no longer
+draws planned topics; they are not controls, and there the icon was
+their only sign; the open pane, the drawer and the language page
+still show them. Decided: Ember's glow sitting under the page is not
+a contrast fault, so it stays an open point outside 1.3. The
+linguist keeps the name "Fading end" (*fade*, to disappear little by
+little; the words after the dash carry the meaning).
+
+Built 2026-12-20 by `frontend` on the branch `task-1.3`, every figure
+of the designer's matching the code. Decided by `frontend`: a piece
+is kept or dropped by its width as drawn, rounded, so a piece of
+exactly 2 px is not lost to rounding; `.fold`'s `!important` gave way
+to a more specific selector. Tests: `tenses-contrast.test.ts`, new,
+works every ratio out from the page's tokens (light past 3.236 and
+present 3.422 at their lowest, on the wash) and the distance between
+the three times for normal sight and three kinds of colour blindness
+(present and future under tritanopia the closest, 15.0 against a
+floor of 12), and finds no opacity in any drawing or icon; the
+drawing's pieces, the legend's icons, the compact pane, the search
+box's edge, the filters' focus and the swatch's ring in the unit, DOM
+and browser tests. On the old code 30 of them fail. Pictures: nine
+renewed and two new (`filters-focus-*`), Windows set, each looked at
+by `frontend` and the three that matter by the main session.
+
+Checked: `npm test` (by `frontend`) exit 0; Vitest 22 files, 876
+passed; coverage 96.86/95.11/96.67/96.55; Playwright 430 passed, 36
+skipped (each a skip the specs already had).
+
+Not done yet, so 1.3 stays open: the designer's look at the new
+pictures, in particular the 320 px overview, where the past
+continuous's later fade is cut to one piece and may read as a second
+short bar (the linguist's acceptance of the rule on fades rests on a
+cut fade still looking like a fade), and the present simple card,
+whose fade pieces must not read as the dots of repetition (the main
+session saw them as dashes, unlike the dots); design.md's lines that
+still say planned; the Linux pictures, which the owner takes with
+"Screenshots for Linux".
+
 ## Session log
 
 ### 2026-12-12

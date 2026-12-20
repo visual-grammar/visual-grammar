@@ -285,19 +285,40 @@ describe('the page as it is written', () => {
     }
   });
 
-  it('draws the legend\'s new icons as the marks are drawn: a thin bar fading at both ends, a span over a dot', () => {
+  /* 1.3 (design.md § Tenses → The legend): the pieces were at 55, 34 and 18% of the ink, the fainter two
+     under 3:1; now every piece is in full ink, and the fade is drawn as on a strip: shorter and further out */
+  it('draws the legend\'s icons as the marks are drawn, in full ink: a thin bar fading at both ends, a fading end, a span over a dot', () => {
     const icon = (name: string): HTMLElement => {
       const d = list('.legend > div').find(x => must('b', x).textContent === name);
       if(!d) throw new Error(`no ${name} in the legend`);
       return must('svg', d);
     };
-    const thin = list('rect', icon('Thin bar'));
-    expect(thin.map(r => r.getAttribute('height'))).toEqual(['4', '4', '4', '4', '4', '4', '4']);
-    expect(thin.map(r => r.getAttribute('opacity'))).toEqual(['.18', '.34', '.55', null, '.55', '.34', '.18']);
+    const size = (r: HTMLElement): (string | null)[] => [r.getAttribute('x'), r.getAttribute('width'), r.getAttribute('height')];
+    /* a bar 12 long, its pieces 4, 3 and 2 long and 2, 2 and 3 apart outwards, at both ends */
+    expect(list('rect', icon('Thin bar')).map(size)).toEqual([
+      ['1', '2', '4'], ['6', '3', '4'], ['11', '4', '4'], ['17', '12', '4'], ['31', '4', '4'], ['37', '3', '4'], ['43', '2', '4']]);
+    /* a bar 20 long, then pieces 6, 4 and 2 long after gaps of 3, 4 and 5, as on a strip */
+    expect(list('rect', icon('Fading end')).map(size)).toEqual([['1', '20', '12'], ['24', '6', '12'], ['34', '4', '12'], ['43', '2', '12']]);
+    /* the hairline from 18, its pieces 4, 3 and 2 long, nearest first; the dot under its middle */
     const span = icon('Span');
-    expect(list('path', span).map(p => [p.getAttribute('fill'), p.getAttribute('stroke')])).toEqual([['none', 'currentColor']]);
-    expect(list('circle.lg', span)).toHaveLength(1);
-    expect(list('rect', span).map(r => r.getAttribute('opacity'))).toEqual(['.55', '.34', '.18']);
+    expect(list('rect', span).map(size)).toEqual([['12', '4', '1.5'], ['6', '3', '1.5'], ['1', '2', '1.5']]);
+    expect(list('path', span).map(p => [p.getAttribute('d'), p.getAttribute('fill'), p.getAttribute('stroke')])).toEqual([['M18 4H41V10', 'none', 'currentColor']]);
+    expect(list('circle.lg', span).map(c => c.getAttribute('cx'))).toEqual(['29.5']);
+    /* every filled shape in the ink of .lg, and nothing in the legend made fainter */
+    for(const svg of list('.legend svg')){
+      for(const shape of list('rect, circle', svg)) expect(shape.getAttribute('class') === 'lg' || shape.getAttribute('fill') === 'none', shape.outerHTML).toBe(true);
+      for(const el of list('*', svg)){
+        expect(['opacity', 'fill-opacity', 'stroke-opacity'].filter(a => el.hasAttribute(a)), el.outerHTML).toEqual([]);
+        expect(el.getAttribute('style'), el.outerHTML).toBeNull();
+      }
+    }
+  });
+
+  it('rings a focused filter in ink outside its pill, pressed or not, and a pressed time\'s swatch in the surface (1.3)', () => {
+    expect(STYLE).toContain('.filters button:focus-visible{outline:2px solid var(--ink);outline-offset:2px}');
+    expect(STYLE).toContain('.filters button[aria-pressed="true"] .sw{box-shadow:0 0 0 2px var(--surface)}');
+    /* every time's filter has its swatch to ring */
+    expect(list('.filters button[data-f]:not([data-f="all"])').map(b => list('i.sw', b).length)).toEqual([1, 1, 1]);
   });
 
   it('has none of the views taken off, nor their carousel, nor their marks, nor their words', () => {

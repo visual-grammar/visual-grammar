@@ -1,4 +1,6 @@
 // @vitest-environment happy-dom
+import { readFileSync } from 'node:fs';
+import { resolve } from 'node:path';
 import { beforeEach, describe, expect, it, vi } from 'vitest';
 import { SITE, type Site } from '../../src/site-data.ts';
 import { renderHome, renderLanguage, type PageTools } from '../../src/shell/pages.ts';
@@ -15,6 +17,18 @@ beforeEach(() => {
   app = document.getElementById('app')!;
 });
 const texts = (sel: string): string[] => [...app.querySelectorAll(sel)].map(e => e.textContent.trim());
+
+/** WCAG's contrast ratio of two colours written #rrggbb. */
+function contrast(a: string, b: string): number {
+  const lum = (h: string): number => {
+    const [r = 0, g = 0, bl = 0] = [1, 3, 5].map(i => parseInt(h.slice(i, i + 2), 16) / 255)
+      .map(s => s <= 0.04045 ? s / 12.92 : ((s + 0.055) / 1.055) ** 2.4);
+    return 0.2126 * r + 0.7152 * g + 0.0722 * bl;
+  };
+  if (![a, b].every(c => /^#[0-9a-f]{6}$/i.test(c))) throw new Error(`not #rrggbb: ${a}, ${b}`);
+  const [hi = 0, lo = 0] = [lum(a), lum(b)].sort((x, y) => y - x);
+  return (hi + 0.05) / (lo + 0.05);
+}
 
 describe('the home page', () => {
   it('states the aim before it lists anything', () => {
@@ -87,6 +101,29 @@ describe('the home page', () => {
     it('has a labelled search box beside the heading', () => {
       const input = app.querySelector<HTMLInputElement>('.sec-head .search')!;
       expect([input.type, input.getAttribute('aria-label'), input.placeholder]).toEqual(['search', 'Find a language', 'Find a language']);
+    });
+
+    /* 1.3: its edge is the field's only sign, so a mark of 3:1 against the page. In --border it was
+       1.18:1 in light and 1.49:1 in dark; in --ink-2 it is 5.45 and 7.17 (design.md, the home page) */
+    it.each(['light', 'dark'])('edges its search box in secondary ink, 3:1 or more against the page, %s', theme => {
+      const css = readFileSync(resolve(import.meta.dirname, '../../src/assets/site.css'), 'utf8');
+      const style = document.createElement('style');
+      style.textContent = css;
+      document.head.append(style);
+      document.documentElement.dataset.theme = theme;
+      try {
+        /* drawn again after the theme is set, so that nothing is read from before it */
+        renderHome(app, Object.assign(copy(), { searchFrom: 2 }), tools);
+        const input = app.querySelector<HTMLInputElement>('.search')!;
+        const root = getComputedStyle(document.documentElement);
+        const [edge, ink2, page] = [getComputedStyle(input).borderTopColor, root.getPropertyValue('--ink-2').trim(), root.getPropertyValue('--page').trim()];
+        expect(edge).toBe(ink2);
+        expect(getComputedStyle(input).borderTopStyle).toBe('solid');
+        expect(contrast(ink2, page), `${ink2} on ${page}`).toBeGreaterThanOrEqual(3);
+      } finally {
+        style.remove();
+        delete document.documentElement.dataset.theme;
+      }
     });
 
     it('finds a language by its English or its own name', () => {

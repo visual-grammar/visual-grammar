@@ -71,6 +71,28 @@ test('the grid, light', async ({ page }) => {
   await expect(page.locator('#grid .panel')).toHaveScreenshot('grid-light.png');
 });
 
+/* The filters' focus ring (1.3, design.md § Tenses → The filters): on the pressed "All 12", the first
+   filter the keyboard reaches, where the browser's own ring had been the colour of the fill. The
+   shell is hidden, as for the card above; the picture is the row of filters with room for the ring. */
+for (const scheme of ['light', 'dark'] as const) {
+  test(`the filters, "All 12" focused from the keyboard, ${scheme}`, async ({ page }) => {
+    await page.emulateMedia({ colorScheme: scheme });
+    await open(page, TOPIC);
+    await page.locator('#vg-shell').evaluate(el => { el.style.visibility = 'hidden'; });
+    const all = page.locator('.filters button[data-f="all"]');
+    await all.evaluate((el: HTMLElement) => { el.scrollIntoView({ block: 'center', behavior: 'instant' }); el.focus({ preventScroll: true }); });
+    expect(await all.evaluate(el => el.matches(':focus-visible')), 'shown as focused').toBe(true);
+    const clip = await page.locator('.filters').evaluate(el => {
+      const boxes = [...el.children].map(c => c.getBoundingClientRect());
+      const left = Math.min(...boxes.map(b => b.left)), top = Math.min(...boxes.map(b => b.top));
+      const right = Math.max(...boxes.map(b => b.right)), bottom = Math.max(...boxes.map(b => b.bottom));
+      /* the ring lies 2 px out and is 2 px wide: 8 px all round holds it with room */
+      return { x: Math.floor(left - 8), y: Math.floor(top - 8), width: Math.ceil(right - left + 16), height: Math.ceil(bottom - top + 16) };
+    });
+    await expect(page).toHaveScreenshot(`filters-focus-${scheme}.png`, { clip });
+  });
+}
+
 test('both panes compact, on a tone', async ({ page }) => {
   await page.emulateMedia({ colorScheme: 'light' });
   await open(page, TOPIC);

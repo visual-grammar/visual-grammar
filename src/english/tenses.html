@@ -11,7 +11,7 @@
   color-scheme: light;
   --page:#f9f9f9; --surface:#ffffff; --ink:#191919; --ink-2:#666666;
   --grid:#e7e7e7; --axis:#c2c2c2; --border:rgba(11,11,11,.10); --wash:rgba(11,11,11,.045);
-  --past:#f47230; --present:#00b894; --future:#257de0;
+  --past:#ea580c; --present:#00957a; --future:#257de0;
 }
 @media (prefers-color-scheme: dark){
   :root:not([data-theme="light"]){
@@ -153,6 +153,8 @@ tbody th small{display:block;font-weight:400;color:var(--ink-2);font-size:13px;m
 .filters button{font:inherit;font-size:14px;display:inline-flex;gap:7px;align-items:center;cursor:pointer;
   background:var(--surface);color:var(--ink);border:1px solid var(--border);border-radius:999px;padding:6px 14px}
 .filters button[aria-pressed="true"]{background:var(--ink);color:var(--surface);border-color:var(--ink)}
+.filters button:focus-visible{outline:2px solid var(--ink);outline-offset:2px}
+.filters button[aria-pressed="true"] .sw{box-shadow:0 0 0 2px var(--surface)}
 .group{margin-top:34px}
 .group[hidden]{display:none}
 .group-h{display:flex;align-items:center;gap:10px;font-size:13px;letter-spacing:.08em;text-transform:uppercase}
@@ -267,11 +269,11 @@ footer{margin-top:56px;padding-top:18px;border-top:1px solid var(--border);font-
     <div class="legend">
       <div><svg width="46" height="18" aria-hidden="true"><circle class="lg" cx="23" cy="9" r="6.5"/></svg><span><b>Dot</b> — one complete event</span></div>
       <div><svg width="46" height="18" aria-hidden="true"><rect class="lg" x="4" y="3" width="38" height="12" rx="4"/></svg><span><b>Bar</b> — an action that lasts</span></div>
-      <div><svg width="46" height="18" aria-hidden="true"><rect class="lg" x="1" y="7" width="2" height="4" rx="1" opacity=".18"/><rect class="lg" x="5" y="7" width="3" height="4" rx="1" opacity=".34"/><rect class="lg" x="10" y="7" width="4" height="4" rx="1" opacity=".55"/><rect class="lg" x="16" y="7" width="14" height="4" rx="2"/><rect class="lg" x="32" y="7" width="4" height="4" rx="1" opacity=".55"/><rect class="lg" x="38" y="7" width="3" height="4" rx="1" opacity=".34"/><rect class="lg" x="43" y="7" width="2" height="4" rx="1" opacity=".18"/></svg><span><b>Thin bar</b> — not limited in time: it holds now, and often in general</span></div>
-      <div><svg width="46" height="18" aria-hidden="true"><rect class="lg" x="2" y="3" width="24" height="12" rx="4"/><rect class="lg" x="29" y="3" width="6" height="12" rx="2.5" opacity=".55"/><rect class="lg" x="37" y="3" width="4" height="12" rx="2" opacity=".34"/><rect class="lg" x="43" y="3" width="3" height="12" rx="1.5" opacity=".18"/></svg><span><b>Fading end</b> — not finished, or the edge is not stated</span></div>
+      <div><svg width="46" height="18" aria-hidden="true"><rect class="lg" x="1" y="7" width="2" height="4" rx="1"/><rect class="lg" x="6" y="7" width="3" height="4" rx="1"/><rect class="lg" x="11" y="7" width="4" height="4" rx="1"/><rect class="lg" x="17" y="7" width="12" height="4" rx="2"/><rect class="lg" x="31" y="7" width="4" height="4" rx="1"/><rect class="lg" x="37" y="7" width="3" height="4" rx="1"/><rect class="lg" x="43" y="7" width="2" height="4" rx="1"/></svg><span><b>Thin bar</b> — not limited in time: it holds now, and often in general</span></div>
+      <div><svg width="46" height="18" aria-hidden="true"><rect class="lg" x="1" y="3" width="20" height="12" rx="4"/><rect class="lg" x="24" y="3" width="6" height="12" rx="2"/><rect class="lg" x="34" y="3" width="4" height="12" rx="2"/><rect class="lg" x="43" y="3" width="2" height="12" rx="1"/></svg><span><b>Fading end</b> — not finished, or the edge is not stated</span></div>
       <div><svg width="46" height="18" aria-hidden="true"><circle class="lg" cx="7" cy="9" r="3.5"/><circle class="lg" cx="18" cy="9" r="3.5"/><circle class="lg" cx="29" cy="9" r="3.5"/><circle class="lg" cx="40" cy="9" r="3.5"/></svg><span><b>Small dots</b> — it repeats (habit)</span></div>
       <div><svg width="46" height="18" aria-hidden="true"><circle cx="23" cy="9" r="6" fill="none" stroke="currentColor" stroke-width="2"/></svg><span><b>Ring</b> — the moment it is seen from</span></div>
-      <div><svg width="46" height="18" aria-hidden="true"><rect class="lg" x="9" y="3.25" width="3" height="1.5" rx=".75" opacity=".55"/><rect class="lg" x="5" y="3.25" width="2" height="1.5" rx=".75" opacity=".34"/><rect class="lg" x="1.5" y="3.25" width="1.5" height="1.5" rx=".75" opacity=".18"/><path d="M14 4H41V10" fill="none" stroke="currentColor" stroke-width="1.5"/><circle class="lg" cx="27" cy="12" r="4.5"/></svg><span><b>Span</b> — at some time in this stretch; the form does not say when</span></div>
+      <div><svg width="46" height="18" aria-hidden="true"><rect class="lg" x="12" y="3.25" width="4" height="1.5" rx=".75"/><rect class="lg" x="6" y="3.25" width="3" height="1.5" rx=".75"/><rect class="lg" x="1" y="3.25" width="2" height="1.5" rx=".75"/><path d="M18 4H41V10" fill="none" stroke="currentColor" stroke-width="1.5"/><circle class="lg" cx="29.5" cy="12" r="4.5"/></svg><span><b>Span</b> — at some time in this stretch; the form does not say when</span></div>
       <div><svg width="46" height="18" aria-hidden="true"><path d="M5 4 Q23 22 41 4" fill="none" stroke="currentColor" stroke-width="1.5" stroke-dasharray="4 3"/></svg><span><b>Dashed link</b> — it matters at that later moment</span></div>
     </div>
     <div class="keys">
