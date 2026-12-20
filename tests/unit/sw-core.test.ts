@@ -1,5 +1,6 @@
-import { describe, expect, it, vi } from 'vitest';
-import { CACHE_PREFIX, activate, handles, install, keptAt, respond, revalidating, type SwDeps } from '../../src/sw-core.ts';
+import fc from 'fast-check';
+import { afterEach, describe, expect, it, vi } from 'vitest';
+import { CACHE_PREFIX, NETWORK_WAIT_MS, activate, handles, install, keptAt, respond, revalidating, type SwDeps } from '../../src/sw-core.ts';
 
 /* A cache store with the few methods the worker uses. */
 function fakeCaches(initial: Record<string, Record<string, string>> = {}) {
@@ -104,9 +105,12 @@ describe('the service worker', () => {
 
   it('sends a request it cannot copy as it came, to the network and never to the kept copy (SEC-038)', async () => {
     const { caches } = fakeCaches({ 'vg-new': { 'index.html': 'kept' } });
-    /* not a real Request: the engine's copy throws, as an engine that refused a navigation's copy would */
-    const odd = { url: 'https://site.test/index.html', mode: 'navigate', method: 'GET' } as Request;
+    /* not a real Request: the engine's copy throws, as an engine that refused a navigation's copy
+       would; it has a signal, as every request has, so that the copy itself is what fails */
+    const odd = { url: 'https://site.test/index.html', mode: 'navigate', method: 'GET', signal: new AbortController().signal } as Request;
+    expect(() => new Request(odd, { cache: 'no-cache' })).toThrow();
     expect(revalidating(odd)).toBe(odd);
+    expect(revalidating(odd, new AbortController())).toBe(odd);
     const fetch = vi.fn(() => Promise.resolve(new Response('fresh')));
     const res = await respond(odd, deps(caches, fetch));
     expect(await res.text()).toBe('fresh');
@@ -201,5 +205,165 @@ describe('the service worker', () => {
     const nothing = fakeCaches();
     const nav = { url: 'https://site.test/unknown.html', mode: 'navigate' } as Request;
     expect((await respond(nav, deps(nothing.caches))).type).toBe('error');
+  });
+});
+
+/* A network that takes the request and is slow to answer, or never does (0.55): in
+   Firefox, under the whole suite's load, a page the worker took once waited the test's
+   thirty seconds with no answer. Only setTimeout is faked, so that bodies still read. */
+describe('the service worker, when the network is slow to answer', () => {
+  afterEach(() => { vi.useRealTimers(); });
+
+  const never = (): Promise<Response> => new Promise<Response>(() => undefined);
+  /** A network that begins its answer `ms` after it is asked, and notes each request. */
+  const after = (ms: number, body: string, sent: Request[] = []) => (r: Request): Promise<Response> => {
+    sent.push(r);
+    return new Promise<Response>(ok => setTimeout(() => { ok(new Response(body)); }, ms));
+  };
+  /** What respond() has answered so far, as time is moved on by hand. */
+  const watch = (p: Promise<Response>): { answer?: Response; failed?: unknown } => {
+    const seen: { answer?: Response; failed?: unknown } = {};
+    void p.then(r => { seen.answer = r; }, (e: unknown) => { seen.failed = e; });
+    return seen;
+  };
+
+  it('waits four seconds for the network, and no longer when a copy is kept', () => {
+    expect(NETWORK_WAIT_MS).toBe(4000);
+  });
+
+  it('answers with the kept copy once the network has not begun to answer in that time, and not before', async () => {
+    vi.useFakeTimers({ toFake: ['setTimeout', 'clearTimeout'] });
+    const { caches } = fakeCaches({ 'vg-new': { 'english/tenses.html': 'kept' } });
+    const seen = watch(respond(get('english/tenses.html?from=app'), deps(caches, never)));
+    await vi.advanceTimersByTimeAsync(NETWORK_WAIT_MS - 1);
+    expect(seen.answer).toBeUndefined();
+    await vi.advanceTimersByTimeAsync(1);
+    expect(await seen.answer?.text()).toBe('kept');
+  });
+
+  it('stops the request it gave up on, and keeps nothing of it', async () => {
+    vi.useFakeTimers({ toFake: ['setTimeout', 'clearTimeout'] });
+    const { caches, stores } = fakeCaches({ 'vg-new': { 'index.html': 'kept' } });
+    const sent: Request[] = [];
+    const seen = watch(respond(get('index.html'), deps(caches, after(3 * NETWORK_WAIT_MS, 'too late', sent))));
+    await vi.advanceTimersByTimeAsync(NETWORK_WAIT_MS);
+    expect(await seen.answer?.text()).toBe('kept');
+    expect(sent).toHaveLength(1);
+    expect(sent[0]?.signal.aborted).toBe(true);
+    await vi.advanceTimersByTimeAsync(3 * NETWORK_WAIT_MS);
+    expect(await stores.get('vg-new')?.get('index.html')?.text()).toBe('kept');
+  });
+
+  it('with no copy kept, waits for the network as long as it takes, and stops nothing', async () => {
+    vi.useFakeTimers({ toFake: ['setTimeout', 'clearTimeout'] });
+    const { caches } = fakeCaches({ 'vg-new': { 'index.html': 'home' } });
+    const sent: Request[] = [];
+    const seen = watch(respond(get('english/new-page.html'), deps(caches, after(10 * NETWORK_WAIT_MS, 'late but here', sent))));
+    await vi.advanceTimersByTimeAsync(10 * NETWORK_WAIT_MS - 1);
+    expect(seen).toEqual({});
+    await vi.advanceTimersByTimeAsync(1);
+    expect(await seen.answer?.text()).toBe('late but here');
+    expect(sent[0]?.signal.aborted).toBe(false);
+  });
+
+  it('with no copy kept, falls back as before once the network does fail', async () => {
+    vi.useFakeTimers({ toFake: ['setTimeout', 'clearTimeout'] });
+    const { caches } = fakeCaches({ 'vg-new': { 'index.html': 'home' } });
+    const failing = (): Promise<Response> => new Promise<Response>((_, no) => setTimeout(() => { no(new Error('offline')); }, 2 * NETWORK_WAIT_MS));
+    const nav = { url: 'https://site.test/english/unknown.html', mode: 'navigate' } as Request;
+    const seen = watch(respond(nav, deps(caches, failing)));
+    await vi.advanceTimersByTimeAsync(2 * NETWORK_WAIT_MS);
+    expect([seen.answer?.status, seen.answer?.headers.get('location')]).toEqual([302, 'https://site.test/index.html']);
+  });
+
+  it('past the wait, a store that will not open leaves the answer to the network', async () => {
+    vi.useFakeTimers({ toFake: ['setTimeout', 'clearTimeout'] });
+    const shut = { open: () => Promise.reject(new Error('full')) } as unknown as CacheStorage;
+    const seen = watch(respond(get('a.html'), deps(shut, after(2 * NETWORK_WAIT_MS, 'fresh'))));
+    await vi.advanceTimersByTimeAsync(NETWORK_WAIT_MS);
+    expect(seen).toEqual({});
+    await vi.advanceTimersByTimeAsync(NETWORK_WAIT_MS);
+    expect(await seen.answer?.text()).toBe('fresh');
+  });
+
+  it('takes an answer begun in time from the network, as before: no copy served, nothing stopped, no timer left', async () => {
+    vi.useFakeTimers({ toFake: ['setTimeout', 'clearTimeout'] });
+    const { caches, stores } = fakeCaches({ 'vg-new': { 'index.html': 'kept' } });
+    const sent: Request[] = [];
+    const seen = watch(respond(get('index.html'), deps(caches, after(NETWORK_WAIT_MS - 1, 'new', sent))));
+    await vi.advanceTimersByTimeAsync(NETWORK_WAIT_MS - 1);
+    expect(await seen.answer?.text()).toBe('new');
+    expect(sent[0]?.signal.aborted).toBe(false);
+    expect(sent[0]?.cache).toBe('no-cache');
+    expect(vi.getTimerCount()).toBe(0);
+    expect(await stores.get('vg-new')?.get('index.html')?.text()).toBe('new');
+  });
+
+  it('stops asking the network when the page itself gives up the request', () => {
+    vi.useFakeTimers({ toFake: ['setTimeout', 'clearTimeout'] });
+    const { caches } = fakeCaches();
+    const page = new AbortController();
+    const sent: Request[] = [];
+    const net = (r: Request): Promise<Response> => { sent.push(r); return never(); };
+    void respond(get('index.html', { signal: page.signal }), deps(caches, net));
+    expect(sent[0]?.signal.aborted).toBe(false);
+    page.abort();
+    expect(sent[0]?.signal.aborted).toBe(true);
+    vi.clearAllTimers();
+  });
+
+  it('sends no live request for a page that gave it up before the worker read it (SEC-039)', async () => {
+    vi.useFakeTimers({ toFake: ['setTimeout', 'clearTimeout'] });
+    const { caches } = fakeCaches({ 'vg-new': { 'index.html': 'kept' } });
+    const page = new AbortController();
+    page.abort();
+    const sent: Request[] = [];
+    const net = (r: Request): Promise<Response> => {
+      sent.push(r);
+      return r.signal.aborted ? Promise.reject(new DOMException('aborted', 'AbortError')) : Promise.resolve(new Response('fresh'));
+    };
+    const seen = watch(respond(get('index.html', { signal: page.signal }), deps(caches, net)));
+    await vi.advanceTimersByTimeAsync(0);
+    expect(sent).toHaveLength(1);
+    expect(sent[0]?.signal.aborted).toBe(true);
+    expect(await seen.answer?.text()).toBe('kept');
+  });
+
+  it('past the wait, a store that never answers holds up no answer the network then gives', async () => {
+    vi.useFakeTimers({ toFake: ['setTimeout', 'clearTimeout'] });
+    const stuck = { open: () => new Promise<Cache>(() => undefined) } as unknown as CacheStorage;
+    const sent: Request[] = [];
+    const seen = watch(respond(get('index.html'), deps(stuck, after(NETWORK_WAIT_MS + 1000, 'fresh', sent))));
+    await vi.advanceTimersByTimeAsync(NETWORK_WAIT_MS + 999);
+    expect(seen).toEqual({});
+    await vi.advanceTimersByTimeAsync(1);
+    expect(await seen.answer?.text()).toBe('fresh');
+    expect(sent[0]?.signal.aborted).toBe(false);
+  });
+
+  it('past the wait, serves a copy found before the network answers, though the store was slow to look in', async () => {
+    vi.useFakeTimers({ toFake: ['setTimeout', 'clearTimeout'] });
+    const { caches: real } = fakeCaches({ 'vg-new': { 'index.html': 'kept' } });
+    const slow = { open: (name: string) => new Promise<Cache>(ok => setTimeout(() => { ok(real.open(name)); }, 500)) } as unknown as CacheStorage;
+    const sent: Request[] = [];
+    const seen = watch(respond(get('index.html'), deps(slow, after(NETWORK_WAIT_MS + 1000, 'fresh', sent))));
+    await vi.advanceTimersByTimeAsync(NETWORK_WAIT_MS + 499);
+    expect(seen).toEqual({});
+    await vi.advanceTimersByTimeAsync(1);
+    expect(await seen.answer?.text()).toBe('kept');
+    expect(sent[0]?.signal.aborted).toBe(true);
+    vi.clearAllTimers();
+  });
+
+  it('for any network, answers from it when it begins in time, else from the kept copy if there is one (property)', async () => {
+    vi.useFakeTimers({ toFake: ['setTimeout', 'clearTimeout'] });
+    const delay = fc.oneof(fc.integer({ min: 0, max: NETWORK_WAIT_MS - 1 }), fc.integer({ min: NETWORK_WAIT_MS + 1, max: 4 * NETWORK_WAIT_MS }));
+    await fc.assert(fc.asyncProperty(delay, fc.boolean(), async (ms, kept) => {
+      const { caches } = fakeCaches(kept ? { 'vg-new': { 'index.html': 'kept' } } : {});
+      const seen = watch(respond(get('index.html'), deps(caches, after(ms, 'network'))));
+      await vi.advanceTimersByTimeAsync(Math.max(ms, NETWORK_WAIT_MS));
+      expect(await seen.answer?.text()).toBe(ms < NETWORK_WAIT_MS || !kept ? 'network' : 'kept');
+      vi.clearAllTimers();
+    }));
   });
 });

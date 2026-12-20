@@ -1,6 +1,8 @@
 /* What every browser test shares: a page that fails its test on a console
    error, a failed request, any request to another host or anything the
-   content security policy blocks. */
+   content security policy blocks. One console error is forgiven, and only in
+   the form and for the load it names: Firefox's, for a load the page itself
+   gave up (unexplained, below; tests/unit/watch.test.ts, watch.spec.ts). */
 import { expect, test as base, type Locator, type Page } from '@playwright/test';
 
 export const PAGES = ['index.html', 'english/index.html', 'arabic/index.html', 'english/tenses.html'] as const;
@@ -10,11 +12,33 @@ export interface Watch {
   errors: string[];
   outside: string[];
   failed: string[];
+  /** The address of each load the page itself gave up, by Firefox's word for it. */
+  abandoned: string[];
+}
+
+/** Whether a console error is Firefox's, word for word, for a load at `url` that
+    the site's worker at `worker` had begun to answer when the page gave it up by
+    going to another page (0.55). Only the line in the worker may vary. */
+export function cutOff(error: string, url: string, worker: string): boolean {
+  const head = `[JavaScript Error: "Failed to load ‘${url}’. A ServiceWorker intercepted the request and encountered an unexpected error." {file: "${worker}" line: `;
+  return error.startsWith(head) && /^\d+\}\]$/.test(error.slice(head.length));
+}
+
+/** The console errors that fail a test: every one, except Firefox's words for a
+    load the page gave up, once for each load given up at exactly that address.
+    The page had gone on to another page; no reader saw anything (0.55). */
+export function unexplained(w: Pick<Watch, 'errors' | 'abandoned'>, worker: string): string[] {
+  const left = [...w.errors];
+  for (const url of w.abandoned) {
+    const i = left.findIndex(e => cutOff(e, url, worker));
+    if (i >= 0) left.splice(i, 1);
+  }
+  return left;
 }
 
 export const test = base.extend<{ watch: Watch }>({
   watch: [async ({ page, baseURL }, use) => {
-    const w: Watch = { errors: [], outside: [], failed: [] };
+    const w: Watch = { errors: [], outside: [], failed: [], abandoned: [] };
     const origin = new URL(baseURL ?? 'http://127.0.0.1/').origin;
     page.on('console', m => { if (m.type() === 'error') w.errors.push(m.text()); });
     page.on('pageerror', e => w.errors.push(String(e)));
@@ -23,6 +47,7 @@ export const test = base.extend<{ watch: Watch }>({
       if (!u.startsWith(origin) && !u.startsWith('data:') && !u.startsWith('file:') && !u.startsWith('blob:')) w.outside.push(u);
     });
     page.on('response', r => { if (r.status() >= 400) w.failed.push(`${r.status()} ${r.url()}`); });
+    page.on('requestfailed', r => { if (r.failure()?.errorText === 'NS_BINDING_ABORTED') w.abandoned.push(r.url()); });
     /* every engine reports what the policy blocks as an event; not every one logs it */
     await page.addInitScript(() => {
       document.addEventListener('securitypolicyviolation', e => {
@@ -30,7 +55,7 @@ export const test = base.extend<{ watch: Watch }>({
       });
     });
     await use(w);
-    expect(w.errors, 'console errors').toEqual([]);
+    expect(unexplained(w, new URL('sw.js', baseURL ?? 'http://127.0.0.1/').href), 'console errors').toEqual([]);
     expect(w.outside, 'requests to another host').toEqual([]);
     expect(w.failed, 'failed requests').toEqual([]);
   }, { auto: true }],

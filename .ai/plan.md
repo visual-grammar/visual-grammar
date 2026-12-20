@@ -118,10 +118,14 @@ behind a guard that refuses a push without the token, and decide
 small choices
 themselves, writing them down (0.54, Q42, Q43); PR #2 went the
 whole way on 2026-12-19, and PR #3 (0.46 to 0.51) the same day; the
-deploy that waited was approved by the owner and went live. Next:
-0.55, the worker's error in Firefox under load; 0.52 ends once the
-owner tries the installed app, 0.40 and 0.54 once the token is
-regenerated.
+deploy that waited was approved by the owner and went live. On
+2026-12-20 the Firefox hang seen three times in CI met a limit on
+the worker's wait for the network, four seconds, then the kept copy
+(0.55, Q52), its cause still not shown; and the worker's error of
+2026-12-19 was explained, a load the page gave up, which no longer
+fails a test. Next: 1.3; 0.55 ends once CI shows the hang gone, 0.52
+once the owner tries the installed app, 0.40 and 0.54 once the token
+is regenerated.
 
 ## The phases
 

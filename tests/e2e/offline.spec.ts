@@ -1,7 +1,8 @@
 /* The offline copy, in Chromium and Firefox, the engines where Playwright
    runs the site's worker. Only in Chromium can it switch the worker's network
-   off: the tests that need that are tagged, and Firefox leaves them out
-   (playwright.config.ts). */
+   off, or hold a request the worker makes: the tests that need that are tagged,
+   and Firefox leaves them out (playwright.config.ts). */
+import { NETWORK_WAIT_MS } from '../../src/sw-core.ts';
 import { PAGES, expect, open, shell, test } from './fixtures.ts';
 
 const ready = (page: import('@playwright/test').Page): Promise<void> => page.evaluate(async () => {
@@ -63,4 +64,24 @@ test('online, a reader always gets the newest page, not the kept one', async ({ 
   });
   await open(page, 'english/index.html');
   await expect(page.locator('h1')).toHaveText('English');
+});
+
+/* A network that takes the worker's request and never answers, as a failing connection
+   does (0.55). Only Chromium lets Playwright hold a request the worker itself makes, so
+   this goes with the tests that switch the worker's network off. */
+test('a page whose network never answers opens from the kept copy once the worker has waited', { tag: '@network-off' }, async ({ page, context }) => {
+  await open(page, 'index.html');
+  await ready(page);
+  const held: string[] = [];
+  await context.route('**/english/index.html', async route => {
+    if (!route.request().serviceWorker()) { await route.fallback(); return; }
+    held.push(route.request().url());
+  });
+  const start = Date.now();
+  await page.goto('english/index.html', { timeout: 3 * NETWORK_WAIT_MS });
+  await expect(page.locator('main h1')).toHaveText('English');
+  await expect(shell(page).locator('.bar')).toBeVisible();
+  expect(Date.now() - start).toBeGreaterThanOrEqual(NETWORK_WAIT_MS);
+  expect(held).toHaveLength(1);
+  expect(held[0]).toMatch(/\/english\/index\.html$/);
 });

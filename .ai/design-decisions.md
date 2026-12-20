@@ -637,6 +637,28 @@ installed app not yet, 0.52)**
   Actions (`GITHUB_SHA`). Revisited at 0.52: the host's cache
   served the new `release.json` and shell together at the edge
   read; nothing to change.
+- **How long the worker waits for the network** (0.55, 2026-12-20,
+  `frontend`, decided by the main session for the owner to
+  overturn). Network first still, but the worker waits four seconds
+  (`NETWORK_WAIT_MS`) for the network to begin its answer; past
+  that it answers with the kept copy, if there is one, and stops the
+  request. A request with no kept copy waits for the network as long
+  as it takes, since a slow network is not an offline one; a network
+  that fails falls back as before. Why: in CI, Firefox navigations
+  hung for the whole 30 s of a test with the worker never answering,
+  cause not shown; without a limit, any request the network never
+  starts to answer holds the page for ever, on a poor connection as
+  in a test. Four seconds is past what a slow phone takes to begin a
+  page and short of what a reader waits for. Within a build the copy
+  is the same bytes as the network's; right after a deploy, until the
+  reader's worker is replaced, it can be the build before's, and the
+  release check offers Refresh only when that stale file is the
+  shell, not a page. The owner accepted that by name (D9, Q52,
+  [security.md](security.md) SEC-039). The copy of a fresh answer is still
+  kept in the background, not awaited. Alternatives: no limit (a
+  page waits for ever), three seconds (older files served more often
+  after a deploy on a slow line), keeping the late answer, a
+  fallback home for requests with no copy.
 
 ## A note on older entries
 

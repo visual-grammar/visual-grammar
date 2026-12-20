@@ -55,7 +55,7 @@
 - [x] 0.53 Say in `usage.md` and `conventions.md` when the release number is raised and by whom; set the first number
 - [~] 0.54 Sessions push their branches, open pull requests and move `main` once CI passes, behind a guard that needs the session token; small choices decided and written down (Q42, Q43)
 - [~] 0.40 A fine-grained token for this repository only, and sessions using it instead of the owner's login (Q23)
-- [ ] 0.55 The worker's error in Firefox under the whole suite's load: why a request fails between two pages, and the fix, so no test fails sometimes
+- [~] 0.55 The worker's error in Firefox under the whole suite's load: why a request fails between two pages, and the fix, so no test fails sometimes
 - [ ] 0.16 Phase exit: the site is public and checked; the owner has looked
 
 ## Phase 1: English
@@ -136,3 +136,5 @@
 - [ ] B.7 Mutation testing, to measure the tests themselves
 - [ ] B.8 A performance budget measured in a browser, beyond file sizes
 - [ ] B.9 If a Firefox page load hangs in CI again: find its cause, or move to the Playwright whose Firefox fixes it (Q34)
+- [ ] B.10 Let two runs of the suite share a machine: the browser tests' port set per run, the build swapped into `dist/` whole
+- [ ] B.11 Three tests near their time limit under load: make them cheaper, or give each a limit with its reason

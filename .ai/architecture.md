@@ -219,8 +219,11 @@ The site can be installed and read with no connection (#13).
   published file, so the whole site is there offline after one
   visit. It answers the site's own `GET` requests under its own
   scope from the network, and keeps a copy only of the site's root
-  and the files of its list, stored without their query; only when
-  the network fails does it answer from the copy. It never answers
+  and the files of its list, stored without their query. It answers
+  from the copy when the network fails, or has not begun to answer
+  within four seconds (`NETWORK_WAIT_MS`), and then stops that
+  request; a request with no copy waits for the network as long as
+  it takes (**built 2026-12-20, 0.55**, #25). It never answers
   or keeps `release.json`. **Built 2026-12-19 (0.51).** It asks past
   the browser's cache: each file of the list at install with
   `cache: 'reload'`, each answer with `new Request(req, { cache:
