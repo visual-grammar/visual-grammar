@@ -17,7 +17,7 @@ team in `.claude/agents/`.
 
 ## Where things stand
 
-2026-12-19: **Phase 0** (foundation). The site has a home page, an
+2026-12-20: **Phase 0** (foundation). The site has a home page, an
 English and an Arabic language page, one topic page (English tenses)
 and the shell around them: a top bar with settings, a left pane of
 topics, a right pane of the page's sub-topics, both able to fold,
@@ -50,7 +50,9 @@ Sessions push their branches, open a pull request and move `main`
 once its CI passes, behind a guard that refuses a push without the
 token (0.54, Q42); small choices are decided and written down
 (Q43). The designer reviewed the shell and its eight findings were
-fixed (0.23). Next: 0.55; 0.52 ends once the owner tries the
+fixed (0.23). The tenses page has a brief and the linguist's review
+(1.1); two overview views close to another's chart came off it (Q47).
+Next: 1.2, the review's fixes; 0.52 ends once the owner tries the
 installed app, 0.40 and 0.54 once the token is regenerated.
 See `.ai/plan.md`.
 

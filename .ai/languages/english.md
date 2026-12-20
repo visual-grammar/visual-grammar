@@ -60,7 +60,7 @@ As used on the tenses page; other pages keep them.
 
 | Topic | File | State | Notes |
 |---|---|---|---|
-| Tenses | `src/english/tenses.html`, with `tenses.ts` and `tenses/`; published as `english/tenses.html` | drawn 2026-12-12, no brief, not reviewed | Twelve forms on a timeline; a grid by meaning; exceptions. Its script was moved into typed modules the same day (0.29) and tests hold its data whole, which is not a review. 1.1 writes its brief and reviews it |
+| Tenses | `src/english/tenses.html`, with `tenses.ts` and `tenses/`; published as `english/tenses.html` | drawn 2026-12-12; brief written and the page reviewed by the linguist 2026-12-19, changes needed (1.2) | Twelve forms on a timeline; a grid by meaning; exceptions. Its script was moved into typed modules the same day (0.29) and tests hold its data whole, which is not a review. Its brief and the review's thirty findings are in [english/tenses.md](english/tenses.md); 1.2 fixes them |
 | Prepositions | | planned (1.5) | Scope to be set by the brief: place, movement, time; which prepositions; phrasal verbs in or out |
 | Quantity | | planned (1.10) | Scope to be set by the brief: countable and uncountable, some and any, much and many, few and little, and how far into articles and numbers |
 | Conjunctions | | planned (1.14) | Scope to be set by the brief: coordinating, subordinating, correlative; how far into linking adverbs |

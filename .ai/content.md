@@ -138,9 +138,10 @@ here shows). A page whose tests pass is not thereby reviewed.
 | reviewed | The linguist's review has no open finding, and the person decision #10 requires has read it |
 | published | Reviewed, and at the public address |
 
-The English tenses page is **drawn**: it was made before any brief,
-so 1.1 writes the brief from the page and reviews the page against
-the grammar itself.
+The English tenses page is **drawn**: it was made before any brief.
+Its brief was written afterwards from the grammar, not from the page,
+so that the review measured the page against something it had not
+shaped (1.1, 2026-12-19); the review's findings are fixed in 1.2.
 
 An AI linguist's review is not a native speaker's. For English and
 Arabic the owner's reading completes the review. For any other

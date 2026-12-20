@@ -11,7 +11,7 @@ phase's number is the first part of its tasks' numbers.
 
 ## Where things stand
 
-2026-12-18: **Phase 0** (foundation). Six inputs are recorded. The
+2026-12-20: **Phase 0** (foundation). Six inputs are recorded. The
 shaping, repository, TypeScript and licence questions are answered
 (Q1 to Q7, Q16 to Q20). The doc set, the agent team and the skills are
 written (0.4 to 0.7) and were read through against the TypeScript
@@ -58,14 +58,15 @@ licence files, `LICENSE` and `LICENSE-CONTENT`, name Ramy Ezzat
 The repository is public at
 https://github.com/visual-grammar/visual-grammar since 2026-12-12
 (0.13); the site is published at
-https://visual-grammar.github.io/visual-grammar/ since 2026-12-13 (0.15), by CI,
-which runs every test (0.14). The designer reviewed the rebuilt shell on
-2026-12-19 and its eight findings were fixed the same day (0.23); the
-app has not been installed on any device (0.24). No test says whether
-the grammar is right: the tenses page was drawn before this plan and no
-linguist has reviewed it. Two of its three overview views were found
-close to a chart in the research folder and removed on the owner's word
-on 2026-12-19 (1.2). The owner approved the site in the preview (0.8).
+https://visual-grammar.github.io/visual-grammar/ since 2026-12-13
+(0.15), by CI, which runs every test (0.14). The designer reviewed the
+rebuilt shell on 2026-12-19 and its eight findings were fixed the same
+day (0.23); the app has not been installed on any device (0.24). No test
+says whether the grammar is right: the tenses page was drawn before this
+plan; on 2026-12-19 the linguist wrote its brief and reviewed it, with
+thirty findings for 1.2 (1.1), and two of its three overview views,
+found close to a chart in the research folder, were removed on the
+owner's word (Q47). The owner approved the site in the preview (0.8).
 Inputs are held to their first commit (0.34). The security review is
 done and the threat model agreed (0.12, #23); the repository will live
 in an organisation of the project's own (#21), and sessions reach it
@@ -157,7 +158,8 @@ designer, frontend, reviewer.
 Each topic goes the same way (the `new-topic` skill): a brief from the
 linguist, a drawing vocabulary from the designer, the page from
 frontend, then the language review and the general review. The tenses
-page exists already, so it starts at the review (1.1). After the
+page existed already, so it started at the review (1.1, done
+2026-12-19: thirty findings, fixed in 1.2). After the
 second page, the architect decides what pages share and the template
 is written (1.9, Q8). Before it, two findings of the re-check of the
 content security policy: whether a worker a page starts can be held

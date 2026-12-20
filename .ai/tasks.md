@@ -60,7 +60,7 @@
 
 ## Phase 1: English
 
-- [ ] 1.1 Tenses: write the brief from the page as drawn; language review; settle the site's spelling
+- [x] 1.1 Tenses: write the brief from the page as drawn; language review; settle the site's spelling
 - [ ] 1.2 Tenses: fix what the review found
 - [ ] 1.3 Measure the contrast of every colour pair in both themes; fix what fails
 - [ ] 1.4 Keyboard and screen-reader pass on the shell and the tenses page

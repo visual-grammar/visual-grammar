@@ -1657,6 +1657,63 @@ the worker's install and claim and the page's navigations.
 
 ## Phase 1
 
+### 1.1 Tenses: the brief, the language review, the site's spelling
+
+2026-12-19, by `linguist-english`, checked by the main session.
+
+The brief, [languages/english/tenses.md](languages/english/tenses.md):
+the scope, the system, each of the twelve forms (form, meaning, uses,
+its own examples, signal words, traps), the forms beside the twelve,
+the exceptions, what a drawing of each form may claim, the terms, the
+simplifications and where the page says them, the sources. Decided:
+it was written from the grammar, not from the page as the task's line
+says, so that the review measured the page against something the page
+had not shaped; [content.md](content.md) § States says so now.
+[languages/english.md](languages/english.md) gained the variety's
+detail, five terms and the standing sources, each marked *(1.1)*.
+
+The review, in the same file under `## Review 2026-12-19`: every
+sentence of the page and every line of its script read; the page seen
+in eight pictures at 1440 px, light, shell hidden. Verdict: changes
+needed, thirty findings and two small ones, each with its place, its
+reason and the exact replacement. The most serious: *will* after
+*when* and *if* given with no exception, though a reported question
+and *will* as "be willing" take it; *for*, *today* and *this week*
+given to the present perfect alone; the shift back in reported speech
+given as a rule; the present simple's summary leaving out states now;
+a hard end, a dot or a label in four timelines saying more than the
+words. Findings 8 and 21 concerned the two views removed under Q47
+and fall with them.
+
+The spelling: the owner chose British (Q15). The linguist found no
+word of the page's prose to change; *traveled* and *gotten* are shown
+as American forms on purpose. The linguist's brief in
+`.claude/agents/linguist-english.md` says so. The scope: British and
+American only (Q48); conditionals, wishes and reported speech only
+where a past form carries no past time (Q49); the twenty common
+irregular verbs and one line on British and American forms (Q50).
+
+Decided, by the linguist, copied from the brief's § Decided here: the
+examples the review passes are adopted as they stand; punctuation
+stays as it is, already the British kind, and times stay *6:40* and
+*9 p.m.*; examples may lean British in their words (*parcel*,
+*cinema*); the card heading "Watch out" stays and "Use it for" becomes
+"Used for".
+
+Checked by me: the brief's headings and the review's findings read;
+the findings I could judge without a reference grammar (*will* in a
+reported question, *for* and *this week* with the past simple, the
+optional shift back) agree with English as I know it;
+`npx vitest run tests/repo`, 3 files, 135 passed.
+
+Not shown: no human has read the brief or the review (decision #10);
+six usage points are marked **(unreviewed)** in the brief, among them
+*Are you wanting …?* as British speech and *gone* for repeated visits
+in American English; the reference grammars were named from what is
+known of them, not opened page by page. The page is not called
+reviewed until 1.2's fixes are in, the linguist has looked again and
+the owner has read it.
+
 ### 1.2 The tenses page: what its review found
 
 2026-12-19, the first part. The originality check of 1.1, by
