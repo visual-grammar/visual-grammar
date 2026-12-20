@@ -3,6 +3,14 @@ import { TOPIC, expect, open, test } from './fixtures.ts';
 
 test.beforeEach(async ({ page }) => { await open(page, TOPIC); });
 
+type Page = Parameters<Parameters<typeof test>[2]>[0]['page'];
+/** Waits until every strip on the page is drawn at its box's width. The strips are drawn again for
+    a new width by a ResizeObserver, a frame or more after the window changes; until then a strip
+    drawn for the old width can stick out of the page, so a test that narrows the window measures
+    the page only after this. */
+const stripsFit = (page: Page): Promise<void> => expect.poll(() => page.locator('.tl').evaluateAll(els => els
+  .filter(e => Math.abs((e.querySelector('svg')?.getBoundingClientRect().width ?? 0) - e.clientWidth) > 1).length)).toBe(0);
+
 test('shows twelve tenses in three groups of four', async ({ page }) => {
   await expect(page.locator('#tense-root .group')).toHaveCount(3);
   for (const time of ['past', 'present', 'future']) {
@@ -128,6 +136,7 @@ test('moves smoothly and fades its tooltip, unless the reader asks for less moti
 
 test('keeps the overview\'s NOW clear of PAST and FUTURE on the narrowest phone', async ({ page }) => {
   await page.setViewportSize({ width: 320, height: 800 });
+  await stripsFit(page);
   const boxes = await page.locator('#ov .ov-head .ticks > span').evaluateAll(els => els.map(e => {
     const r = e.getBoundingClientRect();
     return { text: e.textContent, x: r.x, y: r.y, w: r.width, h: r.height };
@@ -146,6 +155,7 @@ for (const width of [320, 390]) {
   test(`scrolls the grid sideways in its panel, never the page, at ${width} px`, async ({ page }) => {
     await page.setViewportSize({ width, height: 800 });
     await expect(page.locator('.mx td a .tl svg')).toHaveCount(12);
+    await stripsFit(page);
     expect(await page.evaluate(() => document.documentElement.scrollWidth > window.innerWidth + 1), 'the page').toBe(false);
     const panel = page.locator('#grid .panel.scroll');
     expect(await panel.evaluate(el => el.scrollWidth > el.clientWidth + 1), 'the grid\'s panel').toBe(true);
