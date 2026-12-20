@@ -1315,3 +1315,113 @@ page.
 None reopens a closed finding. The marks are looked at again once 1.2
 has built them, and the page still waits on the owner's reading
 (decision #10).
+
+## Second review 2026-12-20
+
+By `linguist-english`, for task 1.2, on the page as built in the
+worktree (commits 46aaacf, the words, and 4942032, the marks).
+
+**Read:** every sentence of `src/english/tenses.html` and every line of
+`data.ts`, `markup.ts` and `draw.ts` under `src/english/tenses/`, again,
+since text moved. **Seen:** the kept pictures of the page wide in light
+and dark (the lead and the legend), the present perfect card in dark,
+the present simple card in light, the grid wide in light and the
+overview at 320 px in light; and frontend's own pictures of the overview
+at 1440 px and the grid at 390 px, taken before the rule on fades below.
+**Not seen:** the cards other than those two, and the dark theme at
+narrow widths, except as the code draws them.
+
+### The findings of the review and the follow-up
+
+Every finding is closed as intended, in the words given: 1 to 7, 9 to
+14, 15 (its first two parts), 16 to 20 and 22 to 32 of the review, and
+1 to 12 of the follow-up. Findings 8 and 21, and the third part of 15,
+fell away with the views removed (Q47). The lines of findings 28 and 29
+stand last in their cards' Watch out, which is right: they are traps
+beside the form, not its first facts. The caption of follow-up 8 stands
+after the grid's own sentence, which is right too: that sentence says
+how to read the grid, the caption what its drawings show.
+
+### The marks, against the brief's table
+
+Each drawing claims no more than § What a drawing of each form may
+claim allows:
+
+- Past simple and future simple: a dot. The past simple's time is
+  definite; the future simple's dot is read by its card, "after now,
+  often at a stated time" (follow-up 6).
+- The three continuous forms: a bar with both ends fading, and a ring at
+  the moment: "past moment", now (unlabelled), "future moment".
+- The three perfects: a span whose earlier end fades, over a dot, ending
+  at the ring, with the link from the dot. The future perfect's span
+  reaches back before now, as its card says it may.
+- The three perfect continuous forms: a bar with a hard start (their
+  central use, follow-up 7) up to the ring, its later end fading.
+- The present simple: the thin bar with both ends fading, small dots,
+  none on now, and no ring: the now line is its moment.
+
+The legend's eight entries say what the marks show, in the words agreed.
+The grid's caption is true of the drawings: across each row the aspect
+keeps its marks and the time moves them, and only the simple row
+breaks, at the present simple.
+
+**The rule on fades** (decided by the main session: a fading end does
+not cross the now line unless its mark reaches now): accepted. A fade
+cut short still has its broken shape, so it still says that the edge is
+not stated, and in no drawing at 320 px or more is a fade cut away
+whole, which would leave a hard end (worked out from `draw.ts`: the
+nearest, the past continuous's later end, keeps its first piece). The
+rule is a choice of picture, not of grammar: the past continuous and the
+past perfect continuous may reach now (*it may have gone on after*), and
+their cards say so in words.
+
+### New findings
+
+**S1. The present continuous's future use no longer says "future".**
+Present continuous card, fourth use. Follow-up 11 gave it the words of
+the note on four futures, where the future is the heading; on the card,
+among present uses, *Arrangements already made* reads as a present
+arrangement. The present simple card marks its timetable use "(future
+meaning)"; this use should match. The note keeps its words. `data.ts`,
+`present-continuous`, `uses[3][0]`:
+
+```
+Now: Arrangements already made, usually with a time
+New: Arrangements already made, usually with a time (future meaning)
+```
+
+**S2. The past group's note says everything in it is over.** The heading
+of the past cards. "Everything here is over" contradicts the past simple
+card as finding 6 made it ("It says nothing about now") and the past
+perfect continuous card ("It may have gone on after"). `data.ts`,
+`GROUP_NOTE.past`:
+
+```
+Now: Everything here is over, or is seen from a moment that is over.
+New: Set in a time that is over, or seen from a moment that is over.
+```
+
+### Spelling (Q15)
+
+Every new or moved string was read again: none is spelt the American
+way, and the two forms shown on purpose (*traveled*, *gotten*) stand,
+each now named.
+
+### Still not sure
+
+As in the review: the points marked **(unreviewed)** there are not
+settled by this look; the pictures are Windows ones.
+
+### Verdict
+
+**Changes needed: S1 and S2**, two strings in `data.ts`. Once they read
+as written above, the linguist's part has no open finding; checking the
+two strings is enough, with no third full reading.
+
+The page counts as reviewed only when the owner has read it (decision
+#10). What the owner reads: the page as built, words and drawings; this
+brief's review, follow-up and second review; and above all the calls
+on varieties and registers, where a native speaker's judgement is the
+point (*shall*, *gotten*, *didn't used to*, the shift in reported speech,
+*I'm loving it*, *I may have found them since*, *if I were / was*), and
+the lead, the grid's caption and the legend's words.

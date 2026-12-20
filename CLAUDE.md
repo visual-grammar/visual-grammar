@@ -51,8 +51,9 @@ once its CI passes, behind a guard that refuses a push without the
 token (0.54, Q42); small choices are decided and written down
 (Q43). The designer reviewed the shell and its eight findings were
 fixed (0.23). The tenses page has a brief and the linguist's review
-(1.1); two overview views close to another's chart came off it (Q47).
-Next: 1.2, the review's fixes; 0.52 ends once the owner tries the
+(1.1); two overview views close to another's chart came off it (Q47);
+the review's fixes are built and looked at again, with drawings in
+its grid (1.2, Q51). Next: 1.3; 0.52 ends once the owner tries the
 installed app, 0.40 and 0.54 once the token is regenerated.
 See `.ai/plan.md`.
 

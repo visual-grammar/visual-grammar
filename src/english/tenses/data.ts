@@ -55,7 +55,7 @@ export const TIME: Readonly<Record<Time, string>> = {past:'Past', present:'Prese
 /** The times in the order the page shows them: the keys of TIME. */
 export const TIMES: readonly Time[] = ['past', 'present', 'future'];
 export const GROUP_NOTE: Readonly<Record<Time, string>> = {
-  past:'Everything here is over, or is seen from a moment that is over.',
+  past:'Set in a time that is over, or seen from a moment that is over.',
   present:'Connected to now: true now, happening now, or reaching up to now.',
   future:'After now, or seen from a moment that has not come yet.'
 };
@@ -162,7 +162,7 @@ export const T: readonly Tense[] = [
     [`Happening at this moment`,`Shh — the baby <b>is sleeping</b>.`],
     [`Temporary situations`,`I<b>’m staying</b> with a friend this week.`],
     [`Changing situations`,`Prices <b>are rising</b>.`],
-    [`Arrangements already made, usually with a time`,`I<b>’m meeting</b> Sam at five.`],
+    [`Arrangements already made, usually with a time (future meaning)`,`I<b>’m meeting</b> Sam at five.`],
     [`Frequent habits, with “always” (often a complaint)`,`He<b>’s always losing</b> his keys.`]],
   ex:[`I <b>am reading</b> a great book.`,`They <b>aren’t listening</b>.`,`<b>Is</b> it <b>raining</b>?`],
   signals:['now','right now','at the moment','currently','today','this week','Look!'],

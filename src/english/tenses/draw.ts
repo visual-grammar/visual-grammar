@@ -69,14 +69,15 @@ export function timelineSvg(t: Pick<Tense, 'time' | 'marks'>, W: number, compact
         if(m.label) labels.push({x:(m.a+m.b)/2, text:m.label, lv:m.lv ?? 'b'});
         break;
       case 'span': {
-        /* the hairline above the axis; its later end a tick down, clear of the ring there */
-        const y = ax - (compact ? 11 : 12), yt = f1(ax - rP - 1);
+        /* the hairline above the axis; its later end a tick down, clear of the ring there.
+           Compact, it keeps 2 px under the focus ring of an overview row, as the link keeps 2 px over it */
+        const y = ax - (compact ? 10 : 12), yt = f1(ax - rP - 1);
         s += `<path class="span" d="M${X(m.a)} ${m.fl ? '' : `${yt}V`}${y}H${X(m.b)}V${yt}"/>`;
         if(m.fl) s += fade(X(m.a), -1, HAIR, 'span-f', stop(m, -1), y);
         break;
       }
       case 'link': {
-        const y0 = ax + (compact ? 8 : 11), yc = ax + (compact ? 26 : 42);
+        const y0 = ax + (compact ? 8 : 11), yc = ax + (compact ? 20 : 42);
         s += `<path class="link" d="M${X(m.a)} ${y0}Q${f1((X(m.a)+X(m.b))/2)} ${yc} ${X(m.b)} ${y0}"${compact?'':' marker-end="url(#arr)"'}/>`;
         break;
       }

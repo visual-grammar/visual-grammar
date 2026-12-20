@@ -138,6 +138,12 @@ const FOLLOW_UP = {
     /* 9 */ 'Not with a finished time: I have seen her yesterday → I saw her yesterday.',
     /* 10 */ 'A plan already made more often takes be going to or the present continuous: I’m going to visit my parents this weekend. With will, the decision is made while speaking.'],
 };
+/* The linguist's second review of 2026-12-20 (same file, § Second review 2026-12-20). */
+const SECOND_REVIEW = {
+  gone: [/* S2 */ 'Everything here is over'],
+  added: [/* S1 */ 'Arrangements already made, usually with a time (future meaning)',
+          /* S2 */ 'Set in a time that is over, or seen from a moment that is over.'],
+};
 /** Those of the words that are in a text: a short list to read when a test fails, not the whole text. */
 const foundIn = (text: string, words: readonly string[]): string[] => words.filter(w => text.includes(w));
 /** Those of the words that are not in a text. */
@@ -265,6 +271,20 @@ describe('the page as it is written', () => {
     }
   });
 
+  it('hides each legend icon from screen readers and leaves its words to them (the designer\'s review of the build, 2026-12-20)', () => {
+    const entries = list('.legend > div');
+    expect(entries).toHaveLength(8);
+    for(const d of entries){
+      const name = must('b', d).textContent;
+      expect(list('svg', d).map(s => s.getAttribute('aria-hidden')), `${name}: its icon`).toEqual(['true']);
+      /* the words: there, and with nothing around them that hides them */
+      const words = must(':scope > span', d);
+      expect(words.textContent.length, `${name}: its words`).toBeGreaterThan(name.length);
+      expect(words.closest('[aria-hidden="true"]'), `${name}: its words`).toBeNull();
+      expect(list('[aria-hidden]', words), `${name}: inside its words`).toEqual([]);
+    }
+  });
+
   it('draws the legend\'s new icons as the marks are drawn: a thin bar fading at both ends, a span over a dot', () => {
     const icon = (name: string): HTMLElement => {
       const d = list('.legend > div').find(x => must('b', x).textContent === name);
@@ -380,9 +400,15 @@ describe('the page after its language review of 2026-12-19', () => {
   it('says what the follow-up put in its place', () => {
     expect(missingIn(read(), FOLLOW_UP.added)).toEqual([]);
     /* the present continuous card names the use as the note on the four futures does (follow-up 11) */
-    expect(list('#present-continuous .uses li').map(li => li.firstChild?.textContent)).toContain('Arrangements already made, usually with a time');
+    expect(list('#present-continuous .uses li').map(li => li.firstChild?.textContent)).toContain('Arrangements already made, usually with a time (future meaning)');
     /* the grid's caption follows its sentence (follow-up 8) */
     expect(list('#grid > .sub').map(p => p.textContent.slice(0, 32))).toEqual(['Read down the left column to cho', 'Each cell carries the form’s dra']);
+  });
+
+  it('says what the second review of 2026-12-20 asked: the future use named, the past group not all over', () => {
+    expect(foundIn(read(), SECOND_REVIEW.gone)).toEqual([]);
+    expect(missingIn(read(), SECOND_REVIEW.added)).toEqual([]);
+    expect(list('#present-continuous .uses li').map(li => li.firstChild?.textContent)).toContain('Arrangements already made, usually with a time (future meaning)');
   });
 
   it('keeps will in a reported question, as the last line of the note on when and if', () => {

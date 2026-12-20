@@ -64,22 +64,25 @@ rebuilt shell on 2026-12-19 and its eight findings were fixed the same
 day (0.23); the app has not been installed on any device (0.24). No test
 says whether the grammar is right: the tenses page was drawn before this
 plan; on 2026-12-19 the linguist wrote its brief and reviewed it, with
-thirty findings for 1.2 (1.1), and two of its three overview views,
-found close to a chart in the research folder, were removed on the
-owner's word (Q47). The owner approved the site in the preview (0.8).
-Inputs are held to their first commit (0.34). The security review is
-done and the threat model agreed (0.12, #23); the repository will live
-in an organisation of the project's own (#21), and sessions reach it
-with a token for it alone (#22, 0.40). The build and the preview refuse
-links and other hosts (0.42). Every page carries a content security
-policy, which Chromium, Firefox and WebKit are tested to obey (0.43,
-#24), and the build loads no file from outside `src/` into a script
-(0.44). The organisation `visual-grammar` exists (0.39), the ask rules
-cover every shell tool (0.41), and the owner made the first push from
-their own login (0.13, Q30). CI passes on GitHub for every push to
-`main` and every pull request since 2026-12-13 (0.14). The site is
-published by CI for every push to `main` that passes, once the owner
-approves the deploy (0.15; Q39, since 2026-12-18).
+thirty findings (1.1), and two of its three overview views, found close
+to a chart in the research folder, were removed on the owner's word
+(Q47). On 2026-12-20 the findings were fixed, the marks redrawn and the
+grid given drawings (Q51), and the linguist and the designer found
+nothing open (1.2); the owner's reading is still to come. The owner
+approved the site in the preview (0.8). Inputs are held to their first
+commit (0.34). The security review is done and the threat model agreed
+(0.12, #23); the repository will live in an organisation of the
+project's own (#21), and sessions reach it with a token for it alone
+(#22, 0.40). The build and the preview refuse links and other hosts
+(0.42). Every page carries a content security policy, which Chromium,
+Firefox and WebKit are tested to obey (0.43, #24), and the build loads
+no file from outside `src/` into a script (0.44). The organisation
+`visual-grammar` exists (0.39), the ask rules cover every shell tool
+(0.41), and the owner made the first push from their own login (0.13,
+Q30). CI passes on GitHub for every push to `main` and every pull
+request since 2026-12-13 (0.14). The site is published by CI for every
+push to `main` that passes, once the owner approves the deploy (0.15;
+Q39, since 2026-12-18).
 
 The sixth input is being built (0.45, #25):
 settings will show the release, a number raised by hand with the

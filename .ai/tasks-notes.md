@@ -1784,7 +1784,108 @@ passed, 36 skipped. Its first stopped at the functions floor. Mine:
 
 Not shown: the public site, until the deploy; a screen reader. The
 repository's history keeps the code that drew the two views; no
-image of the chart was ever in it.
+image of the chart was ever in it. The removal went live on
+2026-12-20 (commit 94d09a8), the owner approving the deploy; its
+Linux pictures came from `screenshots.yml` (run 50624498172), and
+its CI passed on a second attempt after a Firefox timeout recorded
+under 0.55.
+
+2026-12-20, the second part: the review's fixes.
+
+The words, by `frontend` from the review as written: every finding
+except 8, 21 and the third part of 15, which concerned the removed
+views. Every "Now:" text was found exactly in the page; none was
+placed by meaning. Decided: the lines of findings 28 and 29 go last
+in their cards' Watch out. Of section B, only the words went in
+first: finding 9's label and finding 10's start and end texts.
+
+The marks, by `designer`, then the linguist's words on them (§
+Follow-up 2026-12-20 in the brief), then `frontend`. The past
+continuous's "short event" dot became a ring, and no dot has a
+second size. Fading ends where the start or end is not stated (the
+present continuous at both ends, both perfect continuous forms after
+their ring). The pale bar of the present simple, worked out at 1.45:1
+in light, became a thin bar at full strength. A span, a hairline over
+the dot ending at the ring, says "at some time in this stretch" on
+the three perfects. Rings are named "moment"; a ring at now has no
+label, and every continuous, perfect and perfect continuous form has
+one. The linguist refused a span on the future simple, which has no
+ring, and put the dot's claim into words: "After now, often at a
+stated time." The three older points from the removal were fixed: a
+focused row has a 2 px outline, the head runs on two lines below
+520 px so NOW no longer runs into FUTURE at 320 px, and smooth
+scrolling and the tooltip's fade stop under reduced motion.
+
+Patterns: the designer found a view of its own would repeat the
+timeline and the grid; the owner chose drawings in the grid (Q51).
+Each of its twelve cells carries its form's small timeline, and the
+linguist's caption says that the simple row is the exception.
+Decided: the caption follows the grid's own sentence, which stays,
+since one says how to read the grid and the other what its drawings
+show.
+
+Decided, after seeing the narrow pictures: a fading end never
+crosses the now line unless its mark reaches now, so in a narrow
+drawing a past form does not seem to run into the present. A mark
+wholly before now has its later fade cut 1 px short of the line, one
+wholly after now its earlier fade; a cut piece is shortened, or left
+out under 1 px; a mark that ends at now keeps its fade (the present
+perfect continuous, where the fade is its "may go on"). Decided by
+`frontend`, for the designer to overturn: the three new legend
+icons drawn in the existing frame; `contain:inline-size` on the
+grid's drawings, without which a drawing set its cell's minimum
+width and the table overflowed its panel; the kind keeps its name
+`band`; the present simple's card picture taken in light, where the
+thin bar is faintest; `settings.png` kept, its bottom two rows being
+the page behind the panel.
+
+The second review, by the linguist (§ Second review 2026-12-20):
+every finding of the review and the follow-up closed as worded;
+each drawing claims no more than the brief allows; the legend and
+the caption say what the marks show; the fade rule accepted, since a
+shortened fade keeps its broken shape. Two new findings, both
+applied: the present continuous's arrangement use says "(future
+meaning)" again, which the follow-up had dropped; the past group's
+note no longer says that everything in it is over.
+
+The designer's review of the build (design.md § The build, reviewed):
+the build matches the design mark by mark, each mark distinct at both
+sizes in both themes, none claiming more than the brief. Two findings,
+both fixed: on a focused perfect row the span and the link ran into
+the 2 px focus ring, so the compact span sits 10 px above the axis
+and the link's curve is shallower, each 2.25 px clear; the legend's
+icons are hidden from screen readers. Decided: the past simple's dot
+keeps "finished event", true of an event and passed by the second
+review. Open, not designed: on a 320 px phone the grid shows no
+drawing until scrolled sideways; the timeline above shows all twelve.
+
+Tests, written first: 20 failed on the old words and 45 on the old
+marks. A DOM block holds the review, the follow-up and the second
+review phrase by phrase (what each removed absent, what each added
+present, the new wrong sentences struck); unit tests hold the
+labels, the data's rules for spans, rings and fades, and every
+drawing pinned at the page's widths and, as a property, at any
+width; browser tests in three engines hold the focus outlines,
+reduced motion, the head at 320 px and the grid scrolling in its
+panel. Three pictures added (the overview at 320 px, the grid, the
+present simple's card). I looked at the grid, the overview at 320 px
+and the present perfect card, light and dark.
+
+Checked: `npm test`, `frontend`'s last run, after the designer's two
+fixes and the second review's two strings, exit 0: Vitest 21 files,
+838 passed, coverage 96.85/95.11/96.67/96.54; Playwright 401 passed,
+36 skipped. Mine: after the two strings, the three tenses test
+files, 212 passed, with the new test failing without them, and the
+23 Windows pictures unchanged.
+
+Not shown: the Linux pictures, until `screenshots.yml` runs; Firefox
+and WebKit by eye; a screen reader; contrast measured in a browser
+(1.3, where the designer worked out every light past and present
+mark under 3:1); the owner's reading (decision #10), which the page
+needs before it is called reviewed: the page as built, the brief's
+review, follow-up and second review, and above all the calls of
+variety and register (*shall*, *gotten*, *didn't used to*, the shift
+in reported speech, *I'm loving it*, *if I were / was*).
 
 ## Session log
 

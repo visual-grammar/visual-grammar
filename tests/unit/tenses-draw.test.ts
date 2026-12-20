@@ -1,6 +1,8 @@
 /* The drawings of english/tenses.html, as text: the timeline, full and
    compact, which is the only drawing the page has. */
 import fc from 'fast-check';
+import { readFileSync } from 'node:fs';
+import { resolve } from 'node:path';
 import { describe, expect, it } from 'vitest';
 import { T, tenseById } from '../../src/english/tenses/data.ts';
 import type { Mark, Tense, Time } from '../../src/english/tenses/data.ts';
@@ -207,8 +209,11 @@ describe('the timeline', () => {
     expect(cls(tags, 'span-f').map(r => [r.name, num(r, 'x'), num(r, 'width'), r.attrs['opacity']])).toEqual([
       ['rect', 116, 7, '0.55'], ['rect', 108, 5, '0.34'], ['rect', 102, 3, '0.18']]);
     for(const r of cls(tags, 'span-f')) expect(r.attrs).toMatchObject({ y: '49.3', height: '1.5', rx: '0.8' });
-    /* compact: 11 above its axis (15), the tick to 8.5 */
-    expect(only(cls(parse(timelineSvg(tense('present', [{ k: 'span', a: 20, b: 50, fl: 1 }]), 220, true)), 'span')).attrs['d']).toBe('M50 4H110V8.5');
+    /* compact: 10 above its axis (15), clear of an overview row's focus ring, the tick to 8.5;
+       its fading pieces centred on the hairline at 5 */
+    const small = parse(timelineSvg(tense('present', [{ k: 'span', a: 20, b: 50, fl: 1 }]), 220, true));
+    expect(only(cls(small, 'span')).attrs['d']).toBe('M50 5H110V8.5');
+    for(const r of cls(small, 'span-f')) expect(r.attrs).toMatchObject({ y: '4.3', height: '1.5' });
   });
 
   it('gives a span whose start is stated a tick at that end too, and no fading pieces', () => {
@@ -230,7 +235,8 @@ describe('the timeline', () => {
     expect(full.name).toBe('path');
     expect(full.attrs).toEqual({ class: 'link', d: 'M96 73Q151 104 206 73', 'marker-end': 'url(#arr)' });
     const compact = only(cls(parse(timelineSvg(tense('past', [{ k: 'link', a: 14, b: 36 }]), 220, true)), 'link'));
-    expect(compact.attrs).toEqual({ class: 'link', d: 'M38 23Q60 41 82 23' });
+    /* compact: pulled 20 below its axis (15), so its lowest point, at 29, is clear of an overview row's focus ring */
+    expect(compact.attrs).toEqual({ class: 'link', d: 'M38 23Q60 35 82 23' });
   });
 
   it('paints the kinds in one order whatever order the data gives them in: band, bar, span, link, habit, point, ref', () => {
@@ -445,6 +451,84 @@ describe('a fading end and the now line', () => {
     });
     const ppc = named(parse(timelineSvg(get('past-perfect-continuous'), 140, true)), 'rect').filter(r => r.attrs['opacity'] !== undefined);
     expect(ppc.map(r => [num(r, 'x'), num(r, 'width')])).toEqual([[56.2, 7], [66.2, 2.8]]);
+  });
+});
+
+/* A compact strip fills a row of the overview, and keyboard focus on that row is a ring drawn
+   inside the row's edge. The span's hairline over a perfect form and the link's curve under it
+   keep 2 px clear of that ring, so focus does not run into the marks (the designer's review of
+   the build, 2026-12-20, 1.2). The row, the ring and the strokes are read from the page's style. */
+describe('a compact strip and the focus ring of its overview row', () => {
+  const PAGE = readFileSync(resolve(import.meta.dirname, '../../src/english/tenses.html'), 'utf8');
+  /** The number the pattern finds in the page's style; the test fails if it is not there. */
+  const css = (re: RegExp): number => {
+    const m = re.exec(PAGE)?.[1];
+    if(m === undefined) throw new Error(`the page's style has no ${re.source}`);
+    return Number(m);
+  };
+  const ROW = css(/\.ov-row\{[^}]*height:(\d+)px/);
+  const RING = css(/\.ov-row:focus-visible\{[^}]*outline:(\d+)px/);
+  const OFFSET = css(/\.ov-row:focus-visible\{[^}]*outline-offset:(-?\d+)px/);
+  const SPAN_STROKE = css(/\.span\{[^}]*stroke-width:([\d.]+)/), LINK_STROKE = css(/\.link\{[^}]*stroke-width:([\d.]+)/);
+  /* an outline starts OFFSET px outside the row's edge and grows RING px outwards: with a
+     negative offset its inner edge lies -OFFSET px inside the row, and it reaches the edge
+     when RING is -OFFSET */
+  const INNER = -OFFSET, CLEAR = 2;
+  const TOP = INNER + CLEAR, BOTTOM = ROW - INNER - CLEAR;
+
+  /** The numbers of a path's data, by command: M x y, H x, V y, Q cx cy x y. */
+  function commands(d: string): [string, number[]][] {
+    return [...d.matchAll(/([MHVQ])([^MHVQ]*)/g)].map(m => [m[1] ?? '', (m[2] ?? '').trim().split(/[\s,]+/).filter(Boolean).map(Number)]);
+  }
+  /** The highest point of a span: its hairline and the pieces of its fading end, stroke included. */
+  function spanTop(tags: readonly Tag[]): number {
+    const ys = cls(tags, 'span').flatMap(p => commands(p.attrs['d'] ?? '').flatMap(([c, n]) => c === 'M' ? [n[1] ?? NaN] : c === 'V' ? [n[0] ?? NaN] : []));
+    const pieces = cls(tags, 'span-f').map(r => num(r, 'y'));
+    return Math.min(...ys.map(y => y - SPAN_STROKE / 2), ...pieces);
+  }
+  /** The lowest point of each link's curve, stroke included: a quadratic from y0 to y1 pulled
+      towards yc is lowest at its end or where its slope is nil. */
+  function linkBottoms(tags: readonly Tag[]): number[] {
+    return cls(tags, 'link').map(p => {
+      const [m, q] = commands(p.attrs['d'] ?? '');
+      const y0 = m?.[1][1] ?? NaN, yc = q?.[1][1] ?? NaN, y1 = q?.[1][3] ?? NaN;
+      const at = (t: number): number => (1 - t) ** 2 * y0 + 2 * t * (1 - t) * yc + t ** 2 * y1;
+      const turn = y0 - 2 * yc + y1 === 0 ? 0 : (y0 - yc) / (y0 - 2 * yc + y1);
+      return Math.max(y0, y1, turn > 0 && turn < 1 ? at(turn) : y0) + LINK_STROKE / 2;
+    });
+  }
+
+  it('reads a row of 34 px with a 2 px ring inside its edge, and strokes of 1.5 px, from the page', () => {
+    expect([ROW, RING, OFFSET, SPAN_STROKE, LINK_STROKE]).toEqual([34, 2, -2, 1.5, 1.5]);
+    expect([TOP, BOTTOM]).toEqual([4, 30]);
+    /* and the compact strip is as high as the row */
+    expect(num(only(named(parse(timelineSvg(get('present-perfect'), 210, true)), 'svg')), 'height')).toBe(ROW);
+  });
+
+  it('keeps the span\'s hairline 2 px under the ring\'s top edge and the link\'s curve 2 px over its bottom edge, in every perfect row', () => {
+    const perfect = T.filter(t => t.marks.some(m => m.k === 'span' || m.k === 'link'));
+    expect(perfect.map(t => t.id)).toEqual(['past-perfect', 'present-perfect', 'future-perfect']);
+    for(const t of perfect){
+      const tags = parse(timelineSvg(t, 210, true));
+      expect([cls(tags, 'span').length, cls(tags, 'link').length], t.id).toEqual([1, 1]);
+      /* where they are since the review: the span's stroke top at 4.25, the link's lowest edge at 29.75 */
+      expect(spanTop(tags), `${t.id}: the span's top`).toBeGreaterThanOrEqual(4.25);
+      expect(linkBottoms(tags).map(b => b <= 29.75), `${t.id}: the link's lowest edge`).toEqual([true]);
+    }
+  });
+
+  it('keeps them clear of the ring at any width, for any tense', () => {
+    fc.assert(fc.property(fc.integer({ min: 60, max: 3000 }), fc.constantFrom(...T), (W, t) => {
+      const tags = parse(timelineSvg(t, W, true));
+      /* a strip with no span has no top to keep: Infinity */
+      expect(spanTop(tags)).toBeGreaterThanOrEqual(TOP);
+      for(const b of linkBottoms(tags)) expect(b).toBeLessThanOrEqual(BOTTOM);
+    }));
+  });
+
+  it('leaves the full drawing as it was: the span 12 above the axis, the link pulled 42 below it', () => {
+    expect(only(cls(parse(timelineSvg(tense('present', [{ k: 'span', a: 20, b: 50, fl: 1 }]), 552, false)), 'span')).attrs['d']).toBe('M126 50H276V54');
+    expect(only(cls(parse(timelineSvg(tense('past', [{ k: 'link', a: 14, b: 36 }]), 552, false)), 'link')).attrs['d']).toBe('M96 73Q151 104 206 73');
   });
 });
 
