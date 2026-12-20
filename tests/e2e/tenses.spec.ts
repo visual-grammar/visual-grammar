@@ -161,8 +161,14 @@ test('draws the grid\'s strips again, narrower, when the window narrows', async 
   const strip = page.locator('.mx a[href="#past-perfect"] .tl');
   const width = (): Promise<number> => strip.evaluate(e => e.querySelector('svg')?.getBoundingClientRect().width ?? 0);
   await expect.poll(width).toBeGreaterThan(0);
+  const cell = (): Promise<number> => strip.evaluate(e => e.clientWidth);
   const before = await width();
+  expect(Math.abs(before - await cell())).toBeLessThanOrEqual(1);
   await page.setViewportSize({ width: 800, height: 900 });
-  await expect.poll(width).toBeLessThan(before - 20);
-  expect(Math.abs(await width() - await strip.evaluate(e => e.clientWidth))).toBeLessThanOrEqual(1);
+  /* How much the cell gives depends on the fonts (the table stops at its least width sooner on
+     Linux), so the test holds what matters: the cell narrowed, and the strip was drawn again to
+     its new width rather than kept at the old one. */
+  await expect.poll(cell).toBeLessThan(before - 1);
+  await expect.poll(async () => Math.abs(await width() - await cell())).toBeLessThanOrEqual(1);
+  expect(await width()).toBeLessThan(before - 1);
 });
