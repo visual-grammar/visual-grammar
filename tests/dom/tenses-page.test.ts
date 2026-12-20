@@ -38,8 +38,92 @@ const GONE = {
   /* and what their script wrote in */
   drawn: ['Straight arrow', 'Wedge', 'Slope', 'I wrote a letter', 'Show view'],
 };
+/* The language review of 2026-12-19 (.ai/languages/english/tenses.md, § Review 2026-12-19):
+   what it took off the page and what it put on, as a reader reads it, by the number of its
+   finding. The marks it sent to the designer (the ends in 10, and 11 to 13) are not here;
+   nor 8 and 21, which were about the two views taken off. The labels of 9 and 31, and the
+   double space of 26, which a reader's text does not keep, are held by
+   tests/unit/tenses-data.test.ts. ("still going" stays on the page, in "still going on at
+   that moment"; 9 took it off a label.) */
+const REVIEW = {
+  gone: [
+    /* 1 */ 'No will after when / if',
+    /* 2 */ 'not only now', 'No particular start', 'No end in view',
+    /* 3 */ 'don’t take -ing', 'I’m wanting', 'Stative verbs: no -ing',
+    /* 4 */ 'Use with:', 'so far, today, this week, since, for',
+    /* 5 */ 'Reported speech moves one step back',
+    /* 6 */ 'A finished action at a known time', 'Completely finished', 'No link to now',
+    /* 7 */ 'When + past simple for the short event',
+    /* 10 */ 'A little before now', 'expected to end', 'Continued right up to',
+    /* 14 */ 'Maybe I found them since',
+    /* 15 */ 'I had left before she arrived', 'They had eaten before I got home',
+    /* 16 */ 'We’ve lived here since 2019',
+    /* 17 */ 'Shall for offers',
+    /* 18 */ 'got / gotten',
+    /* 19 */ 'drop the -d:',
+    /* 20 */ 'how do we look at it', 'For each tense you get', 'learners trip up',
+    /* 22 */ 'The most common mistake of all',
+    /* 23 */ 'you cannot avoid', 'go back to the base form',
+    /* 24 */ 'Use it for', 'use the base form', 'Don’t overuse', 'use the simple form', 'use the present, not will',
+             'Never combine', 'Don’t confuse',
+    /* 25 */ 'Stative verbs stay simple: I was knowing',
+    /* 26 */ 'base verb',
+    /* 27 */ 'third conditional', 'Regrets',
+    /* 32 */ '(always)', '(she is here now)', 'Annoying habits', 'a decision, prediction or promise',
+             'Fixed arrangements with a time or place', '(after me)', '(before me)', 'The rarest', 'almost always',
+             'These are the places', 'Senses:', 'Owning:', 'after s, sh,', 'short stressed vowel',
+             'British travelled, American traveled'],
+  added: [
+    /* 1 */ 'Will stays when the clause is a question or a reported question: I don’t know when she’ll be back.',
+            'It stays after if when it means “be willing”: If you’ll wait here, I’ll get her.',
+            'No will in a time or condition clause (after when, if, until, as soon as)',
+    /* 2 */ 'Habits, facts, permanent situations, and states that hold now. Nothing marks it as temporary.',
+            'Not stated. It holds now, and often in general.', 'Not stated. Nothing says it will stop.',
+    /* 3 */ 'Stative verbs: normally no -ing', 'Stative verbs are not normally continuous',
+            'In speech, some verbs of feeling and wanting do take -ing, for a feeling that is new, growing or for now: I’m loving this weather. I’ve been wanting to tell you.',
+    /* 4 */ 'Goes with: yesterday, last week, in 2019, two days ago, when I was young.',
+            'Goes with: just, already, yet, ever, never, so far, since.',
+            'For, today and this week go with both forms: the present perfect while the time runs up to now (I’ve lived here for a year), the past simple once it is over (I lived there for a year).',
+    /* 5 */ 'Reported speech often moves one step back', 'If it is still true, the tense can stay: She said she’s tired.',
+    /* 6 */ 'An event, a state or a habit at a past time that is over.', 'Within that past time. It says nothing about now.',
+    /* 7 */ 'The short event often follows when, the long one while or as. But when can begin the long one too: When I was living in Rome, I met her.',
+    /* 10 */ 'Before now. When is not stated.', 'Not finished. Seen as temporary.',
+             'Up to that past moment, or until just before it. It may have gone on after.',
+    /* 14 */ '(A finished time. I may have found them since.)',
+    /* 15 */ 'When she arrived, I had already left.', 'They had already eaten when I got home.',
+    /* 16 */ 'We’ve had this car since 2019.',
+    /* 17 */ 'In British English, shall with I / we makes offers and suggestions: Shall I open the window? American English more often says Should I…? or Do you want me to…?',
+    /* 18 */ 'got (American also gotten)',
+    /* 19 */ 'drop the -d in careful writing', 'Didn’t used to is common and sounds the same. Formal British English also has used not to.',
+    /* 20 */ 'how is it viewed', 'The second is its aspect.',
+             'Twelve is the usual model; strictly, English has two tenses, as the note at the foot of the page explains.',
+    /* 22 */ 'Both describe something before now. The difference is whether the time is finished.',
+    /* 23 */ 'Common irregular verbs', 'After did / didn’t the verb is in its base form',
+    /* 24 */ 'Used for', 'With before or after the order is already clear, and the past simple is enough',
+             'A number or a finished result takes the simple form', 'After by the time the present is used, not will',
+             'The present perfect does not go with a finished time', 'Not the same as be used to + -ing',
+    /* 25 */ 'Stative verbs (verbs of state, such as know, like, own) stay simple',
+    /* 26 */ 'base form (+ -s)', 'will + base form',
+    /* 27 */ 'An unreal past, after if or wish',
+    /* 28 */ 'Not for a time up to now: I live here since 2019 → I’ve lived here since 2019.',
+    /* 29 */ 'A question with when asks for a finished time: When have you arrived? → When did you arrive?',
+    /* 30 */ 'With be, careful writing has were for every person: “If I were you, I’d wait.” Was is common in speech.',
+    /* 32 */ '(his nature)', '(she is back)', 'Frequent habits, with “always” (often a complaint)',
+             'a prediction, a promise, or a decision made while speaking', 'Arrangements already made, usually with a time',
+             '(she went after I came)', '(she went before I came)',
+             'The least common of the twelve. It usually comes with for + a length of time.',
+             'Here are the places where English breaks its own pattern, and the forms most often confused.',
+             'The picture shows the form’s central use; signal words often go with a form but do not decide it.',
+             'Senses and seeming:', 'Having and containing:', 'after s, z, sh, ch, x, o',
+             'double a final consonant after one vowel letter in a stressed syllable → running, beginning (but visiting, raining);',
+             'British travelled, travelling; American traveled, traveling — both correct.'],
+  /* the wrong sentences it added, struck out */
+  struck: [/* 3 */ 'This bag is belonging to me', /* 28 */ 'I live here since 2019', /* 29 */ 'When have you arrived?'],
+};
 /** Those of the words that are in a text: a short list to read when a test fails, not the whole text. */
 const foundIn = (text: string, words: readonly string[]): string[] => words.filter(w => text.includes(w));
+/** Those of the words that are not in a text. */
+const missingIn = (text: string, words: readonly string[]): string[] => words.filter(w => !text.includes(w));
 /** What the keyboard can stop at. */
 const FOCUSABLE = 'a[href], button, input, select, textarea, summary, [tabindex], [contenteditable]';
 
@@ -214,6 +298,35 @@ describe('the twelve cards', () => {
       expect(list(`.mx a[href="#${t.id}"]`), t.id).toHaveLength(1);
     }
     expect(new Set(list('[id]').map(e => e.id)).size, 'no id is used twice').toBe(list('[id]').length);
+  });
+});
+
+describe('the page after its language review of 2026-12-19', () => {
+  beforeEach(() => init(document));
+  /** What a reader reads: the page with its cards, its runs of white space made one. */
+  const read = (): string => document.body.textContent.replace(/\s+/g, ' ');
+
+  it('no longer says what the review took off', () => {
+    expect(foundIn(read(), REVIEW.gone)).toEqual([]);
+  });
+
+  it('says what the review put in its place', () => {
+    expect(missingIn(read(), REVIEW.added)).toEqual([]);
+  });
+
+  it('strikes out the wrong sentences it added', () => {
+    expect(missingIn(list('s').map(s => s.textContent).join('\n'), REVIEW.struck)).toEqual([]);
+  });
+
+  it('heads the uses of every card "Used for", as a reference describes, not "Use it for"', () => {
+    expect(list('#tense-root .card').map(c => list('h4', c)[0]?.textContent)).toEqual(T.map(() => 'Used for'));
+  });
+
+  it('keeps will in a reported question, as the last line of the note on when and if', () => {
+    const note = list('#exceptions .note').find(n => must('h3', n).textContent === 'No “will” after when, if, until');
+    if(!note) throw new Error('the page has no note on will after when and if');
+    expect(list('li', note).map(li => li.textContent.split(' ').slice(0, 2).join(' '))).toEqual([
+      'I’ll call', 'If it', 'I’ll wait', 'Applies after:', 'Will stays']);
   });
 });
 

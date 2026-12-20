@@ -40,7 +40,7 @@ export const cardHtml = (t: Tense): string => `
     <div><dt>Ends</dt><dd>${t.end}</dd></div>
   </dl>
   <div>
-    <h4>Use it for</h4>
+    <h4>Used for</h4>
     <ul class="uses">${t.uses.map(u => `<li>${u[0]}<span>${u[1]}</span></li>`).join('')}</ul>
   </div>
   <div>

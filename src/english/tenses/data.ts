@@ -62,9 +62,9 @@ export const GROUP_NOTE: Readonly<Record<Time, string>> = {
 export const T: readonly Tense[] = [
 /* ============ PAST ============ */
 { id:'past-simple', time:'past', aspect:'Simple', name:'Past simple',
-  formula:`verb + -ed  (or irregular past form)`,
-  sum:`A finished action at a known time in the past.`,
-  start:`At a definite time in the past.`, end:`Completely finished in the past. No link to now.`,
+  formula:`verb + -ed (or irregular past form)`,
+  sum:`An event, a state or a habit at a past time that is over.`,
+  start:`At a definite time in the past.`, end:`Within that past time. It says nothing about now.`,
   short:`I <b>worked</b> yesterday.`,
   marks:[{k:'point',x:24,label:'finished event'}],
   uses:[
@@ -76,7 +76,7 @@ export const T: readonly Tense[] = [
   signals:['yesterday','last week','in 2010','two days ago','when I was a child','then'],
   watch:[
     `Many common verbs are irregular: go → <b>went</b>, buy → <b>bought</b>, see → <b>saw</b>.`,
-    `After <b>did / didn’t</b> use the base form: <s>Did you went?</s> → Did you <b>go</b>?`,
+    `After <b>did / didn’t</b> the verb is in its base form: <s>Did you went?</s> → Did you <b>go</b>?`,
     `<b>Be</b> needs no “did”: <b>Were</b> you there? I <b>wasn’t</b> ready.`]
 },
 { id:'past-continuous', time:'past', aspect:'Continuous', name:'Past continuous',
@@ -93,30 +93,30 @@ export const T: readonly Tense[] = [
   ex:[`I <b>was sleeping</b> when you called.`,`They <b>weren’t paying</b> attention.`,`What <b>were</b> you <b>doing</b> at nine?`],
   signals:['while','when','as','at 8 o’clock','all evening','at that moment'],
   watch:[
-    `<b>When</b> + past simple for the short event, <b>while</b> + past continuous for the long one.`,
-    `Stative verbs stay simple: <s>I was knowing him</s> → I <b>knew</b> him.`]
+    `The short event often follows <b>when</b>, the long one <b>while</b> or <b>as</b>. But <b>when</b> can begin the long one too: <b>When</b> I <b>was living</b> in Rome, I met her.`,
+    `Stative verbs (verbs of state, such as know, like, own) stay simple: <s>I was knowing him</s> → I <b>knew</b> him.`]
 },
 { id:'past-perfect', time:'past', aspect:'Perfect', name:'Past perfect',
   formula:`had + past participle`,
   sum:`The earlier of two past events — “the past of the past”.`,
   start:`Before another moment in the past.`, end:`Finished before that moment.`,
-  short:`I <b>had left</b> before she arrived.`,
+  short:`When she arrived, I <b>had</b> already <b>left</b>.`,
   marks:[{k:'point',x:14,label:'earlier event'},{k:'ref',x:36,label:'past moment',lv:1},{k:'link',a:14,b:36}],
   uses:[
     [`The earlier of two past events`,`The train <b>had left</b> when we arrived.`],
     [`Experience up to a past moment`,`I <b>had</b> never <b>flown</b> before that trip.`],
     [`Reported speech`,`She said she <b>had seen</b> the film.`],
-    [`Regrets and the third conditional`,`If I <b>had known</b>, I would have come.`]],
-  ex:[`They <b>had eaten</b> before I got home.`,`I <b>hadn’t met</b> him before the party.`,`<b>Had</b> you <b>finished</b> by then?`],
+    [`An unreal past, after if or wish`,`If I <b>had known</b>, I would have come.`]],
+  ex:[`They <b>had</b> already <b>eaten</b> when I got home.`,`I <b>hadn’t met</b> him before the party.`,`<b>Had</b> you <b>finished</b> by then?`],
   signals:['before','after','by the time','already','when','never … before'],
   watch:[
-    `It changes the meaning: “When I arrived, she <b>left</b>” (after me) vs “she <b>had left</b>” (before me).`,
-    `Don’t overuse it. With <b>before / after</b> the order is already clear: “I locked the door before I <b>left</b>.”`]
+    `It changes the meaning: “When I arrived, she <b>left</b>” (she went after I came) vs “When I arrived, she <b>had left</b>” (she went before I came).`,
+    `With <b>before</b> or <b>after</b> the order is already clear, and the past simple is enough: “I <b>locked</b> the door before I <b>left</b>.”`]
 },
 { id:'past-perfect-continuous', time:'past', aspect:'Perfect continuous', name:'Past perfect continuous',
   formula:`had + been + verb-ing`,
   sum:`An action that was going on for some time up to a moment in the past.`,
-  start:`Before a moment in the past.`, end:`Continued right up to that past moment.`,
+  start:`Before a moment in the past.`, end:`Up to that past moment, or until just before it. It may have gone on after.`,
   short:`I <b>had been working</b> for hours when she called.`,
   marks:[{k:'bar',a:9,b:36,label:'lasting until then'},{k:'ref',x:36,label:'past moment'}],
   uses:[
@@ -126,13 +126,13 @@ export const T: readonly Tense[] = [
   signals:['for','since','how long','before','until','by the time'],
   watch:[
     `Stative verbs take the past perfect simple: I <b>had known</b> him for years.`,
-    `For a number or a finished result, use the simple form: “I <b>had written</b> three emails.”`]
+    `A number or a finished result takes the simple form: “I <b>had written</b> three emails.”`]
 },
 /* ============ PRESENT ============ */
 { id:'present-simple', time:'present', aspect:'Simple', name:'Present simple',
-  formula:`base verb  (+ -s for he / she / it)`,
-  sum:`Habits, facts and permanent situations — true in general, not only now.`,
-  start:`No particular start. It is true in general.`, end:`No end in view. It stays true.`,
+  formula:`base form (+ -s for he / she / it)`,
+  sum:`Habits, facts, permanent situations, and states that hold now. Nothing marks it as temporary.`,
+  start:`Not stated. It holds now, and often in general.`, end:`Not stated. Nothing says it will stop.`,
   short:`I <b>work</b> every day.`,
   marks:[{k:'band',a:6,b:94,label:'repeats · generally true'},{k:'habit',xs:[12,27,42,58,73,88]}],
   uses:[
@@ -146,12 +146,13 @@ export const T: readonly Tense[] = [
   watch:[
     `Third person <b>-s</b>: he work<b>s</b>, she watch<b>es</b>, it fl<b>ies</b>.`,
     `The -s moves to <b>does</b>: <s>Does she works?</s> → Does she <b>work</b>?`,
-    `<b>Be</b> is irregular (am / is / are) and needs no “do”: <b>Are</b> you ready?`]
+    `<b>Be</b> is irregular (am / is / are) and needs no “do”: <b>Are</b> you ready?`,
+    `Not for a time up to now: <s>I live here since 2019</s> → I<b>’ve lived</b> here since 2019.`]
 },
 { id:'present-continuous', time:'present', aspect:'Continuous', name:'Present continuous',
   formula:`am / is / are + verb-ing`,
   sum:`Something happening right now, or temporary around now.`,
-  start:`A little before now.`, end:`Not finished yet — but expected to end.`,
+  start:`Before now. When is not stated.`, end:`Not finished. Seen as temporary.`,
   short:`I <b>am working</b> right now.`,
   marks:[{k:'bar',a:37,b:60,fr:1,label:'in progress'}],
   uses:[
@@ -159,11 +160,11 @@ export const T: readonly Tense[] = [
     [`Temporary situations`,`I<b>’m staying</b> with a friend this week.`],
     [`Changing situations`,`Prices <b>are rising</b>.`],
     [`Fixed future arrangements`,`I<b>’m meeting</b> Sam at five.`],
-    [`Annoying habits, with “always”`,`He<b>’s always losing</b> his keys.`]],
+    [`Frequent habits, with “always” (often a complaint)`,`He<b>’s always losing</b> his keys.`]],
   ex:[`I <b>am reading</b> a great book.`,`They <b>aren’t listening</b>.`,`<b>Is</b> it <b>raining</b>?`],
   signals:['now','right now','at the moment','currently','today','this week','Look!'],
   watch:[
-    `Stative verbs don’t take -ing: <s>I am knowing</s> → I <b>know</b>. <s>I’m wanting</s> → I <b>want</b>.`,
+    `Stative verbs are not normally continuous: <s>I am knowing</s> → I <b>know</b>. <s>This bag is belonging to me</s> → This bag <b>belongs</b> to me.`,
     `Compare: “I <b>live</b> in Rome” (permanent) vs “I<b>’m living</b> in Rome” (for now).`]
 },
 { id:'present-perfect', time:'present', aspect:'Perfect', name:'Present perfect',
@@ -171,11 +172,11 @@ export const T: readonly Tense[] = [
   sum:`A past action or state that is connected to now.`,
   start:`At some time before now. The exact time is not said.`, end:`The action may be over, but its result or its time period reaches now.`,
   short:`I <b>have finished</b> my work.`,
-  marks:[{k:'point',x:26,label:'at some time'},{k:'ref',x:50,label:'result now',lv:1},{k:'link',a:26,b:50}],
+  marks:[{k:'point',x:26,label:'at some time'},{k:'ref',x:50,label:'now',lv:1},{k:'link',a:26,b:50}],
   uses:[
     [`A past action with a result now`,`I<b>’ve lost</b> my keys. (I can’t get in.)`],
     [`Life experience, no time given`,`She <b>has been</b> to Japan twice.`],
-    [`A state that started in the past and continues`,`We<b>’ve lived</b> here since 2019.`],
+    [`A state that started in the past and continues`,`We<b>’ve had</b> this car since 2019.`],
     [`Recent news`,`The parcel <b>has</b> just <b>arrived</b>.`],
     [`An unfinished period`,`I<b>’ve had</b> three coffees today.`]],
   ex:[`I <b>have finished</b> the report.`,`He <b>hasn’t called</b> yet.`,`<b>Have</b> you ever <b>eaten</b> sushi?`],
@@ -183,14 +184,15 @@ export const T: readonly Tense[] = [
   watch:[
     `Never with a finished time: <s>I have seen her yesterday</s> → I <b>saw</b> her yesterday.`,
     `<b>for</b> + a length (for two years), <b>since</b> + a starting point (since 2022).`,
-    `“She<b>’s been</b> to Paris” (and came back) vs “She<b>’s gone</b> to Paris” (still there).`]
+    `“She<b>’s been</b> to Paris” (and came back) vs “She<b>’s gone</b> to Paris” (still there).`,
+    `A question with <b>when</b> asks for a finished time: <s>When have you arrived?</s> → When <b>did</b> you <b>arrive</b>?`]
 },
 { id:'present-perfect-continuous', time:'present', aspect:'Perfect continuous', name:'Present perfect continuous',
   formula:`have / has + been + verb-ing`,
   sum:`An activity that started in the past and has continued up to now.`,
   start:`In the past.`, end:`Continues up to now. It may go on, or it has only just stopped.`,
   short:`I <b>have been working</b> since 8 a.m.`,
-  marks:[{k:'bar',a:20,b:50,fr:1,label:'started earlier, still going'}],
+  marks:[{k:'bar',a:20,b:50,fr:1,label:'up to now'}],
   uses:[
     [`How long, up to now`,`I<b>’ve been waiting</b> for an hour.`],
     [`Just stopped, with a visible result`,`You’re out of breath — <b>have</b> you <b>been running</b>?`],
@@ -203,8 +205,8 @@ export const T: readonly Tense[] = [
 },
 /* ============ FUTURE ============ */
 { id:'future-simple', time:'future', aspect:'Simple', name:'Future simple',
-  formula:`will + base verb`,
-  sum:`A future event seen as one whole: a decision, prediction or promise.`,
+  formula:`will + base form`,
+  sum:`A future event seen as one whole: a prediction, a promise, or a decision made while speaking.`,
   start:`After now.`, end:`Not specified. The event is seen as a whole.`,
   short:`I <b>will work</b> tomorrow.`,
   marks:[{k:'point',x:76,label:'will happen'}],
@@ -216,9 +218,9 @@ export const T: readonly Tense[] = [
   ex:[`I <b>will call</b> you tomorrow.`,`It <b>won’t take</b> long.`,`<b>Will</b> they <b>come</b>?`],
   signals:['tomorrow','next week','soon','in 2030','I think','probably'],
   watch:[
-    `No <b>will</b> after when / if / until / as soon as: <s>when I will arrive</s> → when I <b>arrive</b>.`,
+    `No <b>will</b> in a time or condition clause (after when, if, until, as soon as): <s>when I will arrive</s> → when I <b>arrive</b>.`,
     `A plan you already have takes <b>be going to</b>: I<b>’m going to visit</b> my parents this weekend.`,
-    `<b>Shall</b> for offers with I / we: <b>Shall</b> I open the window?`]
+    `In British English, <b>shall</b> with I / we makes offers and suggestions: <b>Shall</b> I open the window? American English more often says <b>Should</b> I…? or <b>Do you want me to</b>…?`]
 },
 { id:'future-continuous', time:'future', aspect:'Continuous', name:'Future continuous',
   formula:`will + be + verb-ing`,
@@ -241,7 +243,7 @@ export const T: readonly Tense[] = [
   sum:`Something that will be complete before a moment in the future.`,
   start:`Any time before a future moment — it may already have started.`, end:`Finished before that future moment.`,
   short:`I <b>will have finished</b> by Friday.`,
-  marks:[{k:'point',x:66,label:'done'},{k:'ref',x:86,label:'deadline',lv:1},{k:'link',a:66,b:86}],
+  marks:[{k:'point',x:66,label:'done'},{k:'ref',x:86,label:'future moment',lv:1},{k:'link',a:66,b:86}],
   uses:[
     [`Complete before a future deadline`,`By Friday I<b>’ll have finished</b> the report.`],
     [`A state measured at a future point`,`Next month we<b>’ll have been</b> married for ten years.`],
@@ -249,7 +251,7 @@ export const T: readonly Tense[] = [
   ex:[`By 2030 she <b>will have graduated</b>.`,`I <b>won’t have finished</b> by noon.`,`<b>Will</b> you <b>have eaten</b> by eight?`],
   signals:['by tomorrow','by then','by the time','by 2030','in a week’s time'],
   watch:[
-    `After <b>by the time</b> use the present, not will: By the time you <b>arrive</b>, I<b>’ll have cooked</b> dinner.`,
+    `After <b>by the time</b> the present is used, not will: By the time you <b>arrive</b>, I<b>’ll have cooked</b> dinner.`,
     `<b>By</b> Friday = not later than Friday. <b>Until</b> Friday = continuing up to Friday.`]
 },
 { id:'future-perfect-continuous', time:'future', aspect:'Perfect continuous', name:'Future perfect continuous',
@@ -264,7 +266,7 @@ export const T: readonly Tense[] = [
   ex:[`By six we<b>’ll have been driving</b> for ten hours.`,`He <b>won’t have been waiting</b> long.`,`How long <b>will</b> you <b>have been studying</b> by then?`],
   signals:['for','by then','by the time','by next year'],
   watch:[
-    `The rarest of the twelve. It almost always comes with <b>for</b> + a length of time.`,
+    `The least common of the twelve. It usually comes with <b>for</b> + a length of time.`,
     `Stative verbs take the future perfect: I<b>’ll have known</b> her for ten years.`]
 }];
 

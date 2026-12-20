@@ -151,7 +151,7 @@ describe('a card', () => {
   });
 
   it.each(cards)('%s: has its four headings', (_id, _t, card) => {
-    expect(named(card, 'h4').map(text)).toEqual(['Use it for', 'Positive, negative, question', 'Signal words', 'Watch out']);
+    expect(named(card, 'h4').map(text)).toEqual(['Used for', 'Positive, negative, question', 'Signal words', 'Watch out']);
   });
 
   it('writes the data\'s own HTML as it is', () => {

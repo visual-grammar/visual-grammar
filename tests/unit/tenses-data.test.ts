@@ -238,6 +238,31 @@ describe('the marks of the timelines', () => {
   });
 });
 
+/* The language review of 2026-12-19 (.ai/languages/english/tenses.md, § Review 2026-12-19).
+   The rest of what it changed, as a reader reads it, is held by tests/dom/tenses-page.test.ts. */
+describe('the data after its language review of 2026-12-19', () => {
+  const labels = (id: string): string[] => (tenseById(id)?.marks ?? []).flatMap(m => 'label' in m ? [m.label] : []);
+  /** Every string in the data that a reader can read. */
+  const strings = [...TIMES.map(time => GROUP_NOTE[time]), ...T.flatMap(t => [t.name, t.formula, t.sum, t.start, t.end, t.short,
+    ...t.uses.flat(), ...t.ex, ...t.signals, ...t.watch, ...labels(t.id)])];
+
+  it('names the rings as the other rings are named, and the bar of the present perfect continuous "up to now" (findings 9, 31)', () => {
+    expect(labels('present-perfect')).toEqual(['at some time', 'now']);
+    expect(labels('future-perfect')).toEqual(['done', 'future moment']);
+    expect(labels('present-perfect-continuous')).toEqual(['up to now']);
+    expect(T.flatMap(t => labels(t.id)).filter(l => ['started earlier, still going', 'result now', 'deadline'].includes(l))).toEqual([]);
+  });
+
+  it('says "base form", never "base verb" (finding 26)', () => {
+    expect(strings.filter(s => s.includes('base verb'))).toEqual([]);
+    expect(T.filter(t => t.formula.includes('base form')).map(t => t.id)).toEqual(['present-simple', 'future-simple']);
+  });
+
+  it('puts no two spaces together, and starts and ends no string with one (finding 26)', () => {
+    expect(strings.filter(s => s.includes('  ') || s !== s.trim())).toEqual([]);
+  });
+});
+
 describe('finding a tense', () => {
   it('by id: BY_ID holds the twelve and nothing else', () => {
     expect(Object.keys(BY_ID)).toEqual(T.map(t => t.id));
