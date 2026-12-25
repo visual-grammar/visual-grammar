@@ -520,6 +520,17 @@ DOM, built-site and repository tests with the coverage floor, and the
 browsers, in that order, stopping at the first that fails
 (`package.json`). Its first run from start to end is under 0.38.
 
+### 0.24 The app on a desktop and a phone
+
+2026-12-25, by the owner, from the public address: the app installed
+on a desktop and on an iPhone, from Safari, each opened from its own
+icon, and read with no connection; in the installed app the Refresh
+notice showed for a newer release and Refresh brought it (0.52). The
+owner's word: all good. What the owner saw is not written down in
+more detail: no picture was kept, and whether iOS Safari joins the
+top bar and the pane into one surface (design.md) rests on "all good"
+alone. Android was not tried.
+
 ### 0.25 The licence files
 
 2026-12-12. The owner named the holder, "Ramy Ezzat" (Q17), and chose
@@ -1487,6 +1498,10 @@ Not shown: the installed app (the owner's, on their device); an edge
 other than the one that answered; whether a deploy empties GitHub's
 cache everywhere at once. If not, a page that Refresh brought back
 on the old shell shows the notice again (#25).
+
+Closed 2026-12-25: the owner saw the notice and Refresh in the
+installed app, on a desktop and on an iPhone (0.24), and called it
+all good.
 
 ### 0.53 When the release number is raised
 

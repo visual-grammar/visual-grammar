@@ -285,8 +285,8 @@ The site can be installed and read with no connection (#13).
     read two minutes after a deploy, both were new (0.52); every
     edge at once is not shown.
 
-To verify: installing on a phone, on iOS, and under a
-`/<repository>/` path (0.15, 0.24).
+Installed under the `/<repository>/` path, on a desktop and on an
+iPhone, by the owner on 2026-12-25 (0.15, 0.24).
 
 ## What is kept on a reader's device
 

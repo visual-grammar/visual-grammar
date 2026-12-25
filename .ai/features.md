@@ -18,8 +18,8 @@ moves only with a ticked task ([tasks.md](tasks.md)). Status: **built**
 | Planned topics shown as planned | built 2026-12-12 | 0.3 | A topic without an `href` |
 | Theme: system, light, dark, remembered | built 2026-12-12 | 0.3, 0.20 | |
 | Colour tones for the top bar and left pane | built 2026-12-12 | 0.20 | Six, and Plain; text contrast worked out by a unit test and measured from the pixels on 2026-12-19, lowest 6.73:1 on a tone (0.23) |
-| Installable app | built 2026-12-12 | 0.21 | Chrome on the PC offered to install it; not installed on any device (0.24) |
-| Offline copy | built 2026-12-12 | 0.21, 0.31 | A browser test reads every page with the network off, in Chromium; not on a device (0.24) |
+| Installable app | built 2026-12-12 | 0.21 | Chrome on the PC offered to install it; installed by the owner on a desktop and an iPhone, 2026-12-25 (0.24) |
+| Offline copy | built 2026-12-12 | 0.21, 0.31 | A browser test reads every page with the network off, in Chromium; read offline in the installed app on a desktop and an iPhone by the owner, 2026-12-25 (0.24) |
 | Works with no server, from a folder | built 2026-12-12 | 0.8, 0.31 | The built `dist/`, not `src/`; a browser test opens it from disk in Chromium |
 | Right-to-left layout of the shell | planned | 2.4 | |
 | Written in strict TypeScript, built into `dist/` | built 2026-12-12 | 0.27 to 0.29 | The shell, the site map, the worker, the tenses page, the tools |
@@ -35,7 +35,7 @@ moves only with a ticked task ([tasks.md](tasks.md)). Status: **built**
 | Licence files | built 2026-12-12 | 0.25 | MIT in `LICENSE`, CC BY-SA 4.0 in `LICENSE-CONTENT` |
 | `CONTRIBUTING.md`, templates, the licences said on the site | planned | 3.1 to 3.4 | |
 | The release's number and build in settings | built 2026-12-19 | 0.49, 0.50, 0.53 | #25; a number raised by hand, and the commit; "Up to date" or "A new version is ready" with Refresh; 0.1.0 since 2026-12-19, raised when the owner says ([conventions.md](conventions.md) § 5) |
-| A refresh button when a newer release is live | built 2026-12-19 | 0.46 to 0.48, 0.51, 0.52 | #25; asked as the page opens, back in view and hourly; stays until pressed or closed; tried with two builds served on the PC, and at the public address in Chrome on 2026-12-19; the installed app not yet (0.52) |
+| A refresh button when a newer release is live | built 2026-12-19 | 0.46 to 0.48, 0.51, 0.52 | #25; asked as the page opens, back in view and hourly; stays until pressed or closed; tried with two builds served on the PC, and at the public address in Chrome on 2026-12-19, and in the installed app by the owner on 2026-12-25 (0.52) |
 | Search across topics | backlog | B.1 | |
 
 ## The topics

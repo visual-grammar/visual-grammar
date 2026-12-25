@@ -239,8 +239,9 @@ Ember's orange glow sits under the page, so on a desktop its chrome
 shows no orange, though its swatch does (1.3). The compact panes'
 tooltips are the browser's `title`, never shown on focus or touch
 (1.4). Whether iOS Safari joins the bar and the pane into one
-surface, since it ignores `background-attachment: fixed`, is **(to
-verify on a device, 0.24)**.
+surface, since it ignores `background-attachment: fixed`: the owner
+found the app all good on an iPhone on 2026-12-25 (0.24), with no
+closer look at that join.
 
 ### The release and the refresh notice
 

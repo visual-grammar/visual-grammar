@@ -168,8 +168,9 @@ Run one at a time, until the port can be set per run (B.10).
 - **Accessibility beyond the rules a machine can run.** No screen
   reader has read the site (1.4).
 - **Real devices.** The phone sizes are emulated; Safari is
-  Playwright's WebKit build, not Safari. The app has not been
-  installed on any device (0.24).
+  Playwright's WebKit build, not Safari. The owner installed the
+  app on a desktop and an iPhone and read it offline, by hand, on
+  2026-12-25 (0.24); no test runs there.
 - **The public address.** The pages were opened there once, in
   Chrome, after the first deploy (0.15); no test runs against it.
 - **The tests themselves.** No mutation testing yet (B.7).

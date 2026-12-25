@@ -61,7 +61,8 @@ https://github.com/visual-grammar/visual-grammar since 2026-12-12
 https://visual-grammar.github.io/visual-grammar/ since 2026-12-13
 (0.15), by CI, which runs every test (0.14). The designer reviewed the
 rebuilt shell on 2026-12-19 and its eight findings were fixed the same
-day (0.23); the app has not been installed on any device (0.24). No test
+day (0.23); the owner installed the app on a desktop and an iPhone
+and read it offline on 2026-12-25 (0.24). No test
 says whether the grammar is right: the tenses page was drawn before this
 plan; on 2026-12-19 the linguist wrote its brief and reviewed it, with
 thirty findings (1.1), and two of its three overview views, found close
@@ -104,8 +105,8 @@ and settings shows it, with a notice and Refresh when the site serves
 another build (0.50, 0.51), tried with two builds served on the PC.
 The first number, 0.1.0, and who raises it were set the same day
 (0.53). Two releases were seen at the public address in Chrome on
-2026-12-19, the newer offered and refreshed onto (0.52); the
-installed app is left for the owner.
+2026-12-19, the newer offered and refreshed onto, and in the
+installed app by the owner on 2026-12-25 (0.52).
 
 Since 2026-12-18 sessions reach GitHub with a fine-grained token for
 this repository only, kept in an ignored settings file (0.40, Q38),
@@ -123,9 +124,8 @@ deploy that waited was approved by the owner and went live. On
 the worker's wait for the network, four seconds, then the kept copy
 (0.55, Q52), its cause still not shown; and the worker's error of
 2026-12-19 was explained, a load the page gave up, which no longer
-fails a test. Next: 1.3; 0.55 ends once CI shows the hang gone, 0.52
-once the owner tries the installed app, 0.40 and 0.54 once the token
-is regenerated.
+fails a test. Next: 1.3; 0.55 ends once CI shows the hang gone, 0.40
+and 0.54 once the token is regenerated.
 
 ## The phases
 
