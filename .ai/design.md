@@ -12,21 +12,19 @@ and the refresh notice). The designer reviewed the shell on
 2026-12-19 and its eight findings were fixed the same day (0.23).
 The contrast of every colour pair, text and marks, in both themes
 and every tone, was measured by `tester` on 2026-12-20 (1.3): no
-text fails. What did fail was given its fix here the same day: the
-light time colours (§ Tokens), the fading end and the pressed
-filter's swatches (§ Tenses → Contrast), the filters' focus ring
-(§ Tenses → The filters), and the compact pane's planned topics
-(§ The shell). `frontend` built every one of them the same day, on
-the branch `task-1.3`, not yet on `main`; where a section below
-still says **(planned, 1.3)** or "to be", read built, until the
-designer has looked at the new pictures and rewrites those lines.
-`tenses-contrast.test.ts` works every new ratio out from the page's
-own tokens and agrees with the figures here to rounding; they were
-not measured again in a browser. Open after the build: in the
-320 px overview the past continuous's later fade is cut to one
-piece, which may read as a second short bar (the linguist and
-`frontend`, 2026-12-20). The linguist keeps the name "Fading end".
-What the automated rules hold is said under Tokens.
+text fails. What did fail was given its fix here, and `frontend`
+built each fix the same day: the light time colours (§ Tokens), the
+fading end and the pressed filter's swatches (§ Tenses → Contrast),
+the filters' focus ring (§ Tenses → The filters), and the compact
+pane's planned topics (§ The shell). `tenses-contrast.test.ts` works
+the new ratios of the time colours out from the page's own tokens
+and agrees with the figures here to rounding; they were not measured
+again in a browser. The designer looked at the new pictures on
+2026-12-25 and accepted them, but for four things to be put right
+**(planned, 1.3)**: a fade with little room before now, a fade that
+starts under a ring, the legend's thin bar, and the place of the
+overview's NOW on a narrow window (§ Tenses → The build of 1.3,
+reviewed). What the automated rules hold is said under Tokens.
 
 ## Principles
 
@@ -69,8 +67,8 @@ places (decision #7; Q8).
 | `--axis` | `#c2c2c2` | `#474747` | Axes; a card's hover border |
 | `--border` | `rgba(11,11,11,.10)` | `rgba(255,255,255,.10)` | Card and pane borders |
 | `--wash` | `rgba(11,11,11,.045)` | `rgba(255,255,255,.06)` | Hover and current-item fill |
-| `--past` | `#f47230`, to be `#ea580c` **(planned, 1.3)** | `#e76624` | Past, in a drawing |
-| `--present` | `#00b894`, to be `#00957a` **(planned, 1.3)** | `#00a888` | Present, in a drawing |
+| `--past` | `#ea580c` | `#e76624` | Past, in a drawing |
+| `--present` | `#00957a` | `#00a888` | Present, in a drawing |
 | `--future` | `#257de0` | `#338ced` | Future, in a drawing |
 
 The three time colours are written in the tenses page only
@@ -85,26 +83,28 @@ Contrast: text must reach 4.5:1 (large text 3:1); marks, icons,
 focus rings and an edge that is a control's only sign, 3:1. Every
 pair was measured on 2026-12-20 by `tester` in Chromium (1.3), from
 the built pages' computed colours and from their pixels, on every
-page, in both themes and every tone. No text fails anywhere; the
-lowest is 4.95:1, the hovered "Compact" on Plain light
-(§ The shell). What failed, and its fix, is said where it is drawn:
-the tenses marks and swatches (§ Tenses → Contrast), the filters'
-focus ring (§ Tenses → The filters), the compact pane's planned
-icons and the settings' pressed choice (§ The shell). The compact
-rail's ticks, worked out in 0.23, measured as worked out: 5.45:1
-light and 7.17:1 dark; the current tick, `--ink` on the page, is
-16.70:1 and 17.12:1, worked out (none was current when pictured).
+page, in both themes and every tone. No text failed anywhere; the
+lowest measured, 4.95:1, was the hovered "Compact" on Plain light,
+which has taken the chrome's ink since (§ The shell). What failed,
+and its fix, is said where it is drawn: the tenses marks and
+swatches (§ Tenses → Contrast), the filters' focus ring (§ Tenses →
+The filters), the compact pane's planned icons and the settings'
+pressed choice (§ The shell). The compact rail's ticks, worked out
+in 0.23, measured as worked out: 5.45:1 light and 7.17:1 dark; the
+current tick, `--ink` on the page, is 16.70:1 and 17.12:1, worked
+out (none was current when pictured).
 
 The tokens that colour text and marks, against the three grounds
 they lie on. The wash is composited exactly over the surface (each
 channel 244.0 in light and 38.8 in dark), as `tester` did for the
-marks; rendered text on the wash measured up to 0.15 higher. A
-planned value is worked out from the tokens with the WCAG formula,
-**(to verify)** when 1.3 measures again. The rest were measured
-where something is drawn on that ground today; worked out the same
-way, and agreeing with the measure wherever both exist: `--ink` and
-`--axis` on the page, `--future` on the light wash, and the dark
-time colours on the page and the wash.
+marks; rendered text on the wash measured up to 0.15 higher. The
+light `--past` and `--present` are new since the measure: their
+ratios are worked out with the WCAG formula, by hand and by the unit
+test below, which agree. The rest were measured where something is
+drawn on that ground; worked out the same way, and agreeing with the
+measure wherever both exist: `--ink` and `--axis` on the page,
+`--future` on the light wash, and the dark time colours on the page
+and the wash.
 
 | Token | Theme | On `--surface` | On `--page` | On `--wash` | Held to |
 |---|---|---|---|---|---|
@@ -114,20 +114,19 @@ time colours on the page and the wash.
 | | dark | 6.40 | 7.17 | 5.46 | |
 | `--axis` | light | 1.78 | 1.69 | 1.62 | none: a frame (§ Tenses → Contrast) |
 | | dark | 1.89 | 2.12 | 1.61 | |
-| `--past` | light, `#f47230` | **2.88** | **2.73** | **2.62** | 3 |
-| | light, `#ea580c` (planned) | 3.56 | 3.38 | 3.24 | |
+| `--past` | light | 3.56 | 3.38 | 3.24 | 3 |
 | | dark | 5.29 | 5.93 | 4.51 | |
-| `--present` | light, `#00b894` | **2.54** | **2.41** | **2.31** | 3 |
-| | light, `#00957a` (planned) | 3.76 | 3.57 | 3.42 | |
+| `--present` | light | 3.76 | 3.57 | 3.42 | 3 |
 | | dark | 5.82 | 6.52 | 4.96 | |
 | `--future` | light | 4.13 | 3.92 | 3.75 | 3 |
 | | dark | 5.12 | 5.73 | 4.36 | |
 
-Under its threshold in bold. A unit test,
-`tests/unit/tenses-contrast.test.ts` **(planned, 1.3)**, will work
-the time colours and the inks out from the page's own tokens in both
-themes, against the surface, the page and the wash, and fail when a
-change brings one under 3:1 (§ Tenses → Contrast).
+Until 2026-12-20 the light past was `#f47230` and the light present
+`#00b894`: 2.88 and 2.54 on the surface, 2.62 and 2.31 on the wash,
+under 3:1. A unit test, `tests/unit/tenses-contrast.test.ts`, works
+the time colours and `--ink-2` out from the page's own tokens in
+both themes and fails when a change brings one under 3:1 (§ Tenses →
+Contrast says against which grounds).
 
 Since 2026-12-12 a browser test runs the accessibility rules of
 axe-core, its contrast rule among them, on every page in both themes
@@ -207,26 +206,26 @@ button in the bar, its shadow on the page side only.
   topic is grey with a "planned" tag and is not a link. The current
   language's chip is filled with ink. "Compact", at the pane's foot,
   is in secondary ink, and takes the chrome's ink when hovered, as
-  every other control of the chrome does **(planned, 1.3)**: it kept
-  its secondary ink on the hover's wash, 4.95:1 on Plain light, the
-  lowest text measured, and 5.10:1 on Slate teal (1.3). Compact: a
+  every other control of the chrome does (built 2026-12-20, 1.3;
+  until then it kept its secondary ink on the hover's wash, 4.95:1
+  on Plain light, the lowest text measured). Compact: a
   badge with the language's code, a link to the home page, then
   icons only, each with its name as the browser's tooltip (`title`);
   the current icon keeps its bar. A topic with no icon of its own
   shows its first letter.
-- **Planned topics in the compact pane** are not drawn
-  **(planned, 1.3; decided by the designer 2026-12-20)**. Until it
-  is built they are faded to half strength: 2.07:1 on Plain light
-  and 2.58:1 on Plain dark, under the 3:1 of an icon, and 3.22 to
-  3.33:1 on the tones (measured, 1.3). WCAG's exemption for an
-  inactive control does not reach them: a planned topic is not a
-  control, but a span with no role that takes no focus, and in the
-  compact pane its icon is the only sign of it, a graphic held to
-  3:1. Raised to full `--c-ink-2` it would pass (5.45:1 light,
-  7.17:1 dark, about 6.7:1 or more on a tone), but then only its
-  shade would tell it from the topics that open, and that step is
-  itself under 3:1 in dark (2.39:1) and on a tone: lightness alone,
-  which principle 3 rules out. The compact pane is the reader's
+- **Planned topics in the compact pane** are not drawn (decided by
+  the designer and built 2026-12-20, 1.3). Until then they were faded
+  to half strength: 2.07:1 on Plain light and 2.58:1 on Plain dark,
+  under the 3:1 of an icon, and 3.22 to 3.33:1 on the tones
+  (measured, 1.3). WCAG's exemption for an inactive control did not
+  reach them: a planned topic is not a control, but a span with no
+  role that takes no focus, and in the compact pane its icon was the
+  only sign of it, a graphic held to 3:1. Raised to full
+  `--c-ink-2` it would pass (5.45:1 light, 7.17:1 dark, about 6.7:1
+  or more on a tone), but then only its shade would tell it from the
+  topics that open, and that step is itself under 3:1 in dark
+  (2.39:1) and on a tone: lightness alone, which principle 3 rules
+  out. The compact pane is the reader's
   minimal, noise-free choice (input-003); it keeps what can be
   opened. The open pane, the drawer and the language page still list
   every planned topic with the word "planned". In the compact pane a
@@ -323,8 +322,8 @@ as the drawer opens, is kept as the low (corrected 2026-12-20). The
 other tones measured again within 0.1 in the same views, Slate teal
 6.83. Outside 0.23's views, the hovered "Compact" measured lower,
 5.10:1 on Slate teal and 5.11:1 on Nordic night, since it kept its
-secondary ink on the wash; it is to take the chrome's ink when
-hovered (§ The shell, **planned**).
+secondary ink on the wash; since 2026-12-20 it takes the chrome's
+ink when hovered (§ The shell).
 
 The path's slashes, hidden from screen readers and judged as marks
 at 3:1, measured 2.13:1 on Plain light at 55%; at 80% since 0.23,
@@ -336,9 +335,9 @@ Settled in 0.23: a tone tints nothing on the page. The page is where
 colour means past, present and future, and Aurora's green and Ember's
 orange are close to `--present` and `--past`. Confirmed in 1.3: in
 each theme and every tone, every computed colour of the tenses page
-and every picture of it, slice by slice, is Plain's. The planned
-light `--past`, `#ea580c`, is the very orange of Ember's glow; that
-changes nothing while the tone stays off the page.
+and every picture of it, slice by slice, is Plain's. The light
+`--past` since 1.3, `#ea580c`, is the very orange of Ember's glow;
+that changes nothing while the tone stays off the page.
 
 Open points for the designer: the home page has no drawing on it,
 which breaks principle 1, and on a phone its languages start about
@@ -650,11 +649,11 @@ beside it when there is one), one sentence and either "Open" or
 "Planned". A planned card has no fill.
 
 The search box, not shown before nine languages, has an edge that is
-the field's only sign, and so is held to 3:1. Its `--border` edge
-would be 1.18:1 against the page in light and 1.49:1 in dark (worked
-out, 1.3). It is to take a 1 px `--ink-2` edge, 5.45:1 and 7.17:1
-against the page **(planned, 1.3)**; its placeholder, `--ink-2` on
-`--surface`, is 5.74:1 and 6.40:1.
+the field's only sign, and so is held to 3:1: 1 px of `--ink-2`,
+5.45:1 against the page in light and 7.17:1 in dark (worked out;
+built 2026-12-20, 1.3, in place of a `--border` edge at 1.18 and
+1.49:1). Its placeholder, `--ink-2` on `--surface`, is 5.74:1 and
+6.40:1.
 
 Topic icons, 24 px line drawings: tenses, a dot and a bar on an axis;
 prepositions, a dot above a box; quantity, three rising bars;
@@ -693,7 +692,7 @@ arrowheads.
 | Dot | A filled circle on the axis, in the time's colour, edged with a 2 px stroke of `--surface`; one size | One complete event, at that time | The ring (hollow, in ink); small dots (smaller, several) |
 | Bar | A thick rounded bar on the axis, in the time's colour | An action that lasts | The thin bar (4 px, against the bar's 14, or 10 in a strip) |
 | Thin bar | A bar 4 px thick on the axis, in the time's colour, at full strength | Not limited in time: it holds now, and often in general | The bar (its thickness); the axis (grey, 1.5 px, end to end, with an arrowhead) |
-| Fading end | The end of a bar, a thin bar or a span broken into three pieces at the mark's own height, each shorter and further out. **Planned (1.3):** every piece at the mark's full strength, 6, 4 and 2 px long after gaps of 3, 4 and 5 px (§ Contrast); as built, 7, 5 and 3 px, 3 px apart, each fainter | The edge is not stated: not finished, or the start not given | Small dots (round, larger, evenly spaced, edged with the surface); the dashed link (even dashes on a curve under the axis); a hard end, which says the edge is there |
+| Fading end | The end of a bar, a thin bar or a span broken into three pieces at the mark's own height and full strength, each shorter and further out: 6, 4 and 2 px long after gaps of 3, 4 and 5 px (§ Contrast). **Planned (1.3):** where little room is left before now, two pieces (§ How the marks combine) | The edge is not stated: not finished, or the start not given | Small dots (round, larger, evenly spaced, edged with the surface); the dashed link (even dashes on a curve under the axis); a hard end, which says the edge is there |
 | Small dots | Small circles evenly spaced along the axis, in the time's colour, none on now | It repeats (a habit) | The dot (one, larger); a fading end |
 | Ring | A hollow circle on the axis: a 2 px `--ink` ring filled with `--surface` | The moment it is seen from: a past moment, now or a future moment | The dot (filled, in colour) |
 | Span | A hairline in `--ink-2` above the axis, over one dot; its earlier end fades, its later end is a short tick down to a ring | The dot under it happens at some time in this stretch; the form does not say when | The thin bar (on the axis, in colour); the dashed link (dashed, curved, under the axis); the axis |
@@ -719,26 +718,47 @@ named (finding 11). With it gone the dot has one size.
   stated. Each means the same on a bar, a thin bar and a span. A
   span with no fading start begins with a tick down, the twin of its
   later end: a hard start (as built; no form uses it). A fading end
-  says it by its broken shape, never by faintness alone: once 1.3's
-  fade is built every piece is at its mark's full strength (§ Contrast).
+  says it by its broken shape, never by faintness: every piece is at
+  its mark's full strength (§ Contrast).
 - **A fading end stays in its time.** It never crosses the now line
   unless its mark reaches now. A mark wholly before now has its
   later fade stopped 1 px short of the line, one wholly after now
-  its earlier fade; a piece the stop cuts is shortened, or left out
-  under 1 px (under 2 px once 1.3's fade is built). A mark that
-  reaches now keeps its fades: after the present perfect
-  continuous's ring the fade is its "it may go on". Past the line a
-  fade would say that a past action may reach the present, or a
-  future one begin before it, which neither form says. It cuts only
-  in a strip whose axis is shorter than about
-  250 px (the grid's cells, the overview on a phone), where a fade's
-  24 px is a large share of the axis: the later fade of the past
-  continuous and of the past perfect continuous, the earlier fade of
-  the future continuous. Wide, the same fades end short of the line,
-  so the rule makes a narrow strip say what a wide one says. A
-  shortened fade keeps its broken shape. Decided by the main session
-  on 2026-12-20 after the narrow pictures; accepted by the designer
-  the same day.
+  its earlier fade. A mark that reaches now keeps its fades: after
+  the present perfect continuous's ring the fade is its "it may go
+  on". Past the line a fade would say that a past action may reach
+  the present, or a future one begin before it, which neither form
+  says. The stop is met only in a strip whose axis is shorter than
+  about 250 px (the grid's cells, the overview on a phone), where a
+  fade's 24 px is a large share of the axis: by the later fade of the
+  past continuous and of the past perfect continuous, and the earlier
+  fade of the future continuous. Wide, the same fades end short of
+  the line, so the rule makes a narrow strip say what a wide one
+  says. Decided by the main session on 2026-12-20 after the narrow
+  pictures; accepted by the designer the same day. As built, a piece
+  the stop cuts is shortened, or left out under 2 px.
+- **A fade is never cut** **(planned, 1.3; decided by the designer
+  2026-12-25)**. Cut, it can be left with one piece, and one piece at
+  the bar's height and full strength is a short bar standing after a
+  long one, not an end breaking up. Instead a fade is drawn in whole
+  pieces that suit its room, the distance from where it starts to its
+  stop. With 24 px or more, or no stop, it is whole: three pieces.
+  From 17 px, its first two, 6 and 4 long after gaps of 3 and 4.
+  Under 17 px, the **short fade**: 3 and 2 long after gaps of 2 and
+  3, 10 px in all. A piece that does not fit whole is not drawn. So at
+  every width the page is made for a fade has at least two pieces,
+  each shorter and further out, and says the same: the edge is not
+  stated. The figures are under § Sizes.
+- **A fade that starts under a ring is counted from the ring's edge**
+  **(planned, 1.3; decided by the designer 2026-12-25)**. The three
+  perfect continuous bars end at the middle of a ring, which hides
+  the fade's first gap and part of its first piece. While that piece
+  was pale it still read as fading; at full strength what is left of
+  it joins the bar, which then seems to run on past its moment, 9 px
+  in a strip, where the form says "up to now" or "until then".
+  Counted from the ring's outer edge, 5.5 px from its middle in a
+  strip and 7 in a card, the first gap shows, the bar ends at its
+  ring, and what may come after stands clear of it. It holds for a
+  bar and a thin bar, not for a span, which lies above its ring.
 - A dot at a place on the axis says its time is fixed (the brief).
   Where the form does not fix it, the dot is under a span
   (finding 13).
@@ -782,32 +802,35 @@ words only; accepted as drawn.
 |---|---|
 | A dot, radius 6.5 | **Dot** — one complete event |
 | A bar 38 by 12 | **Bar** — an action that lasts |
-| A bar 14 long and 4 high, with three fading pieces each side, 4, 3 and 2 long. **Planned (1.3):** a bar 12 long, its pieces 4, 3 and 2 long and 2, 2 and 3 apart outwards, all in full ink | **Thin bar** — not limited in time: it holds now, and often in general |
-| A bar 24 long and 12 high, with three fading pieces after it. **Planned (1.3):** a bar 20 long, then pieces 6, 4 and 2 long after gaps of 3, 4 and 5, as on a strip, all in full ink | **Fading end** — not finished, or the edge is not stated |
+| A bar 12 long and 4 high, with three fading pieces each side, 4, 3 and 2 long and 2, 2 and 3 apart outwards. **Planned (1.3):** a bar 26 long with the short fade each side | **Thin bar** — not limited in time: it holds now, and often in general |
+| A bar 20 long and 12 high, then three fading pieces, 6, 4 and 2 long after gaps of 3, 4 and 5, as on a strip | **Fading end** — not finished, or the edge is not stated |
 | Four small dots | **Small dots** — it repeats (habit) |
 | A ring, radius 6, 2 px | **Ring** — the moment it is seen from |
-| A hairline 4 px from the top, fading in from the left in three pieces and ticking down at its end, over a dot. **Planned (1.3):** the hairline from 18, its pieces 4, 3 and 2 long and 2, 3 and 3 apart outwards, in full ink; the dot under its middle | **Span** — at some time in this stretch; the form does not say when |
+| A hairline 4 px from the top, fading in from the left in three pieces, 4, 3 and 2 long and 2, 3 and 3 apart outwards, and ticking down at its end; a dot under its middle | **Span** — at some time in this stretch; the form does not say when |
 | A dashed curve | **Dashed link** — it matters at that later moment |
 
-In 46 px the thin bar's fades take more than half of its icon,
-where on a strip they are short beside a long bar. The icon keeps
-what tells the mark apart, thin and fading at both ends, and its
-name says the rest; accepted as built (2026-12-20).
-
-Every icon is to be in full `--ink`, 17.58:1 light and 15.29:1 dark
-**(planned, 1.3)**. As built, three icons draw their pieces at 55,
-34 and 18%, and the two fainter measured 2.15 and 1.46:1 in light,
-2.87 and 1.68:1 in dark (1.3). The three planned icons, in the
-46 by 18 frame, every rect and circle `class="lg"`, nothing with an
-opacity:
+Every icon is in full `--ink`, 17.58:1 light and 15.29:1 dark (built
+2026-12-20, 1.3; until then the fading pieces were pale, the faintest
+at 1.46:1). The three icons with a fade, in the 46 by 18 frame, every
+rect and circle `class="lg"`, nothing with an opacity:
 
 ```
-Thin bar    rects at y 7, height 4: x 1 w 2, x 6 w 3, x 11 w 4 (rx 1); x 17 w 12 (rx 2);
-            x 31 w 4, x 37 w 3, x 43 w 2 (rx 1)
+Thin bar    as built: rects at y 7, height 4: x 1 w 2, x 6 w 3, x 11 w 4 (rx 1);
+            x 17 w 12 (rx 2); x 31 w 4, x 37 w 3, x 43 w 2 (rx 1)
+            planned:  rects at y 7, height 4: x 0 w 2, x 5 w 3 (rx 1);
+            x 10 w 26 (rx 2); x 38 w 3, x 44 w 2 (rx 1)
 Fading end  rects at y 3, height 12: x 1 w 20 (rx 4); x 24 w 6, x 34 w 4 (rx 2); x 43 w 2 (rx 1)
 Span        rects at y 3.25, height 1.5, rx .75: x 12 w 4, x 6 w 3, x 1 w 2;
             the path M18 4H41V10 (stroke currentColor, 1.5); the dot at cx 29.5, cy 12, r 4.5
 ```
+
+**The thin bar's icon is redrawn** **(planned, 1.3; decided
+2026-12-25)**. With its pieces pale the 12 px bar was plainly the
+mark. In full ink the picture shows a dash between six near-square
+dots, close to the Small dots two entries on, in the one place where
+the marks are taught. With the short fade each side, 3 and 2 long
+after gaps of 2 and 3, the bar is 26 of the 46 px and the icon reads
+as what it names: a thin bar, breaking up at both ends.
 
 Heard: each icon has `aria-hidden="true"` (built 2026-12-20, after
 the review below), so that a screen reader hears the words alone
@@ -876,7 +899,9 @@ drawn again when the box changes (`page.ts`).
 | Dot; ring; small dot, radius | 7; 6; 5.5 | 5.5; 4.5; 4.5 |
 | Span | 1.5 hairline, 12 above the axis; its tick down to 1 above the ring | 10 above the axis, 2 px clear of a focused row's ring |
 | Dashed link | 1.5, dashes 4 and 3; from 11 below the axis, its control point 42 below; an arrowhead at the ring | From 8 below, its control point 20 below, so 14 below at its deepest, 2 px clear of a focused row's ring; no arrowhead |
-| Fading pieces | As built: 7, 5 and 3 long, 3 apart, at 55, 34 and 18%; 24 px in all. **Planned (1.3):** 6, 4 and 2 long, after gaps of 3, 4 and 5 from the mark's end outwards, at full strength; 24 px in all; corners `min(2, h/4)`, so 2 on a bar and 1 on a thin bar; a piece cut to under 2 px left out | The same; stopped short of now (§ How the marks combine) |
+| Fading pieces | 6, 4 and 2 long, after gaps of 3, 4 and 5 from the mark's end outwards, at full strength; 24 px in all; corners `min(2, h/4)`, so 2 on a bar and 1 on a thin bar | The same; stopped short of now, a piece cut to under 2 px left out |
+| The short fade **(planned, 1.3)** | 3 and 2 long, after gaps of 2 and 3; 10 px in all; the same corners; under 17 px of room (§ How the marks combine) | The same |
+| A fade's start **(planned, 1.3)** | Its mark's end; where a ring lies there, the ring's outer edge, 7 further out | The same; 5.5 further out |
 
 A dot and a small dot are edged with a 2 px stroke of `--surface`,
 so that one lying on a bar or a thin bar is cut out of it. A ring is
@@ -891,24 +916,61 @@ a strip, once drawn, set its cell's least width; when the window
 narrowed the cell could not shrink, the strip stayed 235 px wide and
 the table overflowed its panel (found by `frontend`, 2026-12-20).
 
+**The fades that meet now or a ring, worked out (planned, 1.3).** From
+the rules in § How the marks combine, in px from the strip's left
+edge; each piece is given as its two ends. The overview's strip is
+140 px wide in a 320 px window and 210 px in a 390 px one; the grid's
+are 168 px on a phone and 194 or 204 px in the kept picture; the page
+draws none at 180 px, which the tests use.
+
+| Form, its fade | Strip | Starts at | Stop | Room | Pieces |
+|---|---|---|---|---|---|
+| Past continuous, later | 140 | 58 | 69 | 11 | 60 to 63, 66 to 68 |
+| | 168 | 69.2 | 83 | 13.8 | 71.2 to 74.2, 77.2 to 79.2 |
+| | 180 | 74 | 89 | 15 | 76 to 79, 82 to 84 |
+| | 194 | 79.6 | 96 | 16.4 | 81.6 to 84.6, 87.6 to 89.6 |
+| | 210 | 86 | 104 | 18 | 89 to 95, 99 to 103 |
+| Past perfect continuous, later; from its ring | 140 | 58.7 | 69 | 10.3 | 60.7 to 63.7, 66.7 to 68.7 |
+| | 168 | 68.8 | 83 | 14.2 | 70.8 to 73.8, 76.8 to 78.8 |
+| | 180 | 73.1 | 89 | 15.9 | 75.1 to 78.1, 81.1 to 83.1 |
+| | 194 | 78.1 | 96 | 17.9 | 81.1 to 87.1, 91.1 to 95.1 |
+| | 210 | 83.9 | 104 | 20.1 | 86.9 to 92.9, 96.9 to 100.9 |
+| Future continuous, earlier | 140 | 84.4 | 71 | 13.4 | 79.4 to 82.4, 74.4 to 76.4 |
+| | 168 | 101.8 | 85 | 16.8 | 96.8 to 99.8, 91.8 to 93.8 |
+| | 180 | 109.2 | 91 | 18.2 | 100.2 to 106.2, 92.2 to 96.2 |
+| | 194 | 117.9 | 98 | 19.9 | 108.9 to 114.9, 100.9 to 104.9 |
+| | 210 | 127.8 | 106 | 21.8 | 118.8 to 124.8, 110.8 to 114.8 |
+| Present perfect continuous, later; from its ring | 140 | 75.5 | none | | 78.5 to 84.5, 88.5 to 92.5, 97.5 to 99.5 |
+| | 180 | 95.5 | none | | 98.5 to 104.5, 108.5 to 112.5, 117.5 to 119.5 |
+| Future perfect continuous, later; from its ring | 140 | 118.7 | none | | 121.7 to 127.7, 131.7 to 135.7; the third outside the strip |
+| | 180 | 153.1 | none | | 156.1 to 162.1, 166.1 to 170.1, 175.1 to 177.1 |
+
+The perfects' spans fade at their earlier end, away from now, and are
+never stopped. In a card on a 320 px phone, 234 px wide, the room is
+17.2 px for the past continuous, 17.5 for the past perfect continuous
+and 20.8 for the future continuous: two whole pieces each. The
+tightest room anywhere is the past perfect continuous's 10.3 px at
+140 px. Its short fade fits down to a strip of 138 px, a page 318 px
+wide with its scroll bar not counted; narrower, which the page is not
+designed for, only its first piece is drawn.
+
 **A fade near an end of the axis runs past it.** The fading pieces
 are a fixed 24 px, and positions are shares of the axis. In a strip
 whose axis is under 400 px, a fade that starts near an end of the
 axis runs past that end: the present simple's at both ends and the
 past perfect's span; in narrower strips also the past continuous's
 start and the future continuous's end, and at 320 px the present
-perfect's span and the future perfect continuous's end. At 320 px it
-runs up to 17 px past, and some faintest pieces (the present
-simple's, the past continuous's, the future continuous's) fall
-partly or wholly outside the strip; the present simple keeps, at
-each end, its first piece and part of its second. It claims nothing,
-the axis's ends being its frame and not a time, and a fade keeps its
-broken shape while its first piece is there. Accepted (2026-12-20).
-With 1.3's pieces **(planned)** the fade still spans 24 px, so it
-runs as far past; its pieces are seen as far as the strip goes, and
-the present simple keeps its first two whole at each end at 320 px.
-A first piece starts 3 px from its mark, which never lies nearer
-than 10 px to the strip's edge, so it is always inside.
+perfect's span and the future perfect continuous's end (from its
+ring's edge **(planned, 1.3)**, at 390 px too). At 320 px it runs up
+to 17 px past, and its pieces are seen as far as the strip goes: the
+present simple keeps its first two whole at each end, and so does the
+future continuous at its end. It claims nothing, the axis's ends
+being its frame and not a time, and a fade keeps its broken shape
+while two pieces are there. Accepted (2026-12-20, and again from
+1.3's pictures, 2026-12-25). In the same strip the present simple's
+first and last small dots lie so near its ends that only 2 px of the
+thin bar show beyond them, before the fade; the row still reads as a
+thin line that carries dots and breaks up at both ends. Accepted.
 
 #### Contrast
 
@@ -919,90 +981,95 @@ this section had worked out before agreed with the measure to
 rounding. A mark is held to 3:1 against what it lies on: the
 surface; the page, for a group heading's swatch and a target card's
 outline; the wash of a hovered or focused row or cell; and for a
-swatch on the pressed filter, that button's fill. The fixes are
-**(planned, 1.3)**; their figures are worked out from the tokens with
-the WCAG formula, **(to verify)** when 1.3 measures again.
+swatch on the pressed filter, the ring of surface round it. What
+failed was fixed the same day. The new figures are worked out from
+the tokens with the WCAG formula, by hand and by
+`tenses-contrast.test.ts`, which agree; the others are measured.
 
-| Mark | Light, measured | Dark, measured | Planned |
+| Mark | Light | Dark | Before 1.3 |
 |---|---|---|---|
-| A past dot, bar, thin bar or small dot; a swatch, a use's bullet, a target card's outline: `--past` on the surface; the page; the wash | **2.88**; **2.73**; **2.62** | 5.29; 5.93; 4.51 | Light `#ea580c`: 3.56; 3.38; 3.24 |
-| The same in present, `--present` | **2.54**; **2.41**; **2.31** | 5.82; 6.52; 4.96 | Light `#00957a`: 3.76; 3.57; 3.42 |
-| The same in future, `--future` | 4.13; 3.92; 3.75 | 5.12; 5.73; 4.36 | Unchanged |
-| A time's swatch on the pressed filter, against its `--ink` fill: past; present; future | 6.11; 6.94; 4.26 (worked out) | **2.89**; **2.63**; **2.99** | Ringed in `--surface`: the swatch against the ring 3.56; 3.76; 4.13 light, 5.29; 5.82; 5.12 dark; the ring against the fill 17.58 light, 15.29 dark |
-| The fading pieces, a time's colour at 55, 34 and 18% | **1.70 to 2.08**; **1.39 to 1.55**; **1.19 to 1.25** | **2.41 to 2.61**; **1.65 to 1.73**; **1.26 to 1.29** | At full strength: as the time's colour |
-| The span's fading pieces, `--ink-2` at 55, 34 and 18% | **2.30**; **1.62**; **1.28** | **2.84**; **1.85**; **1.34** | At full strength: 5.74 (on the wash 5.22) light, 6.40 (5.46) dark |
-| The legend's fading pieces, `--ink` at 55, 34 and 18% | 3.92; **2.15**; **1.46** | 5.42; **2.87**; **1.68** | At full strength: 17.58; 15.29 |
-| Ring, `--ink` | 17.58 | 15.29 | Unchanged |
-| Span, link, now line, `--ink-2`; on the wash | 5.74; 5.22 | 6.40; 5.46 | Unchanged |
-| Axis and arrowhead, `--axis`; on the wash | 1.78; 1.62 | 1.89; 1.61 | Unchanged: a frame, not held to 3:1 |
-| The retired pale bar, `--present` at 38% (worked out, 1.2) | 1.45 | 1.87 | Gone in 1.2 |
+| A past dot, bar, thin bar or small dot, and their fading pieces; a swatch, a use's bullet, a target card's outline: `--past` on the surface; the page; the wash | 3.56; 3.38; 3.24 | 5.29; 5.93; 4.51 | Light `#f47230`: **2.88**; **2.73**; **2.62** |
+| The same in present, `--present` | 3.76; 3.57; 3.42 | 5.82; 6.52; 4.96 | Light `#00b894`: **2.54**; **2.41**; **2.31** |
+| The same in future, `--future` | 4.13; 3.92; 3.75 | 5.12; 5.73; 4.36 | The same |
+| A time's swatch on the pressed filter, against its ring of `--surface`: past; present; future | 3.56; 3.76; 4.13 | 5.29; 5.82; 5.12 | No ring: against the `--ink` fill, in dark, **2.89**; **2.63**; **2.99** |
+| That ring against the `--ink` fill | 17.58 | 15.29 | None |
+| Ring; the legend's marks and their fading pieces, `--ink` | 17.58 | 15.29 | The same, but the legend's fainter pieces **1.46** to **2.87** |
+| Span and its fading pieces, link, now line, `--ink-2`; on the wash | 5.74; 5.22 | 6.40; 5.46 | The same, but the span's pieces **1.28** to **2.84** |
+| Axis and arrowhead, `--axis`; on the wash | 1.78; 1.62 | 1.89; 1.61 | The same: a frame, not held to 3:1 |
 
-Under 3:1 in bold.
+Under 3:1 in bold. Every fading piece was pale before 1.3, at 55, 34
+and 18% of its mark: a time's colour measured 2.08:1 at the most in
+light and 2.61:1 in dark, and 1.19:1 at the least.
 
-**The light time colours are darkened** (decided 2026-12-20). Each
-keeps its hue and goes down until it reaches 3:1 on the wash of a
-hovered row, its lowest ground: past from `#f47230` to `#ea580c`,
+**The light time colours were darkened** (2026-12-20). Each kept its
+hue and went down until it passed 3:1 on the wash of a hovered row,
+its lowest ground: past from `#f47230` to `#ea580c`,
 present from `#00b894` to `#00957a`, the same teal with its green and
 blue scaled alike. Future, `#257de0`, passes everywhere, 3.75 at its
-lowest, and is kept, so that no picture changes more than it must.
+lowest, and was kept, so that no picture changed more than it must.
 The new lowest, 3.24, leaves a little room for the anti-aliasing of
-small marks. They stay an orange, a teal and a blue, a step deeper;
-no lighter value of these hues reaches 3:1 on the wash. Dark is
-unchanged and passes everywhere, its lowest 4.36 (future on the
-wash).
+small marks. They stay an orange, a teal and a blue, a step deeper.
+Dark is unchanged and passes everywhere, its lowest 4.36 (future on
+the wash).
 
-**The three stay apart.** Checked by hand on 2026-12-20, not with a
-tool: each colour taken to linear sRGB, passed through the
-simulation matrices of Machado, Oliveira and Fernandes (2009) at
-full severity, and compared as CIE 1976 ΔE in CIELAB (D65), where
-about 10 is told apart side by side. Light, planned: with normal
-vision every pair differs by about 80 or more; under deuteranopia past and
-present by 64, present and future by 64; under protanopia by 45 and
-65; under tritanopia, the rarest, past by over 100 from either,
-present and future by 15. Dark, unchanged: deuteranopia 58 and 63,
+**The three stay apart.** Worked out by hand on 2026-12-20, and by
+the test below, which holds every pair at 12 or more: each colour
+taken to linear sRGB, passed through the simulation matrices of
+Machado, Oliveira and Fernandes (2009) at full severity, and compared
+as CIE 1976 ΔE in CIELAB (D65), where about 10 is told apart side by
+side. Light: with normal vision every pair differs by about 80 or
+more; under deuteranopia past and present by 64, present and future
+by 64; under protanopia by 45 and 65; under tritanopia, the rarest,
+past by over 100 from either, present and future by 15. Dark,
+unchanged: deuteranopia 58 and 63,
 protanopia 42 and 66, tritanopia present and future 15. The weakest
 pair, present and future under tritanopia, is as far apart in light
 as it already is in dark, and nothing rests on it: a mark's time is
 also told by its place against the now line, and in words by the
 row's label and the group's heading. In grey (print, achromatopsia)
 the three light colours are near one shade (luminance 0.24, 0.23 and
-0.20), which is why colour never carries the time alone. The test
-below is to compute the same and confirm these figures **(to
-verify)**.
+0.20), which is why colour never carries the time alone.
 
-**The fading end is redrawn, not raised** (decided 2026-12-20). Its
-meaning rests on its broken shape, and now the shape carries it
-alone: three pieces at the mark's own height and full strength, each
-shorter and further out, 6, 4 and 2 px long after gaps of 3, 4 and
-5 px, 24 px in all as before. Raising the old pieces could not do
-it. In light, past and present reach only a little over 3:1 at full
-strength, even darkened, so no faded piece of theirs can reach it,
-and whatever the first piece did, the second and third would stay
-under. Faintness is also what paper loses first, and a fade whose
-pieces vanish leaves a hard end, which says the opposite. So no
-piece is translucent: the fade says "not stated" by breaking up and
-thinning out, which holds in print, in grey and at any contrast.
+**The fading end was redrawn, not raised** (2026-12-20). Its meaning
+rests on its broken shape, and now the shape carries it alone: three
+pieces at the mark's own height and full strength, each shorter and
+further out, 6, 4 and 2 px long after gaps of 3, 4 and 5 px. They had
+been 7, 5 and 3 px, 3 px apart and each paler, 24 px in all as now.
+Raising the old pieces could not do it. In light, past and present
+reach only a little over 3:1 at full strength, even darkened, so no
+faded piece of theirs can reach it, and whatever the first piece did,
+the second and third would stay under. Faintness is also what paper
+loses first, and a fade whose pieces vanish leaves a hard end, which
+says the opposite. So no piece is translucent: the fade says "not
+stated" by breaking up and thinning out, which holds in print, in
+grey and at any contrast.
 Each piece keeps its mark's height, so a bar's fade stays a bar's
 and a thin bar's a thin bar's. Opaque, the pieces cover the axis,
 which shows only in the gaps, a hairline under 2:1 beside pieces of
-3:1 or more: the break reads (to be judged on the new pictures).
-Each piece carries the class `fade`, by which a test finds it; none
-has an opacity.
+3:1 or more: the break reads, at both sizes and in both themes (seen
+in the pictures, 2026-12-25). Each piece carries the class `fade`, by
+which a test finds it; none has an opacity.
 
-- *Cut short of now.* A piece the rule on fades cuts to under 2 px is
-  left out (it was 1 px): narrower, a piece at full strength lies
-  across two half-covered pixels at half its contrast. The first two
-  pieces start where they did, 3 and 13 px from the mark's end, so
-  the rule cuts as before. In the overview's strip on a 320 px phone
-  the past continuous keeps its first piece whole and the past
-  perfect continuous two (6 and 2.8 px); no fade is cut away whole
-  at 320 px or more, which the linguist's acceptance of the rule
-  rests on ([the brief](languages/english/tenses.md), its review of
-  2026-12-20).
+- *Short of now.* As built, a piece the rule on fades cuts to under
+  2 px is left out: narrower, a piece at full strength lies across
+  two half-covered pixels at half its contrast. In the overview's
+  strip on a 320 px phone the past continuous's later fade and the
+  future continuous's earlier one keep one piece each, 6 px, and the
+  past perfect continuous two, 6 and 2.8 px, the first half hidden
+  by its ring. The linguist accepted the rule because a fade cut
+  short "still has its broken shape"
+  ([the brief](languages/english/tenses.md), its second review); in
+  the picture of 1.3 one piece has not. The short fade **(planned,
+  1.3)** gives it back: no fade is left with one piece at 320 px or
+  more, and no piece is ever under 2 px, with nothing cut
+  (§ How the marks combine; § Sizes).
 - *The present simple*, the hardest drawing: its thin bar's pieces
   are 4 px high with corners of 1, so the middle one, 4 by 4, is a
   rounded square and never a dot; its small dots are round, 9 to
-  11 px across and edged with the surface.
+  11 px across and edged with the surface. In its card the pieces
+  read as dashes, not as repetition: a third of the dots' height,
+  with no edge cut round them, shortening, and past the bar's end,
+  where the dots sit on the bar at even steps (seen 2026-12-25).
 - *The perfects*: the span's fading start, in full `--ink-2`, is
   three dashes above the axis, shortening outwards; the dashed link
   is an even dash on a curve under the axis. Place, line and rhythm
@@ -1016,8 +1083,8 @@ is also to disappear little by little, and the words after the dash
 carry the meaning (2026-12-20); nothing on the page or in the brief
 changes.
 
-**The axis is not held to 3:1** (decided 2026-12-20), and is kept as
-it is. It is the frame: a mark's time is read against the now line,
+**The axis is not held to 3:1** (decided 2026-12-20), and was kept as
+it was. It is the frame: a mark's time is read against the now line,
 in `--ink-2` at 5.74 and 6.40:1, against the words PAST, NOW and
 FUTURE under a card's drawing and in the overview's head, and by the
 time named over each of the grid's columns; the arrowhead says in a
@@ -1028,7 +1095,7 @@ as the pieces, joining what the fade breaks, and it would come close
 to the thin bar, which is told from it by colour and thickness. On
 the wash it measures 1.62 and 1.61, still seen as a line.
 
-**The pressed filter's swatch is ringed** (decided 2026-12-20): 2 px
+**The pressed filter's swatch is ringed** (built 2026-12-20): 2 px
 of `--surface`, the colour of that button's label, round the swatch
 (`box-shadow: 0 0 0 2px var(--surface)`). In dark the swatches met
 the pale `--ink` fill at 2.63 to 2.99. Ringed, a swatch meets the
@@ -1037,15 +1104,15 @@ fill (15.29 dark, 17.58 light). Only the pressed button's swatch is
 ringed; elsewhere a swatch lies on the surface or the page, which it
 meets at 3:1 or more.
 
-**Held by a test (planned, 1.3).**
+**Held by a test** (2026-12-20).
 `tests/unit/tenses-contrast.test.ts` reads the tokens from the page
 in both themes and fails when a time colour falls under 3:1 against
 the surface, the page or the wash, or `--ink-2` under 3:1 against
 the surface or the wash; when a mark drawn by `timelineSvg`, or a
 legend icon, has an opacity; or when two times come within 12 of
 each other in ΔE, under normal vision or any of the three
-simulations. The first fading piece needs no figure of its own,
-being the time's colour.
+simulations. The fading pieces need no figure of their own, being in
+their mark's colour.
 
 #### The overview
 
@@ -1074,7 +1141,7 @@ narrow, below 520 px                                built 2026-12-20
 | Past          ┄▬▬○▬▬┄  ┊           |
 | continuous                         |
 +------------------------------------+
-   138 px name  the strip: 128 px at 320, 198 px at 390
+   138 px name  the strip: 140 px at 320, 210 px at 390
 ```
 
 - **Empty.** The page's script draws the overview; before it runs
@@ -1107,13 +1174,21 @@ narrow, below 520 px                                built 2026-12-20
   FUTURE at the end. On one line at 320 px NOW and FUTURE overlapped
   by about 6 px (worked out from the CSS). The second line also
   keeps them apart under larger text.
+- **The head over its strips** **(planned, 1.3)**. Up to 900 px, NOW
+  stands 6 px to the left of the now line it names, and FUTURE ends
+  12 px short of the axis (seen at 320 and 390 px, 2026-12-25; older
+  than 1.3). One rule gives the strips and the head a 12 px end
+  margin; the strips are 100% wide and do not take it, the head does.
+  The rule goes, for both: the strips keep the width they are drawn
+  at, 140 px at 320, and the head then lies over them, NOW on its
+  line. Giving the strips the margin instead would leave them 128 px
+  at 320, too short for the short fade.
 - **Motion.** Built 2026-12-20: under `prefers-reduced-motion` the
   page jumps to a card at once and the tooltip comes and goes
   without its fade.
 - **Print.** The tooltip and the filters are hidden; the strips
-  print, and their shapes carry the meaning without colour. As built
-  the fading pieces may be lost on paper; once 1.3's fade is built
-  they print at full strength (§ Contrast, **planned**).
+  print, and their shapes carry the meaning without colour, the
+  fading pieces at full strength like their marks (§ Contrast).
 - **Tokens.** `--surface`, `--wash`, `--ink`, `--ink-2`, `--axis`,
   `--grid` and the three time colours; no new one.
 
@@ -1181,7 +1256,8 @@ wedge, and in compact size not even the link's arrowhead.
 
 **Purpose.** Over the cards: show those of one time, or all twelve.
 Built before this document and described here in 1.3, when its
-focus ring was found missing; what is new is **(planned, 1.3)**.
+focus ring was found missing; the ring, and the one round a pressed
+time's swatch, were built on 2026-12-20.
 
 ```
 wide and narrow alike; the row wraps when it must
@@ -1189,13 +1265,13 @@ wide and narrow alike; the row wraps when it must
  (#All 12#)  ( ■ Past )  ( ■ Present )  ( ■ Future )
   pressed     not pressed: --surface pill, 1 px --border
 
-focus on the pressed one (planned)     focus on another (planned)
+focus on the pressed one               focus on another
  +----------+                           +----------+
  |(#All 12#)|  ( ■ Past )  ...           |( ■ Past )|  ...
  +----------+                           +----------+
  a 2 px --ink ring, 2 px clear of the pill, round with its ends
 
-a time pressed (planned): its swatch in a 2 px --surface ring
+a time pressed: its swatch in a 2 px --surface ring
  (#[■] Past#)
 ```
 
@@ -1204,18 +1280,18 @@ a time pressed (planned): its swatch in a 2 px --surface ring
   square with 3 px corners, in the time's colour (as built).
 - **Pressed.** One at a time, "All 12" when the page opens. Filled
   `--ink`, its label in `--surface` (as built); a time's swatch
-  ringed 2 px in `--surface` (§ Contrast, **planned**).
+  ringed 2 px in `--surface` (§ Contrast).
 - **Hover.** The pointer cursor only, as built: no colour changes.
-- **Focus** **(planned, 1.3)**: `outline: 2px solid var(--ink);
+- **Focus.** `outline: 2px solid var(--ink);
   outline-offset: 2px`, pressed or not, in both themes: the page's
   ring, in the ink of what it sits on, which here is the page. Out
   past the pill, it meets the page at 16.70:1 light and 17.12:1
   dark, and the 2 px gap between it and the pill is page too, so it
   stands apart from an `--ink` fill as clearly as from a `--surface`
-  one. The filters had no rule of their own and took the browser's
-  ring, which on the pressed button is the fill's own colour, 1.00:1
-  in both themes; and the pressed "All 12" is the first filter the
-  keyboard reaches (measured and pictured, 1.3). The notice's
+  one. Before 1.3 the filters had no rule of their own and took the
+  browser's ring, which on the pressed button is the fill's own
+  colour, 1.00:1 in both themes; and the pressed "All 12" is the
+  first filter the keyboard reaches. The notice's
   Refresh, also filled with ink, has the same ring for the same
   reason (§ The notice). The 8 px between the pills leaves 4 px
   between a ring and the next pill.
@@ -1252,8 +1328,9 @@ ends instead of 9. The legend's `aria-hidden` changed no picture.
 
 #### Pictures (1.3)
 
-What 1.3's fixes should change once built **(planned)**, in the
-Windows and the Linux sets alike:
+What 1.3's fixes changed. The Windows set was renewed on 2026-12-20;
+the Linux set is still to be taken, best once after what is planned
+below:
 
 - `tenses-light.png` and `notice-light.png`: the legend's Thin bar,
   Fading end and Span icons, in full ink and the new rhythm; the past
@@ -1276,11 +1353,25 @@ Unchanged: `home-dark.png`, `home-light.png`, `language-dark.png`,
 `language-light.png`, `settings.png`, `settings-ready.png`, the six
 `tone-*.png`, `phone-drawer.png`, `notice-phone.png` and
 `notice-phone-drawer.png` (at 390 px the legend lies below the
-window). No kept picture shows a focused filter, a pressed time or a
-hovered "Compact". Two pictures are proposed, so that the new ring
-is held as seen: `filters-focus-light.png` and
-`filters-focus-dark.png`, the filters' row with "All 12" focused from
-the keyboard.
+window). Added, so that the new ring is held as seen:
+`filters-focus-light.png` and `filters-focus-dark.png`, the filters'
+row with "All 12" focused from the keyboard. No kept picture shows a
+pressed time or a hovered "Compact".
+
+What the four things found on 2026-12-25 will change
+**(planned, 1.3)**, and nothing else:
+
+- `overview-320-light.png`: the past continuous's later fade and the
+  future continuous's earlier one, each two thin pieces in place of
+  one; in the three perfect continuous rows the bar ending at its
+  ring, and the fade after a gap; in the head, NOW 6 px and FUTURE
+  12 px further right.
+- `grid-light.png`: the past continuous's later fade, thinner and
+  clear of the now line; the three perfect continuous cells, as
+  above.
+- `tenses-light.png`, `tenses-dark.png`, `notice-light.png`,
+  `notice-dark.png` and `tenses-compact-slate-teal.png`: the legend's
+  thin bar icon.
 
 #### The build, reviewed (2026-12-20)
 
@@ -1313,17 +1404,48 @@ Found, and fixed the same day: the span and the link reaching a
 focused row's ring (§ The overview, Focus; § Sizes); the legend's
 icons not hidden from screen readers (§ The legend). The time
 colours and the fading pieces under 3:1 were measured in 1.3 and
-given their fixes (§ Contrast; **planned**). Open: on a 320 px
-phone the grid shows no drawing until scrolled sideways (§ Patterns:
-drawings in the grid); whether it should is a narrow layout of its
-own, not designed here.
+fixed there (§ Contrast). Open: on a 320 px phone the grid shows no
+drawing until scrolled sideways (§ Patterns: drawings in the grid);
+whether it should is a narrow layout of its own, not designed here.
+
+#### The build of 1.3, reviewed (2026-12-25)
+
+The designer looked at the nine renewed Windows pictures, the two new
+ones, `frontend`'s enlarged crops of the overview at 320 px and of the
+two cards, and its views of the overview, the past continuous card
+and the filters at 390 and 1440 px; not at a browser, and not at the
+Linux set, which is not taken yet. The colours, the span's fade, the
+legend's Fading end and Span, the ring round a focused filter and
+round a pressed time's swatch, and the compact pane without its
+planned topics are as designed. The present simple's pieces read as
+dashes, not as its dots (§ Contrast). Found, each **(planned, 1.3)**:
+
+- *Holds 1.3 open.* **One piece is not a fade.** At 320 px the past
+  continuous's bar is followed by a single block of its own height
+  just before the now line, beside a proper fade at its other end: it
+  reads as a second, short bar. The future continuous's start does
+  the same, mirrored, and so, by the figures, does the past
+  continuous in the grid on a phone. Answered by the short fade
+  (§ How the marks combine).
+- *Holds 1.3 open.* **A fade under a ring lengthens its bar.** In the
+  three perfect continuous forms the bar seems to run on past its
+  ring: seen in the strips at 320, 390 and 1440 px, 3.5 px beyond the
+  ring's edge; in a card, by the figures, 2 px (no picture of one was
+  taken). 1.3 brought this in, by giving the first piece the bar's
+  own strength. Answered by counting the fade from the ring's edge
+  (§ How the marks combine).
+- *Does not.* The legend's thin bar looks like a row of dots
+  (§ The legend).
+- *Does not, and is older.* On a narrow window the overview's NOW
+  stands beside its line (§ The overview).
 
 #### Directions
 
 Every mark is defined by its earlier and its later end, not by left
 and right: a span fades at its earlier end and ticks at its later; a
 link runs from the earlier to the later; a fade's pieces are counted
-outwards from the end of their mark. A timeline that runs the
+outwards from the end of their mark, or from the edge of a ring that
+lies there (§ How the marks combine). A timeline that runs the
 other way on an Arabic page (Q11, 2.3) mirrors every mark with its
 axis, and the words on a drawing keep their own direction.
 
