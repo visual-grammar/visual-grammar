@@ -46,6 +46,6 @@ defines it: planned, briefed, drawn, reviewed, published.
 | Topic | English | Arabic |
 |---|---|---|
 | Tenses | drawn 2026-12-12, before any brief; briefed after it and reviewed by the linguist 2026-12-19; the review's fixes built 2026-12-20 (1.2), its grid drawn (Q51); its overview the timeline alone since 2026-12-19, two views close to another's chart removed (Q47) | planned (2.5 to 2.8) |
-| Prepositions | planned (1.5 to 1.8) | planned (2.9 to 2.12) |
+| Prepositions | briefed 2026-12-26 (1.5), the owner's reading to come; drawn, built and reviewed in 1.6 to 1.8 | planned (2.9 to 2.12) |
 | Quantity | planned (1.10 to 1.13) | planned (2.13 to 2.16) |
 | Conjunctions | planned (1.14 to 1.17) | planned (2.17 to 2.20) |

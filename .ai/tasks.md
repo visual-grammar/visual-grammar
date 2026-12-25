@@ -64,7 +64,7 @@
 - [x] 1.2 Tenses: fix what the review found
 - [ ] 1.3 Measure the contrast of every colour pair in both themes; fix what fails
 - [ ] 1.4 Keyboard and screen-reader pass on the shell and the tenses page
-- [ ] 1.5 Prepositions: the brief
+- [~] 1.5 Prepositions: the brief
 - [ ] 1.6 Prepositions: the drawing vocabulary
 - [ ] 1.7 Prepositions: build the page
 - [ ] 1.8 Prepositions: language review and general review; publish

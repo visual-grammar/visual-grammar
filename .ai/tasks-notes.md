@@ -2011,6 +2011,34 @@ measured the page before the strips were drawn again for it, once
 failing in WebKit on Linux, now waiting until every strip fits its
 box (72 of 72 over eight repeats in three engines).
 
+### 1.5 Prepositions: the brief
+
+2026-12-26, by `linguist-english`, on the scope the owner set on
+2026-12-25 (Q53 to Q55): [the brief](languages/english/prepositions.md),
+forty prepositions of place, movement and time in seven groups, 23 of
+them with a time use; one table that orders the core (point, surface,
+space against where, where to, where from, which way, when); 25 pairs
+and sets that are confused; how place carries to time and where that
+breaks; thirteen British and American differences, most with counts
+from Google Books Ngrams, which is print and not speech. For each
+preposition it says what a drawing must show and must not suggest.
+
+The main session read the scope, the system, the forty, the pairs, the
+exceptions, the varieties and the page's order, and checked by script
+that each of the forty has its relation, its drawing note and at least
+three examples. The Cambridge, Oxford Learner's and Merriam-Webster
+sites refused the linguist's tool and no reference grammar was opened,
+so five points are marked to verify, listed at the brief's end.
+
+Decided by the linguist (Q43, for the owner to overturn): the page
+says "the thing" and "the landmark"; its headwords are *towards*,
+*around* and *until*; the captions keep one scene, a ball and a box;
+its examples lean British in their words.
+
+Marked `[~]`: nothing is drawn before the owner has read the brief.
+
+Checked: documents only; `tests/repo` 136 passed.
+
 ## Session log
 
 ### 2026-12-12
