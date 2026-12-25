@@ -20,10 +20,10 @@ pane's planned topics (§ The shell). `tenses-contrast.test.ts` works
 the new ratios of the time colours out from the page's own tokens
 and agrees with the figures here to rounding; they were not measured
 again in a browser. The designer looked at the new pictures on
-2026-12-25 and accepted them, but for four things to be put right
-**(planned, 1.3)**: a fade with little room before now, a fade that
-starts under a ring, the legend's thin bar, and the place of the
-overview's NOW on a narrow window (§ Tenses → The build of 1.3,
+2026-12-25 and accepted them, but for four things, which `frontend`
+put right by 2026-12-26: a fade with little room before now, a fade
+that starts under a ring, the legend's thin bar, and the place of
+the overview's NOW on a narrow window (§ Tenses → The build of 1.3,
 reviewed). What the automated rules hold is said under Tokens.
 
 ## Principles
@@ -734,10 +734,9 @@ named (finding 11). With it gone the dot has one size.
   fade of the future continuous. Wide, the same fades end short of
   the line, so the rule makes a narrow strip say what a wide one
   says. Decided by the main session on 2026-12-20 after the narrow
-  pictures; accepted by the designer the same day. As built, a piece
-  the stop cuts is shortened, or left out under 2 px.
-- **A fade is never cut** **(planned, 1.3; decided by the designer
-  2026-12-25)**. Cut, it can be left with one piece, and one piece at
+  pictures; accepted by the designer the same day.
+- **A fade is never cut** (built 2026-12-26, 1.3; decided by the
+  designer 2026-12-25). Cut, it can be left with one piece, and one piece at
   the bar's height and full strength is a short bar standing after a
   long one, not an end breaking up. Instead a fade is drawn in whole
   pieces that suit its room, the distance from where it starts to its
@@ -749,7 +748,7 @@ named (finding 11). With it gone the dot has one size.
   each shorter and further out, and says the same: the edge is not
   stated. The figures are under § Sizes.
 - **A fade that starts under a ring is counted from the ring's edge**
-  **(planned, 1.3; decided by the designer 2026-12-25)**. The three
+  (built 2026-12-26, 1.3; decided by the designer 2026-12-25). The three
   perfect continuous bars end at the middle of a ring, which hides
   the fade's first gap and part of its first piece. While that piece
   was pale it still read as fading; at full strength what is left of
@@ -815,17 +814,15 @@ at 1.46:1). The three icons with a fade, in the 46 by 18 frame, every
 rect and circle `class="lg"`, nothing with an opacity:
 
 ```
-Thin bar    as built: rects at y 7, height 4: x 1 w 2, x 6 w 3, x 11 w 4 (rx 1);
-            x 17 w 12 (rx 2); x 31 w 4, x 37 w 3, x 43 w 2 (rx 1)
-            planned:  rects at y 7, height 4: x 0 w 2, x 5 w 3 (rx 1);
+Thin bar    rects at y 7, height 4: x 0 w 2, x 5 w 3 (rx 1);
             x 10 w 26 (rx 2); x 38 w 3, x 44 w 2 (rx 1)
 Fading end  rects at y 3, height 12: x 1 w 20 (rx 4); x 24 w 6, x 34 w 4 (rx 2); x 43 w 2 (rx 1)
 Span        rects at y 3.25, height 1.5, rx .75: x 12 w 4, x 6 w 3, x 1 w 2;
             the path M18 4H41V10 (stroke currentColor, 1.5); the dot at cx 29.5, cy 12, r 4.5
 ```
 
-**The thin bar's icon is redrawn** **(planned, 1.3; decided
-2026-12-25)**. With its pieces pale the 12 px bar was plainly the
+**The thin bar's icon was redrawn** (built 2026-12-26, 1.3; decided
+2026-12-25). With its pieces pale the 12 px bar was plainly the
 mark. In full ink the picture shows a dash between six near-square
 dots, close to the Small dots two entries on, in the one place where
 the marks are taught. With the short fade each side, 3 and 2 long
@@ -899,9 +896,9 @@ drawn again when the box changes (`page.ts`).
 | Dot; ring; small dot, radius | 7; 6; 5.5 | 5.5; 4.5; 4.5 |
 | Span | 1.5 hairline, 12 above the axis; its tick down to 1 above the ring | 10 above the axis, 2 px clear of a focused row's ring |
 | Dashed link | 1.5, dashes 4 and 3; from 11 below the axis, its control point 42 below; an arrowhead at the ring | From 8 below, its control point 20 below, so 14 below at its deepest, 2 px clear of a focused row's ring; no arrowhead |
-| Fading pieces | 6, 4 and 2 long, after gaps of 3, 4 and 5 from the mark's end outwards, at full strength; 24 px in all; corners `min(2, h/4)`, so 2 on a bar and 1 on a thin bar | The same; stopped short of now, a piece cut to under 2 px left out |
-| The short fade **(planned, 1.3)** | 3 and 2 long, after gaps of 2 and 3; 10 px in all; the same corners; under 17 px of room (§ How the marks combine) | The same |
-| A fade's start **(planned, 1.3)** | Its mark's end; where a ring lies there, the ring's outer edge, 7 further out | The same; 5.5 further out |
+| Fading pieces | 6, 4 and 2 long, after gaps of 3, 4 and 5 from the mark's end outwards, at full strength; 24 px in all; corners `min(2, h/4)`, so 2 on a bar and 1 on a thin bar | The same; a piece that does not fit whole before its stop is left out |
+| The short fade | 3 and 2 long, after gaps of 2 and 3; 10 px in all; the same corners; under 17 px of room (§ How the marks combine) | The same |
+| A fade's start | Its mark's end; where a ring lies there, the ring's outer edge, 7 further out | The same; 5.5 further out |
 
 A dot and a small dot are edged with a 2 px stroke of `--surface`,
 so that one lying on a bar or a thin bar is cut out of it. A ring is
@@ -916,7 +913,8 @@ a strip, once drawn, set its cell's least width; when the window
 narrowed the cell could not shrink, the strip stayed 235 px wide and
 the table overflowed its panel (found by `frontend`, 2026-12-20).
 
-**The fades that meet now or a ring, worked out (planned, 1.3).** From
+**The fades that meet now or a ring, worked out.** Built 2026-12-26
+(1.3), and every row held by `tenses-draw.test.ts`. From
 the rules in § How the marks combine, in px from the strip's left
 edge; each piece is given as its two ends. The overview's strip is
 140 px wide in a 320 px window and 210 px in a 390 px one; the grid's
@@ -961,7 +959,7 @@ axis runs past that end: the present simple's at both ends and the
 past perfect's span; in narrower strips also the past continuous's
 start and the future continuous's end, and at 320 px the present
 perfect's span and the future perfect continuous's end (from its
-ring's edge **(planned, 1.3)**, at 390 px too). At 320 px it runs up
+ring's edge, at 390 px too). At 320 px it runs up
 to 17 px past, and its pieces are seen as far as the strip goes: the
 present simple keeps its first two whole at each end, and so does the
 future continuous at its end. It claims nothing, the axis's ends
@@ -1050,19 +1048,19 @@ which shows only in the gaps, a hairline under 2:1 beside pieces of
 in the pictures, 2026-12-25). Each piece carries the class `fade`, by
 which a test finds it; none has an opacity.
 
-- *Short of now.* As built, a piece the rule on fades cuts to under
-  2 px is left out: narrower, a piece at full strength lies across
-  two half-covered pixels at half its contrast. In the overview's
-  strip on a 320 px phone the past continuous's later fade and the
-  future continuous's earlier one keep one piece each, 6 px, and the
-  past perfect continuous two, 6 and 2.8 px, the first half hidden
-  by its ring. The linguist accepted the rule because a fade cut
-  short "still has its broken shape"
-  ([the brief](languages/english/tenses.md), its second review); in
-  the picture of 1.3 one piece has not. The short fade **(planned,
-  1.3)** gives it back: no fade is left with one piece at 320 px or
-  more, and no piece is ever under 2 px, with nothing cut
-  (§ How the marks combine; § Sizes).
+- *Short of now.* As first built (2026-12-20), a piece the rule on fades
+  cut to under 2 px was left out: narrower, a piece at full strength
+  lies across two half-covered pixels at half its contrast. In the
+  overview's strip on a 320 px phone the past continuous's later fade
+  and the future continuous's earlier one so kept one piece each, 6 px,
+  and the past perfect continuous two, 6 and 2.8 px, the first half
+  hidden by its ring. The linguist accepted the rule because a fade cut
+  short "still has its broken shape" ([the
+  brief](languages/english/tenses.md), its second review); in the first
+  pictures of 1.3 one piece had not. The short fade (built 2026-12-26,
+  1.3) gives it back: no fade is left with one piece at 320 px or more,
+  and no piece is ever under 2 px, with nothing cut (§ How the marks
+  combine; § Sizes).
 - *The present simple*, the hardest drawing: its thin bar's pieces
   are 4 px high with corners of 1, so the middle one, 4 by 4, is a
   rounded square and never a dot; its small dots are round, 9 to
@@ -1174,15 +1172,16 @@ narrow, below 520 px                                built 2026-12-20
   FUTURE at the end. On one line at 320 px NOW and FUTURE overlapped
   by about 6 px (worked out from the CSS). The second line also
   keeps them apart under larger text.
-- **The head over its strips** **(planned, 1.3)**. Up to 900 px, NOW
-  stands 6 px to the left of the now line it names, and FUTURE ends
+- **The head over its strips** **(built 2026-12-26, 1.3)**. Up to 900 px, NOW
+  stood 6 px to the left of the now line it names, and FUTURE ended
   12 px short of the axis (seen at 320 and 390 px, 2026-12-25; older
-  than 1.3). One rule gives the strips and the head a 12 px end
-  margin; the strips are 100% wide and do not take it, the head does.
-  The rule goes, for both: the strips keep the width they are drawn
-  at, 140 px at 320, and the head then lies over them, NOW on its
-  line. Giving the strips the margin instead would leave them 128 px
-  at 320, too short for the short fade.
+  than 1.3). One rule gave the strips and the head a 12 px end
+  margin; the strips are 100% wide and did not take it, the head did.
+  The rule is gone, for both: the strips keep the width they are drawn
+  at, 140 px at 320, and the head lies over them, NOW on its line
+  (browser test at 320, 390 and 800 px). Giving the strips the
+  margin instead would leave them 128 px at 320, too short for the
+  short fade.
 - **Motion.** Built 2026-12-20: under `prefers-reduced-motion` the
   page jumps to a card at once and the tooltip comes and goes
   without its fade.
@@ -1329,8 +1328,7 @@ ends instead of 9. The legend's `aria-hidden` changed no picture.
 #### Pictures (1.3)
 
 What 1.3's fixes changed. The Windows set was renewed on 2026-12-20;
-the Linux set is still to be taken, best once after what is planned
-below:
+the Linux set is still to be taken:
 
 - `tenses-light.png` and `notice-light.png`: the legend's Thin bar,
   Fading end and Span icons, in full ink and the new rhythm; the past
@@ -1358,8 +1356,8 @@ window). Added, so that the new ring is held as seen:
 row with "All 12" focused from the keyboard. No kept picture shows a
 pressed time or a hovered "Compact".
 
-What the four things found on 2026-12-25 will change
-**(planned, 1.3)**, and nothing else:
+What the four things found on 2026-12-25 changed when built, and
+nothing else (Windows set, compared pixel by pixel, 2026-12-26):
 
 - `overview-320-light.png`: the past continuous's later fade and the
   future continuous's earlier one, each two thin pieces in place of
@@ -1418,7 +1416,8 @@ Linux set, which is not taken yet. The colours, the span's fade, the
 legend's Fading end and Span, the ring round a focused filter and
 round a pressed time's swatch, and the compact pane without its
 planned topics are as designed. The present simple's pieces read as
-dashes, not as its dots (§ Contrast). Found, each **(planned, 1.3)**:
+dashes, not as its dots (§ Contrast). Found, each put right by
+2026-12-26:
 
 - *Holds 1.3 open.* **One piece is not a fade.** At 320 px the past
   continuous's bar is followed by a single block of its own height
@@ -1438,6 +1437,15 @@ dashes, not as its dots (§ Contrast). Found, each **(planned, 1.3)**:
   (§ The legend).
 - *Does not, and is older.* On a narrow window the overview's NOW
   stands beside its line (§ The overview).
+
+`frontend` built the four by 2026-12-26 with every figure of § Sizes
+as worked out here, and the main session looked at the twelve strips
+at 320 px and the overview at 800 px. Seen then, and open: between
+521 and 900 px wide the name "Present perfect continuous" runs about
+5 px over the start of its axis (older than 1.3; for 1.4). At 320 px
+the past perfect continuous's last piece ends 1.3 px before the now
+line, clear of it by the rule and close to its dots on a screen of
+ordinary density.
 
 #### Directions
 

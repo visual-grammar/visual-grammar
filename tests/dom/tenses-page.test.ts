@@ -294,9 +294,10 @@ describe('the page as it is written', () => {
       return must('svg', d);
     };
     const size = (r: HTMLElement): (string | null)[] => [r.getAttribute('x'), r.getAttribute('width'), r.getAttribute('height')];
-    /* a bar 12 long, its pieces 4, 3 and 2 long and 2, 2 and 3 apart outwards, at both ends */
-    expect(list('rect', icon('Thin bar')).map(size)).toEqual([
-      ['1', '2', '4'], ['6', '3', '4'], ['11', '4', '4'], ['17', '12', '4'], ['31', '4', '4'], ['37', '3', '4'], ['43', '2', '4']]);
+    /* a bar 26 long with the short fade at both ends: pieces 3 and 2 long after gaps of 2 and 3 outwards. Until
+       2026-12-25 the bar was 12 long between six pieces, and read as a row of dots */
+    expect(list('rect', icon('Thin bar')).map(r => [...size(r), r.getAttribute('y'), r.getAttribute('rx')])).toEqual([
+      ['0', '2', '4', '7', '1'], ['5', '3', '4', '7', '1'], ['10', '26', '4', '7', '2'], ['38', '3', '4', '7', '1'], ['44', '2', '4', '7', '1']]);
     /* a bar 20 long, then pieces 6, 4 and 2 long after gaps of 3, 4 and 5, as on a strip */
     expect(list('rect', icon('Fading end')).map(size)).toEqual([['1', '20', '12'], ['24', '6', '12'], ['34', '4', '12'], ['43', '2', '12']]);
     /* the hairline from 18, its pieces 4, 3 and 2 long, nearest first; the dot under its middle */

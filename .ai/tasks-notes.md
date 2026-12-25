@@ -2070,15 +2070,42 @@ Checked: `npm test` (by `frontend`) exit 0; Vitest 22 files, 876
 passed; coverage 96.86/95.11/96.67/96.55; Playwright 430 passed, 36
 skipped (each a skip the specs already had).
 
-Not done yet, so 1.3 stays open: the designer's look at the new
-pictures, in particular the 320 px overview, where the past
-continuous's later fade is cut to one piece and may read as a second
-short bar (the linguist's acceptance of the rule on fades rests on a
-cut fade still looking like a fade), and the present simple card,
-whose fade pieces must not read as the dots of repetition (the main
-session saw them as dashes, unlike the dots); design.md's lines that
-still say planned; the Linux pictures, which the owner takes with
-"Screenshots for Linux".
+The designer looked at the pictures on 2026-12-25 and found two faults
+that held 1.3 open and two that did not (design.md § The build of
+1.3, reviewed). At 320 px a fade cut to one piece read as a second
+short bar: past continuous, and future continuous mirrored. In the
+three perfect continuous forms the ring hid the fade's first gap, so
+at full strength the bar seemed to run on past its ring, which 1.3
+itself had brought in. The legend's Thin bar icon looked like a row
+of dots. Up to 900 px wide the overview's NOW stood 6 px off its
+line, older than 1.3. Decided (Q43, for the owner to overturn): with
+under 17 px of room a fade is two short pieces, 3 and 2 px, and no
+piece is ever cut; a bar's fade is counted from the edge of a ring at
+its end; the icon's bar is longer; the head's 12 px margin goes.
+
+`frontend` built the four by 2026-12-26, every figure as the designer
+worked it out. Tests: the 19 rows of design.md's table, the ring at a
+bar's end, and a property over the twelve forms at any width from 140
+px (every fade at least two pieces, each shorter, none cut, none over
+a ring or across now); the icon; the head over its line at 320, 390
+and 800 px in three engines. On the code before, 24 of them fail.
+Seven Windows pictures renewed, compared pixel by pixel: only what was
+meant to change did. The main session looked at the twelve strips at
+320 px and the overview at 800.
+
+Checked, on the branch with `main` merged in (0.55's worker and
+watch): typecheck and lint clean; Vitest 23 files, 917 passed;
+coverage 96.94/95.23/96.79/96.64; Playwright 441 passed, 38 skipped,
+none added.
+
+Found, for 1.4: between 521 and 900 px wide the overview's name
+"Present perfect continuous" runs about 5 px over the start of its
+axis, older than 1.3.
+
+On 2026-12-25 `node_modules` and Playwright's browsers were gone from
+the PC, the cause not known; both were installed again from the
+pinned versions. A run of 468 failures that day was the missing
+browsers and says nothing of the code.
 
 ## Session log
 

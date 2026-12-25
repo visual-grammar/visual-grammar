@@ -151,6 +151,29 @@ test('keeps the overview\'s NOW clear of PAST and FUTURE on the narrowest phone'
   expect(await page.evaluate(() => document.documentElement.scrollWidth > window.innerWidth + 1)).toBe(false);
 });
 
+/* Up to 900 px the head had a 12 px margin at its end that the strips under it did not take: NOW stood
+   6 px before the line it names and FUTURE ended 12 px short of the axis (1.3, design.md § The overview). */
+for (const width of [320, 390, 800]) {
+  test(`sets the overview's head over its strips, NOW on the now line and FUTURE at the axis's end, at ${width} px`, async ({ page }) => {
+    await page.setViewportSize({ width, height: 800 });
+    await stripsFit(page);
+    const at = await page.locator('#ov').evaluate(ov => {
+      const box = (sel: string): DOMRect => {
+        const el = ov.querySelector(sel);
+        if (!el) throw new Error(`no ${sel}`);
+        return el.getBoundingClientRect();
+      };
+      const middle = (r: DOMRect): number => r.x + r.width / 2;
+      return {
+        now: middle(box('.ov-head .ticks > span:nth-child(2)')), line: middle(box('.ov-row .tl .now')),
+        future: box('.ov-head .ticks > span:nth-child(3)').right, axisEnd: box('.ov-row .tl .axis').right,
+      };
+    });
+    expect({ now: Math.abs(at.now - at.line) <= 1, future: Math.abs(at.future - at.axisEnd) <= 1.5 },
+      `NOW at ${at.now}, its line at ${at.line}; FUTURE ends at ${at.future}, the axis at ${at.axisEnd}`).toEqual({ now: true, future: true });
+  });
+}
+
 for (const width of [320, 390]) {
   test(`scrolls the grid sideways in its panel, never the page, at ${width} px`, async ({ page }) => {
     await page.setViewportSize({ width, height: 800 });

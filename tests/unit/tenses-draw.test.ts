@@ -377,8 +377,11 @@ describe('the twelve, as drawn (.ai/design.md § Drawing vocabularies → Tenses
 
 /* A fading end says the edge is not stated; past the now line it would say the action may
    reach the present. So it never crosses the now line unless its own mark reaches now
-   (decided 2026-12-20, 1.2). A mark wholly before now has its later fade cut at the line,
-   one wholly after now its earlier fade; one that reaches now is left as it is. */
+   (decided 2026-12-20, 1.2). The later fade of a mark wholly before now has the room up to
+   the line, less 1 px, and so has the earlier fade of one wholly after now; a mark that
+   reaches now has no such stop. And a fade is never cut to its room: with 17 px or more it
+   is drawn in its first pieces, under 17 in the short fade's two, each piece whole
+   (decided 2026-12-25, 1.3: one piece left alone reads as a second, short bar). */
 describe('a fading end and the now line', () => {
   /** The strips' widths on the page, measured in Chromium on 2026-12-20: the overview's at
       320, 390 and 1440 px, the grid's cells narrow and wide, the cards' and the two drawings'
@@ -416,16 +419,21 @@ describe('a fading end and the now line', () => {
     }));
   });
 
-  it('cuts the later fade of a bar wholly before now short of the line: a piece shortened, the rest dropped', () => {
+  it('draws the later fade of a bar wholly before now in whole pieces that suit its room: two short ones, two or three long ones', () => {
     const pieces = (W: number): number[][] =>
       cls(named(parse(timelineSvg(tense('past', [{ k: 'bar', a: 12, b: 40, fr: 1 }]), W, true)), 'rect'), 'fade').map(r => [num(r, 'x'), num(r, 'width')]);
-    /* compact at 140: the axis from 10 to 130, now at 70; the bar ends at 58; the first piece, 61 to 67, stays */
-    expect(pieces(140)).toEqual([[61, 6]]);
-    /* at 180 the bar ends at 74 and now is at 90: the second piece, from 87, is cut 1 px short of the line, to 2 px */
-    expect(pieces(180)).toEqual([[77, 6], [87, 2]]);
-    /* at 175 the bar ends at 72 and now is at 87.5: the second piece, from 85, would be cut to 1.5 px, under 2, and is
-       left out (1.3: a piece at full strength narrower than 2 px lies across two half-covered pixels) */
-    expect(pieces(175)).toEqual([[75, 6]]);
+    /* compact at 140: the axis from 10 to 130, now at 70; the bar ends at 58, so the room up to 69 is 11 px: the short
+       fade, pieces of 3 and 2 after gaps of 2 and 3 */
+    expect(pieces(140)).toEqual([[60, 3], [66, 2]]);
+    /* at 175 the bar ends at 72 and the stop is 86.5: 14.5 px. At 180, 74 and 89: 15 px */
+    expect(pieces(175)).toEqual([[74, 3], [80, 2]]);
+    expect(pieces(180)).toEqual([[76, 3], [82, 2]]);
+    /* at 199, 81.6 and 98.5: 16.9 px, the last width of the short fade; at 200, 82 and 99: 17 px, which the first two
+       pieces of the whole fade fill */
+    expect(pieces(199)).toEqual([[83.6, 3], [89.6, 2]]);
+    expect(pieces(200)).toEqual([[85, 6], [95, 4]]);
+    /* at 290, 118 and 144: 26 px, room for all three */
+    expect(pieces(290)).toEqual([[121, 6], [131, 4], [140, 2]]);
   });
 
   it('draws no piece narrower than 2 px, at any width, for any tense', () => {
@@ -434,14 +442,13 @@ describe('a fading end and the now line', () => {
     }));
   });
 
-  it('cuts the earlier fade of a bar wholly after now, and of a thin bar or a span there', () => {
+  it('draws the earlier fade of a bar wholly after now in the same way, mirrored, and of a thin bar or a span there', () => {
     const pieces = (m: Mark, W: number): number[][] =>
       cls(named(parse(timelineSvg(tense('future', [m]), W, true)), 'rect'), 'fade').map(r => [num(r, 'x'), num(r, 'width')]);
-    /* at 140, now at 70: the bar starts at 84.4; its first piece, 75.4 to 81.4, stays; the second, from 71.4, would be
-       cut at 71 to 0.4 px and is dropped */
-    expect(pieces({ k: 'bar', a: 62, b: 90, fl: 1 }, 140)).toEqual([[75.4, 6]]);
-    expect(pieces({ k: 'band', a: 62, b: 90 }, 140).filter(p => (p[0] ?? 0) < 84.4)).toEqual([[75.4, 6]]);
-    expect(pieces({ k: 'span', a: 62, b: 90, fl: 1 }, 140)).toEqual([[75.4, 6]]);
+    /* at 140, now at 70: the mark starts at 84.4, so the room back to 71 is 13.4 px: the short fade */
+    expect(pieces({ k: 'bar', a: 62, b: 90, fl: 1 }, 140)).toEqual([[79.4, 3], [74.4, 2]]);
+    expect(pieces({ k: 'band', a: 62, b: 90 }, 140).filter(p => (p[0] ?? 0) < 84.4)).toEqual([[79.4, 3], [74.4, 2]]);
+    expect(pieces({ k: 'span', a: 62, b: 90, fl: 1 }, 140)).toEqual([[79.4, 3], [74.4, 2]]);
   });
 
   it('leaves alone a mark that reaches now, and a strip wide enough for the whole fade', () => {
@@ -458,18 +465,137 @@ describe('a fading end and the now line', () => {
   });
 
   /* the pieces of the fading ends in the overview's strip at 320 px (140 wide), worked out by
-     hand: the past continuous keeps one of its three later pieces, the past perfect
-     continuous two (the second cut to 2.8 px), the future continuous one of its earlier three;
-     the same counts with 1.3's pieces as with 1.2's, so no fade is cut away whole at 320 px */
-  it('leaves these pieces in the overview\'s strip on the narrowest phone', () => {
+     hand: the past continuous has the short fade's two pieces at its later end, the future
+     continuous at its earlier end and the past perfect continuous after its ring; every other
+     fade has its three */
+  it('draws these pieces in the overview\'s strip on the narrowest phone', () => {
     const fades = (t: Tense): number => cls(named(parse(timelineSvg(t, 140, true)), 'rect'), 'fade').length;
     expect(Object.fromEntries(T.map(t => [t.id, fades(t)]))).toEqual({
-      'past-simple': 0, 'past-continuous': 4, 'past-perfect': 3, 'past-perfect-continuous': 2,
+      'past-simple': 0, 'past-continuous': 5, 'past-perfect': 3, 'past-perfect-continuous': 2,
       'present-simple': 6, 'present-continuous': 6, 'present-perfect': 3, 'present-perfect-continuous': 3,
-      'future-simple': 0, 'future-continuous': 4, 'future-perfect': 3, 'future-perfect-continuous': 3,
+      'future-simple': 0, 'future-continuous': 5, 'future-perfect': 3, 'future-perfect-continuous': 3,
     });
-    const ppc = cls(named(parse(timelineSvg(get('past-perfect-continuous'), 140, true)), 'rect'), 'fade');
-    expect(ppc.map(r => [num(r, 'x'), num(r, 'width')])).toEqual([[56.2, 6], [66.2, 2.8]]);
+  });
+
+  /** The pieces of one fading end of a mark in a drawing, nearest the mark first, as [x, width]:
+      every piece beyond the mark's later end (dir 1) or before its earlier end (-1). */
+  function piecesOf(tags: readonly Tag[], m: { a: number; b: number }, dir: 1 | -1): [number, number][] {
+    const axis = only(cls(tags, 'axis'));
+    const X = (v: number): number => num(axis, 'x1') + v / 100 * (num(axis, 'x2') - num(axis, 'x1'));
+    return cls(named(tags, 'rect'), 'fade').map((r): [number, number] => [num(r, 'x'), num(r, 'width')])
+      .filter(([x, w]) => dir > 0 ? x >= X(m.b) - 0.05 : x + w <= X(m.a) + 0.05)
+      .sort((p, q) => dir * (p[0] - q[0]));
+  }
+  /** The mark of a tense that has fading ends, and which ends: each tense has one at most. */
+  function fading(t: Pick<Tense, 'marks'>): { m: { k: Mark['k']; a: number; b: number }; ends: (1 | -1)[] } | undefined {
+    const found = t.marks.flatMap(m => {
+      if(m.k !== 'bar' && m.k !== 'band' && m.k !== 'span') return [];
+      const ends: (1 | -1)[] = [];
+      if(m.k === 'band' || m.fl) ends.push(-1);
+      if(m.k === 'band' || (m.k === 'bar' && m.fr)) ends.push(1);
+      return ends.length ? [{ m, ends }] : [];
+    });
+    expect(found.length).toBeLessThanOrEqual(1);
+    return found[0];
+  }
+
+  /* the table of design.md § Tenses → Sizes, "The fades that meet now or a ring, worked out", its pieces as
+     [x, width], nearest the bar first. At 140 the future perfect continuous's third piece, from 140.7, lies
+     outside the strip: it is drawn, and not seen */
+  it.each<[string, 1 | -1, number, [number, number][]]>([
+    ['past-continuous', 1, 140, [[60, 3], [66, 2]]],
+    ['past-continuous', 1, 168, [[71.2, 3], [77.2, 2]]],
+    ['past-continuous', 1, 180, [[76, 3], [82, 2]]],
+    ['past-continuous', 1, 194, [[81.6, 3], [87.6, 2]]],
+    ['past-continuous', 1, 210, [[89, 6], [99, 4]]],
+    ['past-perfect-continuous', 1, 140, [[60.7, 3], [66.7, 2]]],
+    ['past-perfect-continuous', 1, 168, [[70.8, 3], [76.8, 2]]],
+    ['past-perfect-continuous', 1, 180, [[75.1, 3], [81.1, 2]]],
+    ['past-perfect-continuous', 1, 194, [[81.1, 6], [91.1, 4]]],
+    ['past-perfect-continuous', 1, 210, [[86.9, 6], [96.9, 4]]],
+    ['future-continuous', -1, 140, [[79.4, 3], [74.4, 2]]],
+    ['future-continuous', -1, 168, [[96.8, 3], [91.8, 2]]],
+    ['future-continuous', -1, 180, [[100.2, 6], [92.2, 4]]],
+    ['future-continuous', -1, 194, [[108.9, 6], [100.9, 4]]],
+    ['future-continuous', -1, 210, [[118.8, 6], [110.8, 4]]],
+    ['present-perfect-continuous', 1, 140, [[78.5, 6], [88.5, 4], [97.5, 2]]],
+    ['present-perfect-continuous', 1, 180, [[98.5, 6], [108.5, 4], [117.5, 2]]],
+    ['future-perfect-continuous', 1, 140, [[121.7, 6], [131.7, 4], [140.7, 2]]],
+    ['future-perfect-continuous', 1, 180, [[156.1, 6], [166.1, 4], [175.1, 2]]],
+  ])('draws the fade of the %s (end %i) in a strip of %i px where the design works it out', (id, dir, W, want) => {
+    const t = get(id), m = fading(t)?.m;
+    if(!m) throw new Error(`${id} has no fading end`);
+    expect(piecesOf(parse(timelineSvg(t, W, true)), m, dir)).toEqual(want);
+  });
+
+  it('counts a bar\'s or a thin bar\'s fade from the outer edge of a ring at its end, and leaves the bar itself alone', () => {
+    const marks = (k: 'bar' | 'band', at: number[]): Mark[] =>
+      [k === 'bar' ? { k, a: 20, b: 50, fl: 1, fr: 1 } : { k, a: 20, b: 50 }, ...at.map((x): Mark => ({ k: 'ref', x }))];
+    const at = (ms: Mark[], W: number, compact: boolean, dir: 1 | -1): [number, number][] =>
+      piecesOf(parse(timelineSvg(tense('present', ms), W, compact)), { a: 20, b: 50 }, dir);
+    for(const k of ['bar', 'band'] as const){
+      /* full: the bar ends at 276, a ring there reaches 7 px further, to 283; compact, 110 and 5.5 px, to 115.5 */
+      expect(at(marks(k, [50]), 552, false, 1), k).toEqual([[286, 6], [296, 4], [305, 2]]);
+      expect(at(marks(k, [50]), 220, true, 1), k).toEqual([[118.5, 6], [128.5, 4], [137.5, 2]]);
+      /* the other end has no ring: from the bar's own end, as without any ring, or with one elsewhere on the bar */
+      expect(at(marks(k, [50]), 552, false, -1), k).toEqual([[117, 6], [109, 4], [102, 2]]);
+      expect(at(marks(k, []), 552, false, 1), k).toEqual([[279, 6], [289, 4], [298, 2]]);
+      expect(at(marks(k, []), 220, true, 1), k).toEqual([[113, 6], [123, 4], [132, 2]]);
+      expect(at(marks(k, [35]), 552, false, 1), k).toEqual([[279, 6], [289, 4], [298, 2]]);
+      /* and mirrored: the bar starts at 126, a ring there reaches back to 119 */
+      expect(at(marks(k, [20]), 552, false, -1), k).toEqual([[110, 6], [102, 4], [95, 2]]);
+      /* the bar still ends at the middle of its ring */
+      const whole = only(named(parse(timelineSvg(tense('present', marks(k, [20, 50])), 552, false)), 'rect').filter(r => r.attrs['class'] === 'm-present'));
+      expect([num(whole, 'x'), num(whole, 'width')], k).toEqual([126, 150]);
+    }
+  });
+
+  it('counts a span\'s fade from its own end even over a ring, which lies below it', () => {
+    const tags = parse(timelineSvg(tense('present', [{ k: 'span', a: 20, b: 50, fl: 1 }, { k: 'ref', x: 20 }]), 552, false));
+    expect(piecesOf(tags, { a: 20, b: 50 }, -1)).toEqual([[117, 6], [109, 4], [102, 2]]);
+  });
+
+  /* what "a fade" is, for every form at every width the page is made for: 140 px is the overview's strip
+     in a 320 px window, 234 px a card's drawing there */
+  it('draws every fade of the twelve, from 140 px compact and 234 px full, as two pieces or three: whole, shortening, clear of its ring and of now', () => {
+    const size = fc.oneof(
+      fc.integer({ min: 140, max: 3000 }).map(W => ({ W, compact: true })),
+      fc.integer({ min: 140, max: 260 }).map(W => ({ W, compact: true })),
+      fc.integer({ min: 234, max: 3000 }).map(W => ({ W, compact: false })),
+      fc.integer({ min: 234, max: 400 }).map(W => ({ W, compact: false })));
+    const forms = T.filter(t => fading(t));
+    expect(forms).toHaveLength(10);
+    fc.assert(fc.property(size, fc.constantFrom(...forms), ({ W, compact }, t) => {
+      const f = fading(t);
+      if(!f) throw new Error('no fading end');
+      const tags = parse(timelineSvg(t, W, compact));
+      const now = num(only(cls(tags, 'now')), 'x1');
+      let count = 0;
+      for(const dir of f.ends){
+        const pieces = piecesOf(tags, f.m, dir);
+        count += pieces.length;
+        /* the whole fade, its first two pieces, or the short fade: never one piece, never one cut */
+        expect(['6,4,2', '6,4', '3,2'], `${t.id} at ${W}`).toContain(pieces.map(p => p[1]).join());
+        /* and two at least lie whole inside the strip, where a reader sees them */
+        expect(pieces.filter(([x, w]) => x >= 0 && x + w <= W).length, `${t.id} at ${W}: seen`).toBeGreaterThanOrEqual(2);
+        /* on its side of now, 1 px clear of the line, unless its mark reaches now */
+        for(const [x, w] of pieces){
+          if(dir > 0 && f.m.b < 50) expect(x + w).toBeLessThanOrEqual(now - 1 + 0.05);
+          if(dir < 0 && f.m.a > 50) expect(x).toBeGreaterThanOrEqual(now + 1 - 0.05);
+        }
+      }
+      const drawn = cls(named(tags, 'rect'), 'fade');
+      expect(drawn, 'every piece belongs to one of the ends').toHaveLength(count);
+      /* none under a ring, its 2 px stroke counted */
+      for(const ref of cls(tags, 'ref')){
+        const cx = num(ref, 'cx'), cy = num(ref, 'cy'), r = num(ref, 'r') + 1;
+        for(const p of drawn){
+          const apart = num(p, 'x') >= cx + r || num(p, 'x') + num(p, 'width') <= cx - r
+            || num(p, 'y') >= cy + r || num(p, 'y') + num(p, 'height') <= cy - r;
+          expect(apart, `${t.id} at ${W}: a piece at ${p.attrs['x'] ?? ''} under the ring at ${cx}`).toBe(true);
+        }
+      }
+    }), { numRuns: 400 });
   });
 });
 
