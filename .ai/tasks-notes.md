@@ -520,6 +520,17 @@ DOM, built-site and repository tests with the coverage floor, and the
 browsers, in that order, stopping at the first that fails
 (`package.json`). Its first run from start to end is under 0.38.
 
+### 0.24 The app on a desktop and a phone
+
+2026-12-25, by the owner, from the public address: the app installed
+on a desktop and on an iPhone, from Safari, each opened from its own
+icon, and read with no connection; in the installed app the Refresh
+notice showed for a newer release and Refresh brought it (0.52). The
+owner's word: all good. What the owner saw is not written down in
+more detail: no picture was kept, and whether iOS Safari joins the
+top bar and the pane into one surface (design.md) rests on "all good"
+alone. Android was not tried.
+
 ### 0.25 The licence files
 
 2026-12-12. The owner named the holder, "Ramy Ezzat" (Q17), and chose
@@ -1488,6 +1499,10 @@ other than the one that answered; whether a deploy empties GitHub's
 cache everywhere at once. If not, a page that Refresh brought back
 on the old shell shows the notice again (#25).
 
+Closed 2026-12-25: the owner saw the notice and Refresh in the
+installed app, on a desktop and on an iPhone (0.24), and called it
+all good.
+
 ### 0.53 When the release number is raised
 
 2026-12-19. [conventions.md](conventions.md) § 5 says when the
@@ -1668,6 +1683,105 @@ and never answers. `respond()` goes to the network first with no time
 limit, so a fetch that hangs inside the worker holds the page until
 the test's time runs out. Next: whether a time limit on the worker's
 network fetch, falling back to the kept copy, ends both.
+
+A third sight on 2026-12-20, in CI on PR #11 (run 50649002460, first
+attempt), the same test at 1024 px: the same third navigation, to
+`arabic/index.html`, never answered; its trace is kept in the
+scratchpad. The re-run failed on another test (below, 1.2), then
+passed.
+
+2026-12-20, by `frontend`, in Firefox 162 on Windows, with a copy of
+the built worker that reported its install, activation, claim and
+each fetch to a scratch server able to hold any request:
+- In Firefox, Playwright records a request the worker handles only
+  once the worker answers it, and a trace writes a request only when
+  it finishes; so "no request" in the CI traces means only "no
+  answer", not "never asked".
+- A request held at the server, with the worker's fetch of the page
+  waiting on it, gives the CI picture exactly. So does an activation
+  held long: Firefox queues the worker's fetch events while it
+  activates.
+- About 710 runs of the four pages on the old worker hung none: 400
+  under load on two browsers, and 311 sweeping the third navigation's
+  start across the end of install, activation and claim.
+- The error of 2026-12-19 came back once in the 400: the worker
+  answered `icon-192.png` as the next `goto` began, Firefox dropped
+  the load (`NS_BINDING_ABORTED`) and logged it as the worker's
+  error. A load the page gave up, not a fault of the worker; the
+  test's console watch fails on it.
+- Linux was not tried: WSL here has neither Node nor Firefox's
+  libraries.
+
+Not shown: which request hung in CI, or why. Fixed anyway, against
+what can be: the worker waits four seconds for the network to begin
+its answer, then answers with the kept copy and stops the request; a
+request with no copy waits as long as the network takes
+([design-decisions.md](design-decisions.md) #25). That ends a hang
+in the network, the server, or a stalled copy; it cannot end a stuck
+activation, where no fetch reaches the worker. So if a 30 s hang
+comes back, activation is what is left: then move `clients.claim()`
+out of the activate event's wait, and turn on Firefox's own worker
+log, which needs `playwright.config.ts`.
+
+Tests: unit, with fake timers and a fetch that never settles, the
+copy served at 4000 ms and not at 3999, the request stopped and
+nothing of it kept, a property over every delay; these fail on the
+old logic. A browser test (`@network-off`, Chromium, where Playwright
+can hold the worker's own fetch) holds one page's answer for ever:
+on the old worker `page.goto` runs out, the CI symptom; on the new
+the page opens from the copy in 4.5 s. In Firefox, with the scratch
+server holding the Arabic page, the new worker served the copy at
+4.0 s; the old ran out. `sw.js` went from 1,914 to 2,389 bytes.
+
+`security` read the change the same day (SEC-039, Low): the wait
+widens a risk the owner had accepted for offline readers only, now
+accepted by name (D9, Q52); a request the page gave up before the
+worker read it went out anyway, and a stuck store could hold up the
+network's answer past the wait. `frontend` fixed both, each with a
+unit test that fails on the code before, and gave SEC-038's test its
+path back to the engine refusing the copy. `sw.js` is 2,489 bytes.
+
+The test half, by `tester`, 2026-12-20: the watch that fails a
+browser test on any console error now forgives one, Firefox's own
+words for a load the page gave up (`NS_BINDING_ABORTED`), naming this
+site's `sw.js`, once per such load; every other error still fails
+(`tests/e2e/fixtures.ts`). Waiting for such loads instead was set
+aside: a page hears nothing when an icon's load ends, so the wait
+would be a guessed time on every test, and it would cover only
+`open()`. Firefox logs the error only once the worker has begun its
+answer, so the worker's new wait does not remove it. Tests:
+`watch.test.ts`, seven, five mutations of the rule each caught; and
+`watch.spec.ts`, Firefox, which holds an icon's body at its own
+server, goes to the next page, and sees the error logged and the
+watch pass; with the old watch it fails with the message of
+2026-12-19. In Chromium the held icon never reached the page, so the
+test is skipped there with its reason; WebKit runs no worker here.
+
+Found on the way: two runs of the suite at once, one per agent in
+the same worktree, broke each other (a build empties `dist/`, a 404
+for `sw.js`; Vitest holds `coverage/`), and the browser tests' fixed
+port would let a run in another worktree test this one's build (B.10).
+Three tests ran close to their limits under that load: two unit tests
+at 5 s and WebKit's `release.spec.ts:108` at 30 s (B.11). No limit was
+raised.
+
+Checked: `npm test`, `frontend`'s run, exit 0: Vitest 21 files, 847
+passed, coverage 96.91/95.16/96.73/96.61; Playwright 402 passed, 36
+skipped. `narrow.spec.ts` in Firefox, ten times over with four
+workers: 160 passed.
+
+Checked again on the whole change, 2026-12-20, by the main session,
+with nothing else running in the tree: `npm test` exit 0; Vitest 22
+files, 857 passed; coverage 96.92/95.18/96.76/96.62; Playwright 403
+passed, 38 skipped (the skips are the engines each test names), in
+4.4 min.
+
+Marked `[~]` 2026-12-20: the error of 2026-12-19 is explained and
+fails no test, shown on purpose by `watch.spec.ts`; the hang is
+guarded against but its cause is not shown, and only CI has ever
+shown it. Ticked once ten runs of CI pass with no Firefox page left
+unanswered; if one hangs again, the activation is what is left (above)
+and B.9 follows.
 
 ## Phase 1
 
@@ -1886,6 +2000,16 @@ needs before it is called reviewed: the page as built, the brief's
 review, follow-up and second review, and above all the calls of
 variety and register (*shall*, *gotten*, *didn't used to*, the shift
 in reported speech, *I'm loving it*, *if I were / was*).
+
+Landed 2026-12-20 (commit 1ee8206), the owner approving the deploy.
+CI found two faults of the new tests on the way, both fixed: the
+grid's redraw was held by a drop of 20 px that Linux's wider fonts
+do not give (the table stops at its least width sooner), now by the
+cell itself, the strip drawn again to its new width, which fails with
+the redraw switched off; and two tests that narrow the window
+measured the page before the strips were drawn again for it, once
+failing in WebKit on Linux, now waiting until every strip fits its
+box (72 of 72 over eight repeats in three engines).
 
 ### 1.3 Contrast of every colour pair
 

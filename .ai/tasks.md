@@ -15,7 +15,7 @@
 - [x] 0.21 The home page states the aim and has a language search for a long list; the site installs as an app with an offline copy
 - [x] 0.22 Write "a reference, not a course" into the docs and the language agents
 - [x] 0.23 Design review of the rebuilt shell: every state of both panes and of settings; measure the text contrast on every tone
-- [ ] 0.24 Install the app on a desktop and on a phone; read it with no connection
+- [x] 0.24 Install the app on a desktop and on a phone; read it with no connection
 - [x] 0.8 The owner looks at the site and the plan; open the site from a folder on disk; record corrections
 - [x] 0.9 Settle the repository: its name and visibility, the licences, the research images (Q4 to Q6)
 - [x] 0.17 Settle how topic files are named; rename the tenses page if chosen (Q7)
@@ -51,11 +51,11 @@
 - [x] 0.49 The build stamps a release: the number from `package.json` and the commit, into the shell and into one small file; local builds say so; with tests
 - [x] 0.50 Settings shows the release, and "Up to date" or "A new version is ready" with Refresh; with tests
 - [x] 0.51 A page asks for a newer release as it opens, back in view and hourly in view; the floating button, Refresh and close; unit, DOM, browser, accessibility and screenshot tests
-- [~] 0.52 CI gives the build its commit; publish two builds and see the button and the refresh at the public address, in a browser and in the installed app
+- [x] 0.52 CI gives the build its commit; publish two builds and see the button and the refresh at the public address, in a browser and in the installed app
 - [x] 0.53 Say in `usage.md` and `conventions.md` when the release number is raised and by whom; set the first number
 - [~] 0.54 Sessions push their branches, open pull requests and move `main` once CI passes, behind a guard that needs the session token; small choices decided and written down (Q42, Q43)
 - [~] 0.40 A fine-grained token for this repository only, and sessions using it instead of the owner's login (Q23)
-- [ ] 0.55 The worker's error in Firefox under the whole suite's load: why a request fails between two pages, and the fix, so no test fails sometimes
+- [~] 0.55 The worker's error in Firefox under the whole suite's load: why a request fails between two pages, and the fix, so no test fails sometimes
 - [ ] 0.16 Phase exit: the site is public and checked; the owner has looked
 
 ## Phase 1: English
@@ -136,3 +136,5 @@
 - [ ] B.7 Mutation testing, to measure the tests themselves
 - [ ] B.8 A performance budget measured in a browser, beyond file sizes
 - [ ] B.9 If a Firefox page load hangs in CI again: find its cause, or move to the Playwright whose Firefox fixes it (Q34)
+- [ ] B.10 Let two runs of the suite share a machine: the browser tests' port set per run, the build swapped into `dist/` whole
+- [ ] B.11 Three tests near their time limit under load: make them cheaper, or give each a limit with its reason
