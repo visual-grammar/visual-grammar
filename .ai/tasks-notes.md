@@ -2098,6 +2098,13 @@ watch): typecheck and lint clean; Vitest 23 files, 917 passed;
 coverage 96.94/95.23/96.79/96.64; Playwright 441 passed, 38 skipped,
 none added.
 
+The linguist looked at the renewed pictures on 2026-12-26 and accepted
+all ten forms that have a fade, with nothing to fix before publishing:
+even where the past perfect continuous's last piece all but touches
+the now line at 320 px it says no more than its card, "It may have
+gone on after". "Fading end" stays. The brief's paragraph on fades is
+corrected.
+
 Found, for 1.4: between 521 and 900 px wide the overview's name
 "Present perfect continuous" runs about 5 px over the start of its
 axis, older than 1.3.
