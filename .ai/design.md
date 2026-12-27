@@ -1224,6 +1224,10 @@ wedge, and in compact size not even the link's arrowhead.
 - Each cell stays one link to its card. The strip is the overview's,
   from the same function, hidden from screen readers, so a reader
   hears the formula and the example, as before.
+- Wide: the row's words wrap at 250 px, so that the room goes to the
+  drawings (built 2026-12-27, 1.8): 223 px at least in a window of
+  1700 px, where they had 178, and only 168, their least, in the wider
+  fonts of Linux.
 - Narrow: the table scrolls sideways in its panel, each cell at
   least 200 px wide and its strip about 170 px at least, which
   `contain:inline-size` lets it narrow to (§ Sizes). Setting the
@@ -1789,7 +1793,7 @@ the few words under the drawing on the card.
 | `to.t` | from two to four | `tick 30 "two"`; `tick 90 "four"`; `bar 31.25 88.75` | All of it, tick to tick |
 | `towards.p` | facing towards the wall | `surface 100 14 4 52`; `thing-block 20 28 24 24 front r` | The thing's front turned to it |
 | `towards.m` ★ | towards the wall | `ground`; `wall`; `ball 16 59`; `go M16 59H62` | No ring; 35 short |
-| `towards.t` | towards the end | `tick 96 "the end"`; `span 64 88 <`; `ball 76 44` | Shortly before, not at it |
+| `towards.t` | towards the end | `tick 92 "the end"`; `span 60 84 <`; `ball 72 44` | Shortly before, not at it |
 | `into.m` ★ | into the box | `ground`; `O`; `ball 18 20`; `go M18 20Q60 4 60 43.5`; `ring 60 56.5` | From outside, over the rim, ends inside |
 | `into.t` | into the night | `stretch 52 100 "the night"`; `bar 34 76 <>` | Starts before it, ends within |
 | `out-of.p` | out of the box | `ground`; `O`; `ball 100 59`; `way M60 56C60 14 100 14 100 46` | It was in, and is not |

@@ -190,6 +190,14 @@ for (const width of [320, 390]) {
   });
 }
 
+/* The row's words once took all the room that a wide window gives, in the wider fonts of Linux: every
+   drawing stood at its least, 168 px (1.8). */
+test('gives the room of a wide window to the grid\'s drawings, not to its words', async ({ page }) => {
+  await stripsFit(page);
+  const least = await page.locator('.mx td a .tl').evaluateAll(els => Math.min(...els.map(e => e.clientWidth)));
+  expect(least).toBeGreaterThanOrEqual(190);
+});
+
 test('draws the grid\'s strips again, narrower, when the window narrows', async ({ page }) => {
   const strip = page.locator('.mx a[href="#past-perfect"] .tl');
   const width = (): Promise<number> => strip.evaluate(e => e.querySelector('svg')?.getBoundingClientRect().width ?? 0);
