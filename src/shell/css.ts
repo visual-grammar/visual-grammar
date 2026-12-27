@@ -89,7 +89,9 @@ a.item[aria-current]{background:var(--c-wash);font-weight:650}
 a.item[aria-current]::before{content:"";position:absolute;inset-block:8px;inset-inline-start:0;width:3px;border-radius:2px;background:var(--c-ink)}
 .tag{margin-inline-start:auto;font-size:11px;line-height:1.5;padding:0 7px;border-radius:999px;border:1px solid var(--c-border)}
 .foot{margin-top:auto;padding-top:14px;display:flex;flex-direction:column}
-.fold{color:var(--c-ink-2) !important;font-size:13.5px}
+/* .item.fold outranks button.item: no !important needed */
+.item.fold{color:var(--c-ink-2);font-size:13.5px}
+.item.fold:hover{color:var(--c-ink)}
 
 /* ---- right pane: this page's sub-topics ---- */
 .right{position:fixed;z-index:38;top:${TOP}px;bottom:0;right:0;width:${RIGHT}px;padding:6px 10px 16px;overflow-x:hidden;overflow-y:auto;
@@ -153,7 +155,8 @@ a.item[aria-current]::before{content:"";position:absolute;inset-block:8px;inset-
   :host([data-left="compact"]) .left{width:${LEFT_COMPACT}px;padding:6px 8px 10px}
   :host([data-left="compact"]) .left :is(.label,.tag,.cap,.langs){display:none}
   :host([data-left="compact"]) .item{justify-content:center;padding:7px 0}
-  :host([data-left="compact"]) span.item{opacity:.5}
+  /* planned topics are not drawn here: an icon would be their only sign */
+  :host([data-left="compact"]) span.item{display:none}
   :host([data-left="compact"]) .langcode{display:grid;place-items:center;height:30px;margin:8px 0 10px;border-radius:8px;border:1px solid var(--c-border);
     font-size:11.5px;font-weight:700;letter-spacing:.04em}
   :host([data-left="compact"]) .langcode:hover{background:var(--c-wash)}

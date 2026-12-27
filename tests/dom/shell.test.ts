@@ -288,6 +288,48 @@ describe('a topic page, wide', () => {
     expect(getComputedStyle(q(s, '.right .head .title')).display).not.toBe('none');
   });
 
+  /* 1.3: faded to half strength, a planned topic's icon was its only sign in the compact pane, and
+     under 3:1 (design.md § The shell). The compact pane keeps what can be opened. */
+  it('draws no planned topic in the compact pane, and lists each with its tag in the open pane and in a drawer', () => {
+    /* happy-dom keeps an element's computed style once read, so each state is a shell of its own */
+    const shown = (el: HTMLElement): boolean => getComputedStyle(el).display !== 'none';
+    const planned = (s: ShadowRoot): HTMLElement[] => all(s, '.left nav span.item');
+    const fresh = (state: 'open' | 'compact', width: number): ShadowRoot => {
+      shell?.dispose();
+      localStorage.setItem('vg-left', state);
+      const s = open('topic', { width });
+      expect(shell?.host?.dataset.left).toBe(state);
+      return s;
+    };
+
+    const opened = fresh('open', 1700);
+    expect(planned(opened).map(p => [p.title, q(p, '.label').textContent, q(p, '.tag').textContent])).toEqual([
+      ['Prepositions — planned', 'Prepositions', 'planned'], ['Quantity — planned', 'Quantity', 'planned'], ['Conjunctions — planned', 'Conjunctions', 'planned']]);
+    expect(planned(opened).flatMap(p => [shown(p), shown(q(p, '.label')), shown(q(p, '.tag'))]).every(Boolean), 'open').toBe(true);
+
+    const compact = fresh('compact', 1700);
+    /* still in the document, as the counts of the language page hold, but not drawn */
+    expect(planned(compact)).toHaveLength(3);
+    expect(planned(compact).map(shown), 'compact').toEqual([false, false, false]);
+    /* what opens a page is drawn: the overview and the tenses, and the button that opens the pane again */
+    expect(all(compact, '.left nav a.item').map(shown)).toEqual([true, true]);
+    expect(shown(q(compact, '.left .fold'))).toBe(true);
+    /* and nothing it hides could take the focus */
+    expect(planned(compact).every(p => p.tabIndex < 0 && !p.querySelector('a, button, [tabindex]'))).toBe(true);
+
+    /* a drawer, where the panes do not dock, lists them as the open pane does, whatever the stored state */
+    const drawer = fresh('compact', 900);
+    expect(planned(drawer).flatMap(p => [shown(p), shown(q(p, '.tag'))]).every(Boolean), 'in a drawer').toBe(true);
+  });
+
+  /* the hover's colour needs a real engine (tests/e2e/shell.spec.ts); its rule took the place of an
+     !important here, so the colour at rest is held as well */
+  it('writes "Compact" in secondary ink at rest, not in the ink of the topics above it', () => {
+    const s = open('topic');
+    expect([getComputedStyle(q(s, '.left .fold')).color, getComputedStyle(q(s, '.left .fold')).fontSize]).toEqual(['#666666', '13.5px']);
+    expect(getComputedStyle(q(s, '.left nav a.item')).color).toBe('#191919');
+  });
+
   it('starts as the reader left it', () => {
     localStorage.setItem('vg-left', 'compact');
     localStorage.setItem('vg-right', 'hidden');

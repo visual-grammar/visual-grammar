@@ -1375,6 +1375,12 @@ rule is a choice of picture, not of grammar: the past continuous and the
 past perfect continuous may reach now (*it may have gone on after*), and
 their cards say so in words.
 
+**Corrected 2026-12-26 (1.3).** One piece left alone had not the broken
+shape: it read as a second short bar. Where there is little room before
+the now line a fade is now two whole pieces, 3 and 2 px, and after a ring
+it starts at the ring's outer edge. Seen at 320, 390 and 800 px, and
+accepted: each fade says that the edge is not stated, and no more.
+
 ### New findings
 
 **S1. The present continuous's future use no longer says "future".**

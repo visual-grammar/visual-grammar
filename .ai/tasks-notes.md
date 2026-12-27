@@ -2011,6 +2011,109 @@ measured the page before the strips were drawn again for it, once
 failing in WebKit on Linux, now waiting until every strip fits its
 box (72 of 72 over eight repeats in three engines).
 
+### 1.3 Contrast of every colour pair
+
+Measured 2026-12-20 by `tester`, in Chromium 160 at scale 1, with
+axe-core 4.14.1 and the pixels of the pictures, on `dist/` from main
+1ee8206: home, English, Arabic and tenses, light and dark, at 1440
+and 390 px, the whole page; the shell in six views on each tone and
+Plain; hover and focus, the tooltip, settings and the notice; the
+tenses page with the shell blocked. 5,426 axe passes, no violation,
+1,268 it could not judge, each measured from the pixels instead (on
+the nodes axe did judge, the two agree, median 0.00, largest 0.17).
+No text fails anywhere. What failed, under 3:1: the light past and
+present on the tenses page (2.88, 2.54), as marks, swatches, bullets
+and a target card's outline; every fading piece in both themes; the
+legend's fainter pieces; the axis; the compact pane's planned icons
+at half strength (2.07, 2.58); the time swatches on the pressed
+filter in dark; and the pressed filter's focus ring, the browser's,
+the colour of its fill (1.00, invisible in the pictures). Two lows
+of 0.23 were taken while the drawer still slid in: Aurora 6.73 and
+Graphite 8.11 are right, both passing. The tones leave the page
+alone, every colour and every picture. The full report and its
+scripts are kept outside the repository, in the session's scratchpad.
+
+The designer chose the fixes the same day (design.md § Tokens,
+§ Tenses → Contrast, The filters, § The shell): light `--past`
+`#ea580c` and `--present` `#00957a`, at least 3.24 on every ground;
+the fading end redrawn, not raised: three pieces at full strength,
+shorter and further apart, so its meaning rests on its broken shape;
+the legend's icons in full ink; the axis kept as the frame, not held
+to 3:1; a 2 px ring of the page's ink round a focused filter, and a
+ring of `--surface` round a pressed filter's swatch; "Compact" in
+the chrome's ink when hovered; a `--ink-2` edge on the search box.
+Decided (Q43, for the owner to overturn): the compact pane no longer
+draws planned topics; they are not controls, and there the icon was
+their only sign; the open pane, the drawer and the language page
+still show them. Decided: Ember's glow sitting under the page is not
+a contrast fault, so it stays an open point outside 1.3. The
+linguist keeps the name "Fading end" (*fade*, to disappear little by
+little; the words after the dash carry the meaning).
+
+Built 2026-12-20 by `frontend` on the branch `task-1.3`, every figure
+of the designer's matching the code. Decided by `frontend`: a piece
+is kept or dropped by its width as drawn, rounded, so a piece of
+exactly 2 px is not lost to rounding; `.fold`'s `!important` gave way
+to a more specific selector. Tests: `tenses-contrast.test.ts`, new,
+works every ratio out from the page's tokens (light past 3.236 and
+present 3.422 at their lowest, on the wash) and the distance between
+the three times for normal sight and three kinds of colour blindness
+(present and future under tritanopia the closest, 15.0 against a
+floor of 12), and finds no opacity in any drawing or icon; the
+drawing's pieces, the legend's icons, the compact pane, the search
+box's edge, the filters' focus and the swatch's ring in the unit, DOM
+and browser tests. On the old code 30 of them fail. Pictures: nine
+renewed and two new (`filters-focus-*`), Windows set, each looked at
+by `frontend` and the three that matter by the main session.
+
+Checked: `npm test` (by `frontend`) exit 0; Vitest 22 files, 876
+passed; coverage 96.86/95.11/96.67/96.55; Playwright 430 passed, 36
+skipped (each a skip the specs already had).
+
+The designer looked at the pictures on 2026-12-25 and found two faults
+that held 1.3 open and two that did not (design.md § The build of
+1.3, reviewed). At 320 px a fade cut to one piece read as a second
+short bar: past continuous, and future continuous mirrored. In the
+three perfect continuous forms the ring hid the fade's first gap, so
+at full strength the bar seemed to run on past its ring, which 1.3
+itself had brought in. The legend's Thin bar icon looked like a row
+of dots. Up to 900 px wide the overview's NOW stood 6 px off its
+line, older than 1.3. Decided (Q43, for the owner to overturn): with
+under 17 px of room a fade is two short pieces, 3 and 2 px, and no
+piece is ever cut; a bar's fade is counted from the edge of a ring at
+its end; the icon's bar is longer; the head's 12 px margin goes.
+
+`frontend` built the four by 2026-12-26, every figure as the designer
+worked it out. Tests: the 19 rows of design.md's table, the ring at a
+bar's end, and a property over the twelve forms at any width from 140
+px (every fade at least two pieces, each shorter, none cut, none over
+a ring or across now); the icon; the head over its line at 320, 390
+and 800 px in three engines. On the code before, 24 of them fail.
+Seven Windows pictures renewed, compared pixel by pixel: only what was
+meant to change did. The main session looked at the twelve strips at
+320 px and the overview at 800.
+
+Checked, on the branch with `main` merged in (0.55's worker and
+watch): typecheck and lint clean; Vitest 23 files, 917 passed;
+coverage 96.94/95.23/96.79/96.64; Playwright 441 passed, 38 skipped,
+none added.
+
+The linguist looked at the renewed pictures on 2026-12-26 and accepted
+all ten forms that have a fade, with nothing to fix before publishing:
+even where the past perfect continuous's last piece all but touches
+the now line at 320 px it says no more than its card, "It may have
+gone on after". "Fading end" stays. The brief's paragraph on fades is
+corrected.
+
+Found, for 1.4: between 521 and 900 px wide the overview's name
+"Present perfect continuous" runs about 5 px over the start of its
+axis, older than 1.3.
+
+On 2026-12-25 `node_modules` and Playwright's browsers were gone from
+the PC, the cause not known; both were installed again from the
+pinned versions. A run of 468 failures that day was the missing
+browsers and says nothing of the code.
+
 ### 1.5 Prepositions: the brief
 
 2026-12-26, by `linguist-english`, on the scope the owner set on
@@ -2035,7 +2138,15 @@ says "the thing" and "the landmark"; its headwords are *towards*,
 *around* and *until*; the captions keep one scene, a ball and a box;
 its examples lean British in their words.
 
-Marked `[~]`: nothing is drawn before the owner has read the brief.
+The owner was asked to read the brief before anything is drawn. Their
+answer, 2026-12-26: "i need to see the page, tell me when its ready".
+Taken to mean: go on to the drawings and the page, on a branch and not
+published, and the owner reads there. So 1.6 and 1.7 follow, 1.5 stays
+`[~]`, and the page is not called reviewed until that reading
+(decision #10). The brief's two questions are built as the linguist
+recommends, for the owner to overturn on the page: number uses (*over
+fifty people*) go to the Quantity page with one pointer line, and the
+page says "more common in American English" without the counts.
 
 Checked: documents only; `tests/repo` 136 passed.
 
