@@ -1781,7 +1781,9 @@ fails no test, shown on purpose by `watch.spec.ts`; the hang is
 guarded against but its cause is not shown, and only CI has ever
 shown it. Ticked once ten runs of CI pass with no Firefox page left
 unanswered; if one hangs again, the activation is what is left (above)
-and B.9 follows.
+and B.9 follows. By 2026-12-27 eight have passed: pull requests #12 to
+#15 and `main` after each. Two more runs of #15 failed on other faults
+(1.8), with no page left unanswered.
 
 ## Phase 1
 
@@ -2349,8 +2351,18 @@ another fraction of a pixel under a grid less high. The owner's second
 run of `screenshots.yml` renewed three pictures, looked at beside the
 old: every example of the grid is on one line again.
 
+Landed 2026-12-27 by pull request #15 (bbce00b): CI passed, 531 browser
+tests and 38 skipped; the owner said yes to moving `main`, four files
+that hold rules having changed, and approved the deploy. Then opened at
+the public address, whose `release.json` names that commit: the
+prepositions page in Chromium and Firefox at 1440 px and in WebKit at
+390 px, the tenses page in Chromium and WebKit, the home page in
+Chromium. Forty tiles and 238 scenes, the new words of the tenses grid,
+no error, no request to another host, no sideways scroll. That closes
+1.7 and 1.8: the page is **published**.
+
 Not shown: a real phone, a screen reader, paper; the dictionaries' own
-pages. Still to come: CI, and the deploy, which publishes it.
+pages.
 
 ## Session log
 

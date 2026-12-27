@@ -6,8 +6,8 @@ the tones were built on 2026-12-12. The tenses vocabulary was redrawn
 from its brief's review for 1.2: designed, built and reviewed by the
 designer from pictures on 2026-12-20, its two small findings fixed the
 same day (§ Tenses). The prepositions vocabulary and page were designed
-for 1.6 and built for 1.7 on 2026-12-27, on a branch, and are not
-published (§ Prepositions). The other vocabularies are **(planned)**.
+for 1.6, and built for 1.7 and published on 2026-12-27
+(§ Prepositions). The other vocabularies are **(planned)**.
 The release line in settings and the refresh notice were designed on
 2026-12-19 and built the same day (§ The release and the refresh
 notice). The designer reviewed the shell on 2026-12-19 and its eight
