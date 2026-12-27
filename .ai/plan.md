@@ -124,8 +124,12 @@ deploy that waited was approved by the owner and went live. On
 the worker's wait for the network, four seconds, then the kept copy
 (0.55, Q52), its cause still not shown; and the worker's error of
 2026-12-19 was explained, a load the page gave up, which no longer
-fails a test. Next: 1.3; 0.55 ends once CI shows the hang gone, 0.40
-and 0.54 once the token is regenerated.
+fails a test. By 2026-12-27 every colour pair was measured and what
+failed was fixed (1.3): deeper past and present in light, fades that
+say "not stated" by their broken shape, a focus ring on the filters.
+Next: prepositions (1.5 to 1.8), whose brief is written on a branch,
+and 1.4; 0.55 ends once CI shows the hang gone, 0.40 and 0.54 once
+the token is regenerated.
 
 ## The phases
 

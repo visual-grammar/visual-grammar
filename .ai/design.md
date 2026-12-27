@@ -1331,8 +1331,8 @@ ends instead of 9. The legend's `aria-hidden` changed no picture.
 
 #### Pictures (1.3)
 
-What 1.3's fixes changed. The Windows set was renewed on 2026-12-20;
-the Linux set is still to be taken:
+What 1.3's fixes changed. The Windows set was renewed on 2026-12-20
+and 2026-12-26, the Linux set taken on 2026-12-27:
 
 - `tenses-light.png` and `notice-light.png`: the legend's Thin bar,
   Fading end and Span icons, in full ink and the new rhythm; the past
@@ -1416,7 +1416,7 @@ The designer looked at the nine renewed Windows pictures, the two new
 ones, `frontend`'s enlarged crops of the overview at 320 px and of the
 two cards, and its views of the overview, the past continuous card
 and the filters at 390 and 1440 px; not at a browser, and not at the
-Linux set, which is not taken yet. The colours, the span's fade, the
+Linux set, not taken then. The colours, the span's fade, the
 legend's Fading end and Span, the ring round a focused filter and
 round a pressed time's swatch, and the compact pane without its
 planned topics are as designed. The present simple's pieces read as
