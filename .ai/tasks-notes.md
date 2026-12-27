@@ -2313,6 +2313,12 @@ the pages set in Verdana, a font about as wide, and were gone after.
 Ran on Windows after both: typecheck and lint clean; Vitest 1255 passed,
 the coverage as above; Playwright 531 passed, 38 skipped.
 
+CI on 1df10b3 then failed on two kept pictures alone: the grid, meant to
+change, and the present perfect's card, 1 px less high, standing at
+another fraction of a pixel under a grid less high. The owner's second
+run of `screenshots.yml` renewed three pictures, looked at beside the
+old: every example of the grid is on one line again.
+
 Not shown: a real phone, a screen reader, paper; the dictionaries' own
 pages. Still to come: CI, and the deploy, which publishes it.
 
