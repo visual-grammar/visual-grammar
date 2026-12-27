@@ -687,6 +687,7 @@ describe('the filter', () => {
 describe('the tooltip of the overview', () => {
   let tip: HTMLElement;
   const over = (el: Element, x: number, y: number): boolean => el.dispatchEvent(new MouseEvent('mousemove', { bubbles: true, clientX: x, clientY: y }));
+  const key = (k: string): boolean => (document.activeElement ?? document.body).dispatchEvent(new KeyboardEvent('keydown', { key: k, bubbles: true }));
 
   beforeEach(() => {
     init(document);
@@ -737,6 +738,43 @@ describe('the tooltip of the overview', () => {
     expect(tip.classList.contains('on')).toBe(false);
   });
 
+  it('goes on Escape, and stays away while the mouse is still on that row', () => {
+    const row = must('#ov .ov-row[data-id="past-perfect"]');
+    over(row, 300, 200);
+    key('a');
+    expect(tip.classList.contains('on')).toBe(true);
+    key('Escape');
+    expect(tip.classList.contains('on')).toBe(false);
+    over(must('.ov-ex', row), 304, 203);
+    expect(tip.classList.contains('on')).toBe(false);
+  });
+
+  it('comes back after Escape on another row, or once the mouse has left the first', () => {
+    const row = must('#ov .ov-row[data-id="past-perfect"]');
+    over(row, 300, 200);
+    key('Escape');
+    over(must('#ov .ov-row[data-id="future-simple"]'), 300, 420);
+    expect(must('b', tip).textContent).toBe('Future simple');
+    over(row, 300, 200);
+    expect(must('b', tip).textContent).toBe('Past perfect');
+    key('Escape');
+    must('#ov').dispatchEvent(new MouseEvent('mouseleave'));
+    over(row, 300, 200);
+    expect(tip.classList.contains('on')).toBe(true);
+  });
+
+  it('goes on Escape for the keyboard too, leaves the focus where it is, and comes back with it', () => {
+    const row = must('#ov .ov-row[data-id="present-continuous"]');
+    row.focus();
+    expect(tip.classList.contains('on')).toBe(true);
+    key('Escape');
+    expect(tip.classList.contains('on')).toBe(false);
+    expect(document.activeElement).toBe(row);
+    row.blur();
+    row.focus();
+    expect(tip.classList.contains('on')).toBe(true);
+  });
+
   it('does not show for focus on something that is not a row', () => {
     must('#ov .ov-head').dispatchEvent(new FocusEvent('focusin', { bubbles: true }));
     expect(tip.classList.contains('on')).toBe(false);
@@ -748,6 +786,36 @@ describe('the tooltip of the overview', () => {
     over(must('#stray'), 300, 200);
     expect(tip.classList.contains('on')).toBe(false);
     expect(tip.innerHTML).toBe('');
+  });
+});
+
+describe('the panel that scrolls sideways', () => {
+  let panel: HTMLElement;
+  let word: HTMLElement;
+  /** Puts the word at x, 100 wide, in a panel that shows 0 to 280, and gives it the focus. */
+  function focusAt(x: number, keyboard = true): number {
+    vi.spyOn(word, 'getBoundingClientRect').mockReturnValue(new DOMRect(x, 50, 100, 40));
+    vi.spyOn(word, 'matches').mockImplementation(s => s === ':focus-visible' && keyboard);
+    panel.scrollLeft = 300;
+    word.dispatchEvent(new FocusEvent('focusin', { bubbles: true }));
+    return panel.scrollLeft;
+  }
+  beforeEach(() => {
+    init(document);
+    panel = must('#grid .scroll');
+    word = must('.mx td a', panel);
+    vi.spyOn(panel, 'getBoundingClientRect').mockReturnValue(new DOMRect(0, 0, 280, 400));
+  });
+  afterEach(() => { vi.restoreAllMocks(); });
+
+  it('brings a word the keyboard reaches wholly in, with 4 px for its ring', () => {
+    expect(focusAt(250), 'cut on the right').toBe(374);   /* 300 + 250 + 100 − (280 − 4) */
+    expect(focusAt(-60), 'cut on the left').toBe(236);     /* 300 − (0 + 4 + 60) */
+  });
+
+  it('leaves the panel alone for a word that shows whole, and for a mouse', () => {
+    expect(focusAt(100)).toBe(300);
+    expect(focusAt(250, false), 'the mouse').toBe(300);
   });
 });
 

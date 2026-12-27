@@ -106,6 +106,23 @@ for (const width of [320, 390]) {
   });
 }
 
+/* A browser scrolls to a focused word only when none of it shows, so most of it could stay cut off (1.4). */
+for (const width of [320, 390]) {
+  test(`shows a focused word of the map whole, with its ring, at ${width} px`, async ({ page }) => {
+    await page.setViewportSize({ width, height: 800 });
+    await open(page, PREPOSITIONS);
+    const words = page.locator('#map .mx td a');
+    await expect(words).toHaveCount(17);
+    const cut = await words.evaluateAll(els => els.flatMap(el => {
+      (el as HTMLElement).focus();
+      const word = el.getBoundingClientRect(), box = el.closest('.scroll')?.getBoundingClientRect();
+      const out = box ? Math.max(box.left + 2 - word.left, word.right + 2 - box.right) : Infinity;
+      return document.activeElement === el && out <= 0.5 ? [] : [`${el.getAttribute('href')}: ${out} px out`];
+    }));
+    expect(cut).toEqual([]);
+  });
+}
+
 test('keeps the words in a drawing inside it, in the fonts this engine uses, on the narrowest phone', async ({ page }) => {
   await page.setViewportSize({ width: 320, height: 800 });
   await open(page, PREPOSITIONS);

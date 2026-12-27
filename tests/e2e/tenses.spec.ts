@@ -65,6 +65,10 @@ test('gives the keyboard only the twelve rows of the overview to stop at', async
   /* and the first row takes the focus and shows its start and end */
   await page.locator('#ov .ov-row').first().focus();
   await expect(page.locator('#tip')).toHaveClass(/\bon\b/);
+  /* and Escape hides it, with the focus left on the row (WCAG 1.4.13) */
+  await page.keyboard.press('Escape');
+  await expect(page.locator('#tip')).toBeHidden();
+  await expect(page.locator('#ov .ov-row').first()).toBeFocused();
 });
 
 test('an overview row leads to its tense', async ({ page }) => {
@@ -187,6 +191,39 @@ for (const width of [320, 390]) {
       .map(e => [e.getAttribute('data-id'), Math.abs((e.querySelector('svg')?.getBoundingClientRect().width ?? 0) - e.clientWidth)] as const)
       .filter(([, d]) => d > 1));
     expect(misfits).toEqual([]);
+  });
+}
+
+/* A browser scrolls to a focused word only when none of it shows, so most of it could stay cut off (1.4). */
+for (const width of [320, 390]) {
+  test(`shows a focused word of the grid whole, with its ring, at ${width} px`, async ({ page }) => {
+    await page.setViewportSize({ width, height: 800 });
+    const words = page.locator('#grid .mx td a');
+    await expect(words).toHaveCount(12);
+    const cut = await words.evaluateAll(els => els.flatMap(el => {
+      (el as HTMLElement).focus();
+      const word = el.getBoundingClientRect(), box = el.closest('.scroll')?.getBoundingClientRect();
+      const out = box ? Math.max(box.left + 2 - word.left, word.right + 2 - box.right) : Infinity;
+      return document.activeElement === el && out <= 0.5 ? [] : [`${el.getAttribute('href')}: ${out} px out`];
+    }));
+    expect(cut).toEqual([]);
+  });
+}
+
+/* Between 521 and 900 px the names had a column of 200 px, and the longest ran 5 px over its axis (1.4). */
+for (const width of [521, 700, 900]) {
+  test(`keeps every name of the overview off its axis, at ${width} px`, async ({ page }) => {
+    await page.setViewportSize({ width, height: 800 });
+    await stripsFit(page);
+    const over = await page.locator('#ov .ov-row').evaluateAll(rows => rows.flatMap(row => {
+      const name = row.querySelector('.ov-name'), axis = row.querySelector('.tl .axis');
+      if (!name || !axis) return ['a row without its name or its axis'];
+      const text = document.createRange();
+      text.selectNodeContents(name);
+      const gap = axis.getBoundingClientRect().left - text.getBoundingClientRect().right;
+      return gap >= 8 ? [] : [`${name.textContent}: ${gap} px`];
+    }));
+    expect(over).toEqual([]);
   });
 }
 

@@ -1145,6 +1145,10 @@ narrow, below 520 px                                built 2026-12-20
    138 px name  the strip: 140 px at 320, 210 px at 390
 ```
 
+Between 521 and 900 px the examples go and the names keep their 230 px
+(built 2026-12-27, 1.4; at 200 px, the longest name ran 5 px over its
+axis).
+
 - **Empty.** The page's script draws the overview; before it runs
   the panel is empty (as built).
 - **Hover.** The row takes `--wash`, and a tooltip by the pointer
@@ -1164,8 +1168,9 @@ narrow, below 520 px                                built 2026-12-20
 - **Current.** None. A row is a link; the card it leads to is
   outlined in its time's colour when it is the target (as built).
 - **Keyboard.** Tab stops at the twelve rows, past to future; Enter
-  goes to the card. Escape does not hide the tooltip: for 1.4
-  (WCAG 1.4.13).
+  goes to the card. Escape hides the tooltip and leaves the focus on
+  the row; it comes back once the mouse or the focus has left that row
+  (built 2026-12-27, 1.4; WCAG 1.4.13).
 - **Heard.** Each row is a link named by its form and its example;
   the strips are hidden. A card's drawing is an image named by its
   Starts and Ends. The legend's words are heard, its icons hidden
@@ -1234,6 +1239,9 @@ wedge, and in compact size not even the link's arrowhead.
   and only the edge of the past column; its drawings come by
   scrolling sideways, while the overview just above shows all
   twelve. Open (§ The build, reviewed).
+- Keyboard, narrow: a cell that takes the focus is brought wholly into
+  the panel, its ring too (built 2026-12-27, 1.4). A browser alone
+  scrolls only to a cell of which nothing shows.
 - States: hover, the wash; focus, a 2 px `--ink` ring at the cell's
   link, at no offset, with its 9 px corners, the marks well clear of
   it; empty, before the script runs, the formula and the example
@@ -1444,8 +1452,9 @@ dashes, not as its dots (§ Contrast). Found, each put right by
 `frontend` built the four by 2026-12-26 with every figure of § Sizes
 as worked out here, and the main session looked at the twelve strips
 at 320 px and the overview at 800 px. Seen then, and open: between
-521 and 900 px wide the name "Present perfect continuous" runs about
-5 px over the start of its axis (older than 1.3; for 1.4). At 320 px
+521 and 900 px wide the name "Present perfect continuous" ran about
+5 px over the start of its axis (older than 1.3; mended 2026-12-27,
+1.4). At 320 px
 the past perfect continuous's last piece ends 1.3 px before the now
 line, clear of it by the rule and close to its dots on a screen of
 ordinary density.

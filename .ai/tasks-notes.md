@@ -2153,6 +2153,36 @@ the PC, the cause not known; both were installed again from the
 pinned versions. A run of 468 failures that day was the missing
 browsers and says nothing of the code.
 
+### 1.4 Keyboard and screen reader
+
+Begun 2026-12-27, on a branch of its own from 1.7's. Three of the faults
+found on the way here are mended, each with a test that failed first:
+
+- **Escape hides the overview's tooltip** (WCAG 1.4.13) and leaves the
+  focus where it is. It comes back once the mouse or the focus has left
+  that row: a mouse that only trembles does not bring it back.
+- **A focused word of the map, or cell of the tenses grid, shows whole**
+  in a narrow window. A browser scrolls to a focused thing only when
+  none of it shows: at 320 px 8 of the grid's 12 cells were cut, by up
+  to 154 of 188 px, and 7 of the map's 17 words, in Chromium and
+  Firefox alike.
+- **The overview's longest name keeps off its axis** between 521 and
+  900 px.
+
+Decided (Q43): each page wires its own panel, eight lines written twice,
+until 1.9 says what topic pages share. Only a focus the browser rings
+moves the panel, so that nothing slides away under a mouse's click.
+
+Ran on Windows: typecheck and lint clean; Vitest 26 files, 1262 passed,
+coverage 97.48/95.81/97.79/97.20; Playwright 549 passed, 38 skipped, no
+picture changed. Looked at in Chromium: the overview at 700 px in light
+and 521 px in dark, and *past* focused in the map at 320 px. The focus
+was given by the test, not by pressing Tab, in all three engines.
+
+Still open: the compact panes' tooltips, never shown on focus or touch;
+the tenses grid, cut on A4; what a screen reader says, which needs one
+run by hand.
+
 ### 1.5 Prepositions: the brief
 
 2026-12-26, by `linguist-english`, on the scope the owner set on

@@ -4,7 +4,7 @@
    layout, needs no help; what needs layout is in tests/e2e/prepositions.spec.ts. */
 import { readFileSync } from 'node:fs';
 import { resolve } from 'node:path';
-import { beforeEach, describe, expect, it } from 'vitest';
+import { afterEach, beforeEach, describe, expect, it, vi } from 'vitest';
 import { BREAKS, FIRST, FIRST_KEYS, GROUPS, IDEAS, LEGEND, MAP_ROWS, PAIRS, PREPOSITIONS, USES, VARIETIES, says } from '../../src/english/prepositions/data.ts';
 import { iconSvg, sceneSvg } from '../../src/english/prepositions/draw.ts';
 import { init } from '../../src/english/prepositions/page.ts';
@@ -230,5 +230,35 @@ describe('the sets, the ideas and the varieties', () => {
   it('gives each point both varieties', () => {
     expect(list('#variety-points > div').map(d => [must('h3', d).textContent, ...texts('p', d)])).toEqual(
       VARIETIES.map(v => [v.name, `British: ${text(v.british)}`, `American: ${text(v.american)}`]));
+  });
+});
+
+describe('the panel that scrolls sideways', () => {
+  let panel: HTMLElement;
+  let word: HTMLElement;
+  /** Puts the word at x, 100 wide, in a panel that shows 0 to 280, and gives it the focus. */
+  function focusAt(x: number, keyboard = true): number {
+    vi.spyOn(word, 'getBoundingClientRect').mockReturnValue(new DOMRect(x, 50, 100, 40));
+    vi.spyOn(word, 'matches').mockImplementation(s => s === ':focus-visible' && keyboard);
+    panel.scrollLeft = 300;
+    word.dispatchEvent(new FocusEvent('focusin', { bubbles: true }));
+    return panel.scrollLeft;
+  }
+  beforeEach(() => {
+    init(document);
+    panel = must('#map .scroll');
+    word = must('.mx td a', panel);
+    vi.spyOn(panel, 'getBoundingClientRect').mockReturnValue(new DOMRect(0, 0, 280, 400));
+  });
+  afterEach(() => { vi.restoreAllMocks(); });
+
+  it('brings a word the keyboard reaches wholly in, with 4 px for its ring', () => {
+    expect(focusAt(250), 'cut on the right').toBe(374);   /* 300 + 250 + 100 − (280 − 4) */
+    expect(focusAt(-60), 'cut on the left').toBe(236);     /* 300 − (0 + 4 + 60) */
+  });
+
+  it('leaves the panel alone for a word that shows whole, and for a mouse', () => {
+    expect(focusAt(100)).toBe(300);
+    expect(focusAt(250, false), 'the mouse').toBe(300);
   });
 });

@@ -1,8 +1,8 @@
 /* English tenses: the page itself.
 
    init() fills the containers tenses.html leaves empty, draws each
-   timeline at the width of its box, and wires the filter, the tooltip
-   and the page's own theme button. What is written comes from
+   timeline at the width of its box, and wires the filter, the tooltip,
+   the grid's panel and the page's own theme button. What is written comes from
    markup.ts and draw.ts; this file only touches the page. */
 import { T, tenseById } from './data.ts';
 import { timelineSvg } from './draw.ts';
@@ -67,8 +67,16 @@ function navigateId(e: Event): string | undefined {
 /* ---------- tooltip ---------- */
 function wireTip(doc: Document, ov: HTMLElement): void {
   const tip = byId(doc, 'tip');
+  let shown: Element | null = null;   /* the row the tooltip speaks of */
+  let sent: Element | null = null;    /* the row whose tooltip Escape sent away */
+  function hideTip(): void {
+    tip.classList.remove('on');
+    shown = sent = null;
+  }
   function showTip(row: Element, x: number, y: number): void {
+    if(row === sent) return;
     const t = tenseById(row.getAttribute('data-id')); if(!t) return;
+    shown = row; sent = null;
     tip.innerHTML = tipHtml(t);
     tip.classList.add('on');
     const r = tip.getBoundingClientRect();
@@ -77,14 +85,37 @@ function wireTip(doc: Document, ov: HTMLElement): void {
   }
   ov.addEventListener('mousemove', e => {
     const row = closest(e, '.ov-row');
-    if(row) showTip(row, e.clientX, e.clientY); else tip.classList.remove('on');
+    if(row) showTip(row, e.clientX, e.clientY); else hideTip();
   });
-  ov.addEventListener('mouseleave', () => tip.classList.remove('on'));
+  ov.addEventListener('mouseleave', hideTip);
   ov.addEventListener('focusin', e => {
     const row = closest(e, '.ov-row'); if(!row) return;
     const r = row.getBoundingClientRect(); showTip(row, r.left + 40, r.bottom - 12);
   });
-  ov.addEventListener('focusout', () => tip.classList.remove('on'));
+  ov.addEventListener('focusout', hideTip);
+  /* Escape sends it away without moving the mouse or the focus; it stays
+     away until one of them leaves the row (WCAG 1.4.13) */
+  doc.addEventListener('keydown', e => {
+    if(e.key !== 'Escape' || !shown) return;
+    const row = shown;
+    hideTip();
+    sent = row;
+  });
+}
+
+/* ---------- a panel that scrolls sideways ---------- */
+/** The room left beside a focused word for its ring, which lies outside it. */
+const RING_ROOM = 4;
+/** Brings the word the keyboard reaches wholly into its panel: a browser
+    lets it be once any part of it shows. A mouse's focus moves nothing,
+    so that no word slides away under a click. */
+function wirePanels(doc: Document): void {
+  doc.querySelectorAll('.scroll').forEach(panel => panel.addEventListener('focusin', e => {
+    if(!(e.target instanceof Element) || !e.target.matches(':focus-visible')) return;
+    const word = e.target.getBoundingClientRect(), box = panel.getBoundingClientRect();
+    const before = box.left + RING_ROOM - word.left, after = word.right - (box.right - RING_ROOM);
+    if(before > 0) panel.scrollLeft -= before; else if(after > 0) panel.scrollLeft += after;
+  }));
 }
 
 /* ---------- theme ---------- */
@@ -103,5 +134,6 @@ export function init(doc: Document = document): void {
   drawAll(doc);
   wireFilter(doc);
   wireTip(doc, ov);
+  wirePanels(doc);
   wireTheme(doc);
 }
