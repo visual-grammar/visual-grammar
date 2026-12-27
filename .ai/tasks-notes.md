@@ -1781,9 +1781,12 @@ fails no test, shown on purpose by `watch.spec.ts`; the hang is
 guarded against but its cause is not shown, and only CI has ever
 shown it. Ticked once ten runs of CI pass with no Firefox page left
 unanswered; if one hangs again, the activation is what is left (above)
-and B.9 follows. By 2026-12-27 eight have passed: pull requests #12 to
-#15 and `main` after each. Two more runs of #15 failed on other faults
-(1.8), with no page left unanswered.
+and B.9 follows.
+
+Ticked 2026-12-27: ten have passed, pull requests #12 to #16 and `main`
+after each. Three more runs, two of #15 and one of #16, failed on other
+faults (1.8, 1.4), with no page left unanswered. The cause of the hang
+is still not shown; B.9 stays for the day it comes back.
 
 ## Phase 1
 
@@ -2228,6 +2231,17 @@ needed three runs: with five workers four tests timed out, then four
 others, as its window opened or closed and not on what they test; with
 three workers all 162 passed. The same 48 tests took 59 s with the
 change and 64 s without, so it is not the cause.
+
+Published 2026-12-27: pull request #16 passed on `802bce3`, 570 tests
+and 38 skipped, and so did `main`; the owner approved the deploy. No
+Linux picture failed: they end above the overview's names. Opened at the
+public address: the tenses page at 1440 px in Chromium, Firefox and
+WebKit, it and the prepositions page in WebKit at an iPhone's size, and
+the home page in Chromium. No error, no other host, no sideways scroll;
+the gear's name comes on Tab and goes with Escape; with wide letters the
+overview's names keep 22 px from the axis; set for print from the dark
+theme, the cards are white, the bar is gone and the grid ends 21 px
+inside the sheet.
 
 Still open: what a screen reader says, which needs one run by hand.
 

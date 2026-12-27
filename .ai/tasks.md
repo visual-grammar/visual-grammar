@@ -55,7 +55,7 @@
 - [x] 0.53 Say in `usage.md` and `conventions.md` when the release number is raised and by whom; set the first number
 - [~] 0.54 Sessions push their branches, open pull requests and move `main` once CI passes, behind a guard that needs the session token; small choices decided and written down (Q42, Q43)
 - [~] 0.40 A fine-grained token for this repository only, and sessions using it instead of the owner's login (Q23)
-- [~] 0.55 The worker's error in Firefox under the whole suite's load: why a request fails between two pages, and the fix, so no test fails sometimes
+- [x] 0.55 The worker's error in Firefox under the whole suite's load: why a request fails between two pages, and the fix, so no test fails sometimes
 - [ ] 0.16 Phase exit: the site is public and checked; the owner has looked
 
 ## Phase 1: English
