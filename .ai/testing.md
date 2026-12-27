@@ -152,6 +152,20 @@ the worker's error. The watch forgives exactly that error for
 exactly that load (`fixtures.ts`), and `watch.spec.ts` brings it
 about on purpose.
 
+2026-12-27: in WebKit on Windows, the test that holds two tabs open
+(`release.spec.ts`, the notice closed) ran out of its 30 s in 50 of 60
+repeats with ten workers, with no step hanging: every step was slow.
+Playwright's WebKit there takes the trace's pictures of every open tab
+all the time, and with two tabs at 1700 x 900 one round trip to a page
+took 200 ms, not 3. On Windows its trace is now kept without the film
+strip; the page's state at each step stays (`playwright.config.ts`).
+Known and rare after it: 1 of 120 repeats with ten workers hung on a
+click, waiting for an animation frame. WebKit on Windows, on a busy
+machine, sometimes draws a frame seconds late, on a bare page with no
+script and one tab too (11 of 7,879 reloads later than 3 s with ten
+browsers, none of 2,581 with one). Chromium and Firefox did not. It
+is not the site's; only fewer browsers at once made it rarer.
+
 Two runs of the suite at once break each other: each build empties
 `dist/`, Vitest holds `coverage/`, and the browser tests' server is
 on a fixed port (4173) that a second run reuses, from another
