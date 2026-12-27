@@ -303,8 +303,8 @@ describe('a topic page, wide', () => {
     };
 
     const opened = fresh('open', 1700);
-    expect(planned(opened).map(p => [p.title, q(p, '.label').textContent, q(p, '.tag').textContent])).toEqual([
-      ['Quantity — planned', 'Quantity', 'planned'], ['Conjunctions — planned', 'Conjunctions', 'planned']]);
+    expect(planned(opened).map(p => [q(p, '.label').textContent, q(p, '.tag').textContent])).toEqual([
+      ['Quantity', 'planned'], ['Conjunctions', 'planned']]);
     expect(planned(opened).flatMap(p => [shown(p), shown(q(p, '.label')), shown(q(p, '.tag'))]).every(Boolean), 'open').toBe(true);
 
     const compact = fresh('compact', 1700);
@@ -1057,6 +1057,12 @@ describe('what comes from the site map', () => {
     const s = open('topic', { site });
     expect(s.querySelectorAll('img')).toHaveLength(0);
     expect(q(s, '.brand').textContent).toBe(evil);
-    expect(q(s, '.left nav a.item[aria-current]').getAttribute('title')).toBe(evil);
+    const here = q(s, '.left nav a.item[aria-current]');
+    expect([here.getAttribute('aria-label'), here.dataset['tip']]).toEqual([evil, evil]);
+    /* and in the name the shell draws beside its icon */
+    key('Tab');
+    q(s, '.bar .ib').dispatchEvent(new FocusEvent('focusin', { bubbles: true }));
+    expect(q(s, '.tip').hidden).toBe(false);
+    expect(q(s, '.tip').children).toHaveLength(0);
   });
 });

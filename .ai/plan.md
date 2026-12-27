@@ -128,9 +128,11 @@ measured and what failed was fixed (1.3): deeper past and present in
 light, fades that say "not stated" by their broken shape, a focus ring
 on the filters. The prepositions page was drawn, built, reviewed and
 read by the owner the same day (1.5 to 1.8), and published with the
-tenses page as checked against Cambridge and Oxford. Next: 1.4, begun;
-then 1.9 and 1.10. 0.55 ends once CI shows the hang gone, 0.40 and
-0.54 once the token is regenerated.
+tenses page as checked against Cambridge and Oxford. The keyboard's
+faults are mended, the tenses page prints whole, and the names of the
+icons show on Tab and touch (1.4), which waits for one run with a
+screen reader. Next: 1.9 and 1.10. 0.55 ends once CI shows the hang
+gone, 0.40 and 0.54 once the token is regenerated.
 
 ## The phases
 

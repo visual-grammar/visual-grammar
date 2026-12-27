@@ -225,10 +225,24 @@ tbody th small{display:block;font-weight:400;color:var(--ink-2);font-size:13px;m
 
 footer{margin-top:56px;padding-top:18px;border-top:1px solid var(--border);font-size:13.5px;color:var(--ink-2);max-width:760px}
 
+/* on paper: the light tokens, whatever the theme */
 @media print{
+  :root,:root[data-theme="dark"],:root:not([data-theme="light"]){
+    color-scheme: light;
+    --page:#f9f9f9; --surface:#ffffff; --ink:#191919; --ink-2:#666666;
+    --grid:#e7e7e7; --axis:#c2c2c2; --border:rgba(11,11,11,.10); --wash:rgba(11,11,11,.045);
+    --past:#ea580c; --present:#00957a; --future:#257de0;
+  }
   nav,.filters,#tip,#theme{display:none}
   body{background:#fff}
   .card,.note,.panel{break-inside:avoid}
+  .mx td,.mx tbody th{min-width:0}
+  .mx thead th:first-child{white-space:normal}
+  .mx tbody th small{max-width:130px}
+  .mx th,.mx td{padding-inline:10px}
+  /* a drawing made for the window shrinks to its place on the sheet; its height stays, since a
+     box that changed height would set off the script's redraw again */
+  .tl svg{max-width:100%}
 }
 </style>
 <!-- site shell: adds the left pane and remembers the theme -->

@@ -55,8 +55,10 @@ reviewed (2026-12-27). The worker answers from its copy when the
 network has not begun within four seconds (0.55, Q52). The colours were
 measured and mended (1.3). The prepositions page is built, reviewed and
 read by the owner; it and the changed tenses page are published
-(1.5 to 1.8). Next: 1.4, begun; 0.55 ends once CI shows Firefox's hang
-gone, 0.40 and 0.54 once the token is regenerated.
+(1.5 to 1.8). The keyboard's faults and the printed page are mended
+(1.4), which waits for one run with a screen reader. Next: 1.9; 0.55
+ends once CI shows Firefox's hang gone, 0.40 and 0.54 once the token is
+regenerated.
 See `.ai/plan.md`.
 
 ## Read these before changing anything

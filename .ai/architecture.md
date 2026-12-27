@@ -146,6 +146,7 @@ Everything it draws is inside the shadow root of one element,
 | `store.ts` | The four display choices on the reader's device, and the closed release |
 | `release.ts` | A release; reading `release.json`; Refresh's steps. The one module of the shell that may `fetch` (#25, security.md SEC-037) |
 | `version.ts` | The release in settings, the refresh notice, the one polite status, and when a page asks |
+| `tip.ts` | The names of the controls that show only an icon: when they come, when they go, and where |
 | `css.ts` | The two style sheets, as text |
 
 **The look.** Before the page is drawn it reads the reader's choices

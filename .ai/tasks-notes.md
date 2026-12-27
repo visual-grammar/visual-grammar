@@ -2181,9 +2181,36 @@ picture changed. Looked at in Chromium: the overview at 700 px in light
 and 521 px in dark, and *past* focused in the map at 320 px. The focus
 was given by the test, not by pressing Tab, in all three engines.
 
-Still open: the compact panes' tooltips, never shown on focus or touch;
-the tenses grid, cut on A4; what a screen reader says, which needs one
-run by hand.
+Then, the same day, the last two:
+
+- **The tenses page prints whole.** Its grid was 829 px wide on a sheet
+  that has 676. From the dark theme its cards came out black, and the
+  bar the page has for itself was printed, its links of no use there:
+  the shell's style brought it back, which nothing asked for. Seen in a
+  PDF of the page, drawn wide and printed, as a reader would.
+- **The names of the icons** in the bar and the compact panes are drawn
+  by the shell (`src/shell/tip.ts`), and come for the keyboard and under
+  a finger too (design.md § The shell).
+
+`shell.js` went 460 bytes over its 40,000 with that. The limit stands:
+the comments of its style sheets, 1.2 kB, no longer ship, and it is
+39,266 bytes.
+
+Decided (Q43): the overview's own tooltip stays as it is. It follows the
+mouse, so the mouse cannot move onto it, which WCAG 1.4.13 asks for; what
+it says is also on the tense's card, one click away.
+
+Ran on Windows: typecheck and lint clean; Vitest 27 files, 1277 passed,
+coverage 97.46/95.09/97.91/97.33; Playwright 567 passed, 38 skipped, no
+picture changed. The browser tests ran in two parts with five workers
+each: with ten, the machine ran short of memory and the run was stopped.
+Looked at in Chromium: the names beside a topic, the language and a tick
+of the rail, and under Settings, in light, dark and one tone; and the
+printed sheets. Set in Verdana, wide as Linux's fonts are, the grid
+still fits its sheet. The finger that holds is shown by the DOM tests
+alone: no real touch was tried.
+
+Still open: what a screen reader says, which needs one run by hand.
 
 ### 1.5 Prepositions: the brief
 

@@ -296,3 +296,41 @@ for (const scheme of ['light', 'dark'] as const) {
     expect(past?.label).toBe(surface);
   });
 }
+
+/* ---------- on paper (1.4) ---------- */
+
+/* The grid was 829 px wide on a sheet that has 676, and from the dark theme the cards came out black. */
+test('prints the whole grid, its drawings with it, on a sheet of A4', async ({ page }) => {
+  /* drawn for a wide window first, as when a reader prints: nothing is drawn again for the sheet */
+  await stripsFit(page);
+  await page.emulateMedia({ media: 'print' });
+  /* A4 at 96 px to the inch is 794 px wide; 1 cm of margin at each side leaves 718 */
+  await page.setViewportSize({ width: 718, height: 1000 });
+  expect(await page.locator('#grid .scroll').evaluate(el => el.scrollWidth - el.clientWidth)).toBeLessThanOrEqual(0);
+  const cut = await page.locator('.tl svg').evaluateAll(els => els.filter(e =>
+    e.getBoundingClientRect().right > (e.parentElement?.getBoundingClientRect().right ?? 0) + 1).length);
+  expect(cut, 'drawings wider than their place').toBe(0);
+  const least = await page.locator('.mx td a .tl').evaluateAll(els => Math.min(...els.map(e => e.clientWidth)));
+  expect(least, 'the least drawing').toBeGreaterThanOrEqual(110);
+});
+
+test('prints neither the page\'s own bar nor what only a screen can use', async ({ page }) => {
+  await page.emulateMedia({ media: 'print' });
+  for (const sel of ['nav[data-vg-standalone]', '.filters', '#tip']) await expect(page.locator(sel), sel).toBeHidden();
+  await expect(page.locator('h1')).toBeVisible();
+});
+
+test('prints in the light theme\'s colours from the dark one', async ({ page }) => {
+  const colours = (): Promise<string[]> => page.locator('#present-perfect').evaluate(card => {
+    const dot = card.querySelector('.tl svg circle');
+    return [getComputedStyle(card).backgroundColor, getComputedStyle(card).color, dot ? getComputedStyle(dot).fill : 'no dot'];
+  });
+  await page.emulateMedia({ colorScheme: 'light' });
+  const light = await colours();
+  await page.emulateMedia({ colorScheme: 'dark' });
+  expect(await colours()).not.toEqual(light);
+  await page.emulateMedia({ media: 'print', colorScheme: 'dark' });
+  expect(await colours(), 'the system\'s choice').toEqual(light);
+  await page.evaluate(() => { document.documentElement.dataset['theme'] = 'dark'; });
+  expect(await colours(), 'the reader\'s choice').toEqual(light);
+});

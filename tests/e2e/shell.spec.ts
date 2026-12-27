@@ -113,6 +113,51 @@ test.describe('the current topic (0.23)', () => {
   });
 });
 
+/* The browser's own tooltip came for a mouse alone: the compact panes had no names on Tab or under a finger. */
+test.describe('the names of the icons (1.4)', () => {
+  const tip = (page: Page): Locator => shell(page).locator('.tip');
+  /** Focuses an element as Tab does: the key first, since not every engine's Tab stops at a link. */
+  async function tabTo(page: Page, el: Locator): Promise<void> {
+    await page.keyboard.press('Tab');
+    await el.focus();
+  }
+
+  test('show beside each icon of the compact panes that Tab reaches, whole and clear of it, and go with Escape', async ({ page }) => {
+    await startWith(page, { 'vg-left': 'compact', 'vg-right': 'compact' });
+    await open(page, TOPIC);
+    for (const [el, name] of [
+      [shell(page).locator('.left .langcode'), 'English — all languages'],
+      [shell(page).locator('.left nav a.item').nth(1), 'Tenses'],
+      [shell(page).locator('.left .fold'), 'Open the topics pane'],
+      [shell(page).locator('.right .head button'), 'Open “On this page”'],
+      [shell(page).locator('.right .toc a').first(), 'All twelve at a glance'],
+    ] as const) {
+      await tabTo(page, el);
+      await expect(tip(page), name).toHaveText(name);
+      await expect(tip(page), name).toBeInViewport({ ratio: 1 });
+      const [t, c] = await Promise.all([tip(page).boundingBox(), el.boundingBox()]);
+      expect(t!.x >= c!.x + c!.width || t!.x + t!.width <= c!.x, `${name}: beside its icon`).toBe(true);
+    }
+    await page.keyboard.press('Escape');
+    await expect(tip(page)).toBeHidden();
+    await expect(shell(page).locator('.right .toc a').first()).toBeFocused();
+  });
+
+  test('show for a mouse that rests, in ink of their own; not beside words, nor over the settings they open', async ({ page }) => {
+    await open(page, TOPIC);
+    await gear(page).hover();
+    await expect(tip(page)).toHaveText('Settings');
+    const [ink = '', paper = ''] = await css(tip(page), ['color', 'background-color']);
+    expect(contrast(ink, paper)).toBeGreaterThanOrEqual(4.5);
+    await gear(page).click();
+    await expect(settings(page)).toBeVisible();
+    await expect(tip(page)).toBeHidden();
+    await page.keyboard.press('Escape');
+    await tabTo(page, shell(page).locator('.left nav a.item').nth(1));
+    await expect(tip(page), 'an open pane has its words').toBeHidden();
+  });
+});
+
 test.describe('the compact rail (0.23)', () => {
   test('keeps its chevron, with its ring inside the rail, and opens the pane again from the rail itself', async ({ page }) => {
     await startWith(page, { 'vg-right': 'compact' });

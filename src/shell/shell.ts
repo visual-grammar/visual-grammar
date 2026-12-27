@@ -13,6 +13,7 @@ import { ROOMY, TOP, WIDE, initialLeft, initialRight, type LeftState, type Right
 import { findLanguage, findTopic } from './site.ts';
 import { KEYS, createStore } from './store.ts';
 import type { Release } from './release.ts';
+import { createTip } from './tip.ts';
 import { pickCurrent, readToc, type TocEntry } from './toc.ts';
 import { createVersion, type Version } from './version.ts';
 
@@ -219,7 +220,7 @@ export function startShell(site: Site, tag: PageTag, release: Release): Shell {
     const themeBtn = on(h('button', { class: 'ib', type: 'button' }), 'click', () => setMode(nextMode(mode())));
     const gear = h('button', {
       class: 'ib', type: 'button', 'aria-haspopup': 'dialog', 'aria-controls': 'settings',
-      'aria-expanded': 'false', 'aria-label': 'Settings', title: 'Settings',
+      'aria-expanded': 'false', 'aria-label': 'Settings', 'data-tip': 'Settings',
     }, icon('settings'));
     const bar = h('header', { class: 'bar chrome' },
       leftBtn,
@@ -238,18 +239,21 @@ export function startShell(site: Site, tag: PageTag, release: Release): Shell {
       fold = on(h('button', { class: 'item fold', type: 'button' }), 'click',
         () => setLeft(leftState === 'open' ? 'compact' : 'open'));
       leftEl = h('aside', { class: 'left chrome', id: 'left', 'aria-label': lang.name + ' topics' },
-        h('a', { class: 'langcode', href: home, title: lang.name + ' — all languages', text: lang.code.toUpperCase() }),
+        h('a', {
+          class: 'langcode', href: home, text: lang.code.toUpperCase(),
+          'aria-label': `${lang.code.toUpperCase()}: ${lang.name} — all languages`, 'data-tip': lang.name + ' — all languages',
+        }),
         h('div', { class: 'cap', text: 'Language' }),
         h('div', { class: 'langs' }, site.languages.map(l =>
           h('a', { href: langHref(l), lang: l.code, title: l.name, 'aria-current': l === lang ? 'true' : null, text: l.native }))),
         h('div', { class: 'cap', text: lang.name }),
         h('nav', { 'aria-label': 'Topics' },
-          h('a', { class: 'item', href: langHref(lang), title: 'Overview', 'aria-current': topicId !== null ? null : 'page' },
+          h('a', { class: 'item', href: langHref(lang), 'aria-label': 'Overview', 'data-tip': 'Overview', 'aria-current': topicId !== null ? null : 'page' },
             icon('overview'), h('span', { class: 'label', text: 'Overview' })),
           lang.topics.map(t => t.href
-            ? h('a', { class: 'item', href: to(t.href), title: t.title, 'aria-current': t.id === topicId ? 'page' : null },
+            ? h('a', { class: 'item', href: to(t.href), 'aria-label': t.title, 'data-tip': t.title, 'aria-current': t.id === topicId ? 'page' : null },
               glyph(t), h('span', { class: 'label', text: t.title }))
-            : h('span', { class: 'item', title: t.title + ' — planned' },
+            : h('span', { class: 'item' },
               glyph(t), h('span', { class: 'label', text: t.title }), h('span', { class: 'tag', text: 'planned' })))),
         h('div', { class: 'foot' }, fold));
     }
@@ -263,7 +267,7 @@ export function startShell(site: Site, tag: PageTag, release: Release): Shell {
       rightEl = h('aside', { class: 'right', id: 'right', 'aria-label': 'On this page' },
         h('div', { class: 'head' }, h('span', { class: 'title', text: 'On this page' }), rightFold),
         h('nav', { class: 'toc', 'aria-label': 'Sub-topics' }, toc.map(t => {
-          const a = h('a', { class: `l${t.level}`, href: '#' + t.id, title: t.text, text: t.text });
+          const a = h('a', { class: `l${t.level}`, href: '#' + t.id, 'data-tip': t.text, text: t.text });
           links.set(t.id, a);
           return on(a, 'click', e => {
             e.preventDefault();
@@ -359,7 +363,7 @@ export function startShell(site: Site, tag: PageTag, release: Release): Shell {
 
     /* ---- labels that follow the state ---- */
     const label = (b: HTMLElement, text: string, expanded?: boolean): void => {
-      b.title = text;
+      b.dataset.tip = text;
       b.setAttribute('aria-label', text);
       if (expanded !== undefined) b.setAttribute('aria-expanded', String(expanded));
     };
@@ -388,8 +392,12 @@ export function startShell(site: Site, tag: PageTag, release: Release): Shell {
       }
     });
 
-    el.attachShadow({ mode: 'open' }).append(h('style', { text: SHELL_CSS }), bar,
-      ...[leftEl, rightEl].filter(x => x !== null), pop, v.notice, backdrop, v.heard);
+    const shadow = el.attachShadow({ mode: 'open' });
+    /* a button of the bar or of a pane's head is only ever an icon; a pane's rows are, once it is compact */
+    const tip = createTip(shadow, on, signal, x => x === gear ? pop.hidden !== false
+      : x.classList.contains('ib') || (wide.matches && (leftEl?.contains(x) ? leftState : rightState) === 'compact'));
+    shadow.append(h('style', { text: SHELL_CSS }), bar,
+      ...[leftEl, rightEl].filter(x => x !== null), pop, v.notice, backdrop, v.heard, tip);
     document.body.prepend(el);
     applyPanes();
     syncLook();

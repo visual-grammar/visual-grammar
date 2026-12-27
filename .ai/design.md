@@ -213,7 +213,7 @@ button in the bar, its shadow on the page side only.
   until then it kept its secondary ink on the hover's wash, 4.95:1
   on Plain light, the lowest text measured). Compact: a
   badge with the language's code, a link to the home page, then
-  icons only, each with its name as the browser's tooltip (`title`);
+  icons only, each with its name drawn beside it (**Names**, below);
   the current icon keeps its bar. A topic with no icon of its own
   shows its first letter.
 - **Planned topics in the compact pane** are not drawn (decided by
@@ -241,7 +241,8 @@ button in the bar, its shadow on the page side only.
   Compact: the chevron that opens it again, then a tick per entry,
   each a 22 by 24 px target, long for a section and short for a part,
   in `--ink-2`, `--ink` when hovered, `--ink` and 4 px thick when
-  current, with its name as the browser's tooltip; the rail scrolls,
+  current, with its name drawn beside it (**Names**, below); the rail
+  scrolls,
   with no scroll bar, when the window is too short. Hidden: nothing
   is left on screen but the button in the bar.
 - **Settings**, a panel under its button: Theme (System, Light, Dark);
@@ -261,6 +262,16 @@ button in the bar, its shadow on the page side only.
   would be a dark line round the choice, as loud as the focus ring
   and taken for it.
   "Contribute" is not drawn while `site.repo` is empty (Q46).
+- **Names** of the controls that show only an icon: the bar's buttons,
+  the compact panes' rows, a pane's chevron (built 2026-12-27, 1.4;
+  until then the browser's `title`, which comes for a mouse alone). One
+  small box in `--surface` on `--ink`, as the overview's tooltip, 8 px
+  under a button of the bar, or beside a row on the side with room,
+  always inside the window. It comes when a mouse has rested 350 ms,
+  at once on Tab, and while a finger holds; not for a focus the shell
+  gives back, as when settings close. It goes with the mouse, the
+  focus, a click or Escape, and the mouse may move onto it (WCAG
+  1.4.13). A screen reader does not hear it: the control has the name.
 - **Keyboard.** The bar's buttons, then the left pane, are first in
   the tab order. A drawer is `inert` until opened; opening moves
   focus into it; Escape closes it, or the settings panel, and returns
@@ -352,9 +363,7 @@ one button with the current language's native name opening a list
 in the pane, native and English names, with a filter (Phase 3).
 Ember's orange glow sits under the page, so on a desktop its chrome
 shows no orange, though its swatch does (open: not a contrast fault,
-so outside 1.3). The compact panes'
-tooltips are the browser's `title`, never shown on focus or touch
-(1.4). Whether iOS Safari joins the bar and the pane into one
+so outside 1.3). Whether iOS Safari joins the bar and the pane into one
 surface, since it ignores `background-attachment: fixed`: the owner
 found the app all good on an iPhone on 2026-12-25 (0.24), with no
 closer look at that join.
@@ -1193,7 +1202,9 @@ axis).
 - **Motion.** Built 2026-12-20: under `prefers-reduced-motion` the
   page jumps to a card at once and the tooltip comes and goes
   without its fade.
-- **Print.** The tooltip and the filters are hidden; the strips
+- **Print.** The tooltip, the filters and the page's own bar are
+  hidden, the light tokens are set whatever the theme, and the grid
+  fits a sheet of A4 (built 2026-12-27, 1.4); the strips
   print, and their shapes carry the meaning without colour, the
   fading pieces at full strength like their marks (§ Contrast).
 - **Tokens.** `--surface`, `--wash`, `--ink`, `--ink-2`, `--axis`,
