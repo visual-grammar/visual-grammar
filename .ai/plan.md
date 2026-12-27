@@ -125,10 +125,10 @@ the worker's error of 2026-12-19 was explained, a load the page gave up,
 which no longer fails a test. By 2026-12-27 every colour pair was
 measured and what failed was fixed (1.3): deeper past and present in
 light, fades that say "not stated" by their broken shape, a focus ring
-on the filters. The prepositions page is drawn and built on a branch the
-same day (1.6, 1.7); its reviews and the owner's reading come before it
-is published (1.8). Next: 1.8 and 1.4; 0.55 ends once CI shows the hang
-gone, 0.40 and 0.54 once the token is regenerated.
+on the filters. The prepositions page was drawn, built, reviewed and
+read by the owner the same day (1.5 to 1.8), on a branch; it waits for
+its Linux pictures and a deploy. Next: 1.8 and 1.4; 0.55 ends once CI
+shows the hang gone, 0.40 and 0.54 once the token is regenerated.
 
 ## The phases
 

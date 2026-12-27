@@ -2149,7 +2149,8 @@ answer, 2026-12-26: "i need to see the page, tell me when its ready".
 Taken to mean: go on to the drawings and the page, on a branch and not
 published, and the owner reads there. So 1.6 and 1.7 follow, 1.5 stays
 `[~]`, and the page is not called reviewed until that reading
-(decision #10). The brief's two questions are built as the linguist
+(decision #10). They read it on 2026-12-27 and found it good (1.8),
+which closes 1.5. The brief's two questions are built as the linguist
 recommends, for the owner to overturn on the page: number uses (*over
 fifty people*) go to the Quantity page with one pointer line, and the
 page says "more common in American English" without the counts.
@@ -2250,9 +2251,17 @@ WebKit time-out of 1.7 is gone: the trace's pictures of two open tabs
 slowed that browser on Windows, and are no longer taken there
 (testing.md).
 
+**The owner's reading**, 2026-12-27, of the page in the preview as it
+stands at c756032: "prepositions is good"; and, asked whether the
+drawings make sense at first sight, whether anything is confusing or
+too much, and whether any English sounds wrong: "all good". With no
+finding of the linguist open, the page is **reviewed** (decision #10).
+The choices marked for the owner to overturn were on the page they
+read; none was overturned.
+
 Not shown: a real phone, a screen reader, paper; the dictionaries' own
-pages. The page is not reviewed until the owner has read it (decision
-#10).
+pages. Still to come: the Linux pictures, CI, and the deploy, which
+publishes it.
 
 ## Session log
 

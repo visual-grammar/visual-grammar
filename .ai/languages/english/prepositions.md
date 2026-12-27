@@ -4,10 +4,11 @@ Owned by `linguist-english`. Written 2026-12-26 for task 1.5, before any
 drawing. The general rules are in [../../content.md](../../content.md);
 the variety and the terms in [../english.md](../english.md).
 
-Status, 2026-12-26: the linguist's brief. The whole file is
-**(unreviewed)** until the owner has read it (decision #10). A single
-point the linguist could not check is marked **(to verify)** where it
-stands, and all of them are listed at the end.
+Status, 2026-12-27: the page made from it is reviewed: no finding of the
+linguist is open, and the owner read the page and found it good (1.8,
+decision #10). They read the page, not this file. A single point the
+linguist could not check is marked **(to verify)** where it stands, and
+all of them are listed at the end.
 
 Read again on 2026-12-27 beside the designed drawings
 ([../../design.md](../../design.md) § Prepositions, 1.6), scene by
@@ -1736,8 +1737,9 @@ and the line of time were read one by one and stand.
 
 The "more common" lines rest on counts of print alone. *On Christmas* for
 the day in American English rests on a count and on speakers, not on a
-dictionary. *Down the pub* rests on Wiktionary. The owner's reading
-completes the review (decision #10).
+dictionary. *Down the pub* rests on Wiktionary. The owner's reading of
+2026-12-27 completed the review (decision #10); it does not settle these
+three.
 
 ## Check against Cambridge and Oxford 2026-12-27
 

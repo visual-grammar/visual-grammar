@@ -1483,8 +1483,8 @@ held by tests. The research images were not opened for it.
 
 The page's words here were the designer's proposals. The linguist read
 them, and every scene from its numbers, on 2026-12-27, and changed
-some; what stands is what they approved. That is not the review of the
-page (1.8): until then it is **(unreviewed)**.
+some; what stands is what they approved. The page itself was reviewed
+the same day by the linguist, and read by the owner (1.8).
 
 **What a reader should see at a glance**, which a paragraph cannot
 show: where one thing stands to another, and that the same few shapes

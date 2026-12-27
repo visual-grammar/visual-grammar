@@ -17,46 +17,45 @@ team in `.claude/agents/`.
 
 ## Where things stand
 
-2026-12-20: **Phase 0** (foundation). The site has a home page, an
-English and an Arabic language page, one topic page (English tenses)
-and the shell around them: a top bar with settings, a left pane of
-topics, a right pane of the page's sub-topics, both able to fold,
-themes and colour tones, and an installable app with an offline copy.
-Everything that runs is strict TypeScript under `src/`, built into
-`dist/` (#18, #19). `npm test` passes from start to end (0.38), with a
-coverage floor and screenshots for Windows (#20). The licence files
-name Ramy Ezzat (0.25). The repository is public at
-`visual-grammar/visual-grammar` on GitHub since 2026-12-12 (0.13),
-pushed by the owner; the site is published at
-https://visual-grammar.github.io/visual-grammar/ by CI for every push
-to `main` that passes, once the owner approves it (0.15, Q39). The
-security
-review is done and the threat model agreed
-(0.12); the build and the preview refuse links and other hosts
-(0.42); the ask rules cover every shell tool (0.41); every page
-carries a content security policy the browsers are tested to obey
-(0.43); the build loads no file from outside `src/` into a script
-(0.44). CI passes on GitHub for every push to `main` and every pull
-request (0.14). Sessions reach GitHub with a fine-grained token for
-this repository only, `GH_TOKEN` in the ignored
+2026-12-27: **Phase 1** (English), with Phase 0's last items. The site
+has a home page, an English and an Arabic language page, two topic pages
+(English tenses and prepositions) and the shell around them: a top bar
+with settings, a left pane of topics, a right pane of the page's
+sub-topics, both able to fold, themes and colour tones, and an
+installable app with an offline copy. Everything that runs is strict
+TypeScript under `src/`, built into `dist/` (#18, #19). `npm test`
+passes from start to end (0.38), with a coverage floor and screenshots
+for Windows (#20). The licence files name Ramy Ezzat (0.25). The
+repository is public at `visual-grammar/visual-grammar` on GitHub since
+2026-12-12 (0.13), pushed by the owner; the site is published at
+https://visual-grammar.github.io/visual-grammar/ by CI for every push to
+`main` that passes, once the owner approves it (0.15, Q39). The security
+review is done and the threat model agreed (0.12); the build and the
+preview refuse links and other hosts (0.42); the ask rules cover every
+shell tool (0.41); every page carries a content security policy the
+browsers are tested to obey (0.43); the build loads no file from outside
+`src/` into a script (0.44). CI passes on GitHub for every push to
+`main` and every pull request (0.14). Sessions reach GitHub with a
+fine-grained token for this repository only, `GH_TOKEN` in the ignored
 `.claude/settings.local.json`; it cannot push a workflow change, and
-every deploy waits for the owner's approval (0.40, #22). Settings
-shows the release, stamped by the build into `release.json`, and a
-page offers Refresh when the site serves another build (input-006,
-#25; 0.49 to 0.51, 2026-12-19); the number is 0.1.0, raised when
-the owner says (0.53); seen at the public address in Chrome, and
-in the app installed on a desktop and an iPhone (0.52, 0.24).
-Sessions push their branches, open a pull request and move `main`
-once its CI passes, behind a guard that refuses a push without the
-token (0.54, Q42); small choices are decided and written down
-(Q43). The designer reviewed the shell and its eight findings were
-fixed (0.23). The tenses page has a brief and the linguist's review
-(1.1); two overview views close to another's chart came off it (Q47);
-the review's fixes are built and looked at again, with drawings in
-its grid (1.2, Q51). The worker answers from its copy when the
-network has not begun within four seconds (0.55, Q52). Next: 1.3;
-0.55 ends once CI shows Firefox's hang gone, 0.40 and 0.54 once
-the token is regenerated.
+every deploy waits for the owner's approval (0.40, #22). Settings shows
+the release, stamped by the build into `release.json`, and a page offers
+Refresh when the site serves another build (input-006, #25; 0.49 to
+0.51, 2026-12-19); the number is 0.1.0, raised when the owner says
+(0.53); seen at the public address in Chrome, and in the app installed
+on a desktop and an iPhone (0.52, 0.24). Sessions push their branches,
+open a pull request and move `main` once its CI passes, behind a guard
+that refuses a push without the token (0.54, Q42); small choices are
+decided and written down (Q43). The designer reviewed the shell and its
+eight findings were fixed (0.23). The tenses page has a brief and the
+linguist's review (1.1); two overview views close to another's chart
+came off it (Q47); the review's fixes are built and looked at again,
+with drawings in its grid (1.2, Q51). The worker answers from its copy
+when the network has not begun within four seconds (0.55, Q52). The
+colours were measured and mended (1.3). The prepositions page is built,
+reviewed and read by the owner, and waits to be published (1.5 to 1.8).
+Next: 1.8, 1.4; 0.55 ends once CI shows Firefox's hang gone, 0.40 and
+0.54 once the token is regenerated.
 See `.ai/plan.md`.
 
 ## Read these before changing anything
