@@ -210,20 +210,29 @@ for (const width of [320, 390]) {
   });
 }
 
-/* Between 521 and 900 px the names had a column of 200 px, and the longest ran 5 px over its axis (1.4). */
-for (const width of [521, 700, 900]) {
-  test(`keeps every name of the overview off its axis, at ${width} px`, async ({ page }) => {
+/* The names had a column of 200 px between 521 and 900, and the longest ran 5 px over its axis. In 230 px,
+   as in a wide window, it still ran 21 px over in the wider fonts of Linux (1.4). So the test widens the
+   page's letters itself, by more than that: the column grows, and the drawings keep one left edge. The
+   whole page's, as a reader's font would: WebKit tells no ResizeObserver when the names alone change. */
+for (const width of [521, 700, 900, 1700]) {
+  test(`keeps every name of the overview off its axis, whatever the font, at ${width} px`, async ({ page }) => {
     await page.setViewportSize({ width, height: 800 });
-    await stripsFit(page);
-    const over = await page.locator('#ov .ov-row').evaluateAll(rows => rows.flatMap(row => {
-      const name = row.querySelector('.ov-name'), axis = row.querySelector('.tl .axis');
-      if (!name || !axis) return ['a row without its name or its axis'];
-      const text = document.createRange();
-      text.selectNodeContents(name);
-      const gap = axis.getBoundingClientRect().left - text.getBoundingClientRect().right;
-      return gap >= 8 ? [] : [`${name.textContent}: ${gap} px`];
-    }));
-    expect(over).toEqual([]);
+    const rows = page.locator('#ov .ov-row');
+    for (const spacing of ['normal', '2.5px']) {
+      await page.evaluate(s => { document.documentElement.style.letterSpacing = s; }, spacing);
+      await stripsFit(page);
+      const over = await rows.evaluateAll(all => all.flatMap(row => {
+        const name = row.querySelector('.ov-name'), axis = row.querySelector('.tl .axis');
+        if (!name || !axis) return ['a row without its name or its axis'];
+        const text = document.createRange();
+        text.selectNodeContents(name);
+        const gap = axis.getBoundingClientRect().left - text.getBoundingClientRect().right;
+        return gap >= 8 ? [] : [`${name.textContent}: ${gap} px`];
+      }));
+      expect(over, `letter spacing ${spacing}`).toEqual([]);
+      const edges = await rows.locator('.tl').evaluateAll(all => [...new Set(all.map(tl => Math.round(tl.getBoundingClientRect().left)))]);
+      expect(edges, `letter spacing ${spacing}`).toHaveLength(1);
+    }
   });
 }
 

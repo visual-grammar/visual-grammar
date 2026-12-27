@@ -1156,7 +1156,10 @@ narrow, below 520 px                                built 2026-12-20
 
 Between 521 and 900 px the examples go and the names keep their 230 px
 (built 2026-12-27, 1.4; at 200 px, the longest name ran 5 px over its
-axis).
+axis). The 230 px are the least: from 521 px up the column grows to its
+longest name in the reader's own font, one width for every row, so the
+drawings keep one left edge (a CSS subgrid; a browser without it keeps
+230 px). In Linux's wider fonts it is some 270 px.
 
 - **Empty.** The page's script draws the overview; before it runs
   the panel is empty (as built).

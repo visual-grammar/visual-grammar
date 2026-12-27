@@ -115,6 +115,16 @@ h2{font-size:26px;letter-spacing:-.01em;line-height:1.2}
   .ov-head,.ov-row,.ov-group{grid-template-columns:230px minmax(0,1fr)}
   .ov-ex,.ov-head > span:last-child{display:none}
 }
+/* one name column for every row, as wide as the longest name needs in the reader's own font */
+@supports (grid-template-columns:subgrid){
+  @media (min-width:521px){
+    .ov{display:grid;grid-template-columns:minmax(230px,max-content) minmax(0,1fr) 330px}
+    .ov-head,.ov-row,.ov-group{grid-column:1/-1;grid-template-columns:subgrid}
+  }
+  @media (min-width:521px) and (max-width:900px){
+    .ov{grid-template-columns:minmax(230px,max-content) minmax(0,1fr)}
+  }
+}
 @media (max-width:520px){
   .ov-head,.ov-row,.ov-group{grid-template-columns:138px minmax(0,1fr)}
   .ov-name{padding-left:14px;font-size:12.5px;white-space:normal;line-height:1.15}

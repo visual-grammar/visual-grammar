@@ -2210,6 +2210,25 @@ printed sheets. Set in Verdana, wide as Linux's fonts are, the grid
 still fits its sheet. The finger that holds is shown by the DOM tests
 alone: no real touch was tried.
 
+CI then failed on `4e9d901`, in nine tests of one kind: in Linux's fonts
+the overview's longest name ran 21 px over its axis, 230 px or not, at
+every width above 520 px, as at the public address until this is
+published. The printed page had been tried in a wide font here, the
+overview had not. Its name column now grows to its longest name, and the
+test widens the page's letters itself, so it fails on any system: seen
+to fail without the change and to pass with it, in three engines.
+Found on the way: WebKit tells the page's ResizeObserver nothing when a
+script changes the names alone, and the strips keep their old drawing. A
+font or letters changed for the whole page, a new window size and a
+scroll all redraw them, so no reader meets it.
+
+Ran on Windows: typecheck and lint clean; Vitest 1277 passed, coverage
+as above; Playwright 570 passed, 38 skipped, no picture changed. Firefox
+needed three runs: with five workers four tests timed out, then four
+others, as its window opened or closed and not on what they test; with
+three workers all 162 passed. The same 48 tests took 59 s with the
+change and 64 s without, so it is not the cause.
+
 Still open: what a screen reader says, which needs one run by hand.
 
 ### 1.5 Prepositions: the brief
