@@ -11,8 +11,9 @@ describes the project as it is or, where marked **(planned)** or
 **(proposed)**, as it is intended to be, and is kept current with the
 site.
 
-As of 2026-12-12 the site has a home page, an English and an Arabic
-language page, one topic page (English tenses) and the shell around them
+As of 2026-12-27 the site has a home page, an English and an Arabic
+language page, two topic pages (English tenses and prepositions, the
+second not published yet) and the shell around them
 (a top bar, two panes that fold, themes and colour tones), and can be
 installed as an app. Everything that runs is strict TypeScript, built
 from `src/` into `dist/`; tests of every kind are written, and

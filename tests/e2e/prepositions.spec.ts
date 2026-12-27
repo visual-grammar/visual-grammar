@@ -78,8 +78,9 @@ test('a tile and a word of the map are reached with the keyboard and show a 2 px
 });
 
 /* 768 and 1279 are where the panes are drawers and the page is at its widest beside none; 1280 is the
-   narrowest with both panes docked, where the page has about 750 px. */
-for (const width of [320, 390, 768, 1279, 1280]) {
+   narrowest with both panes docked, where the page has about 750 px; 450 and 470 are either side of
+   the first drawing's third column. */
+for (const width of [320, 390, 450, 470, 768, 1279, 1280]) {
   test(`keeps every drawing at 120 px or more and never scrolls sideways, at ${width} px`, async ({ page }) => {
     await page.setViewportSize({ width, height: 800 });
     await open(page, PREPOSITIONS);
@@ -99,7 +100,7 @@ for (const width of [320, 390]) {
     await page.setViewportSize({ width, height: 800 });
     await open(page, PREPOSITIONS);
     expect(await page.locator('#map .scroll').evaluate(el => el.scrollWidth > el.clientWidth + 1)).toBe(true);
-    await page.locator('#map-table a[href="#since"], #map-table tbody tr:first-child td:last-child a').last().scrollIntoViewIfNeeded();
+    await page.locator('#map-table tbody tr:first-child td:last-child a').scrollIntoViewIfNeeded();
     expect(await page.locator('#map .scroll').evaluate(el => el.scrollLeft)).toBeGreaterThan(0);
     expect(await scrollsSideways(page)).toBe(false);
   });
@@ -166,6 +167,29 @@ test('prints in the light theme\'s colours from the dark one, without the shell'
     .toEqual(['rgb(124, 58, 237)', 'rgb(25, 25, 25)', 'rgb(102, 102, 102)', 'rgb(255, 255, 255)', 'rgb(231, 231, 231)']);
   expect(await page.evaluate(() => getComputedStyle(document.body).backgroundColor)).toBe('rgb(255, 255, 255)');
   await expect(shell(page).locator('.bar')).toBeHidden();
+});
+
+test('prints the whole map, and the cards two to a row, on a sheet of A4', async ({ page }) => {
+  /* A4 at 96 px to the inch is 794 px wide; 1 cm of margin at each side leaves 718 */
+  await page.setViewportSize({ width: 718, height: 1000 });
+  await open(page, PREPOSITIONS);
+  await page.emulateMedia({ media: 'print' });
+  expect(await page.locator('#map .scroll').evaluate(el => el.scrollWidth - el.clientWidth)).toBeLessThanOrEqual(0);
+  const cut = await page.locator('#map-table td').evaluateAll(els => els.filter(e => e.scrollWidth > e.clientWidth + 1).length);
+  expect(cut, 'cells whose drawing or word is cut').toBe(0);
+  const tops = await page.locator('#cards .card').evaluateAll(els => els.slice(0, 2).map(e => e.getBoundingClientRect().top));
+  expect(tops[0]).toBe(tops[1]);
+});
+
+test('without scripts says why the drawings are missing', async ({ browser, baseURL }) => {
+  const context = await browser.newContext({ javaScriptEnabled: false });
+  const page = await context.newPage();
+  await page.goto(`${baseURL ?? ''}${PREPOSITIONS}`);
+  /* the paragraph itself: the text search of the tool passes over what stands in a noscript */
+  const why = page.locator('main noscript p');
+  await expect(why).toBeVisible();
+  expect(await why.innerText()).toContain('This page draws its pictures and fills its cards with JavaScript.');
+  await context.close();
 });
 
 test('moves smoothly to a card, unless the reader asks for less motion', async ({ page }) => {

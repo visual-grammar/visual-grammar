@@ -70,7 +70,7 @@ h2{font-size:26px;letter-spacing:-.01em;line-height:1.2}
 .first{container-type:inline-size}
 .first ul{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:14px 12px;padding:16px 20px}
 .first li{display:flex;flex-direction:column;align-items:center;text-align:center;font-size:15px}
-@container (min-width:400px){.first ul{grid-template-columns:repeat(3,minmax(0,1fr))}}
+@container (min-width:424px){.first ul{grid-template-columns:repeat(3,minmax(0,1fr))}}
 @container (min-width:560px){.first ul{grid-template-columns:repeat(4,minmax(0,1fr))}}
 @container (min-width:860px){.first ul{grid-template-columns:repeat(6,minmax(0,1fr))}}
 .first-line{border-top:1px solid var(--grid);padding:14px 20px}
@@ -195,7 +195,9 @@ thead th + th{padding-left:14px}
   }
   body{background:#fff}
   .first,.cluster,.tile,.card,.note,.scenes li,.mx tr{break-inside:avoid}
-  .group-h,h2,h3{break-after:avoid}
+  .group-h,h2,h3,.sub{break-after:avoid}
+  .cards{grid-template-columns:repeat(2,minmax(0,1fr));gap:14px}
+  .mx td{min-width:0}
 }
 </style>
 <!-- site shell: adds the left pane and remembers the theme -->
@@ -216,6 +218,7 @@ thead th + th{padding-left:14px}
 <header class="hero">
   <h1>English prepositions, drawn</h1>
   <p class="lead">A preposition says how one thing stands to another: on it, in it, on the way to it. The same small words then place things in time: in the box, in May.</p>
+  <noscript><p class="sub">This page draws its pictures and fills its cards with JavaScript. Without it, only the headings and the notes are here.</p></noscript>
 </header>
 <div class="panel first">
   <ul id="first-words"></ul>
@@ -238,23 +241,23 @@ thead th + th{padding-left:14px}
   <p class="sub">A preposition treats its landmark as something simple: a point, a surface, a line, a space with an inside, a group. That is a way of seeing, not a fact about the object. A station is a point in “I’ll meet you <b>at</b> the station” and a space in “it’s cold <b>in</b> the station”.</p>
   <div class="panel">
     <div class="scroll"><table class="mx" id="map-table"></table></div>
-    <div class="foot">Around that core stand the words for a side of the landmark: higher and lower (<b>over</b>, <b>above</b>, <b>under</b>, <b>below</b>), front and back (<b>in front of</b>, <b>behind</b>, <b>opposite</b>), at the side (<b>near</b>, <b>by</b>, <b>beside</b>, <b>next to</b>, <b>against</b>), with several landmarks (<b>between</b>, <b>among</b>); and the words mostly of time (<b>since</b>, <b>for</b>, <b>during</b>, <b>until</b>, <b>before</b>, <b>after</b>, <b>within</b>).</div>
+    <div class="foot">Around this core stand the other words: outside the landmark (<b>outside</b>), higher and lower (<b>over</b>, <b>above</b>, <b>under</b>, <b>below</b>), front and back (<b>in front of</b>, <b>behind</b>, <b>opposite</b>), at the side (<b>near</b>, <b>by</b>, <b>beside</b>, <b>next to</b>, <b>against</b>), with several landmarks (<b>between</b>, <b>among</b>), a direction (<b>towards</b>), more ways (<b>around</b>, <b>up</b>, <b>down</b>); and the words mostly of time (<b>since</b>, <b>for</b>, <b>during</b>, <b>until</b>, <b>before</b>, <b>after</b>, <b>within</b>).</div>
   </div>
 </section>
 
 <!-- ======================= EACH ======================= -->
 <section class="block" id="each">
   <h2>Each preposition</h2>
-  <p class="sub">Each card draws the central use; the others are in its words. “Often with” gives nouns that often follow: a tendency, never a rule.</p>
+  <p class="sub">Each card draws the main uses; the others are in its words. “Often with” gives words that often go with the preposition: a tendency, never a rule.</p>
   <div class="notes">
     <div class="note wide">
       <h3>The form, the same for all forty</h3>
       <ul class="lines">
-        <li>A preposition stands before a noun with its words: <b>under</b> the old bridge. A pronoun after it takes its object form: <b>behind</b> her, <b>between</b> you and me. (<b>Between you and I</b> is heard; careful writing has <b>me</b>.)</li>
-        <li><b>Before</b>, <b>after</b> and <b>since</b> also take <b>-ing</b>: <b>before</b> leaving.</li>
-        <li>Some are two or three words that work as one: <b>next to</b>, <b>out of</b>, <b>in front of</b>. No part is left out: <s>next the bank</s> → <b>next to</b> the bank; <s>in front the house</s> → <b>in front of</b> the house. The one exception is <b>out the window</b> (<a href="#varieties">British and American English</a>).</li>
-        <li>In questions and some other sentences the preposition stands at the end, in speech and in writing: Where are you <b>from</b>? Which stop do we get off <b>at</b>?</li>
-        <li>It can be made more exact by a word before it: right <b>behind</b> you, just <b>after</b> six, two miles <b>from</b> here.</li>
+        <li>A preposition stands before a noun with its words: <b>under</b> the old bridge. A pronoun after it takes its object form: <b>behind</b> her, <b>between</b> you and me. (<b>Between you and I</b> is heard, but is often called wrong: write <b>me</b>.)</li>
+        <li>A verb straight after <b>before</b>, <b>after</b> or <b>since</b> takes <b>-ing</b>: <s>before to leave</s> → <b>before</b> leaving.</li>
+        <li>Some are two or three words that work as one: <b>next to</b>, <b>out of</b>, <b>in front of</b>. No part is left out: <s>next the bank</s> → <b>next to</b> the bank; <s>in front the house</s> → <b>in front of</b> the house. The exception is <b>out</b> before an opening, <b>out the window</b>, <b>out the door</b>, mostly American (<a href="#varieties">British and American English</a>).</li>
+        <li>In questions and some other sentences the preposition usually stands at the end, in speech and in most writing: Where are you <b>from</b>? Which stop do we get off <b>at</b>? Moved to the front, it is formal: <b>At</b> which stop do we get off?</li>
+        <li>It can be made more exact by a word or two before it: right <b>behind</b> you, just <b>after</b> six, two miles <b>from</b> here.</li>
       </ul>
     </div>
   </div>
@@ -266,7 +269,7 @@ thead th + th{padding-left:14px}
   <h2>Words that are often confused</h2>
   <p class="sub">For each set, the difference in a sentence, then examples in which, as far as the words allow, only the preposition changes.</p>
   <div class="notes" id="sets"></div>
-  <p class="sub"><b>To</b> a named day may leave open whether that day counts: open <b>to</b> Friday, open <b>until</b> Friday. <b>From</b> Monday <b>to</b> Friday is usually read as including Friday. American Monday <b>through</b> Friday says so outright.</p>
+  <p class="sub"><b>To</b> or <b>until</b> a named day does not always say whether that day counts: The exhibition runs <b>until</b> Friday. <b>From</b> Monday <b>to</b> Friday is usually read as including Friday. American Monday <b>through</b> Friday says so outright.</p>
 </section>
 
 <!-- ======================= PLACE TO TIME ======================= -->
@@ -285,7 +288,7 @@ thead th + th{padding-left:14px}
 <!-- ======================= VARIETIES ======================= -->
 <section class="block" id="varieties">
   <h2>British and American English</h2>
-  <p class="sub">Neither is wrong. “More common” is said of printed books; speech may differ.</p>
+  <p class="sub">Neither variety is wrong; a form that is informal in one is marked so. “More common” means more common in printed books; speech may differ.</p>
   <div class="notes"><div class="note wide points" id="variety-points"></div></div>
 </section>
 
@@ -297,17 +300,17 @@ thead th + th{padding-left:14px}
       <h3>The terms</h3>
       <ul class="lines">
         <li><b>In front of</b>, <b>next to</b> and <b>out of</b> are called prepositions here, as dictionaries do. Some grammars take them apart.</li>
-        <li>Forty is a choice. English has more, and no two lists agree on how many.</li>
+        <li>Forty is a choice. English has more, and lists differ on how many.</li>
         <li>Seeing a landmark as a point, a surface or a space is a way to show usage, not a rule that predicts it.</li>
       </ul>
     </div>
     <div class="note">
       <h3>When the same word is not a preposition</h3>
       <ul class="lines">
-        <li>With no noun after it, dictionaries call the word an adverb: Come <b>in</b>. She looked <b>up</b>. He walked <b>past</b>. The picture is the same, with the landmark understood. Some modern grammars call this a preposition too, without an object.</li>
-        <li>Before a clause, dictionaries call <b>before</b>, <b>after</b>, <b>until</b> and <b>since</b> conjunctions: <b>before</b> she left. The relation is the same. <b>During</b> and <b>for</b> cannot do this: <s>during I was asleep</s> → <b>while</b> I was asleep.</li>
-        <li><b>To</b> before a verb (I want <b>to</b> go) is not a preposition.</li>
-        <li><b>Opposite</b> is also a noun and an adjective: <b>the opposite of</b> hot.</li>
+        <li>When its landmark is not named, dictionaries call the word an adverb: Come <b>in</b>. She looked <b>up</b>. He walked <b>past</b>. The picture is the same, with the landmark understood. Some modern grammars call this a preposition too, without an object.</li>
+        <li>Before a clause, dictionaries call <b>before</b>, <b>after</b>, <b>until</b> and <b>since</b> conjunctions: <b>before</b> she left. The relation is the same. <b>During</b>, and <b>for</b> with a length, cannot do this: <s>during I was asleep</s> → <b>while</b> I was asleep.</li>
+        <li><b>To</b> before a verb with no ending (I want <b>to</b> go) is not a preposition.</li>
+        <li><b>Opposite</b> is also a noun and an adjective: <b>the opposite of</b> hot, on <b>the opposite side</b>.</li>
         <li><b>Past</b> sounds like <b>passed</b>, which is a verb: <s>I walked passed the shop</s> → I walked <b>past</b> the shop, or I <b>passed</b> the shop.</li>
       </ul>
     </div>
@@ -315,9 +318,9 @@ thead th + th{padding-left:14px}
       <h3>What is left out</h3>
       <ul class="lines">
         <li>In <b>give up</b>, <b>look after</b>, <b>depend on</b> or <b>good at</b>, the word belongs to the verb or the adjective and is learnt with it. Those are not drawn here.</li>
-        <li>The same words have other uses: a book <b>by</b> Orwell, a table made <b>of</b> wood, a letter <b>to</b> Sam. They state no place, movement or time, and are not drawn here.</li>
+        <li>The same words have other uses: a book <b>by</b> Orwell, a present <b>for</b> my sister, a letter <b>to</b> Sam. They state no place, movement or time, and are not drawn here. Nor are <b>of</b>, <b>with</b> and <b>without</b>, which seldom state one: a table made <b>of</b> wood.</li>
         <li>Numbers are left for the Quantity page: <b>over</b> fifty people, <b>under</b> ten pounds, <b>under</b> an hour.</li>
-        <li>Differences in the article and not in the preposition are left out too: <b>in hospital</b> and <b>in the hospital</b>.</li>
+        <li>Differences in the article and not in the preposition are left out too: a patient is <b>in hospital</b> in British English, <b>in the hospital</b> in American.</li>
       </ul>
     </div>
   </div>

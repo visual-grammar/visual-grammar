@@ -16,7 +16,7 @@ question of usage comes up or a case needs studying.
 
 | Language | Topics |
 |---|---|
-| English | Tenses is drawn. Prepositions, quantity and conjunctions are planned. |
+| English | Tenses and prepositions are drawn. Quantity and conjunctions are planned. |
 | Arabic (العربية) | All four are planned. |
 
 Other languages are meant to come from people who know them.

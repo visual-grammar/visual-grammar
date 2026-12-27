@@ -152,7 +152,7 @@ describe('a scene as SVG', () => {
     }
   });
 
-  it('hides the ball and the ring behind the box, tone and all, and a ring under no ball', () => {
+  it('hides the ball and the ring behind the box, tone and all', () => {
     for(const id of ['behind.p', 'behind.m'] as const){
       const all = elements(sceneSvg(scene(id)));
       const box = all.findIndex(e => e.at['class'] === 'ik-l tn'), hidden = all.findIndex(e => e.tag === 'circle' && (e.at['class'] ?? '').startsWith('th'));
@@ -564,7 +564,8 @@ describe('the legend\'s icons', () => {
 /* The colour of the thing against what it lies on, read from the page's own style in both
    themes and worked out with the WCAG formula; and told from the landmark's ink and the
    frame's grey under the three kinds of colour blindness. The same method, and the same
-   floors, as tests/unit/tenses-contrast.test.ts, which also holds the formulas to the standard. */
+   floors, as tests/unit/tenses-contrast.test.ts; a copy until the topic template (1.9), so the
+   first test below holds these formulas to answers known from elsewhere. */
 type Rgb = readonly [number, number, number];
 type Matrix = readonly [Rgb, Rgb, Rgb];
 const STYLE = /<style>([\s\S]*)<\/style>/.exec(readFileSync(resolve(import.meta.dirname, '../../src/english/prepositions.html'), 'utf8'))?.[1] ?? '';
@@ -614,6 +615,17 @@ function seen(c: Rgb, m: Matrix): Rgb {
 const apart = (a: Rgb, b: Rgb, m: Matrix): number => { const p = seen(a, m), q = seen(b, m); return Math.hypot(p[0] - q[0], p[1] - q[1], p[2] - q[2]); };
 
 describe('the page\'s colours', () => {
+  it('are worked out by formulas that give the known answers', () => {
+    const black: Rgb = [0, 0, 0], white: Rgb = [255, 255, 255], red: Rgb = [255, 0, 0];
+    expect(contrast(black, white)).toBeCloseTo(21, 5);
+    expect(contrast(hex('#767676'), white)).toBeCloseTo(4.54, 2);
+    /* CIELAB of white and of sRGB red, D65 */
+    [100, 0, 0].forEach((v, i) => { expect(seen(white, VISION.normal)[i]).toBeCloseTo(v, 1); });
+    [53.24, 80.09, 67.20].forEach((v, i) => { expect(seen(red, VISION.normal)[i]).toBeCloseTo(v, 1); });
+    /* no kind of colour blindness tints a grey: each row of a matrix adds up to 1 */
+    for(const m of Object.values(VISION)) for(const r of m) expect(r[0] + r[1] + r[2]).toBeCloseTo(1, 5);
+  });
+
   it('are written once for light and twice for dark, the two dark blocks the same, and print takes the light ones', () => {
     expect([LIGHT['thing'], DARK['thing']]).toEqual(['#7c3aed', '#9670f5']);
     expect(SYSTEM).toEqual(DARK);

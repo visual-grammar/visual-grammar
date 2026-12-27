@@ -2126,7 +2126,7 @@ browsers and says nothing of the code.
 2026-12-25 (Q53 to Q55): [the brief](languages/english/prepositions.md),
 forty prepositions of place, movement and time in seven groups, 23 of
 them with a time use; one table that orders the core (point, surface,
-space against where, where to, where from, which way, when); 25 pairs
+space against where, where to, where from, which way, when); 26 pairs
 and sets that are confused; how place carries to time and where that
 breaks; thirteen British and American differences, most with counts
 from Google Books Ngrams, which is print and not speech. For each
@@ -2184,7 +2184,7 @@ passed, coverage 97.42/95.81/97.77/97.14; Playwright 515 passed, 38
 skipped, **1 failed**: `release.spec.ts`, "closed, it stays away for
 that release", in WebKit, which reached its 30 s limit after a reload.
 It fails without this change too: 10 of 30 repeats at 5377a2b, 7 of 30
-here. Its cause is not found.
+here. Its cause was found the same day (1.8, below).
 
 Looked at by the builder: every section wide, some light and some
 dark; the narrow layouts at 320 and 390 px; print as shown on screen;
@@ -2196,6 +2196,63 @@ no error in the console.
 Not shown: the Linux pictures (to take with every snapshot renewed: a
 change under the 1% tolerance, such as a "planned" tag gone, passes
 unseen); a real phone, a screen reader, paper.
+
+### 1.8 Prepositions: the reviews
+
+2026-12-27, on the page as built at 153c6a9.
+
+**Language**, by `linguist-english`: changes needed, 45 points, each
+with its exact words, recorded in the brief (§ Review 2026-12-27). No
+drawing was wrong. Seven rules were wrong as stated, most of them in
+the brief before the page: "no preposition" before *last* and *next*
+(but *since last week*); a morning taken for "a longer period"; "both
+in one sentence is rare" of *for* and *since*. *Underneath*,
+*beneath*, *inside of*, *on Christmas* and *see you Monday* came in,
+now that a dictionary or a count settles them. All 45 are applied, by
+script, each old text found exactly once.
+
+**General**, by `reviewer`: no security fault, no loosened test. Fixed:
+on paper the map lost its last column, the times; the first drawing
+fell to 112 px a scene in windows 442 to 465 px wide; without scripts
+the page did not say why it was empty; the documents that still said
+one topic page; three tests that did not hold what they said. Each
+fault of the page has a test now.
+
+Decided (Q43): the map's *from* takes the drawing without a goal
+(`x.from-open`), as the word alone names none. The copy of the colour
+formulas in the page's test stays until the template (1.9) and is held
+to known answers. *Between, among* stands alone in its row, which
+follows the brief's order. The page prints on about fifty sheets, a
+card being half a page: a print sheet is B.5.
+
+Found, for 1.4: tabbing along the map in a narrow window leaves the
+focused word mostly outside its panel, and so does the grid of the
+tenses page; the tenses grid is cut on A4 as the map was (829 px in
+676).
+
+**Dictionaries**, the same day, at the owner's request ("let's review
+againest camberage or oxford dictineries or english language rules,
+does all comply?"): three readers who had not written the page, each a
+part. One statement was wrong (*off* has a use in time), some thirty
+lines were looser or stricter than Cambridge or Oxford, and no
+struck-out form was standard English. All applied; the list, the
+sources and what they leave open are in the brief (§ Check against
+Cambridge and Oxford). Both sites refuse the page reader: their entries
+were read as search summaries. A fourth reading, of the changed lines
+alone, changed three more.
+
+Ran on Windows after all of it: typecheck and lint clean; Vitest 26
+files, 1254 passed, coverage 97.41/95.71/97.76/97.14; Playwright 525
+passed, 38 skipped, 3 failed, one new test in each browser that looked
+for the no-script line in a way the tool passes over: the line shows,
+the test was corrected, and its file then passed whole, 66 of 66. The
+WebKit time-out of 1.7 is gone: the trace's pictures of two open tabs
+slowed that browser on Windows, and are no longer taken there
+(testing.md).
+
+Not shown: a real phone, a screen reader, paper; the dictionaries' own
+pages. The page is not reviewed until the owner has read it (decision
+#10).
 
 ## Session log
 

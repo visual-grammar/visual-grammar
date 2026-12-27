@@ -74,7 +74,7 @@ describe('the page as it is written', () => {
 
   it('gives numbers the one line that points to Quantity, and British and American no counts', () => {
     expect(texts('main li').filter(t => t.includes('Quantity'))).toEqual(['Numbers are left for the Quantity page: over fifty people, under ten pounds, under an hour.']);
-    expect(must('#varieties > .sub').textContent).toContain('“More common” is said of printed books');
+    expect(must('#varieties > .sub').textContent).toContain('“More common” means more common in printed books');
   });
 
   it('keeps its scenes at 120 px or more by its own style, whatever the page\'s width', () => {

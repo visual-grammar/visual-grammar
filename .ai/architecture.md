@@ -24,6 +24,8 @@ src/                          the site's source
     index.html                the English page: its topics
     tenses.html               a topic page: markup and style
     tenses.ts, tenses/        that page's script: data, drawing, wiring
+    prepositions.html         the second topic page, laid out the same way
+    prepositions.ts, prepositions/  its script; its scenes in scenes.ts, apart from the words
     topics-research/          reference images, never in git, never built (#16)
   arabic/
     index.html                the Arabic page: its topics, all planned

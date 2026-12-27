@@ -14,6 +14,10 @@ Read again on 2026-12-27 beside the designed drawings
 scene from their numbers; nothing was built or seen yet. What that
 changed here is marked *(1.6)* or listed under § Decided here.
 
+The built page (1.7) was reviewed on 2026-12-27 (1.8): § Review
+2026-12-27, at the end. What the review found wrong or missing in this
+brief is corrected where it stood, marked *(1.8)*.
+
 ## Scope
 
 - **What it covers.** The everyday prepositions of place, movement and
@@ -26,12 +30,14 @@ changed here is marked *(1.6)* or listed under § Decided here.
     receiver (*give it to me*), the purpose (*a knife for bread*), the
     subject (*a film about bees*).
   - Phrasal verbs (*give up*, *look after*) and fixed pairs (*depend on*,
-    *good at*, *throw something at someone*), where the word belongs to
-    the verb or the adjective and is learnt with it (Q55).
+    *good at*), where the word belongs to the verb or the adjective and is
+    learnt with it (Q55).
   - Number uses: *over fifty people*, *under ten pounds*, *under an
     hour*. A level on a scale is covered (*below zero*).
-  - Differences in the article and not in the preposition: *in hospital*
-    and *in the hospital*.
+  - Differences in the article and not in the preposition: a patient is
+    *in hospital* in British English, *in the hospital* in American.
+  - *Of*, *with* and *without*, the commonest words a reader will miss
+    *(1.8)*.
 - **For whom.** A reader who knows some English and wants to see what a
   preposition says, or to choose between two. Not a course: no order of
   study, no exercises (decision #11).
@@ -49,9 +55,10 @@ verb or the adjective and is learnt with it. Those are not drawn here.
 The line for the page on other uses:
 
 ```
-The same words have other uses: a book by Orwell, a table made of wood,
-a letter to Sam. They state no place, movement or time, and are not
-drawn here.
+The same words have other uses: a book by Orwell, a present for my
+sister, a letter to Sam. They state no place, movement or time, and are
+not drawn here. Nor are of, with and without, which seldom state one: a
+table made of wood.
 ```
 
 ## The system
@@ -84,8 +91,10 @@ meaning: the reader asks a question and finds the word.
 Around that core stand the words for a side of the landmark: higher and
 lower (*over, above, under, below*), front and back (*in front of,
 behind, opposite*), at the side (*near, by, beside, next to, against*),
-with several landmarks (*between, among*); and the words mostly of time
-(*since, for, during, until, before, after, within*).
+with several landmarks (*between, among*); one for the far side of the
+walls (*outside*), one for a direction (*towards*) and three more ways
+(*around, up, down*) *(1.8)*; and the words mostly of time (*since, for,
+during, until, before, after, within*).
 
 ### Form
 
@@ -93,33 +102,40 @@ One section on the page, since the form is the same for all forty.
 
 - A preposition stands before a noun with its words: *under the old
   bridge*. A pronoun after it takes its object form: *behind her*,
-  *between you and me*. (*Between you and I* is heard; careful writing
-  has *me*.)
-- *Before*, *after* and *since* also take *-ing*: *before leaving*.
+  *between you and me*. (*Between you and I* is heard, but is often
+  called wrong: write *me*.)
+- A verb straight after *before*, *after* or *since* takes *-ing*:
+  ~~before to leave~~ → *before leaving* *(1.8)*.
 - Some are two or three words that work as one: *next to*, *out of*, *in
   front of*. No part is left out: ~~next the bank~~ → *next to the
-  bank*; ~~in front the house~~ → *in front of the house*. The one
-  exception is *out the window* (§ British and American).
-- In questions and some other sentences the preposition stands at the
-  end, in speech and in writing: *Where are you from?* *Which stop do we
-  get off at?*
-- It can be made more exact by a word before it: *right behind you*,
-  *just after six*, *two miles from here*.
+  bank*; ~~in front the house~~ → *in front of the house*. The exception
+  is *out* before an opening, *out the window*, *out the door*, mostly
+  American (§ British and American).
+- In questions and some other sentences the preposition usually stands
+  at the end, in speech and in most writing: *Where are you from?*
+  *Which stop do we get off at?* Moved to the front, it is formal: *At
+  which stop do we get off?* *(1.8)*
+- It can be made more exact by a word or two before it: *right behind
+  you*, *just after six*, *two miles from here*.
 
 ### When the same word is not a preposition
 
 Only as far as a reader of the page needs it:
 
-- With no noun after it, dictionaries call the word an adverb: *Come in.*
-  *She looked up.* *He walked past.* The picture is the same, with the
-  landmark understood. Some modern grammars call this a preposition too,
-  without an object.
+- When its landmark is not named, dictionaries call the word an adverb:
+  *Come in.* *She looked up.* *He walked past.* The picture is the same,
+  with the landmark understood. (Not "with no noun after it": *Where are
+  you from?* has none after it either *(1.8)*.) Some modern grammars call
+  this a preposition too, without an object.
 - Before a clause, dictionaries call *before*, *after*, *until* and
   *since* conjunctions: *before she left*. The relation is the same.
-  *During* and *for* cannot do this: ~~during I was asleep~~ → *while I
-  was asleep*.
-- *To* before a verb (*I want to go*) is not a preposition.
-- *Opposite* is also a noun and an adjective: *the opposite of hot*.
+  *During*, and *for* with a length, cannot do this: ~~during I was
+  asleep~~ → *while I was asleep*. (*For* before a clause means
+  "because", and is literary.)
+- *To* before a verb with no ending (*I want to go*) is not a
+  preposition.
+- *Opposite* is also a noun and an adjective: *the opposite of hot*, *on
+  the opposite side*.
 - *Past* sounds like *passed*, which is a verb: ~~I walked passed the
   shop~~ → *I walked past the shop* or *I passed the shop*.
 
@@ -144,7 +160,7 @@ not a ball and a box, the captions come back to the linguist.
 | 9 | below | a higher level | P M | *The ball is below the shelf.* |
 | 10 | near | a point | P M T | *The ball is near the box.* |
 | 11 | by | a thing with a side; in time, a limit | P M T | *The ball is by the box.* |
-| 12 | beside | a thing with a left and a right side | P M | *The ball is beside the box.* |
+| 12 | beside | a thing with a side | P M | *The ball is beside the box.* |
 | 13 | next to | the nearest thing in a row | P M | *The ball is next to the first box.* |
 | 14 | against | an upright surface | P M | *The ball is against the box.* |
 | 15 | between | two things, or several taken one by one | P M T | *The ball is between the boxes.* |
@@ -177,20 +193,21 @@ not a ball and a box, the captions come back to the linguist.
 Twenty-three have a time use that is drawn. The other seventeen have
 none to draw, and each card says so, since a reader may look for it.
 Until 2026-12-27 this brief said that all seventeen have none "in
-everyday English". That holds for nine. The other eight are met in a
+everyday English". That holds for eight. The other nine are met in a
 few phrases, which the card names in words *(1.6)*:
 
 | Card | The entry for time |
 |---|---|
-| above, below, beside, next to, among, opposite, onto, off, along | Time: none in everyday English. |
+| above, below, beside, next to, among, opposite, onto, along | Time: none in everyday English. |
 | under | Time: an amount only. *She did it in under an hour* (in less than an hour). |
 | against | Time: in a set phrase. *It was a race against time.* |
 | in front of | Time: still to come. *We've got a busy week in front of us.* |
 | behind | Time: late, or over. *We're an hour behind schedule.* *The worst is behind us.* |
 | out of | Time: in set phrases. *Hotels are cheaper out of season.* |
-| across | Time: uncommon in print. *There are events across the weekend.* *Over the weekend* is far more common. |
+| off | Time: short of a later point. *He's two years off retirement.* |
+| across | Time: through a long time. *Fashion has changed a lot across the centuries.* *Over the centuries* is much more common. *(1.8)* |
 | up | Time: only in *up to* and *up until*. *I was awake up until two.* |
-| down | Time: uncommon in print. *She's helped a lot of people down the years.* *Over the years* is far more common. |
+| down | Time: through a long time. *She's helped a lot of people down the years.* *Over the years* is far more common. *(1.8)* |
 
 ### Named beside another, not drawn apart
 
@@ -198,23 +215,24 @@ Each stands in the item given, in a line of its own.
 
 | Word | Under | What the page says |
 |---|---|---|
-| *till*, *'til* | until | The same; less formal. *Till* is the older word, not a short form |
+| *till* | until | The same; less formal. It is the older word, not a short form |
+| *'til* | until | Informal; some count it a spelling mistake |
 | *round* | around | The same; mostly British |
 | *toward* | towards | The same; the usual American form |
-| *underneath*, *beneath* | under | *Underneath* stresses what covers; *beneath* is more formal or literary **(to verify)** |
+| *underneath*, *beneath* | under | *Underneath*: right under, often covered by it. *Beneath*: the same as *under*, but formal *(1.8)* |
 | *close to* | near | The same, always with *to* |
 | *across from* | opposite | More American |
-| *amongst* | among | The same; less common, and more British than American |
+| *amongst* | among | The same; less common, more formal, and more British than American |
 | *inside of*, *outside of*, *off of* | inside, outside, off | See § British and American |
 | *in back of* | behind | American, and uncommon in print |
-| *on top of* | on | On the highest surface |
-| *throughout* | through, during | The whole of a period or place, from end to end |
-| *beyond* | past | Farther than, often out of reach or sight |
+| *on top of* | on | On the upper surface |
+| *throughout* | through, during | In every part of a place, or for the whole of a period |
+| *beyond* | past | On the farther side of, or farther away than |
 
 ### Left out, and why
 
 A reader might expect these. Each has a reason, not a line on the page
-except where said.
+except where said; *of*, *with* and *without* have one (§ Scope).
 
 - *of*, *with*, *without*, *about*, *like*, *as*, *than*, *except*: no
   place, movement or time in their everyday use.
@@ -243,8 +261,9 @@ the designer's.
   said.
 - **Place.** *She's waiting at the bus stop.* *I left my bag at the
   office.*
-- **Movement.** Only as the end of an arrival: *We arrived at the
-  station early.*
+- **Movement.** The end of an arrival: *We arrived at the station
+  early.* Aimed that way, hit or not: *The boy threw a stone at the
+  window.*
 - **Time.** A clock time or a short point: *The film starts at eight.*
   Also some stretches: *It's quiet here at night.* (§ Where the picture
   breaks)
@@ -285,8 +304,8 @@ the designer's.
 - **Movement.** The result of putting: *He put the letter in his
   pocket.* (§ in, into)
 - **Time.** Three uses, which need three pictures or one that is named:
-  - inside a longer period: *Her birthday is in May.* *I work best in
-    the morning.*
+  - inside a longer period, or a part of a day: *Her birthday is in May.*
+    *I work best in the morning.*
   - the time a task takes: *I read it in two hours.*
   - from now: *The bus leaves in ten minutes.*
   - Also, after a negative, how long it has been: *I haven't seen him in
@@ -328,7 +347,7 @@ the designer's.
 - **Often with.** the door, the house, the school, the city; working
   hours, term time.
 - **Traps.** ~~I waited out of the shop.~~ → *I waited outside the
-  shop.* (*Out of* is for leaving.)
+  shop.* (*Out of* is for leaving, or for having left.)
 - **Drawing.** Must show the same walls as *inside*, with the thing
   beyond them and close. Must not touch as a rule, nor stand far away.
   In time, outside is before the period or after it: both must show.
@@ -337,11 +356,11 @@ the designer's.
 
 #### 6. over
 
-- **Relation.** The thing is higher than the landmark and acts on it:
-  straight above it, covering it, or crossing from one side to the
-  other. It may touch.
+- **Relation.** The thing is higher than the landmark: straight above
+  it, covering it, or crossing from one side to the other. It may touch.
 - **Place.** *There's a lamp over the table.* Covering, with contact:
-  *She put a blanket over the baby.*
+  *She put a blanket over the baby.* In every part, with *all*: *There
+  were toys all over the floor.* *(1.8)*
 - **Movement.** From one side to the other, across the top: *The cat
   jumped over the wall.* *We're flying over the Alps.*
 - **Time.** During a period, spread through it: *We painted the kitchen
@@ -399,7 +418,8 @@ the designer's.
   the knee.
 - **Traps.** A difference, not an error: *under the bridge* is beneath
   its arch; *below the bridge* is farther down the river, or at a lower
-  level. *Under zero* occurs, much less than *below zero*.
+  level. For a temperature, *below*: *five degrees below zero*. (*Under
+  zero* occurs, much less.)
 - **Drawing.** The mirror of *above*: a gap, a level, and once a little
   to one side. Must not look covered.
 
@@ -418,7 +438,7 @@ the designer's.
   the end.
 - **Traps.** ~~near of my house~~, ~~near from my house~~ → *near my
   house*. ~~close the station~~ → *close to the station*. *Near to* is
-  also used, much less.
+  also used, much less, and mostly in British English.
 - **Drawing.** Must show a gap, and no fixed side. Must not touch.
   *Near* is an area around the landmark, not a place at its left or
   right.
@@ -426,8 +446,8 @@ the designer's.
 #### 11. by
 
 - **Relation.** The thing is at the side of the landmark, very close,
-  touching it or not. In time, the landmark is the latest moment
-  allowed.
+  touching it or not. In time, the landmark is the latest moment: then,
+  or earlier.
 - **Place.** *She was sitting by the window.* *They have a cottage by
   the lake.*
 - **Movement.** Past it, close: *He walked right by me without a word.*
@@ -443,8 +463,8 @@ the designer's.
 
 #### 12. beside
 
-- **Relation.** The thing is at the left or the right side of the
-  landmark, close to it, touching it or not.
+- **Relation.** The thing is at the side of the landmark, close to it,
+  touching it or not.
 - **Place.** *Come and sit beside me.* *He keeps a notebook beside his
   bed.*
 - **Movement.** Two things moving side by side: *Her dog ran beside the
@@ -452,8 +472,10 @@ the designer's.
 - **Often with.** me, the bed, the road, the river, the fire.
 - **Traps.** ~~Besides me sat an old man.~~ → *Beside me sat an old
   man.* *Besides* means "in addition to".
-- **Drawing.** Must show left or right, level with the landmark. Must
-  not stand in front or behind. Contact is not said.
+- **Close in meaning.** *Next to*: nearly the same, and a little less
+  formal.
+- **Drawing.** Must show the thing at a side, level with the landmark.
+  Must not stand in front or behind. Contact is not said.
 
 #### 13. next to
 
@@ -472,8 +494,8 @@ the designer's.
 
 #### 14. against
 
-- **Relation.** The thing touches the side of the landmark and presses
-  or leans on it.
+- **Relation.** The thing touches the side of the landmark, and often
+  leans or presses on it.
 - **Place.** *His bike was leaning against the wall.* *She had her ear
   against the door.*
 - **Movement.** Up to contact: *We pushed the sofa against the wall.*
@@ -491,7 +513,7 @@ the designer's.
 - **Relation.** The thing is in the space that separates two landmarks,
   or several taken one by one.
 - **Place.** *The café is between the bank and the library.* *My phone
-  fell down between the bed and the wall.*
+  is stuck between the bed and the wall.*
 - **Movement.** Back and forth, or through the gap: *The ferry runs
   between the two islands.*
 - **Time.** *Call me between two and four.*
@@ -505,8 +527,8 @@ the designer's.
 
 #### 16. among
 
-- **Relation.** The thing is surrounded by a group, or is one of it, and
-  the group is seen as a whole.
+- **Relation.** The thing is surrounded by a group, or belongs to one,
+  and the group is seen as a whole.
 - **Place.** *I found your letter among some old bills.* *There's a
   little house among the trees.*
 - **Movement.** *She walked among the tables, talking to the guests.*
@@ -538,13 +560,14 @@ the designer's.
 #### 18. behind
 
 - **Relation.** The thing is on the back side of the landmark. If the
-  landmark has no back of its own, it is farther away than the landmark,
-  and may be hidden by it.
+  landmark has no back of its own, the thing is farther away than the
+  landmark, and may be hidden by it.
 - **Place.** *The bins are behind the house.* *Who's that behind you?*
 - **Movement.** *The sun went behind a cloud.*
 - **Often with.** the door, the house, the counter, the curtain, me.
 - **Traps.** ~~behind of the house~~ → *behind the house*. *At the back
-  of the room* is inside the room.
+  of the room* is inside the room; but a car park *at the back of the
+  hotel* may be behind it.
 - **Drawing.** As for *in front of*: a back that is known, or a viewer.
   Partly hidden is truest. Must not read as "above" because it is drawn
   higher.
@@ -556,9 +579,9 @@ the designer's.
 - **Place.** *The hotel is opposite the station.* *She sat opposite me at
   dinner.* *They've built a gym opposite the school.*
 - **Often with.** the station, the church, me, each other.
-- **Traps.** ~~opposite of the bank~~ → *opposite the bank*. *The
-  opposite of* is a noun: *Hot is the opposite of cold.* *Opposite to the
-  bank* is also found, less often. *In front of the bank* is on the
+- **Traps.** ~~opposite of the bank~~ → *opposite the bank*. *Opposite*
+  is also a noun: *Hot is the opposite of cold.* *Opposite to the bank*
+  is also found, less often. *In front of the bank* is on the
   bank's own side of the road.
 - **Drawing.** Must show the space between (the street) and both fronts
   turned to it. Must not put them side by side on one side.
@@ -583,7 +606,8 @@ the designer's.
 
 #### 21. to
 
-- **Relation.** The landmark is the goal: the movement ends there.
+- **Relation.** The landmark is the goal of the movement; once the
+  movement is complete, it has been reached.
 - **Movement.** *We walked to the station.* *Is this the bus to Leeds?*
   In *I was walking to the station* the goal is not reached yet; the
   tense says so, not *to*.
@@ -637,8 +661,9 @@ the designer's.
 - **Often with.** the house, the car, bed, his pocket, the window; town,
   the office.
 - **Traps.** ~~She went out the house.~~ → *She went out of the house.*
-  With a door or a window, *out the window* is also standard (§ British
-  and American).
+  With a door or a window, *out the window* is usual in American English;
+  in British it is informal, and some call it wrong (§ British and
+  American).
 - **Drawing.** Must start inside, cross the edge and end outside. Must
   not start at the edge or on top.
 
@@ -676,11 +701,12 @@ the designer's.
 #### 27. across
 
 - **Relation.** The way goes from one side of a surface, an area or a
-  line to the other.
+  line to the other. Or the thing is in every part of an area.
 - **Movement.** *We walked across the bridge.* *She pushed the letter
   across the table.*
 - **Place.** On the other side: *There's a bank across the street.*
-  Lying from side to side: *A fallen tree lay across the road.*
+  Lying from side to side: *A fallen tree lay across the road.* In every
+  part: *There were power cuts across the city.*
 - **Often with.** the road, the street, the river, the field, the room,
   the desert, the border.
 - **Traps.** ~~We drove across the tunnel.~~ → *We drove through the
@@ -701,9 +727,8 @@ the designer's.
   American English also: *Monday through Friday*, Friday included.
 - **Often with.** the door, the window, the tunnel, the forest, the
   crowd, the park; the night, the winter.
-- **Traps.** A difference of use, not an error: with trees or people all
-  round, *through* is the usual word, not *across*: *through the
-  forest*, *through the crowd*.
+- **Traps.** With trees or people all round, *through*, not *across*:
+  *through the forest*, *through the crowd*.
 - **Drawing.** Must go in and come out, with the landmark on both sides
   of the way. Must not stop inside (that is *into*) or lie on top. In
   *we drove through France* the coming out may not matter; the picture
@@ -715,7 +740,8 @@ the designer's.
   long landmark, on it or beside it.
 - **Movement.** *They cycled along the canal.* *She ran her finger along
   the shelf.*
-- **Place.** *There are trees all along the avenue.*
+- **Place.** *There are trees all along the avenue.* At a point on it:
+  *There's a café halfway along the beach.*
 - **Often with.** the road, the river, the beach, the coast, the wall,
   the corridor.
 - **Traps.** ~~I was tired along the day.~~ → *I was tired all day*,
@@ -732,8 +758,8 @@ the designer's.
 - **Movement.** *The moon moves around the earth.* A part of the circle:
   *He ran around the corner.* Here and there: *We spent the day walking
   around the old town.*
-- **Time.** Near a time, before or after: *I'll call around six.* (Also
-  *about six*, in both varieties.)
+- **Time.** Near a time, before or after: *Dinner will be ready around
+  six.* (Also *about six*, in both varieties.)
 - **Often with.** the table, the corner, the world, the house, the town;
   noon, six, Easter.
 - **Traps.** ~~around of the table~~ → *around the table*. ~~around at
@@ -762,7 +788,8 @@ the designer's.
 #### 32. up
 
 - **Relation.** The way goes to a higher part of the landmark, which is
-  itself the slope or the climb. On a level road it means along.
+  itself the slope or the climb. On a level road it means along; on a
+  river, towards its source.
 - **Movement.** *She climbed up the ladder.* *He ran up the stairs.*
 - **Place.** *Their house is just up the hill.*
 - **Often with.** the stairs, the hill, the ladder, the tree; the road,
@@ -777,7 +804,7 @@ the designer's.
 #### 33. down
 
 - **Relation.** The way goes to a lower part of the landmark. On a level
-  road it means along.
+  road it means along; on a river, with the current.
 - **Movement.** *Tears ran down his face.* *The path goes down the
   hill.*
 - **Place.** *There's a bakery just down the road.*
@@ -785,8 +812,8 @@ the designer's.
   the road, the river.
 - **Traps.** A difference, not an error: *down the street* does not say
   that the street slopes; it is the most usual of *down*, *along* and
-  *up the street*. *Down the pub* (at or to the pub) is British and
-  Irish, and informal.
+  *up the street*. *Down the pub* (at or to the pub) is British, spoken
+  and informal; some call it non-standard.
 - **Drawing.** The mirror of *up*, lying on the landmark. The same words
   for the level road.
 
@@ -795,7 +822,7 @@ the designer's.
 #### 34. since
 
 - **Relation.** The situation starts at a past point and reaches the
-  reference time, usually now.
+  moment spoken of, usually now.
 - **Time.** *I've known her since 2015.* *We haven't eaten since
   breakfast.* Events inside that stretch: *It has rained twice since
   Monday.*
@@ -809,12 +836,13 @@ the designer's.
 
 #### 35. for
 
-- **Relation.** The landmark is a length: how long it lasts, or how far
-  it goes.
+- **Relation.** The landmark is a length: how long the thing lasts, or
+  how far it goes. After *leave* or *head*, it is the destination.
 - **Time.** *We waited for an hour.* *I'm only here for a week.*
 - **Movement.** A distance: *We walked for five miles.* A destination
   after *leave*, *set off*, *head*: *They left for Rome this morning.*
-- **Often with.** two hours, a week, ages, a while, the summer, ever.
+- **Often with.** two hours, a week, ages, a while, the summer, a long
+  time.
 - **Traps.** ~~during three weeks~~ → *for three weeks*. ~~I've been
   here for Monday.~~ → *I've been here since Monday.* *For* may be left
   out after some verbs: *We waited an hour.*
@@ -843,13 +871,14 @@ the designer's.
   changes there.
 - **Time.** *The library is open until eight.* With a negative, the
   thing first happens then: *I didn't get up until ten.*
-- **Place.** On a route: *Stay on this road until the church.* (Also *as
-  far as the church*.)
+- **Place.** On a route, only after *stay* or *keep going*: *Stay on this
+  road until the church.*
 - **Often with.** six, Friday, now, then, the end, midnight; *not*
   before it.
 - **Traps.** ~~I'll be there until six~~ (at six at the latest) → *I'll
   be there by six.* ~~from nine until to five~~ → *from nine until
-  five*.
+  five*. ~~We walked until the church.~~ → *We walked as far as the
+  church.*
 - **Drawing.** Must show something that lasts and stops at the point.
   Must not show one event at the point. The start is open.
 
@@ -877,8 +906,8 @@ the designer's.
 - **Movement.** Following: *The dog ran after the ball.*
 - **Often with.** lunch, school, work, that, midnight, *-ing*.
 - **Traps.** ~~I'll call you after ten minutes.~~ (from now) → *I'll call
-  you in ten minutes.* In a story it is right: *After ten minutes she
-  came back.*
+  you in ten minutes.* Counted from another moment it is right: *After
+  ten minutes she came back.*
 - **Drawing.** The mirror of *before*. Must not suggest straight after
   (*just after* says that).
 
@@ -892,8 +921,9 @@ the designer's.
   boundary, formal: *within the city walls*.
 - **Often with.** an hour, minutes, a week, the next month; a mile,
   reach, sight.
-- **Traps.** ~~within Friday~~ → *by Friday*. The landmark is a length,
-  not a point.
+- **Traps.** ~~within Friday~~ → *by Friday*. In time, the landmark is a
+  length or a period (*within the week*), not a named day or a clock
+  time.
 - **Drawing.** Must show the limit, a start it is counted from, and the
   event anywhere up to the limit. Must not put it at the limit only.
 
@@ -904,10 +934,10 @@ words allow, only the preposition changes, and where both are right.
 
 | Set | The difference | Compare | Both right |
 |---|---|---|---|
-| at, on, in (place) | A point; a surface; a space with an inside | *There's a bird at the window* (beside it). *There's a sticker on the window* (touching the glass). *There's a dress in the window* (in the space of the shop window). | *I'm at the station*, *in the station*: the second says inside. *On* or *at the corner* of a street, but *in the corner* of a room |
-| at, on, in (time) | A clock time or point; a day; a longer period | *at six*, *on Monday*, *in May* | No free choice, but for the cases in § Where the picture breaks |
+| at, on, in (place) | A point; a surface; a space with an inside | *There's a bird at the window* (the window says where it is). *There's a sticker on the window* (touching the glass). *There's a dress in the window* (in the space of the shop window). | *I'm at the station*, *in the station*: the second says inside. *On* or *at the corner* of a street, but *in the corner* of a room |
+| at, on, in (time) | A clock time or a point; a day; a longer period, or a part of a day | *at six*, *on Monday*, *in May* | Not both: the choice is not free. Night, the weekend and holidays go their own way (§ Where the picture breaks) |
 | in, into | *In*: already there. *Into*: from outside | *She was running in the garden.* *She ran into the garden.* | After *put*, *fall*, *jump*, *get*: *He put it in his pocket*, *into his pocket* |
-| on, onto | The same | *The cat is on the table.* *The cat jumped onto the table.* | After *put*, *fall*, *jump*, *climb*: *It fell on the floor*, *onto the floor* |
+| on, onto | *On*: already there. *Onto*: starting away from it | *The cat is on the table.* *The cat jumped onto the table.* | After *put*, *fall*, *jump*, *climb*: *It fell on the floor*, *onto the floor* |
 | to, towards | *To* reaches the goal; *towards* gives the direction | *We walked to the lake.* *We walked towards the lake.* | |
 | to, at, in after *get* and *arrive* | *Get* takes *to*; *arrive* takes *at* for a point, *in* for a town or a country | *We got to the station.* *We arrived at the station.* *We arrived in Cairo.* | |
 | over, above | *Over* covers or crosses; *above* is only a higher level | *We flew over the mountains* (to the other side). *We flew above the mountains* (higher than they are). | Straight above, no contact: *a lamp over the table*, *above the table* |
@@ -915,25 +945,25 @@ words allow, only the preposition changes, and where both are right.
 | across, over | *Across* sees a flat surface; *over* sees a height or an obstacle | *We walked across the field.* *We climbed over the gate.* | A bridge, a road, a river: *across the bridge*, *over the bridge* |
 | across, through | *Across* is on top, from side to side; *through* is inside, with the landmark around | *They walked across the square.* *They walked through the crowd.* | A park, a field, a desert: *across* for the open ground, *through* for being in it |
 | across, along | *Across* goes from side to side; *along* follows the length | *We walked across the road.* *We walked along the road.* | |
-| between, among | *Between* takes the things one by one; *among* takes them as one group | *The house is between the two trees.* *The house is among the trees.* | Three or more is no bar to *between*: *a town between three rivers* |
-| near, by, next to, beside | *Near*: a short way off. *By*: right at the side. *Next to*: with nothing else between. *Beside*: at the left or right | *They live near the sea* (a mile or two). *They live by the sea* (right on the shore). *They live next to the school* (no house between). | *Sit by me*, *next to me*, *beside me*: hardly any difference |
-| in front of, opposite | *Opposite* has a space between, and they face each other; *in front of* is on the landmark's own side | *The bus stops in front of the school.* *The bus stops opposite the school* (on the other side of the road). | |
+| between, among | *Between* takes the things one by one; *among* takes them as one group | *The house is between the two trees.* *The house is among the trees.* | Not both, a note: three or more is no bar to *between*: *a town between three rivers* |
+| near, by, next to, beside | *Near*: a short way off. *By*: right at the side. *Next to*: with nothing else between. *Beside*: at the side | *They live near the sea* (a mile or two). *They live by the sea* (right on the shore). *They live next to the school* (no house between). | *Sit by me*, *next to me*, *beside me*: hardly any difference in meaning; *beside* is a little more formal |
+| in front of, opposite | *Opposite*: the two face each other across a space. *In front of*: on the landmark's own side | *The bus stops in front of the school.* *The bus stops opposite the school* (on the other side of the road). | |
 | in front of, in the front of | *In the front of* is inside | *A dog was sitting in front of the car.* *A dog was sitting in the front of the car.* | |
-| on, against | *On*: the surface holds it. *Against*: it stands by itself and touches | *The mirror is on the wall* (hanging). *The mirror is against the wall* (standing on the floor). | |
+| on, against | *On*: the surface holds it. *Against*: it stands on something else and touches the surface | *The mirror is on the wall* (hanging). *The mirror is against the wall* (standing on the floor). | |
 | from, out of, off | The opposites of *to*, *into*, *onto*: a start at a point, in a space, on a surface | *She ran from the house* (away from it). *She ran out of the house* (she was in it). *She fell off the roof.* | |
-| by, until | *By*: once, no later than. *Until*: all the time up to | *I'll be at the office by six* (I get there at six or earlier). *I'll be at the office until six* (then I leave). | |
-| not … by, not … until | | *She won't be back by six* (later than six). *She won't be back until six* (at six, not before). | |
+| by, until | *By*: once, then or earlier. *Until*: all the time up to then | *I'll be at the office by six* (I get there at six or earlier). *I'll be at the office until six* (then I leave). | |
+| not … by, not … until | With *by*, the thing comes later than the landmark; with *until*, it comes then and not before | *She won't be back by six* (later than six). *She won't be back until six* (at six, not before). | |
 | by, before | *By Friday*: Friday is not too late. *Before Friday*: Thursday at the latest | *Send it by Friday.* *Send it before Friday.* | |
-| for, since | *For* and a length; *since* and a starting point | *I've been here for two hours.* *I've been here since six.* | Both in one sentence is rare |
+| for, since | *For* and a length; *since* and a starting point | *I've been here for two hours.* *I've been here since six.* | A note: if it is eight now, the two say the same |
 | for, during | *For* says how long; *during* says when | *It rained for two hours.* *It rained during lunch.* | *It rained for ten minutes during lunch.* |
-| in, within | *In*: at the end of that time, or taking all of it. *Within*: at any time up to it | *I'll be ready in ten minutes* (ten minutes from now). *I'll be ready within ten minutes* (ten minutes at most). | For time taken, close in meaning: *It sold out in an hour*, *within an hour* |
+| in, within | *In*: at the end of that time; for time taken, in that time or less. *Within*: at any time up to it | *I'll be ready in ten minutes* (ten minutes from now). *I'll be ready within ten minutes* (ten minutes at most). | For time taken, close in meaning: *It sold out in an hour*, *within an hour* |
 | in, after | From now: *in*. From a past or future moment named or understood: *after* | *I'll ring in ten minutes.* *After ten minutes, I rang again.* | *I rang again after ten minutes*, *ten minutes later* |
 | from … to, between … and | *From … to*: all of it. *Between … and*: some time in it | *I'm out from two to four.* *She'll call between two and four.* | |
 | on time, in time | *On time*: at the time set. *In time*: early enough | *The train left on time.* *We got there in time to see her.* | |
 
-*To* a named day may leave open whether that day counts: *open to
-Friday*, *open until Friday*. *From Monday to Friday* is usually read as
-including Friday. American *Monday through Friday* says so outright.
+*To* or *until* a named day does not always say whether that day counts:
+*The exhibition runs until Friday.* *From Monday to Friday* is usually
+read as including Friday. American *Monday through Friday* says so outright.
 
 ## From place to time
 
@@ -973,7 +1003,7 @@ Usage, not reasoning. The page states each and gives no reason.
 
 - **Night.** *At night* is the usual phrase for any night: *I can't
   sleep at night.* *In the night* is at some time during one night: *I
-  woke up in the night.*
+  woke up in the night.* With the day named, *on*: *on Friday night*.
 - **Morning, afternoon, evening.** *In the morning*, but *on* as soon as
   the day is named or the morning is one in particular: *on Monday
   morning*, *on the morning of 3 May*, *on a cold morning*. ~~in Monday
@@ -983,24 +1013,29 @@ Usage, not reasoning. The page states each and gives no reason.
   both.
 - **Holidays.** *At Christmas*, *at Easter* for the season; *on Christmas
   Day*, *on Easter Sunday* for the day. American English also has *on
-  Christmas*, *on Easter* for the day **(to verify)**.
-- **No preposition** before *this*, *last*, *next*, *every*, *all*, nor
-  with *today*, *tomorrow*, *yesterday*: ~~on last Friday~~ → *last
-  Friday*. ~~in this morning~~ → *this morning*. ~~at every night~~ →
-  *every night*.
+  Christmas* and *on Easter* for the day *(1.8)*.
+- **No *at*, *on* or *in***, as a rule, before *this*, *last*, *next*,
+  *every*, *each*, *all*, nor before *today*, *tomorrow*, *yesterday*:
+  ~~on last Friday~~ → *last Friday*. ~~in this morning~~ → *this
+  morning*. ~~at every night~~ → *every night*. Other prepositions stay:
+  *since last week*, *until tomorrow*. (Until 2026-12-27 this said "no
+  preposition", which is false, and which the cards of *since* and
+  *within* contradict *(1.8)*.)
 - **What time.** *What time does it start?* is usual; *At what time …?*
   is formal.
 
 And in place:
 
-- **Home.** *At home*, but *go home*, *come home*, with no *to*. *Here*
-  and *there* take no *to* either: ~~Come to here.~~ → *Come here.*
+- **Home.** *At home*, but *go home*, *come home*, with no *to*. With
+  *stay*, both: *stay at home* is more British, *stay home* more American
+  *(1.8)*. *Here* and *there* take no *to* either: ~~Come to here.~~ →
+  *Come here.*
 - **Vehicles.** *On* a bus, a train, a plane, a ship, a bicycle, a
-  horse; *in* a car, a taxi, a van. *In the plane* and *in the train* are
-  used too, and stress the inside. So *get on* and *off the bus*, *get
-  into* and *out of the car*.
+  horse; *in* a car, a taxi, a van. *In the plane* is used too, and
+  stresses the inside. So *get on* and *off the bus*, *get into* and *out
+  of the car*.
 - **Towns.** *In* a town or a country: *in Cairo*. *At* for a stop on a
-  way: *We change trains at Leeds.*
+  journey: *We change trains at Leeds.*
 - **Trees.** *In the tree*: a bird, a child, a kite. *On the tree*: its
   leaves and fruit.
 - **Set phrases.** *In bed*, *in the rain*, *in the sun*, *on the
@@ -1009,23 +1044,25 @@ And in place:
 
 ## British and American
 
-Neither is wrong. "More" rests on the counts in § Sources, which are of
-printed books; speech may differ.
+Neither variety is wrong; a form that is informal in one is marked so.
+"More" rests on the counts in § Sources, which are of printed books;
+speech may differ. On the page: *"More common" means more common in
+printed books* *(1.8)*.
 
 | Point | British | American |
 |---|---|---|
 | Weekend | *at the weekend*, *at weekends* | *on the weekend*, *on weekends*. *Over the weekend* in both |
 | A range of days | *Monday to Friday* | *Monday through Friday*, Friday included; *Monday to Friday* too |
-| Street | *in the street* and *on the street*, about equal in print | *on the street* more; *in the street* for the roadway itself: *Don't play in the street.* |
+| Street | With a street's name usually *in*: *They live in King Street*; *on* is used too. *In the street* and *on the street*, about equal in print | *on King Street*, *on the street*; *in the street* for the roadway itself: *Don't play in the street.* |
 | around, round | Both. *Around* is now the more common in print; *round* is common in speech **(to verify)** | *around*; *round* mostly in set phrases: *all year round* |
 | towards, toward | *towards* more | *toward* more |
-| out of, out | *out of the window* more; *out the window* is also printed often | *out the window*, *out the door* much more. With anything but an opening, *out of* in both |
-| off, off of | *off*; *off of* rare | *off*; *off of* more than in British, and called informal by the *American Heritage Dictionary* |
-| outside, outside of | *outside*; *outside of* also printed | *outside*; *outside of* more than in British. *Inside of* likewise **(to verify)** |
-| opposite, across from | *opposite* | Both |
+| out of, out | *out of the window*; *out the window* is also printed, but is informal, and some count it a mistake | *out the window*, *out the door* much more. With anything but an opening, *out of* in both |
+| off, off of | *off*; *off of* rare, and marked informal or non-standard in dictionaries | *off*; *off of* more than in British, and called informal by the *American Heritage Dictionary* |
+| outside, outside of | *outside*; *outside of* also printed | *outside*; *outside of* more than in British. *Inside of* likewise *(1.8)* |
+| opposite, across from | *opposite*; *across from* too, but less | Both |
 | Clock | *ten past six* | *ten past six* and *ten after six*. *Ten to six* in both; *ten of six* is American and rare in print |
-| A long time not | *I haven't seen her for years*, *in years* | *in years* more; *for years* too |
-| Named days | *I'll see you on Monday* | *I'll see you on Monday* and *I'll see you Monday*; the second also in informal British speech **(to verify)** |
+| After a negative | *I haven't seen her for years*, *in years* | *in years* more; *for years* too |
+| Named days | *I'll see you on Monday*; in informal speech also *I'll see you Monday* *(1.8)* | *I'll see you on Monday* and *I'll see you Monday* |
 | Teams and groups | *in the team* and *on the team* | *on the team* |
 
 Not a difference of place, movement or time, so not on the page: *write
@@ -1140,13 +1177,16 @@ As in [../english.md](../english.md) § The terms. New with this page:
 - **start, route, goal**: the parts of a movement.
 - **point, surface, line, space, group**: how a landmark is seen. "In a
   space" always means a space with an inside.
-- **limit**: the latest time, or the farthest place, allowed.
-- **reference time**, **signal words**: as on the tenses page; here the
-  signal words are headed "Often with".
+- **limit**: a time or a distance that the thing does not go beyond.
+- **signal words**: as on the tenses page; here they are headed "Often
+  with". **Reference time** is a term of the briefs: the page says "the
+  moment spoken of" *(1.8)*.
+- **Close in meaning**: the heading on a card for a word named beside it
+  *(1.8)*.
 
 ## Simplifications, and where the page says them
 
-1. Each card draws the central use; the others are in its words.
+1. Each card draws the main uses; the others are in its words.
 2. Seeing a landmark as a point, a surface or a space is a way to show
    usage, not a rule that predicts it: said in "From place to time".
 3. *In front of*, *next to* and *out of* are called prepositions here,
@@ -1154,8 +1194,8 @@ As in [../english.md](../english.md) § The terms. New with this page:
    on terms.
 4. *Come in* is an adverb here, as in dictionaries; some grammars call
    it a preposition. Said in the same note.
-5. Forty is a choice. English has more, and no two lists agree on how
-   many. Said in the same note.
+5. Forty is a choice. English has more, and lists differ on how many.
+   Said in the same note.
 
 ## Sources
 
@@ -1177,6 +1217,15 @@ reads a page and answers questions about it:
   the pub* as British and Irish; *at the weekend* as British and New
   Zealand. On 2026-12-27 also *across, behind, down*, for their uses
   with time: none is listed for *down*, and *behind* has two.
+- *Longman Dictionary of Contemporary English* (ldoceonline.com), on
+  2026-12-27 for the review (1.8): *across, after, at, beneath,
+  Christmas, down, Easter, home, inside, Monday, outside, over, round,
+  till, underneath*. From it: *beneath* as formal, and *underneath* and
+  *under* as the everyday words; *round* as especially British; *inside
+  of* and *outside of* as American; *down* with centuries and
+  generations; *at* for a target (*shout*, *throw*); *after* on the clock
+  as American. It has *at Christmas* and *on Christmas Day*, and no
+  American *on Christmas*.
 - Lynne Murphy, [In the middle of our street](https://separatedbyacommonlanguage.blogspot.com/2011/02/in-middle-of-our-streetblock.html),
   2011, which cites John Algeo, *British or American English?* (Cambridge
   University Press, 2006): British mostly *in* a street, American mostly
@@ -1200,7 +1249,8 @@ reads a page and answers questions about it:
 dictionaries named in [../english.md](../english.md) § Sources, among
 them Swan, Quirk and others, Huddleston and Pullum, and Carter and
 McCarthy. The Cambridge, Oxford Learner's and Merriam-Webster sites
-refused the tool. No page of these is cited.
+refused the tool, Cambridge again on 2026-12-27. No page of these is
+cited.
 
 **Counted in Google Books Ngrams** (books.google.com/ngrams), on the
 same dates: the "British English", "American English" and "English"
@@ -1231,6 +1281,20 @@ the British collection holds American authors printed in Britain.
 | *behind / in back of the* | *behind* 724 to 1 | *behind* 227 to 1 |
 | *over / across the weekend* (2026-12-27) | *over* 179 to 1 | *over* 946 to 1 |
 | *over / down the years* (2026-12-27) | *over* 60 to 1 | *over* 224 to 1 |
+| *over / across the centuries* (1.8) | *over* 8.3 to 1 | *over* 8.2 to 1 |
+| *over / down the centuries* (1.8) | *over* 9.6 to 1 | *over* 22 to 1 |
+| *stay at home / stay home* (1.8) | *at home* 1.4 to 1 | *home* 1.9 to 1 |
+| *see you on Monday / see you Monday* (1.8) | *on* 1.3 to 1 | without *on* 1.4 to 1 |
+| *inside me / inside of me* (1.8) | *inside* 8.2 to 1 | *inside* 2.9 to 1 |
+| *at / on Christmas and* (1.8) | *at* 9.8 to 1 | *at* 2.8 to 1 |
+| *at / on Easter and* (1.8) | *at* 11 to 1 | *at* 1.6 to 1 |
+| *in hospital / in the hospital* (1.8) | *in hospital* 1.2 to 1 | *in the hospital* 4.2 to 1 |
+| *onto the / on to the* (1.8) | *onto* 2 to 1 | *onto* 3.8 to 1 |
+
+The counts marked (1.8) were taken on 2026-12-27 from books of 2018 and
+2019, those of Christmas and Easter from 2015 to 2019. *And* after
+*Christmas* keeps out *Christmas Day*, *Eve* and *morning*; it lets in a
+few that are not of time (*focus on Christmas and …*).
 
 | Phrases, all English books | Ratio |
 |---|---|
@@ -1258,18 +1322,24 @@ the British collection holds American authors printed in Britain.
 
 ## Still to verify
 
-1. *Underneath* as stressing the cover, *beneath* as more formal: the
-   dictionaries opened give no label.
-2. *Inside of* as more American than British: not counted.
-3. *On Christmas*, *on Easter* for the day in American English: the
-   counts also catch *on Christmas Day* and *on Easter Sunday*.
-4. *Round* as common in British speech: the counts are of print.
-5. *I'll see you Monday* in informal British speech.
-6. *Across the weekend* outside books: it is rare in print, and may be
+Open, and off the page:
+
+1. *Round* as common in British speech: the Longman dictionary calls it
+   especially British, which the page says; no count of speech was found.
+2. *Across the weekend* outside books: it is rare in print, and may be
    less so in news and business speech *(1.6)*.
 
-A person who opens the Cambridge or the Oxford Learner's dictionary by
-hand can settle the first five. The sixth needs a count of speech.
+Settled in the review (1.8), 2026-12-27, and now asked onto the page:
+
+3. *Beneath* as formal, *underneath* as everyday: the Longman dictionary.
+   That *underneath* stresses the cover was not found, and is dropped.
+4. *Inside of* as more American: the Longman dictionary, and a count.
+5. *On Christmas*, *on Easter* for the day in American English: a count
+   (American books have them 3 to 7 times as often as British against
+   *at*) and American speakers' own answers; no dictionary that was
+   opened has it.
+6. *I'll see you Monday* in British English: about as common in British
+   books as with *on*; guides call it informal.
 
 ## Questions for the owner
 
@@ -1315,3 +1385,417 @@ Added on 2026-12-27, from reading the drawings (1.6):
 - *By*, *beside* and *next to* say on their cards that the two may
   touch, and *before* and *after* that the gap may be small or large:
   the drawings cannot say either.
+
+## Review 2026-12-27
+
+By `linguist-english`, for 1.8, of the page as built at 153c6a9, against
+this brief and against the language.
+
+**Read:** every sentence of `src/english/prepositions.html`; every line
+of `data.ts`, `scenes.ts`, `markup.ts`, `draw.ts` and `page.ts` under
+`src/english/prepositions/`. **Seen:** the top of the page, the forty,
+the cards of *over* and *in*, the map, the pairs, place to time, the
+varieties and the note, from the builder's pictures of the last build;
+three groups of cards and the sheet of every scene from pictures older
+than the last corrections, whose marks were read again in `scenes.ts`.
+**Not checked:** the page in a browser by the linguist's own hand; a
+screen reader; paper; narrow widths, but for the card of *in*.
+
+**Verdict: changes needed.** None of the drawings is wrong; one stands
+where it says more than its word (9). Several of these faults were this
+brief's before they were the page's. "Now" is the text in the source,
+"New" replaces it.
+
+### A. Wrong as stated
+
+**1. "No preposition" before *last*, *next* and the rest.** `data.ts`,
+`BREAKS.time`. False: *since last week*, *until tomorrow*, *by next
+Friday*. The page's own cards have *since* with *last week* and *within*
+with *the next month*. Only *at*, *on* and *in* go.
+
+```
+Now: { name: 'No preposition', text: `Before <b>this</b>, <b>last</b>, <b>next</b>, <b>every</b>, <b>all</b>, nor with <b>today</b>, <b>tomorrow</b>, <b>yesterday</b>: <s>on last Friday</s> → last Friday. <s>in this morning</s> → this morning. <s>at every night</s> → every night.` },
+New: { name: 'No at, on or in', text: `As a rule, none of the three before <b>this</b>, <b>last</b>, <b>next</b>, <b>every</b>, <b>all</b>, nor before <b>today</b>, <b>tomorrow</b>, <b>yesterday</b>: <s>on last Friday</s> → last Friday. <s>in this morning</s> → this morning. <s>at every night</s> → every night. Other prepositions stay: <b>since</b> last week, <b>until</b> tomorrow.` },
+```
+
+**2. *At, on, in* with time.** `data.ts`, `PAIRS`, "at, on, in: time",
+and the card of *in*. A morning is not "a longer period", so the rule
+sends *in the morning* to *on*; and the note says that the exceptions
+are a free choice, which they are not.
+
+```
+Now: difference: `A clock time or point; a day; a longer period.`
+New: difference: `A clock time or a point; a day; a longer period, or a part of a day.`
+Now: note: `No free choice, but for the cases in <a href="#breaks">Where the picture breaks</a>.`
+New: note: `The choice is not free. Night, the weekend and holidays go their own way: see <a href="#breaks">Where the picture breaks</a>.`
+Now: T(`Inside a longer period: Her birthday is <b>in</b> May. I work best <b>in</b> the morning.`)
+New: T(`Inside a longer period, or a part of a day: Her birthday is <b>in</b> May. I work best <b>in</b> the morning.`)
+```
+
+**3. *On, onto*: "The same".** `data.ts`, `PAIRS`. It means "the same
+difference as in the note before"; under its own heading it reads as "the
+two mean the same".
+
+```
+Now: difference: `The same: <b>on</b>, already there; <b>onto</b>, starting away from it.`
+New: difference: `<b>On</b>: already there. <b>Onto</b>: starting away from it.`
+```
+
+**4. *For, since*: "Both in one sentence is rare".** `data.ts`, `PAIRS`.
+False: *for the first time since 2010* is common. A useful line in its
+place:
+
+```
+Now: note: `Both in one sentence is rare.`
+New: note: `If it is eight now, the two say the same.`
+```
+
+**5. *At* and movement: "only".** `data.ts`, card of *at*; and the note
+on what is left out. *At* also names a target (*throw a stone at the
+window*), which the page neither shows nor says it leaves out.
+
+```
+Now: M(`Only as the end of an arrival: We arrived <b>at</b> the station early.`)
+New: M(`The end of an arrival: We arrived <b>at</b> the station early.`)
+```
+
+In `prepositions.html`:
+
+```
+Now: <li>In <b>give up</b>, <b>look after</b>, <b>depend on</b> or <b>good at</b>, the word belongs
+New: <li>In <b>give up</b>, <b>look after</b>, <b>depend on</b>, <b>good at</b> or <b>throw something at</b> someone, the word belongs
+```
+
+**6. "The same words have other uses: … made *of* wood".**
+`prepositions.html`. *Of* is not one of the forty. It is the commonest
+preposition of English, and nothing on the page says why it is missing.
+
+```
+Now: <li>The same words have other uses: a book <b>by</b> Orwell, a table made <b>of</b> wood, a letter <b>to</b> Sam. They state no place, movement or time, and are not drawn here.</li>
+New: <li>The same words have other uses: a book <b>by</b> Orwell, a present <b>for</b> my sister, a letter <b>to</b> Sam. They state no place, movement or time, and are not drawn here. Nor are <b>of</b>, <b>with</b> and <b>without</b>, which seldom state one: a table made <b>of</b> wood.</li>
+```
+
+**7. What the cards are said to hold.** `prepositions.html`. "Often with"
+does not give only nouns: the chips have *go*, *here*, *then*, *-ing*,
+*the present perfect*, "not before it". And a card draws up to four uses,
+not "the central use".
+
+```
+Now: Each card draws the central use; the others are in its words. “Often with” gives nouns that often follow: a tendency, never a rule.
+New: Each card draws the main uses; the others are in its words. “Often with” gives words that often go with the preposition: a tendency, never a rule.
+```
+
+### B. Misleading, or a gap
+
+**8. The map leaves out five of the forty.** `prepositions.html`, under
+the table. *Outside, towards, around, up* and *down* are in neither the
+table nor the line, though the heading says "find the word". And "that
+core" points at nothing: no core has been named.
+
+```
+Now: Around that core stand the words for a side of the landmark: higher and lower (<b>over</b>, <b>above</b>, <b>under</b>, <b>below</b>), front and back (<b>in front of</b>, <b>behind</b>, <b>opposite</b>), at the side (<b>near</b>, <b>by</b>, <b>beside</b>, <b>next to</b>, <b>against</b>), with several landmarks (<b>between</b>, <b>among</b>); and the words mostly of time
+New: Around this core stand the other words: outside the landmark (<b>outside</b>), higher and lower (<b>over</b>, <b>above</b>, <b>under</b>, <b>below</b>), front and back (<b>in front of</b>, <b>behind</b>, <b>opposite</b>), at the side (<b>near</b>, <b>by</b>, <b>beside</b>, <b>next to</b>, <b>against</b>), with several landmarks (<b>between</b>, <b>among</b>), a direction (<b>towards</b>), more ways (<b>around</b>, <b>up</b>, <b>down</b>); and the words mostly of time
+```
+
+**9. *From* on the map arrives.** `data.ts`, `MAP_ROWS`, "a point". The
+drawing has a ring at a wall, which *to the wall* names in its caption;
+here the word is *from* alone, and it states no goal (§ What a drawing
+may claim, 2). For `designer` to agree: the scene without one.
+
+```
+Now: [{ word: 'from', to: 'from', scene: 'from.m' }]
+New: [{ word: 'from', to: 'from', scene: 'x.from-open' }]
+```
+
+**10. *Across* and *down* with time.** `data.ts`, their cards. "Uncommon
+in print" stands where the other cards say what the use means; and it was
+counted for the weekend and the years alone. With centuries both are
+ordinary.
+
+```
+Now: T(`Uncommon in print: There are events <b>across</b> the weekend. <b>Over</b> the weekend is far more common.`)
+New: T(`Through a long time: Fashion has changed a lot <b>across</b> the centuries. <b>Over</b> the centuries is much more common.`)
+Now: T(`Uncommon in print: She’s helped a lot of people <b>down</b> the years. <b>Over</b> the years is far more common.`)
+New: T(`Through a long time: She’s helped a lot of people <b>down</b> the years. <b>Over</b> the years is far more common.`)
+```
+
+**11. The preposition at the end.** `prepositions.html`, The form. Said
+as if there were no other way; the page itself has *At what time …?* as
+formal.
+
+```
+Now: the preposition stands at the end, in speech and in writing: Where are you <b>from</b>? Which stop do we get off <b>at</b>?</li>
+New: the preposition usually stands at the end, in speech and in writing: Where are you <b>from</b>? Which stop do we get off <b>at</b>? Moved to the front, it is formal: <b>At</b> which stop do we get off?</li>
+```
+
+**12. *Between, among*: "Both right".** `data.ts`, `PAIRS`. Only
+*between* is meant; the label says that *among three rivers* is as good.
+
+```
+Now: both: `Three or more is no bar to <b>between</b>: a town <b>between</b> three rivers.` },
+New: note: `Three or more is no bar to <b>between</b>: a town <b>between</b> three rivers.` },
+```
+
+**13. *See you Monday* in British English.** `data.ts`, `VARIETIES`,
+"Named days". The two columns say that the British do not say it. They
+do.
+
+```
+Now: british: `I’ll see you <b>on Monday</b>.`
+New: british: `I’ll see you <b>on Monday</b>; in informal speech also I’ll see you <b>Monday</b>.`
+```
+
+**14. "Named beside it".** `data.ts`, `WORDS.also`. It says how the brief
+is arranged, not what the word is; on a page that has a card for
+*beside* it misreads.
+
+```
+Now: also: 'Named beside it',
+New: also: 'Close in meaning',
+```
+
+**15. The line under the pairs.** `prepositions.html`. *Open to Friday*
+is not said without *from*, and "leave open … open to" trips the eye.
+
+```
+Now: <b>To</b> a named day may leave open whether that day counts: open <b>to</b> Friday, open <b>until</b> Friday. <b>From</b>
+New: <b>To</b> or <b>until</b> a named day does not always say whether that day counts: The exhibition runs <b>until</b> Friday. <b>From</b>
+```
+
+**16. *A bird at the window* "(beside it)".** `data.ts`, `PAIRS`. The
+card of *at* says that "inside, outside or beside it is not said".
+
+```
+Now: (beside it).` },
+New: (the window says where it is).` },
+```
+
+**17. *On, against*: "stands by itself".** `data.ts`, `PAIRS`. A ladder
+that leans does not stand by itself; the card has it right.
+
+```
+Now: <b>Against</b>: it stands by itself and touches.`
+New: <b>Against</b>: it stands on something else and touches the surface.`
+```
+
+**18. "The reference time".** `data.ts`, card of *since*. A term that the
+page does not explain.
+
+```
+Now: reaches the reference time, usually now.`
+New: reaches the moment spoken of, usually now.`
+```
+
+**19. *Not by, not until* has no sentence.** `data.ts`, `PAIRS`. The
+section promises "for each set, the difference in a sentence".
+
+```
+Now: { words: 'not … by, not … until', difference: ``,
+New: { words: 'not … by, not … until', difference: `With <b>by</b>, the thing comes later than the landmark; with <b>until</b>, it comes then and not before.`,
+```
+
+**20. *In hospital*: the varieties are not named.** `prepositions.html`.
+
+```
+Now: are left out too: <b>in hospital</b> and <b>in the hospital</b>.</li>
+New: are left out too: a patient is <b>in hospital</b> in British English, <b>in the hospital</b> in American.</li>
+```
+
+**21. "“More common” is said of printed books".** `prepositions.html`.
+It can be read as "people say that printed books are more common".
+
+```
+Now: “More common” is said of printed books; speech may differ.
+New: “More common” means more common in printed books; speech may differ.
+```
+
+### C. Left off as "to verify", now settled
+
+What was found is under § Still to verify and in the counts. *Round* as
+common in speech stays off.
+
+**22. *Underneath* and *beneath*.** `data.ts`, card of *under*.
+
+```
+Now: also: [] },   (of the card 'under')
+New: also: [`<b>underneath</b>: right under, often covered by it.`, `<b>beneath</b>: the same as <b>under</b>, but formal.`] },
+```
+
+**23. *Inside of*.** `data.ts`, card of *inside*, and `VARIETIES`,
+"outside, outside of".
+
+```
+Now: also: [] },   (of the card 'inside')
+New: also: [`<b>inside of</b>: see <a href="#varieties">British and American English</a>.`] },
+Now: american: `<b>outside</b>; <b>outside of</b> is more common than in British.`
+New: american: `<b>outside</b>; <b>outside of</b> is more common than in British, and so is <b>inside of</b>.`
+```
+
+**24. *On Christmas*, *on Easter*.** `data.ts`, `BREAKS.time`,
+"Holidays".
+
+```
+Now: <b>on Easter Sunday</b> for the day.`
+New: <b>on Easter Sunday</b> for the day. American English also has <b>on Christmas</b> and <b>on Easter</b> for the day.`
+```
+
+**25. *Stay home*.** Not in the brief before. `data.ts`, `BREAKS.place`,
+"Home".
+
+```
+Now: with no <b>to</b>. <b>Here</b> and <b>there</b>
+New: with no <b>to</b>. With <b>stay</b>, both: <b>stay at home</b> is more British, <b>stay home</b> more American. <b>Here</b> and <b>there</b>
+```
+
+**26. *All over*.** Not in the brief before. `data.ts`, card of *over*,
+after the blanket.
+
+```
+New: P(`In every part, with <b>all</b>: There were toys all <b>over</b> the floor.`),
+```
+
+### D. Slips of wording
+
+In `data.ts`:
+
+```
+27. by, until
+Now: `<b>By</b>: once, no later than. <b>Until</b>: all the time up to.`
+New: `<b>By</b>: once, then or earlier. <b>Until</b>: all the time up to then.`
+28. in front of, opposite
+Now: `<b>Opposite</b> has a space between, and they face each other; <b>in front of</b> is on the landmark’s own side.`
+New: `<b>Opposite</b>: the two face each other across a space. <b>In front of</b>: on the landmark’s own side.`
+29. among, relation
+Now: or is one of it, and
+New: or belongs to one, and
+30. behind, relation ("it" was the landmark)
+Now: has no back of its own, it is farther away
+New: has no back of its own, the thing is farther away
+31. over, relation ("acts on it" explains nothing)
+Now: The thing is higher than the landmark and acts on it: straight
+New: The thing is higher than the landmark: straight
+32. for, relation
+Now: how long it lasts, or how far it goes.
+New: how long the thing lasts, or how far it goes.
+33. opposite, second trap ("the opposite of" is not a noun)
+Now: `<b>The opposite of</b> is a noun: Hot is <b>the opposite of</b> cold.`
+New: `<b>Opposite</b> is also a noun: Hot is <b>the opposite of</b> cold.`
+34. within, trap (its place use has city walls)
+Now: → <b>by</b> Friday. The landmark is a length, not a point.
+New: → <b>by</b> Friday. In time, the landmark is a length, not a point.
+35. on, also ("the highest" of several?)
+Now: `<b>on top of</b>: on the highest surface.`
+New: `<b>on top of</b>: on the upper surface.`
+36. outside, trap (its own card has "He's out of the office")
+Now: (<b>Out of</b> is for leaving.)
+New: (<b>Out of</b> is for leaving, or for having left.)
+37. BREAKS.place, Towns ("on a way" is not English)
+Now: <b>At</b> for a stop on a way:
+New: <b>At</b> for a stop on a journey:
+38. VARIETIES
+Now: name: 'A long time not'
+New: name: 'After a negative'
+```
+
+In `prepositions.html`:
+
+```
+39. The form
+Now: <li><b>Before</b>, <b>after</b> and <b>since</b> also take <b>-ing</b>: <b>before</b> leaving.</li>
+New: <li>A verb straight after <b>before</b>, <b>after</b> or <b>since</b> takes <b>-ing</b>: <s>before to leave</s> → <b>before</b> leaving.</li>
+40. The form ("two miles" is two words)
+Now: by a word before it:
+New: by a word or two before it:
+41. Not a preposition ("Where are you from?" has no noun after it either)
+Now: With no noun after it, dictionaries call the word an adverb:
+New: When its landmark is not named, dictionaries call the word an adverb:
+42. Not a preposition (*for* before a clause is "because")
+Now: <b>During</b> and <b>for</b> cannot do this:
+New: <b>During</b>, and <b>for</b> with a length, cannot do this:
+43. Not a preposition (*look forward to going*)
+Now: <li><b>To</b> before a verb (I want <b>to</b> go) is not a preposition.</li>
+New: <li><b>To</b> before a verb with no ending (I want <b>to</b> go) is not a preposition.</li>
+44. Not a preposition (an adjective was promised and not shown)
+Now: <b>the opposite of</b> hot.</li>
+New: <b>the opposite of</b> hot, on <b>the opposite side</b>.</li>
+45. The terms (nobody has compared every list)
+Now: English has more, and no two lists agree on how many.
+New: English has more, and lists differ on how many.
+```
+
+### Accepted as built
+
+The builder's own wordings: "None in everyday English."; the quotation
+marks round *I was walking to the station*, which is how the page sets
+every sentence it speaks about; "Neither is wrong."; "Differences in the
+article and not in the preposition are left out too". The captions, the
+phrases, the scenes' own sentences and the ones made in code, the legend
+and the line of time were read one by one and stand.
+
+### Still **(unreviewed)**
+
+The "more common" lines rest on counts of print alone. *On Christmas* for
+the day in American English rests on a count and on speakers, not on a
+dictionary. *Down the pub* rests on Wiktionary. The owner's reading
+completes the review (decision #10).
+
+## Check against Cambridge and Oxford 2026-12-27
+
+The owner asked, the same day: "let's review againest camberage or
+oxford dictineries or english language rules, does all comply?" Three
+readers who had not written the page (`linguist-english`, each a part)
+looked for places where Cambridge Dictionary with its English Grammar
+Today, or Oxford Learner's Dictionaries, says otherwise; then Longman,
+Collins, Merriam-Webster and the British Council.
+
+**What it rests on.** Cambridge and Oxford refuse the project's page
+reader, so their entries were read as search summaries, never as pages.
+That is second-hand: no line of the page names either of them.
+
+**Result.** One statement was wrong: *off* has a use in time (*two
+years off retirement*). No struck-out form turned out to be standard
+English. The rest were lines looser or stricter than the dictionaries,
+or a main use that was missing. **Where this section and the text above
+differ, this section holds**, and the page follows it.
+
+| Where | Now on the page | Why |
+|---|---|---|
+| *off* | Time: *He's two years off retirement* | Both have distance in time in the main sense |
+| *at* | Movement: *threw a stone at the window*, aimed, hit or not | A sense of its own in both; no longer in "What is left out" |
+| *between* | *My phone is stuck between the bed and the wall* | *Fell down between* is movement and stood under Place |
+| *by* | In time, "the latest moment: then, or earlier" | Not "allowed": *by midnight the streets were empty* |
+| *beside* | "At the side"; a little more formal than *next to* | Not "left or right": a river has none |
+| *against* | Touches; often leans or presses | A sofa against the wall does neither |
+| *below* | For a temperature, *below* | *Under zero* is in neither |
+| *behind* | *At the back of the hotel* may be behind it | Cambridge gives both senses |
+| *among*, *near* | *Amongst* is more formal; *near to* mostly British | Cambridge; Longman |
+| *out of*, and the varieties | *Out the window*: usual in American, informal in British, and some call it wrong | Longman, Collins, Oxford |
+| *through* | *Through*, not *across*, with trees or people all round | Cambridge marks *across the forest* wrong for walking in it |
+| *through*, *during* | *Throughout*: in every part of a place, or for the whole of a period | Oxford |
+| *until* | With a place only after *stay* or *keep going*; *walked as far as the church*. *'Til* informal, to some a spelling mistake | Cambridge's grammar and its dictionary disagree; the page keeps to what both allow |
+| *after* | "Counted from another moment it is right" | Not only in a story: Longman |
+| *across*, *along* | In every part (*across the city*); at a point on it (*halfway along the beach*) | Senses of their own in both |
+| *up*, *down* | On a river, towards its source; with the current | Both |
+| *to* | The goal of the movement, reached once it is complete | Oxford's first sense is direction |
+| *within* | A length or a period (*within the week*) | Cambridge |
+| *past* | *Beyond*: on the farther side of, or farther away than | Neither speaks of reach or sight |
+| *down* | *Down the pub*: British, spoken, informal, to some non-standard | Cambridge, Longman, Collins; none names Irish |
+| *for* | After *leave* or *head*, the destination; chip *a long time* for *ever* | *Forever* is one word in both |
+| *around* | *Dinner will be ready around six* | *Call around* also means to phone several people |
+| near, by, next to, beside | "Hardly any difference in meaning; *beside* is a little more formal" | Cambridge |
+| in, within | *In*, for time taken: in that time or less | Cambridge |
+| Night; no *at, on, in* | *On Friday night*; *each* added | Longman; Cambridge |
+| Vehicles | *In the train* taken out; *in the plane* stays | Cambridge marks it wrong |
+| Street | With a street's name, British usually *in*, American *on* | The difference Cambridge names |
+| off of | British: rare, informal or non-standard | Both |
+| opposite, across from | *Across from* in British too, but less | Both |
+| The form | *Out* before an opening is the exception; *between you and I* is often called wrong; the end position "in most writing" | Merriam-Webster, Oxford, Cambridge |
+
+**Left out, to keep the cards short** (for the owner to overturn): *by
+day, by night*; *over the road*, on its other side; *before the
+committee*; *a door onto the garden*.
+
+**What no dictionary settles:** how common a form is (the "more common"
+lines rest on counts of print); *after ten minutes* counted from now,
+which none calls wrong outright; *across the centuries*; *on Christmas*
+in American English; when a park takes *across* and when *through*.

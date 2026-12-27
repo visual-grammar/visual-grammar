@@ -246,7 +246,7 @@ const WRITTEN = {
     marks: [ground, ball(16, 59), go('M16 59H97'), length(16, 100, 36, 'five metres')] },
   'for.t': { use: 'time', phrase: 'for two hours', marks: [bar(30, 90), length(30, 90, 60, 'two hours')] },
   'during.t': { use: 'time', phrase: 'during lunch', marks: [stretch(34, 86, 'lunch'), ball(50, 44)] },
-  'until.p': { use: 'place', phrase: 'until the box', says: 'The way goes on until the box.',
+  'until.p': { use: 'place', phrase: 'until the box', says: 'Keep going until the box.',
     marks: [road, block(80, 22, 30, 30), tick(95, 65, 14), way('M14 65H87'), ball(14, 65)] },
   'until.t': { use: 'time', phrase: 'until six', marks: [at(88, 'six'), bar(38, 86.75, '<')] },
   'before.p': { use: 'place', phrase: 'before the box', says: 'On the way, the ball is before the box.',

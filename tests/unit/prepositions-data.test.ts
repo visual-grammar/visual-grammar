@@ -3,7 +3,7 @@
 import { readFileSync } from 'node:fs';
 import { resolve } from 'node:path';
 import { describe, expect, it } from 'vitest';
-import { BREAKS, FIRST, FIRST_KEYS, GROUPS, IDEAS, LEGEND, MAP_COLUMNS, MAP_ROWS, PAIRS, PREPOSITIONS, USES, VARIETIES, WORDS, prepositionById, says } from '../../src/english/prepositions/data.ts';
+import { BREAKS, FIRST, FIRST_KEYS, GROUPS, IDEAS, LEGEND, MAP_COLUMNS, MAP_ROWS, PAIRS, PREPOSITIONS, USES, VARIETIES, WORDS, says } from '../../src/english/prepositions/data.ts';
 import type { Preposition } from '../../src/english/prepositions/data.ts';
 import { SCENE_IDS, TIME_LINE, sameAs, scene } from '../../src/english/prepositions/scenes.ts';
 import type { SceneId, Use } from '../../src/english/prepositions/scenes.ts';
@@ -63,12 +63,8 @@ describe('the forty', () => {
     expect(PREPOSITIONS.map(p => p.group)).toEqual(GROUPS.flatMap(g => PREPOSITIONS.filter(p => p.group === g.id).map(() => g.id)));
   });
 
-  it('have the word, its spaces made hyphens, as the id of the card, and are found by it', () => {
-    for(const p of PREPOSITIONS){
-      expect(p.id).toBe(p.word.replaceAll(' ', '-'));
-      expect(prepositionById(p.id)).toBe(p);
-    }
-    expect(prepositionById('upon')).toBeUndefined();
+  it('have the word, its spaces made hyphens, as the id of the card', () => {
+    for(const p of PREPOSITIONS) expect(p.id).toBe(p.word.replaceAll(' ', '-'));
   });
 
   it('take no id that the page or a group uses', () => {
@@ -101,7 +97,7 @@ describe('the forty', () => {
     }
   });
 
-  it('have an example for each use that is drawn, and draw each use that has one, time in eight cards aside', () => {
+  it('have an example for each use that is drawn, and draw each use that has one, time in nine cards aside', () => {
     for(const p of PREPOSITIONS){
       const said = USES.filter(u => p.examples.some(e => e.use === u));
       expect(said.filter(u => u !== 'time' || !WITHOUT_A_TIME_SCENE.includes(p.word)), p.word).toEqual(usesOf(p));
@@ -110,19 +106,19 @@ describe('the forty', () => {
 });
 
 /* The uses of the brief's table (§ The forty): 23 with a time that is drawn, 17 without. */
-const NONE_IN_EVERYDAY_ENGLISH = ['above', 'below', 'beside', 'next to', 'among', 'opposite', 'onto', 'off', 'along'];
-const WITHOUT_A_TIME_SCENE = ['under', 'against', 'in front of', 'behind', 'out of', 'across', 'up', 'down'];
+const NONE_IN_EVERYDAY_ENGLISH = ['above', 'below', 'beside', 'next to', 'among', 'opposite', 'onto', 'along'];
+const WITHOUT_A_TIME_SCENE = ['under', 'against', 'in front of', 'behind', 'out of', 'off', 'across', 'up', 'down'];
 describe('time', () => {
   it('is drawn on 23 cards', () => {
     expect(PREPOSITIONS.filter(p => usesOf(p).includes('time'))).toHaveLength(23);
   });
 
-  it('is not in everyday English for nine, which have no example of it', () => {
+  it('is not in everyday English for eight, which have no example of it', () => {
     expect(words(PREPOSITIONS.filter(p => !p.examples.some(e => e.use === 'time')))).toEqual(NONE_IN_EVERYDAY_ENGLISH);
     expect(`${WORDS.use.time}: ${WORDS.noTime}`).toBe('Time: None in everyday English.');
   });
 
-  it('is said in words and not drawn for eight', () => {
+  it('is said in words and not drawn for nine', () => {
     expect(words(PREPOSITIONS.filter(p => !usesOf(p).includes('time') && p.examples.some(e => e.use === 'time')))).toEqual(WITHOUT_A_TIME_SCENE);
   });
 });
@@ -252,13 +248,16 @@ describe('the legend', () => {
 });
 
 describe('the map', () => {
-  it('has five questions, three ways to see a landmark and seventeen words, each leading to its card and drawn by one of its scenes', () => {
+  it('has five questions, three ways to see a landmark and seventeen words, each leading to its card and drawn by one of its scenes, but from, whose own ends at a goal', () => {
     expect(MAP_COLUMNS.map(c => c.ask)).toEqual(['Where?', 'Where to?', 'Where from?', 'Which way?', 'When?']);
     expect(MAP_ROWS).toHaveLength(3);
     for(const r of MAP_ROWS) expect(r.cells, r.seenAs).toHaveLength(MAP_COLUMNS.length);
     const all = MAP_ROWS.flatMap(r => r.cells.flat());
     expect(all).toHaveLength(17);
-    for(const w of all) expect(prepositionById(w.to)?.scenes, w.word).toContain(w.scene);
+    for(const w of all.filter(m => m.word !== 'from')) expect(PREPOSITIONS.find(p => p.id === w.to)?.scenes, w.word).toContain(w.scene);
+    /* the word alone states no goal, so no ring (the language review, 9) */
+    expect(all.find(m => m.word === 'from')).toEqual({ word: 'from', to: 'from', scene: 'x.from-open' });
+    expect(scene('x.from-open').marks.some(m => m.k === 'ring')).toBe(false);
   });
 
   it('puts under each question a scene that answers it', () => {

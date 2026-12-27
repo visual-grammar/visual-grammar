@@ -1,12 +1,12 @@
 # Overview
 
-Status as of 2026-12-12: the shell, the app and one topic page exist
-on the owner's PC, written in strict TypeScript, built into `dist/`
-and tested by one command, `npm test`, which passes from start to
-end there. Its repository is public at
-https://github.com/visual-grammar/visual-grammar since 2026-12-12
-(0.13); the site is published at
-https://visual-grammar.github.io/visual-grammar/ since 2026-12-13 (0.15).
+Status as of 2026-12-27: the shell, the app and two topic pages, English
+tenses and English prepositions, exist, written in strict TypeScript,
+built into `dist/` and tested by one command, `npm test`. Its repository
+is public at https://github.com/visual-grammar/visual-grammar since
+2026-12-12 (0.13); the site is published at
+https://visual-grammar.github.io/visual-grammar/ since 2026-12-13
+(0.15).
 
 ## What Visual Grammar is
 

@@ -1,30 +1,29 @@
 # Design
 
 The look of Visual Grammar: the principles, the tokens, the shell's
-anatomy and the drawing vocabulary of each topic. Status: the shell
-and the tones were built on 2026-12-12. The tenses vocabulary was
-redrawn from its brief's review for 1.2: designed, built and
-reviewed by the designer from pictures on 2026-12-20, its two small
-findings fixed the same day (§ Tenses). The prepositions vocabulary
-and page were designed on 2026-12-27 for 1.6 and are not built
-(§ Prepositions). The other vocabularies are
-**(planned)**. The release line in settings and the refresh notice
-were designed on 2026-12-19 and built the same day (§ The release
-and the refresh notice). The designer reviewed the shell on
-2026-12-19 and its eight findings were fixed the same day (0.23).
-The contrast of every colour pair, text and marks, in both themes
-and every tone, was measured by `tester` on 2026-12-20 (1.3): no
-text fails. What did fail was given its fix here, and `frontend`
-built each fix the same day: the light time colours (§ Tokens), the
-fading end and the pressed filter's swatches (§ Tenses → Contrast),
-the filters' focus ring (§ Tenses → The filters), and the compact
-pane's planned topics (§ The shell). `tenses-contrast.test.ts` works
-the new ratios of the time colours out from the page's own tokens
-and agrees with the figures here to rounding; they were not measured
-again in a browser. The designer looked at the new pictures on
-2026-12-25 and accepted them, but for four things, which `frontend`
-put right by 2026-12-26: a fade with little room before now, a fade
-that starts under a ring, the legend's thin bar, and the place of
+anatomy and the drawing vocabulary of each topic. Status: the shell and
+the tones were built on 2026-12-12. The tenses vocabulary was redrawn
+from its brief's review for 1.2: designed, built and reviewed by the
+designer from pictures on 2026-12-20, its two small findings fixed the
+same day (§ Tenses). The prepositions vocabulary and page were designed
+for 1.6 and built for 1.7 on 2026-12-27, on a branch, and are not
+published (§ Prepositions). The other vocabularies are **(planned)**.
+The release line in settings and the refresh notice were designed on
+2026-12-19 and built the same day (§ The release and the refresh
+notice). The designer reviewed the shell on 2026-12-19 and its eight
+findings were fixed the same day (0.23). The contrast of every colour
+pair, text and marks, in both themes and every tone, was measured by
+`tester` on 2026-12-20 (1.3): no text fails. What did fail was given its
+fix here, and `frontend` built each fix the same day: the light time
+colours (§ Tokens), the fading end and the pressed filter's swatches (§
+Tenses → Contrast), the filters' focus ring (§ Tenses → The filters),
+and the compact pane's planned topics (§ The shell).
+`tenses-contrast.test.ts` works the new ratios of the time colours out
+from the page's own tokens and agrees with the figures here to rounding;
+they were not measured again in a browser. The designer looked at the
+new pictures on 2026-12-25 and accepted them, but for four things, which
+`frontend` put right by 2026-12-26: a fade with little room before now,
+a fade that starts under a ring, the legend's thin bar, and the place of
 the overview's NOW on a narrow window (§ Tenses → The build of 1.3,
 reviewed). What the automated rules hold is said under Tokens.
 
@@ -72,11 +71,11 @@ places (decision #7; Q8).
 | `--past` | `#ea580c` | `#e76624` | Past, in a drawing |
 | `--present` | `#00957a` | `#00a888` | Present, in a drawing |
 | `--future` | `#257de0` | `#338ced` | Future, in a drawing |
-| `--thing` **(planned, 1.7)** | `#7c3aed` | `#9670f5` | What a preposition places or moves, in a drawing (§ Prepositions) |
+| `--thing` | `#7c3aed` | `#9670f5` | What a preposition places or moves, in a drawing (§ Prepositions) |
 
 The three time colours are written in the tenses page only
 (`src/english/tenses.html`, once for light and twice for dark), and
-`--thing` will be in the prepositions page only, the same way.
+`--thing` in the prepositions page only, the same way.
 
 Type: the system UI font, 16 px on 1.55; headings tight, with
 negative tracking; small capitals-style labels at 10.5 to 12 px with
@@ -1931,14 +1930,15 @@ inside its padding and 278 inside a border:
 
 Where a scroll bar takes some of the width, a card's or a pair's
 scenes fall to one to a row; a set of three stands two and one. The
-order read stays the same.
+order read stays the same. The forty stay two to a row and may then
+fall to 112 px, the one place under the floor.
 
 **1. The first drawing.** A panel under the lead: a list of twelve
 scenes, each with its word in bold under it, then, under a hairline,
 one line of time. No links. In the brief's order: `on.p`, `in.p`,
 `under.p`, `over.p`, `next-to.p`, `behind.p`, `in-front-of.p`,
 `between.p`, `to.m`, `into.m`, `out-of.m`, `through.m`. Columns by the
-panel's own width (`container-type:inline-size`): 2; 3 from 400 px;
+panel's own width (`container-type:inline-size`): 2; 3 from 424 px;
 4 from 560; 6 from 860, so that twelve always fills its rows.
 Under it `.keys` with five, which are where a reader first meets the
 page's two terms: **Ball** the thing: what is placed, moves or happens;
@@ -1946,7 +1946,7 @@ page's two terms: **Ball** the thing: what is placed, moves or happens;
 moves this way; **Ring** it gets there; **Bar** it lasts.
 
 ```
-wide                                                          (planned)
+wide
 +--------------------------------------------------------------------+
 |   ●                    ┌┐          ●        ●┌┐┌┐┌┐       ┌──┐     |
 |  ┌┐        │●│         ●          ┌┐        ▔▔▔▔▔▔▔       │▯ │●    |
@@ -1998,7 +1998,7 @@ the first screen.
 
 | | Where? | Where to? | Where from? | Which way? | When? |
 |---|---|---|---|---|---|
-| a point | `at.p` | `to.m` | `from.m` | `past.m` | `at.t` |
+| a point | `at.p` | `to.m` | `x.from-open` | `past.m` | `at.t` |
 | a surface or a line | `on.p` | `onto.m` | `off.m` | `across.m`, `along.m` | `on.t` |
 | a space with an inside | `in.p`, `inside.p` | `into.m` | `out-of.m` | `through.m` | `in.t` |
 
@@ -2039,8 +2039,8 @@ the seven groups of `.cards`.
   small label and its phrase. The bullets of `.uses` are in `--ink-2`:
   colour is the thing's.
 - The seventeen with no time scene have an entry for time in words,
-  from the brief (§ The forty): nine "Time: none in everyday English",
-  and eight a line of their own, since *in under an hour*, *behind
+  from the brief (§ The forty): eight "Time: none in everyday English",
+  and nine a line of their own, since *in under an hour*, *behind
   schedule* or *out of season* would make that false.
 - `:target`: the 2 px ring in `--ink`.
 
@@ -2163,7 +2163,7 @@ Where that does not read, the scene has its own sentence:
 | `through.p` | The way to the ball is through the pipe. |
 | `along.p`; `around.p` | Balls lie all along the shelf. Balls lie around the box. |
 | `for.m` | The ball rolls for five metres. |
-| `until.p` | The way goes on until the box. |
+| `until.p` | Keep going until the box. |
 | `before.p`, `after.p`, `past.p` | On the way, the ball is before / after / past the box. |
 | `after.m` | The box moves on and the ball goes after it. |
 | `x.from-open` | The ball rolls away from the box. |
