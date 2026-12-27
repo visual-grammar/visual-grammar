@@ -2042,7 +2042,7 @@ the page is **reviewed** (decision #10). The calls of variety and
 register were on the page they read, not asked about one by one; none
 was overturned.
 
-Not shown: the Linux pictures.
+The Linux pictures of both pages came in one run (1.8).
 
 ### 1.3 Contrast of every colour pair
 
@@ -2292,9 +2292,17 @@ finding of the linguist open, the page is **reviewed** (decision #10).
 The choices marked for the owner to overturn were on the page they
 read; none was overturned.
 
+The Linux pictures, 2026-12-27, from the owner's run of
+`screenshots.yml` on 12f5a12: 31, of which five are new, all of this
+page, and eighteen changed. The main session looked at the 23, the
+changed ones beside the old or on sheets: the topic is no longer
+"planned" in the pane, on the home page and on the language page; the
+tenses page has its new words. In the tenses grid two examples now break
+over two lines, the first column having grown with its words; nothing is
+cut.
+
 Not shown: a real phone, a screen reader, paper; the dictionaries' own
-pages. Still to come: the Linux pictures, CI, and the deploy, which
-publishes it.
+pages. Still to come: CI, and the deploy, which publishes it.
 
 ## Session log
 
