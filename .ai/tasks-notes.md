@@ -2105,6 +2105,12 @@ the now line at 320 px it says no more than its card, "It may have
 gone on after". "Fading end" stays. The brief's paragraph on fades is
 corrected.
 
+Linux pictures, 2026-12-27: the owner ran "Screenshots for Linux" on
+the branch (run 52097396011, at 9f0dce6); nine changed and two are
+new, the same eleven as on Windows, each looked at by the main
+session. With them 1.3 is closed. Not shown: a real phone, print,
+forced colours, a screen reader (1.4).
+
 Found, for 1.4: between 521 and 900 px wide the overview's name
 "Present perfect continuous" runs about 5 px over the start of its
 axis, older than 1.3.
