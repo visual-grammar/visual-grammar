@@ -65,8 +65,8 @@
 - [x] 1.3 Measure the contrast of every colour pair in both themes; fix what fails
 - [ ] 1.4 Keyboard and screen-reader pass on the shell and the tenses page
 - [~] 1.5 Prepositions: the brief
-- [ ] 1.6 Prepositions: the drawing vocabulary
-- [ ] 1.7 Prepositions: build the page
+- [x] 1.6 Prepositions: the drawing vocabulary
+- [~] 1.7 Prepositions: build the page
 - [ ] 1.8 Prepositions: language review and general review; publish
 - [ ] 1.19 Workers under the policy: the architect weighs a `worker-src` naming the site's `sw.js` alone, then the owner decides (SEC-019, SEC-009, #24)
 - [ ] 1.20 The built-site tests read `srcset` and allow only the shell's script and the page's own (SEC-020, SEC-022)

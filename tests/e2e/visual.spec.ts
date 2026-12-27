@@ -93,6 +93,39 @@ for (const scheme of ['light', 'dark'] as const) {
   });
 }
 
+/* The prepositions page (design.md § Prepositions → Pictures): its top; the seven groups, which hold
+   every scene drawn at the glance; the one card with a place, a cover, a movement and a time; and the
+   narrowest scenes, with labels. The shell is hidden, as for the tenses page's cards. */
+const PREPOSITIONS = 'english/prepositions.html';
+test('the prepositions page, light', async ({ page }) => {
+  await page.emulateMedia({ colorScheme: 'light' });
+  await open(page, PREPOSITIONS);
+  await expect(page).toHaveScreenshot('prepositions-light.png');
+});
+
+for (const scheme of ['light', 'dark'] as const) {
+  test(`the forty at a glance, ${scheme}`, async ({ page }) => {
+    await page.emulateMedia({ colorScheme: scheme });
+    await open(page, PREPOSITIONS);
+    await page.locator('#vg-shell').evaluate(el => { el.style.visibility = 'hidden'; });
+    await expect(page.locator('#tiles')).toHaveScreenshot(`forty-${scheme}.png`);
+  });
+}
+
+test('the card of over, dark', async ({ page }) => {
+  await open(page, PREPOSITIONS);
+  await page.locator('#vg-shell').evaluate(el => { el.style.visibility = 'hidden'; });
+  await expect(page.locator('#over')).toHaveScreenshot('card-over-dark.png');
+});
+
+test('the card of in at 320 px, light', async ({ page }) => {
+  await page.setViewportSize({ width: 320, height: 800 });
+  await page.emulateMedia({ colorScheme: 'light' });
+  await open(page, PREPOSITIONS);
+  await page.locator('#vg-shell').evaluate(el => { el.style.visibility = 'hidden'; });
+  await expect(page.locator('#in')).toHaveScreenshot('card-in-320-light.png');
+});
+
 test('both panes compact, on a tone', async ({ page }) => {
   await page.emulateMedia({ colorScheme: 'light' });
   await open(page, TOPIC);

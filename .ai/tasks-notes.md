@@ -2156,6 +2156,47 @@ page says "more common in American English" without the counts.
 
 Checked: documents only; `tests/repo` 136 passed.
 
+### 1.6 Prepositions: the drawing vocabulary
+
+2026-12-27, by `designer`, from the brief: design.md § Prepositions.
+One set of marks for place, movement and time, all 108 scenes given by
+coordinates, the page's layout, its legend and its text alternatives.
+One new colour, `--thing`, a violet; its contrasts were worked out
+twice, by hand and by script, and agree. `linguist-english` then read
+every scene from its numbers and all the words: six scenes, six
+phrases, two captions, the legend and the text alternatives were
+changed, and eight cards got a time line of their own, since "Time:
+none in everyday English" was true of nine and not of seventeen.
+
+Decided (Q43, for the owner to overturn): the thing is violet, since
+the three time colours would have said past, present or future; no
+filters, the glance being the index; no motion.
+
+### 1.7 Prepositions: build the page
+
+2026-12-27, by `frontend`: `src/english/prepositions.html` with its
+script and data, the topic in the site map, four test files, five new
+pictures. Compared by script with the design's tables, one scene
+differs, `onto.m`, and the table now follows it.
+
+Ran on Windows: typecheck and lint clean; Vitest 26 files, 1253
+passed, coverage 97.42/95.81/97.77/97.14; Playwright 515 passed, 38
+skipped, **1 failed**: `release.spec.ts`, "closed, it stays away for
+that release", in WebKit, which reached its 30 s limit after a reload.
+It fails without this change too: 10 of 30 repeats at 5377a2b, 7 of 30
+here. Its cause is not found.
+
+Looked at by the builder: every section wide, some light and some
+dark; the narrow layouts at 320 and 390 px; print as shown on screen;
+the forty in Firefox and WebKit. By the main session: every scene on a
+sheet, then the map, the pairs, place to time and the varieties at
+1440 px, the pairs in dark, the map at 390 px. No sideways scroll and
+no error in the console.
+
+Not shown: the Linux pictures (to take with every snapshot renewed: a
+change under the 1% tolerance, such as a "planned" tag gone, passes
+unseen); a real phone, a screen reader, paper.
+
 ## Session log
 
 ### 2026-12-12

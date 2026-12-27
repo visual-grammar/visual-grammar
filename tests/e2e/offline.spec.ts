@@ -3,7 +3,7 @@
    off, or hold a request the worker makes: the tests that need that are tagged,
    and Firefox leaves them out (playwright.config.ts). */
 import { NETWORK_WAIT_MS } from '../../src/sw-core.ts';
-import { PAGES, expect, open, shell, test } from './fixtures.ts';
+import { PAGES, TOPIC, expect, open, shell, test } from './fixtures.ts';
 
 const ready = (page: import('@playwright/test').Page): Promise<void> => page.evaluate(async () => {
   await navigator.serviceWorker.ready;
@@ -38,6 +38,9 @@ test('every page opens with no connection, drawn and working', { tag: '@network-
     await open(page, path);
     await expect(page.locator('main h1')).toBeVisible();
   }
+  await open(page, 'english/prepositions.html');
+  await expect(page.locator('#cards article.card')).toHaveCount(40);
+  await open(page, TOPIC);
   await expect(page.locator('#tense-root article.card')).toHaveCount(12);
   await shell(page).locator('.bar [aria-controls="settings"]').click();
   await expect(shell(page).locator('#settings')).toBeVisible();

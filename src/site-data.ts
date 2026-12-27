@@ -59,11 +59,11 @@ export const SITE: Site = {
   languages: [
     {
       code: 'en', name: 'English', native: 'English', path: 'english/',
-      blurb: 'Tenses are drawn. Prepositions, quantity and conjunctions are next.',
+      blurb: 'Tenses and prepositions are drawn. Quantity and conjunctions are next.',
       topics: [
         { id: 'tenses', title: 'Tenses', href: 'english/tenses.html',
           desc: 'Twelve verb forms on one timeline: when the action starts, when it ends, and how each tense looks at it.' },
-        { id: 'prepositions', title: 'Prepositions',
+        { id: 'prepositions', title: 'Prepositions', href: 'english/prepositions.html',
           desc: 'In, on, at and the rest — place, movement and time as pictures.' },
         { id: 'quantity', title: 'Quantity',
           desc: 'Some, any, much, many, few, little — how much and how many.' },

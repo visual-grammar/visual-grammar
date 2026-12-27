@@ -5,7 +5,7 @@
    gave up (unexplained, below; tests/unit/watch.test.ts, watch.spec.ts). */
 import { expect, test as base, type Locator, type Page } from '@playwright/test';
 
-export const PAGES = ['index.html', 'english/index.html', 'arabic/index.html', 'english/tenses.html'] as const;
+export const PAGES = ['index.html', 'english/index.html', 'arabic/index.html', 'english/tenses.html', 'english/prepositions.html'] as const;
 export const TOPIC = 'english/tenses.html';
 
 export interface Watch {

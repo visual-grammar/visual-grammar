@@ -1,6 +1,6 @@
 /* Below 1280 px both panes are drawers. Runs at 820 px in the desktop
    browsers and at the real size of two phones. */
-import { TOPIC, bodyMargins, expect, leftButton, open, rightButton, scrollsSideways, shell, test } from './fixtures.ts';
+import { PAGES, TOPIC, bodyMargins, expect, leftButton, open, rightButton, scrollsSideways, shell, test } from './fixtures.ts';
 
 test.beforeEach(async ({ page }) => {
   const size = page.viewportSize();
@@ -112,7 +112,7 @@ const widenText = (page: import('@playwright/test').Page): Promise<void> =>
 test('no page scrolls sideways at 320 px with every letter wider, as in a wider font', async ({ page }, info) => {
   test.skip(info.project.name === 'phone' || info.project.name === 'iphone', 'a phone has one width');
   await page.setViewportSize({ width: 320, height: 800 });
-  for (const path of ['index.html', 'english/index.html', 'arabic/index.html', TOPIC]) {
+  for (const path of PAGES) {
     await open(page, path);
     await widenText(page);
     expect(await scrollsSideways(page), path).toBe(false);
@@ -123,7 +123,7 @@ for (const width of [320, 390, 600, 768, 1024, 1279]) {
   test(`no page scrolls sideways at ${width} px`, async ({ page }, info) => {
     test.skip(info.project.name === 'phone' || info.project.name === 'iphone', 'a phone has one width');
     await page.setViewportSize({ width, height: 800 });
-    for (const path of ['index.html', 'english/index.html', 'arabic/index.html', TOPIC]) {
+    for (const path of PAGES) {
       await open(page, path);
       expect(await scrollsSideways(page), `${path} at ${width}`).toBe(false);
     }

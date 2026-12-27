@@ -32,7 +32,8 @@ test('a reader gets from the home page to a topic and back by links alone', asyn
   await expect(page).toHaveURL(/english\/index\.html$/);
   await expect(page.locator('h1')).toHaveText('English');
   await expect(page.locator('.card.topic')).toHaveCount(4);
-  await page.locator('a.card.topic').click();
+  await expect(page.locator('a.card.topic h3')).toHaveText(['Tenses', 'Prepositions']);
+  await page.locator('a.card.topic').first().click();
   await expect(page).toHaveURL(/english\/tenses\.html$/);
   await expect(page.locator('#tense-root article.card')).toHaveCount(12);
   await shell(page).locator('.brand').click();

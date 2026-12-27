@@ -1475,13 +1475,17 @@ became of Patterns is under "Patterns: drawings in the grid", above.
 
 ### Prepositions
 
-**Everything in this section is (planned).** Designed on 2026-12-27
-for 1.6, from the linguist's brief
-([languages/english/prepositions.md](languages/english/prepositions.md));
-to be built in 1.7. Nothing here has been drawn or seen: the scenes
-were checked by their coordinates only, and the ratios are worked out,
-not measured. The words marked † are the designer's proposals, for the
-linguist to approve. The research images were not opened for it.
+Designed on 2026-12-27 for 1.6, from the linguist's brief
+([languages/english/prepositions.md](languages/english/prepositions.md)),
+and built the same day in 1.7, on a branch: not published. Every scene
+was looked at as built; one path changed when it was seen (`onto.m`,
+whose arrowhead looked cut off). The contrasts and the distances are
+held by tests. The research images were not opened for it.
+
+The page's words here were the designer's proposals. The linguist read
+them, and every scene from its numbers, on 2026-12-27, and changed
+some; what stands is what they approved. That is not the review of the
+page (1.8): until then it is **(unreviewed)**.
 
 **What a reader should see at a glance**, which a paragraph cannot
 show: where one thing stands to another, and that the same few shapes
@@ -1544,9 +1548,9 @@ dashed, and a landmark is an outline, a slab or a tick.
 
 | Mark | What it is | Means | Never to be confused with |
 |---|---|---|---|
-| Tick | An upright 2.5 wide across a line, its name under it | A point, in place and in time alike | The now line, dotted |
+| Tick | An upright 2.5 wide across a line; on a line of time, its name under it | A point, in place and in time alike | The now line, dotted |
 | Slab | A solid rectangle 3 or 4 thick, level or upright | A surface or a line: shelf, wall, ceiling; a day | The ground, thinner and grey |
-| Strip | The tone between two inked edges, running out of the frame | A surface or a line seen from above: table, road, street | The tube, which has round ends and no tone |
+| Strip | The tone between two inked edges, running out of the frame | A surface or a line seen from above: a road, a street, the land behind a coast | The tube, which has round ends and no tone |
 | Solid box | The tone in an outline 2 thick | The landmark from outside, with a top, sides and an underside. Several alike and scattered: a group | The see-through box |
 | See-through box | An outline 2.5 thick, no fill. Open at the top or one side: a space. All four sides: a space with walls that matter. On a line of time: a named stretch | A space with an inside | The solid box |
 | Tube | Two level lines joined by an ellipse at each end | A space with two openings | The strip |
@@ -1561,7 +1565,7 @@ dashed, and a landmark is an outline, a slab or a tick.
 |---|---|---|
 | Ground | A line 1.5 thick at y 66. As a **floor**, the line is higher, at y 42, with the tone below it: lower on the tone is nearer | What things stand on |
 | Level | A line 1.5 thick from the landmark's top or underside | The landmark's level. *Above* and *below* only |
-| Dashed way | 2 thick, dashes 4 and 3, an arrowhead | The way you would go; the thing does not move |
+| Dashed way | 2 thick, dashes 4 and 3, an arrowhead. "Dashed arrow" in the legend | The way there, or the way it came; nothing moves |
 | Dashed circle | Radius 37, line 1.5, dashes 4 and 3 | An area whose edge is not stated |
 | Span | The tenses page's: a hairline over one ball, a closed end ticking down, an open end breaking up | It happens at some time in this stretch; the word does not say when |
 | Now | The tenses page's dotted upright, named "now" above | Now, only where the word needs it |
@@ -1575,8 +1579,13 @@ and mean nothing, so they are not in the legend.
   (*to, into, onto*) ends in a ring at its landmark. A *start* word
   (*out of, off*, and *from* unless *to* names the goal) begins with
   the ball at its landmark, and its arrow ends in the open. A *route*
-  word (*across, through, along, past, over*) passes its landmark and
-  goes on. *Towards* has an arrow and no ring: it does not arrive.
+  word passes its landmark (*across, through, past, over*) or follows
+  it (*along, around, up, down*), and has no ring. *Towards* has an
+  arrow and no ring: it does not arrive.
+- **Where the verb makes the movement, the phrase has the verb.** *At*,
+  *on*, *in* and *next to* do not say that a thing moves; *arrive* and
+  *put* do. So those four phrases are "arriving at …" and "put …", or a
+  card would teach that *on* means *onto*.
 - **Three distances, and no others.** *Contact*: 0, the ball's edge on
   the landmark's. *Close*: 3 units, for *by*, *beside* and *next to*,
   which do not say whether they touch; the card says that in words.
@@ -1584,11 +1593,21 @@ and mean nothing, so they are not in the legend.
 - A ball has no halo, or contact would show as a gap.
 - An end that is stated is hard: a full circle, a closed span, a bar's
   square end. One that is not is broken.
+- **A span closes at a landmark that counts, and short of one that does
+  not.** *By six* closes at the tick, *before six* 8 units short of it:
+  that gap says that six itself is out, not that there is a last
+  moment before it. A landmark that is a stretch needs no gap: *by
+  Friday* closes where Friday ends, *before Friday* where it begins.
+- **A name in a drawing is said by every sentence set under it.** Only
+  times and amounts are named, and the brief's sentences for those
+  scenes use the same ones. A landmark in a place scene has no name,
+  since a card, a pair and § From place to time put different
+  sentences under one picture.
 - **What fills a landmark says how it is seen.** Toned, from outside;
   empty, from within.
 - Seen from the side, a scene has the ground. Seen from above, it has
-  a strip, a circle or a scatter and no ground. With a floor, it is
-  seen from the front and a little above.
+  a strip, a circle, a scatter or a step for a front, and no ground.
+  With a floor, it is seen from the front and a little above.
 - A dot, a bar, a span, a broken end and the now line mean here what
   they mean on the tenses page. Only their colour differs.
 - **Two words with one meaning have one drawing.** *Beside* takes
@@ -1652,7 +1671,7 @@ whose y is 36.
 | `tube a b` | Lines 2.5 thick at y 32 and 56 from x a to b; an ellipse 5 by 12 centred on each end, no fill |
 | `ramp` | The triangle (12, 65), (108, 65), (108, 22): tone, line 2 centred on it, joins round. A ball's centre lies 8 from its slope |
 | `line a b y`; `level y a b` | 1.5 thick, `--ink-2` |
-| `tick x y h "name"` | 2.5 wide, centred on (x, y). In a time scene `tick x "name"`: y 44, h 26 |
+| `tick x y h` | 2.5 wide, centred on (x, y), no name. In a time scene `tick x "name"`: y 44, h 26; the name may be left out |
 | `length a b y "amount"` | A line 1.5 thick, end ticks 3 up and down. In a time scene y is 60 |
 | `near x y`; `limit x y` | The dashed and the full circle, radius 37 to the middle of the line |
 | `ball x y`; `ring x y` | Their centres. `behind`: painted before the landmark |
@@ -1687,22 +1706,22 @@ span and length; labels.
 #### The scenes
 
 `.p`, `.m` and `.t` are place, movement and time. A star marks the
-scene at the glance, which has the brief's caption. The **phrase**† is
+scene at the glance, which has the brief's caption. The **phrase** is
 the few words under the drawing on the card.
 
 **Point, surface, space**
 
 | Scene | Phrase | Marks | Holds |
 |---|---|---|---|
-| `at.p` ★ | at the edge | `line 12 72 40`; `tick 72 40 26 "the edge"`; `ball 72 40` | One place; the tick shows 6 above and below the ball |
-| `at.m` | at the edge | The line and tick of `at.p`; `ball 22 40`; `go M22 40H59`; `ring 72 40` | It arrives |
+| `at.p` ★ | at the edge | `line 12 72 40`; `tick 72 40 26`; `ball 72 40` | One place; the tick shows 6 above and below the ball. No name: the same picture stands over *at the window* and *at the door* |
+| `at.m` | arriving at the edge | The line and tick of `at.p`; `ball 22 40`; `go M22 40H59`; `ring 72 40` | It arrives |
 | `at.t` | at six | `tick 60 "six"`; `ball 60 44` | The picture of `at.p` |
 | `on.p` ★ | on the box | `ground`; `B`; `ball 60 29` | Contact |
 | `on.p2` | on the wall, on the ceiling | `ground`; `surface 20 8 84 3`; `surface 101 8 3 58`; `ball 50 18`; `ball 94 42` | Contact twice, neither on top |
-| `on.m` | on the box | `onto.m` | |
+| `on.m` | put on the box | `onto.m` | |
 | `on.t` | on Monday | `day 34 86 "Monday"`; `ball 48 35.5` | Rests on the day, as on a shelf |
 | `in.p` ★ | in the box | `ground`; `O`; `ball 60 56.5` | Within three sides, not filling them |
-| `in.m` | in the box | `into.m` | |
+| `in.m` | put in the box | `into.m` | |
 | `in.t` | in May | `stretch 34 86 "May"`; `ball 50 44` | One moment in it, not all of it |
 | `in.t2` | in ten minutes | `now 16`; `length 16 100 60 "ten minutes"`; `tick 100`; `ball 100 44` | At the far end, counted from now |
 | `inside.p` ★ | inside the box | `ground`; `W`; `ball 60 56.5` | The place of `in.p`; the walls are the difference |
@@ -1710,7 +1729,7 @@ the few words under the drawing on the card.
 | `inside.t` | inside ten minutes | `tick 20`; `tick 96`; `length 20 96 60 "ten minutes"`; `span 20 96`; `ball 56 44` | As `within.t` |
 | `outside.p` ★ | outside the box | `ground`; `W`; `ball 92 59` | The walls of `inside.p`; 7 clear |
 | `outside.m` | outside the box | `ground`; `W door`; `ball 62 56.5`; `go M62 56.5L32 58.7`; `ring 18 59` | Out by the door |
-| `outside.t` | outside office hours | `stretch 48 100 "office hours"`; `ball 26 44` | 15 clear |
+| `outside.t` | outside office hours | `stretch 40 80 "office hours"`; `ball 20 44`; `ball 100 44` | Before them or after them; 13 clear each side. One ball alone would say *before* |
 
 **Higher and lower**
 
@@ -1739,8 +1758,8 @@ the few words under the drawing on the card.
 | `by.t` | by six | `tick 88 "six"`; `span 44 88 <`; `ball 64 44` | At any time up to six, six included |
 | `beside.p` ★ | beside the box | `by.p` | |
 | `beside.m` | beside the box | `band 0 8 120 58 tb`; `block 20 16 22 18`; `lm-go M42 25H85`; `ball 31 44`; `go M31 44H85` | Both move, level with each other and close: 3 |
-| `next-to.p` ★ | next to the box | `ground`; `block 30 46 20 20`; `block 56 46 20 20`; `block 82 46 20 20`; `ball 20 59` | First in the row; 3 from its neighbour |
-| `next-to.m` | next to the box | The row of `next-to.p`; `ball 52 16`; `go M52 16Q20 12 20 46`; `ring 20 59` | |
+| `next-to.p` ★ | next to the first box | `ground`; `block 30 46 20 20`; `block 56 46 20 20`; `block 82 46 20 20`; `ball 20 59` | Beside the first box and not the second; 3 from its neighbour |
+| `next-to.m` | put next to the first box | The row of `next-to.p`; `ball 52 16`; `go M52 16Q20 12 20 46`; `ring 20 59` | |
 | `against.p` ★ | against the box | `ground`; `B`; `ball 85 59` | Contact at the side, standing on the ground |
 | `against.m` | against the box | `ground`; `block 14 36 36 30`; `ball 104 59`; `go M104 59H70`; `ring 57 59` | Up to contact |
 | `between.p` ★ | between the boxes | `ground`; `block 14 40 26 26`; `block 80 40 26 26`; `ball 54 59` | 7 and 19 clear: not in the middle |
@@ -1776,7 +1795,7 @@ the few words under the drawing on the card.
 | `into.t` | into the night | `stretch 52 100 "the night"`; `bar 34 76 <>` | Starts before it, ends within |
 | `out-of.p` | out of the box | `ground`; `O`; `ball 100 59`; `way M60 56C60 14 100 14 100 46` | It was in, and is not |
 | `out-of.m` ★ | out of the box | `ground`; `open 26 14 36 26 right hung 36 52`; `ball 44 30.5`; `go M44 30.5H62Q86 30.5 86 50` | From inside, by the open side, into the open |
-| `onto.m` ★ | onto the box | `ground`; `B`; `ball 24 14`; `go M24 14Q60 8 60 15`; `ring 60 29` | Starts off it, ends in contact |
+| `onto.m` ★ | onto the box | `ground`; `B`; `ball 24 14`; `go M24 14Q60 -6 60 15`; `ring 60 29` | Starts off it, ends in contact |
 | `off.p` | off the coast | `band 0 4 40 72 r`; `ball 60 40` | 13 clear of the land |
 | `off.m` ★ | off the box | `ground`; `B`; `ball 66 29`; `go M66 29H74Q96 29 96 48` | From contact, ends apart; the box is solid |
 
@@ -1785,7 +1804,7 @@ the few words under the drawing on the card.
 | Scene | Phrase | Marks | Holds |
 |---|---|---|---|
 | `across.p` | across the road | `band 0 26 120 28 tb`; `ball 60 12`; `way M60 76V25` | On the other side |
-| `across.m` ★ | across the table | `table`; `ball 60 67`; `go M60 67V13` | From before one edge to beyond the other |
+| `across.m` ★ | across the road | `table`; `ball 60 67`; `go M60 67V13` | From before one edge to beyond the other: a road, since a ball does not start beside a table |
 | `through.p` | through the pipe | `tube 26 68`; `ball 104 44`; `way M6 44H91` | At the end of such a way |
 | `through.m` ★ | through the pipe | `tube 36 84`; `ball 12 44`; `go M12 44H105` | In at one end, out at the other |
 | `through.t` | through the night | `stretch 34 86 "the night"`; `bar 36.5 83.5` | From wall to wall |
@@ -1815,10 +1834,10 @@ the few words under the drawing on the card.
 | `until.p` | until the box | `road`; `block 80 22 30 30`; `tick 95 65 14`; `way M14 65H87`; `ball 14 65` | The way stops at it |
 | `until.t` ★ | until six | `tick 88 "six"`; `bar 38 86.75 <` | It lasts, and stops at six |
 | `before.p` | before the box | `road`; `block 66 22 30 30`; `way M6 65H108`; `ball 44 65` | Reached first |
-| `before.t` ★ | before six | `tick 88 "six"`; `span 44 80 <`; `ball 60 44` | The span closes 8 short: six is not included |
+| `before.t` ★ | before six | `tick 88 "six"`; `span 44 80 <`; `ball 60 44` | The span closes 8 short: six itself is out. How short says nothing |
 | `after.p` | after the box | `road`; `block 24 22 30 30`; `way M6 65H108`; `ball 78 65` | Reached next |
 | `after.m` | after the box | `ground`; `block 62 44 22 22`; `lm-go M84 55H101`; `ball 20 59`; `go M20 59H49` | It follows; 10 clear |
-| `after.t` ★ | after six | `tick 32 "six"`; `span 40 76 >`; `ball 62 44` | The mirror of `before.t`; not straight after |
+| `after.t` ★ | after six | `tick 32 "six"`; `span 40 76 >`; `ball 62 44` | The mirror of `before.t`: a little after or long after, six itself out |
 | `within.p` | within a metre of the box | `limit 60 40`; `S`; `length 70 97 40`; `ball 39 23` | A limit all round; anywhere up to it |
 | `within.t` ★ | within an hour | `tick 20`; `tick 96`; `length 20 96 60 "an hour"`; `span 20 96`; `ball 62 44` | A start, a limit, any time between |
 
@@ -1829,21 +1848,43 @@ the few words under the drawing on the card.
 | `x.along-road` | along the road | `table`; `ball 16 38`; `go M16 38H100` |
 | `x.below-box` | below the box | `ground`; `H`; `level 41 82 116`; `ball 102 59` |
 | `x.from-open` | from the box | `ground`; `block 8 42 24 24`; `ball 42 59`; `go M42 59H95` |
-| `x.front-own-side` | in front of the box | `street`; `block 84 26 28 28 front l`; `ball 64 40` |
-| `x.out-front` | in front of the box | `ground`; `walls 24 36 48 30 front r`; `ball 92 59` |
-| `x.in-the-front` | in the front of the box | `ground`; `walls 24 36 48 30 front r`; `ball 56 56.5` |
+| `x.front-own-side` | in front of the box | `band 22 0 32 80 lr`; `block 84 26 28 28 front l`; `ball 67 40` |
+| `x.out-front` | in front of the box | `walls 24 22 48 36 front r`; `ball 92 40` |
+| `x.in-the-front` | in the front of the box | `walls 24 22 48 36 front r`; `ball 56 40` |
 | `x.on-wall` | on the wall | `ground`; `surface 100 10 4 56`; `ball 93 32` |
 | `x.against-wall` | against the wall | `ground`; `surface 100 10 4 56`; `ball 93 59` |
 | `x.by-friday` | by Friday | `stretch 66 96 "Friday"`; `span 32 96 <`; `ball 81 44` |
-| `x.before-friday` | before Friday | `stretch 66 96 "Friday"`; `span 32 58 <`; `ball 45 44` |
+| `x.before-friday` | before Friday | `stretch 66 96 "Friday"`; `span 32 66 <`; `ball 45 44` |
 | `x.within-ten` | within ten minutes | `now 16`; `length 16 100 60 "ten minutes"`; `tick 100`; `span 16 100`; `ball 52 44` |
 
-**What no drawing says**, and the card says in words, from the brief:
-that *at* does not say inside or outside; that *by*, *beside*, *next
-to* and *under* may touch; how far *near* is; *in two hours* as the
-time a task takes; *by midnight* for what is already so; *in front of*
-a thing with no front, which is between it and you; *around* a corner,
-and here and there; *through* an area with no coming out.
+In `x.front-own-side` the street lies beyond the ball, which is on the
+box's side of it, 6 clear of each; in `opposite.p` the street lies
+between. `x.out-front` and `x.in-the-front` are seen from above, where
+a step is a front: from the side it would hang on the wall in mid-air.
+
+**What no drawing says**, and the card says in words, from the brief
+(made complete by the linguist, 2026-12-27):
+
+- **Place.** That *at* does not say inside or outside; *on* a line (*a
+  house on the coast*); a thing partly *in* another; that *by*,
+  *beside*, *next to* and *under* may touch; how far *near* is;
+  *between* more than two; being one of a group (*among*); *in front
+  of* and *behind* a thing with no front of its own, where the person
+  looking decides; an origin (*from Sudan*); a street *off* the square;
+  what lies *across* a road from side to side; *along* the landmark but
+  beside it; *through* an area with no coming out; *around* a corner,
+  and here and there; *within* the walls of a city.
+- **Movement.** *Under* as the end of it (*rolled under the sofa*);
+  *against* a current; *into* a wall, up to the crash; that the goal
+  after *to* may not be reached yet (*I was walking to the station*);
+  *for* and a destination (*left for Rome*); that a road need not slope
+  to be gone *up* or *down*: from above no slope would show.
+- **Time.** *In two hours* as the time a task takes, and *in years*
+  after a negative; *by midnight* for what is already so; the clock's
+  *ten to six* and *ten past six*; *Monday through Friday*; events
+  inside a stretch with *since* (*twice since Monday*); *during* for
+  what goes on all through; *not until ten*; that *before* and *after*
+  may be by a little or a lot.
 
 #### The page
 
@@ -1854,15 +1895,15 @@ and `.mx`, `.group` and `.group-h`, `.cards` and `.card`, `.formula`,
 timeline's boxes and their measuring, the tooltip, the filters, the
 page's own bar.
 
-| # | `id` | Heading† | Holds |
+| # | `id` | Heading | Holds |
 |---|---|---|---|
 | 1 | | English prepositions, drawn (`h1`) | The brief's sentence for the idea; the first drawing |
-| 2 | `forty` | All forty at a glance | The legend; the forty in seven groups |
+| 2 | `forty` | Forty prepositions at a glance | The legend; the forty in seven groups |
 | 3 | `map` | The map: ask a question, find the word | The table by meaning |
 | 4 | `each` | Each preposition | The form, once; a card each, in seven groups |
-| 5 | `pairs` | Pairs that are confused | A note per set |
+| 5 | `pairs` | Words that are often confused | A note per set |
 | 6 | `place-time` | From place to time | Twelve ideas, drawn; where the picture breaks |
-| 7 | `varieties` | British and American | Thirteen points |
+| 7 | `varieties` | British and American English | Thirteen points |
 | 8 | `note` | A note on terms, and what is left out | The brief's notes and its two lines |
 
 **No filters.** The glance is the index, and the right pane lists the
@@ -1899,8 +1940,10 @@ one line of time. No links. In the brief's order: `on.p`, `in.p`,
 `between.p`, `to.m`, `into.m`, `out-of.m`, `through.m`. Columns by the
 panel's own width (`container-type:inline-size`): 2; 3 from 400 px;
 4 from 560; 6 from 860, so that twelve always fills its rows.
-Under it `.keys` with four†: **Ball** the thing; **Box or wall** the
-landmark; **Arrow** it moves; **Ring** it gets there.
+Under it `.keys` with five, which are where a reader first meets the
+page's two terms: **Ball** the thing: what is placed, moves or happens;
+**Box, wall or pipe** the landmark: what it is placed by; **Arrow** it
+moves this way; **Ring** it gets there; **Bar** it lasts.
 
 ```
 wide                                                          (planned)
@@ -1995,8 +2038,10 @@ the seven groups of `.cards`.
 - Scenes in the order place, movement, time, each with its use as a
   small label and its phrase. The bullets of `.uses` are in `--ink-2`:
   colour is the thing's.
-- The seventeen with no time use have the entry "Time: none in
-  everyday English"†.
+- The seventeen with no time scene have an entry for time in words,
+  from the brief (§ The forty): nine "Time: none in everyday English",
+  and eight a line of their own, since *in under an hour*, *behind
+  schedule* or *out of season* would make that false.
 - `:target`: the 2 px ring in `--ink`.
 
 **5. The pairs.** A `.note` for each set of the brief, in its order:
@@ -2032,9 +2077,10 @@ helps the eye and does not decide the phrase. In the order of its
 table: `at.p`, `at.t`; `on.p`, `on.t`; `in.p`, `in.t`; `from.m`,
 `to.t`; `between.p`, `between.t`; `through.m`, `through.t`;
 `towards.m`, `towards.t`; `past.m`, `past.t`; `before.p`, `before.t`;
-`within.p`, `within.t`; `near.p`, `near.t`; `over.p2`, `over.t`. Then
-"Where the picture breaks", two `.note`s of the brief's points, in
-time and in place, undrawn.
+`within.p`, `within.t`; `near.p`, `near.t`; `over.p2`, `over.t`. The
+panel of *before* has the brief's line on *after* under its scenes.
+Then "Where the picture breaks", two `.note`s of the brief's points,
+in time and in place, undrawn.
 
 **7. British and American.** One `.note.wide`: a grid of thirteen
 entries, 300 px at the least, each with its point as heading and two
@@ -2046,31 +2092,37 @@ preposition, and what is left out, all undrawn.
 
 #### The legend, as on the page
 
-Three clusters, each under a small heading†, so that the legend also
+Three clusters, each under a small heading, so that the legend also
 gives the colour key. Icons 46 by 18, hidden from screen readers, in
 the tokens of their marks.
 
-| Icon | Words† |
+| Icon | Words |
 |---|---|
 | | *The thing, in colour* |
 | A disc, radius 6.5 | **Ball** — what is placed, moves or happens |
 | A line with a head, x 6 to 40 | **Arrow** — it moves this way |
 | A ring, radius 5.5, 2 px | **Ring** — it gets there |
 | A bar, x 2 to 28, 10 high; pieces at x 31, 6 long, and x 41, 4 long | **Bar** — it lasts; an end that breaks up is not stated |
-| The tenses page's span icon, its dot in `--thing` | **Span** — at some time in this stretch; the word does not say when |
-| | *The landmark, in ink* |
-| A tick, y 1 to 17, on a thin line | **Tick** — a point |
-| A slab, x 4 to 42, 3 high | **Thick line** — a surface: a shelf, a wall, a day |
+| | *The landmark, in the colour of the text* |
+| A tick, y 1 to 17, on a thin line | **Tick** — a point, in place or in time |
+| A slab, x 4 to 42, 3 high | **Thick line** — a surface: a shelf, a wall; on a line of time, a day |
 | A strip, x 2 to 44, y 2 to 16 | **Strip** — a surface seen from above |
-| A solid box, 20 by 14 | **Solid box** — a thing, from outside |
+| A solid box, 20 by 14 | **Solid box** — a landmark seen from outside |
 | The same with no tone | **See-through box** — a space with an inside; on a line of time, a stretch with a name |
-| A solid box with a door | **Door** — its front |
+| A solid box with a door | **Door or step** — its front |
 | A line with an end tick each side, x 5 to 41 | **Measure** — a length |
+| A circle, radius 7, full | **Circle** — a limit all round |
 | | *Around them, in grey* |
 | A thin line, x 2 to 44 | **Thin line** — the ground, or the landmark's level |
-| A dashed line with a head | **Dashed way** — the way you would go; nothing moves |
-| Two circles, radius 7, the first full, the second dashed | **Circle** — full, a limit; dashed, an area with no stated edge |
+| The tenses page's span icon, its dot in `--thing` | **Span** — at some time in this stretch; the word does not say when |
+| A dashed line with a head | **Dashed arrow** — the way there, or the way it came; nothing moves |
+| A circle, radius 7, dashed | **Dashed circle** — an area with no stated edge |
 | The dotted upright | **Dotted line** — now |
+
+The clusters follow § The marks, so that a heading's colour is true of
+what stands under it: the span is a grey line over a coloured ball, and
+the two circles are in two colours. The pipe, the slope and the cloth
+have no entry: the words under their scenes name them.
 
 #### States, keyboard, screen readers
 
@@ -2089,28 +2141,39 @@ the tokens of their marks.
   and those of § From place to time are hidden, the words under them
   saying it; the line of time is an image: "On one line of time:
   before six, at six and after six; until six, lasting up to it; since
-  six, lasting from it to now."†
+  six, lasting from it to now."
 
-What a scene says is made from its data†: the brief's caption if it
+What a scene says is made from its data: the brief's caption if it
 has one; else for place "The ball is", for movement "The ball goes",
 for time "It happens" (a ball) or "It lasts" (a bar), and the phrase.
 Where that does not read, the scene has its own sentence:
 
-| Scene | Says† |
+| Scene | Says |
 |---|---|
 | `at.m` | The ball arrives at the edge. |
-| `on.m`, `in.m`, `next-to.m` | The ball is put on / in / next to the box. |
+| `on.m`; `in.m` | The ball is put on the box. The ball is put in the box. |
+| `next-to.m` | The ball is put next to the first box. |
 | `on.p2` | One ball is on the wall, one on the ceiling. |
 | `over.p2` | A cloth lies over the box. |
 | `above.m`; `below.m` | The ball rises above the box. The ball drops below the shelf. |
 | `near.m`; `against.m` | The ball comes near the box. The ball is pushed against the box. |
-| `beside.m` | The ball and the box go side by side. |
+| `beside.m` | The box moves along and the ball goes beside it. |
 | `between.m` | The ball goes back and forth between the boxes. |
 | `towards.p` | A box faces towards the wall. |
+| `through.p` | The way to the ball is through the pipe. |
 | `along.p`; `around.p` | Balls lie all along the shelf. Balls lie around the box. |
+| `for.m` | The ball rolls for five metres. |
 | `until.p` | The way goes on until the box. |
 | `before.p`, `after.p`, `past.p` | On the way, the ball is before / after / past the box. |
-| `since.t` | It has gone on since six. |
+| `after.m` | The box moves on and the ball goes after it. |
+| `x.from-open` | The ball rolls away from the box. |
+| `in.t2`; `x.within-ten` | It happens in ten minutes, counted from now. It happens within ten minutes, counted from now. |
+| `outside.t` | It happens before or after office hours, not in them. |
+| `over.t` | It is spread over the weekend. |
+| `by.t` | It happens by six: at six, or at any time before. |
+| `x.by-friday`; `x.before-friday` | It happens by Friday: on Friday, or on a day before. It happens before Friday: on Thursday at the latest. |
+| `from.t` | It goes on from nine, with no end stated. |
+| `past.t` | It happens some time past midnight. |
 
 #### Themes, paper, motion, directions
 
