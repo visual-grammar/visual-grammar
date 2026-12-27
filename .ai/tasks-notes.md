@@ -2042,7 +2042,7 @@ the page is **reviewed** (decision #10). The calls of variety and
 register were on the page they read, not asked about one by one; none
 was overturned.
 
-Not shown: the Linux pictures.
+The Linux pictures of both pages came in one run (1.8).
 
 ### 1.3 Contrast of every colour pair
 
@@ -2322,9 +2322,35 @@ finding of the linguist open, the page is **reviewed** (decision #10).
 The choices marked for the owner to overturn were on the page they
 read; none was overturned.
 
+The Linux pictures, 2026-12-27, from the owner's run of
+`screenshots.yml` on 12f5a12: 31, of which five are new, all of this
+page, and eighteen changed. The main session looked at the 23, the
+changed ones beside the old or on sheets: the topic is no longer
+"planned" in the pane, on the home page and on the language page; the
+tenses page has its new words. In the tenses grid two examples now break
+over two lines, the first column having grown with its words; nothing is
+cut.
+
+CI on pull request #15 (996ddcf) then failed four browser tests, on two
+faults of the pages that only Linux's wider fonts show. The new words of
+the tenses grid had widened its first column until every drawing stood at
+its least, so none could narrow with the window; they now wrap at 250 px,
+and the drawings are wider than before on Windows too. The words "the
+end" under *towards the end* stood 0.8 px outside their drawing in
+Firefox: the whole drawing moved 4 units left, to where *near the end*
+stands. No test was loosened. Both faults were seen again on Windows with
+the pages set in Verdana, a font about as wide, and were gone after.
+Ran on Windows after both: typecheck and lint clean; Vitest 1255 passed,
+the coverage as above; Playwright 531 passed, 38 skipped.
+
+CI on 1df10b3 then failed on two kept pictures alone: the grid, meant to
+change, and the present perfect's card, 1 px less high, standing at
+another fraction of a pixel under a grid less high. The owner's second
+run of `screenshots.yml` renewed three pictures, looked at beside the
+old: every example of the grid is on one line again.
+
 Not shown: a real phone, a screen reader, paper; the dictionaries' own
-pages. Still to come: the Linux pictures, CI, and the deploy, which
-publishes it.
+pages. Still to come: CI, and the deploy, which publishes it.
 
 ## Session log
 

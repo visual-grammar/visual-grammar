@@ -207,7 +207,7 @@ const WRITTEN = {
   'towards.p': { use: 'place', phrase: 'facing towards the wall', says: 'A box faces towards the wall.',
     marks: [surface(100, 14, 4, 52), thingBlock(20, 28, 24, 24, 'r')] },
   'towards.m': { use: 'movement', phrase: 'towards the wall', marks: [ground, wall, ball(16, 59), go('M16 59H62')] },
-  'towards.t': { use: 'time', phrase: 'towards the end', marks: [at(96, 'the end'), span(64, 88, '<'), ball(76, 44)] },
+  'towards.t': { use: 'time', phrase: 'towards the end', marks: [at(92, 'the end'), span(60, 84, '<'), ball(72, 44)] },
   'into.m': { use: 'movement', phrase: 'into the box', marks: [ground, O, ball(18, 20), go('M18 20Q60 4 60 43.5'), ring(60, 56.5)] },
   'into.t': { use: 'time', phrase: 'into the night', marks: [stretch(52, 100, 'the night'), bar(34, 76, '<>')] },
   'out-of.p': { use: 'place', phrase: 'out of the box', marks: [ground, O, ball(100, 59), way('M60 56C60 14 100 14 100 46')] },
