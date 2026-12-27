@@ -2011,6 +2011,32 @@ measured the page before the strips were drawn again for it, once
 failing in WebKit on Linux, now waiting until every strip fits its
 box (72 of 72 over eight repeats in three engines).
 
+**Against Cambridge and Oxford**, 2026-12-27, the owner's "yes" to the
+check the prepositions page had (1.8). Two readers who had not written
+the page. The twenty irregular verbs are right and no struck-out form is
+standard English; two spelling rules gave wrong forms when followed
+(*fixxing*, *videoes*), some lines were more absolute than the
+dictionaries, and some main uses were missing. The owner was shown the
+list with its new wording and approved it. A third reader then found
+seven more lines that no longer agreed, changed too. All of it, with
+what no dictionary settles, is in the brief (§ Check against Cambridge
+and Oxford). Both were read as search summaries, not as pages.
+
+Decided (Q43): this went on the branch of the prepositions page, so that
+one run takes the Linux pictures of both. The old words and the new are
+held by a test.
+
+Ran on Windows: typecheck and lint clean; Vitest 26 files, 1255 passed,
+coverage 97.41/95.71/97.76/97.14; Playwright, first run 522 passed, 38
+skipped, **6 failed**, all in Firefox and all out of time (testing.md,
+§ Time limits); second run, nothing changed, 528 passed, 38 skipped.
+Three Windows pictures renewed and looked at. The exceptions, the grid
+and two cards were looked at wide in light, and the grid, the exceptions
+and one card at 375 px in dark: no sideways scroll.
+
+Not shown: the Linux pictures; the owner's reading, which the page still
+waits for (decision #10).
+
 ### 1.3 Contrast of every colour pair
 
 Measured 2026-12-20 by `tester`, in Chromium 160 at scale 1, with

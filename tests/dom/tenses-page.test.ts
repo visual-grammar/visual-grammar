@@ -76,14 +76,13 @@ const REVIEW = {
   added: [
     /* 1 */ 'Will stays when the clause is a question or a reported question: I don’t know when she’ll be back.',
             'It stays after if when it means “be willing”: If you’ll wait here, I’ll get her.',
-            'No will in a time or condition clause (after when, if, until, as soon as)',
     /* 2 */ 'Habits, facts, permanent situations, and states that hold now. Nothing marks it as temporary.',
             'Not stated. It holds now, and often in general.', 'Not stated. Nothing says it will stop.',
     /* 3 */ 'Stative verbs: normally no -ing', 'Stative verbs are not normally continuous',
             'In speech, some verbs of feeling and wanting do take -ing, for a feeling that is new, growing or for now: I’m loving this weather. I’ve been wanting to tell you.',
     /* 4 */ 'Goes with: yesterday, last week, in 2019, two days ago, when I was young.',
             'Goes with: just, already, yet, ever, never, so far, since.',
-            'For, today and this week go with both forms: the present perfect while the time runs up to now (I’ve lived here for a year), the past simple once it is over (I lived there for a year).',
+            'For, today and this week go with both forms: the present perfect while the time runs up to now (I’ve lived here for a year), the past simple once it is over (I lived there for a year)',
     /* 5 */ 'Reported speech often moves one step back', 'If it is still true, the tense can stay: She said she’s tired.',
     /* 6 */ 'An event, a state or a habit at a past time that is over.', 'Within that past time. It says nothing about now.',
     /* 7 */ 'The short event often follows when, the long one while or as. But when can begin the long one too: When I was living in Rome, I met her.',
@@ -93,8 +92,7 @@ const REVIEW = {
     /* 15 */ 'When she arrived, I had already left.', 'They had already eaten when I got home.',
     /* 16 */ 'We’ve had this car since 2019.',
     /* 17 */ 'In British English, shall with I / we makes offers and suggestions: Shall I open the window? American English more often says Should I…? or Do you want me to…?',
-    /* 18 */ 'got (American also gotten)',
-    /* 19 */ 'drop the -d in careful writing', 'Didn’t used to is common and sounds the same. Formal British English also has used not to.',
+    /* 19 */ 'drop the -d in careful writing', 'Didn’t used to is common and sounds the same', 'Formal British English also has used not to.',
     /* 20 */ 'how is it viewed', 'The second is its aspect.',
              'Twelve is the usual model; strictly, English has two tenses, as the note at the foot of the page explains.',
     /* 22 */ 'Both describe something before now. The difference is whether the time is finished.',
@@ -102,7 +100,7 @@ const REVIEW = {
     /* 24 */ 'Used for', 'With before or after the order is already clear, and the past simple is enough',
              'A number or a finished result takes the simple form', 'After by the time the present is used, not will',
              'The present perfect does not go with a finished time', 'Not the same as be used to + -ing',
-    /* 25 */ 'Stative verbs (verbs of state, such as know, like, own) stay simple',
+    /* 25 */ 'Stative verbs (verbs of state, such as know, like, own)',
     /* 26 */ 'base form (+ -s)', 'will + base form',
     /* 27 */ 'An unreal past, after if or wish',
     /* 28 */ 'Not for a time up to now: I live here since 2019 → I’ve lived here since 2019.',
@@ -111,12 +109,11 @@ const REVIEW = {
     /* 32 */ '(his nature)', '(she is back)', 'Frequent habits, with “always” (often a complaint)',
              'a prediction, a promise, or a decision made while speaking', 'Arrangements already made, usually with a time',
              '(she went after I came)', '(she went before I came)',
-             'The least common of the twelve. It usually comes with for + a length of time.',
+             'It usually comes with for + a length of time.',
              'Here are the places where English breaks its own pattern, and the forms most often confused.',
              'The picture shows the form’s central use; signal words often go with a form but do not decide it.',
-             'Senses and seeming:', 'Having and containing:', 'after s, z, sh, ch, x, o',
-             'double a final consonant after one vowel letter in a stressed syllable → running, beginning (but visiting, raining);',
-             'British travelled, travelling; American traveled, traveling — both correct.'],
+             'Senses and seeming:', 'Having and containing:', 'after s, z, sh, ch, x',
+             'double a final consonant after one vowel letter in a stressed syllable → running, beginning (but visiting, raining;'],
   /* the wrong sentences it added, struck out */
   struck: [/* 3 */ 'This bag is belonging to me', /* 28 */ 'I live here since 2019', /* 29 */ 'When have you arrived?'],
 };
@@ -143,6 +140,32 @@ const SECOND_REVIEW = {
   gone: [/* S2 */ 'Everything here is over'],
   added: [/* S1 */ 'Arrangements already made, usually with a time (future meaning)',
           /* S2 */ 'Set in a time that is over, or seen from a moment that is over.'],
+};
+/* The check against Cambridge and Oxford of 2026-12-27 (same file, § Check against Cambridge and
+   Oxford 2026-12-27): the lines that said more, or less, than the dictionaries do. */
+const DICTIONARIES = {
+  gone: ['Stative verbs stay simple', 'like, own) stay simple', 'Stative verbs take the', 'No will in a time', 'How long → continuous',
+    'Completed before that moment', 'still there', 'American also', 'The least common', 'go with the perfect tenses and are',
+    'sh, ch, x, o', 'married for ten years', 'those clouds', 'raining);', 'double → stopped', 'The earlier of two past events — ', '“We would play', ': I would have a dog'],
+  added: [
+    'like, own) normally stay simple: I was knowing him → I knew him.', 'Stative verbs normally stay simple: I’ll be knowing → I’ll know by then.',
+    'Stative verbs normally take the past perfect:', 'Stative verbs normally take the simple form:', 'Stative verbs normally take the future perfect:',
+    'Finished before that moment. A state may last right up to it.', 'Finished before that future moment. A state may last right up to it.',
+    'They had known each other for years when they married.', 'Next month I’ll have had this job for ten years.',
+    'How long → usually continuous:', 'With live and work, either: “I’ve lived here for a year.”',
+    'Will is not normally used in a time or condition clause (after when, if, until, as soon as)', 'Call her at home. She’ll be back by now.',
+    'An assumption that it has happened by now', '(not back yet)',
+    'A fact, a habit, a state, or one complete event', 'Before that moment, and it still matters then', 'how long, or on the activity',
+    'or counts as over (in the evening: I didn’t see her today).', 'For what is seen or heard now, can is usual: I can hear a train.',
+    'Careful, that glass is going to fall.', 'It also stays when the if clause names a result: If it’ll help, I’ll drive.',
+    'repeated past actions only, once the past time is clear: “As children we would play outside for hours.”',
+    'Not for states: As a child I would have a dog → As a child I used to have a dog.', 'sounds the same, but many call it a mistake.',
+    'A noun can follow too: “I’m used to the noise.”', 'Four small words often used with the perfect tenses, and easy to mix up.',
+    'went and is not back yet:', 'after s, z, sh, ch, x → watches; also goes, does, echoes, but videos;', 'making (but dyeing);',
+    '(but visiting, raining; never w, x or y: showing, fixing, playing);',
+    'After one vowel, British English doubles a final l even without stress: travelled, travelling; American English does not: traveled, traveling. Both are correct.',
+    'got (American usually gotten)', 'British English has both learnt and learned, burnt and burned, spelt and spelled; American English mostly has the -ed form.',
+    'An event or a state before another moment in the past', 'or a state that will have lasted up to it.', 'double as for -ing → stopped, planned', 'Normally no “will” after'],
 };
 /** Those of the words that are in a text: a short list to read when a test fails, not the whole text. */
 const foundIn = (text: string, words: readonly string[]): string[] => words.filter(w => text.includes(w));
@@ -433,8 +456,13 @@ describe('the page after its language review of 2026-12-19', () => {
     expect(list('#present-continuous .uses li').map(li => li.firstChild?.textContent)).toContain('Arrangements already made, usually with a time (future meaning)');
   });
 
+  it('says what the check against the dictionaries of 2026-12-27 asked', () => {
+    expect(foundIn(read(), DICTIONARIES.gone)).toEqual([]);
+    expect(missingIn(read(), DICTIONARIES.added)).toEqual([]);
+  });
+
   it('keeps will in a reported question, as the last line of the note on when and if', () => {
-    const note = list('#exceptions .note').find(n => must('h3', n).textContent === 'No “will” after when, if, until');
+    const note = list('#exceptions .note').find(n => must('h3', n).textContent === 'Normally no “will” after when, if, until');
     if(!note) throw new Error('the page has no note on will after when and if');
     expect(list('li', note).map(li => li.textContent.split(' ').slice(0, 2).join(' '))).toEqual([
       'I’ll call', 'If it', 'I’ll wait', 'Applies after:', 'Will stays']);
@@ -669,7 +697,7 @@ describe('the tooltip of the overview', () => {
   it('says when a tense starts and ends while the mouse is over its row', () => {
     over(must('#ov .ov-row[data-id="past-perfect"] .ov-ex'), 300, 200);
     expect(tip.classList.contains('on')).toBe(true);
-    expect(tip.textContent).toBe('Past perfectStarts Before another moment in the past.Ends Finished before that moment.');
+    expect(tip.textContent).toBe('Past perfectStarts Before another moment in the past.Ends Finished before that moment. A state may last right up to it.');
     expect([tip.style.left, tip.style.top]).toEqual(['314px', '218px']);
   });
 

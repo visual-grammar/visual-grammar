@@ -97,21 +97,22 @@ export const T: readonly Tense[] = [
   signals:['while','when','as','at 8 o’clock','all evening','at that moment'],
   watch:[
     `The short event often follows <b>when</b>, the long one <b>while</b> or <b>as</b>. But <b>when</b> can begin the long one too: <b>When</b> I <b>was living</b> in Rome, I met her.`,
-    `Stative verbs (verbs of state, such as know, like, own) stay simple: <s>I was knowing him</s> → I <b>knew</b> him.`]
+    `Stative verbs (verbs of state, such as know, like, own) normally stay simple: <s>I was knowing him</s> → I <b>knew</b> him.`]
 },
 { id:'past-perfect', time:'past', aspect:'Perfect', name:'Past perfect',
   formula:`had + past participle`,
-  sum:`The earlier of two past events — “the past of the past”.`,
-  start:`Before another moment in the past.`, end:`Finished before that moment.`,
+  sum:`An event or a state before another moment in the past — “the past of the past”.`,
+  start:`Before another moment in the past.`, end:`Finished before that moment. A state may last right up to it.`,
   short:`When she arrived, I <b>had</b> already <b>left</b>.`,
   marks:[{k:'span',a:6,b:36,fl:1},{k:'point',x:21,label:'earlier event'},{k:'ref',x:36,label:'past moment',lv:1},{k:'link',a:21,b:36}],
   uses:[
     [`The earlier of two past events`,`The train <b>had left</b> when we arrived.`],
     [`Experience up to a past moment`,`I <b>had</b> never <b>flown</b> before that trip.`],
+    [`A state lasting up to a past moment`,`They <b>had known</b> each other for years when they married.`],
     [`Reported speech`,`She said she <b>had seen</b> the film.`],
     [`An unreal past, after if or wish`,`If I <b>had known</b>, I would have come.`]],
   ex:[`They <b>had</b> already <b>eaten</b> when I got home.`,`I <b>hadn’t met</b> him before the party.`,`<b>Had</b> you <b>finished</b> by then?`],
-  signals:['before','after','by the time','already','when','never … before'],
+  signals:['before','after','by the time','already','when','for','since','never … before'],
   watch:[
     `It changes the meaning: “When I arrived, she <b>left</b>” (she went after I came) vs “When I arrived, she <b>had left</b>” (she went before I came).`,
     `With <b>before</b> or <b>after</b> the order is already clear, and the past simple is enough: “I <b>locked</b> the door before I <b>left</b>.”`]
@@ -128,7 +129,7 @@ export const T: readonly Tense[] = [
   ex:[`We <b>had been driving</b> for hours when we stopped.`,`I <b>hadn’t been feeling</b> well.`,`How long <b>had</b> you <b>been waiting</b>?`],
   signals:['for','since','how long','before','until','by the time'],
   watch:[
-    `Stative verbs take the past perfect simple: I <b>had known</b> him for years.`,
+    `Stative verbs normally take the past perfect: I <b>had known</b> him for years.`,
     `A number or a finished result takes the simple form: “I <b>had written</b> three emails.”`]
 },
 /* ============ PRESENT ============ */
@@ -187,7 +188,7 @@ export const T: readonly Tense[] = [
   watch:[
     `Not with a finished time: <s>I have seen her yesterday</s> → I <b>saw</b> her yesterday.`,
     `<b>for</b> + a length (for two years), <b>since</b> + a starting point (since 2022).`,
-    `“She<b>’s been</b> to Paris” (and came back) vs “She<b>’s gone</b> to Paris” (still there).`,
+    `“She<b>’s been</b> to Paris” (and came back) vs “She<b>’s gone</b> to Paris” (not back yet).`,
     `A question with <b>when</b> asks for a finished time: <s>When have you arrived?</s> → When <b>did</b> you <b>arrive</b>?`]
 },
 { id:'present-perfect-continuous', time:'present', aspect:'Perfect continuous', name:'Present perfect continuous',
@@ -203,8 +204,8 @@ export const T: readonly Tense[] = [
   ex:[`She <b>has been studying</b> since 8 a.m.`,`I <b>haven’t been sleeping</b> well.`,`How long <b>have</b> you <b>been learning</b> English?`],
   signals:['for','since','how long','all day','lately','recently'],
   watch:[
-    `Stative verbs take the simple form: <s>I’ve been knowing her</s> → I<b>’ve known</b> her for years.`,
-    `How long → continuous: “I<b>’ve been writing</b> emails all morning.” How many → simple: “I<b>’ve written</b> ten emails.”`]
+    `Stative verbs normally take the simple form: <s>I’ve been knowing her</s> → I<b>’ve known</b> her for years.`,
+    `How long → usually continuous: “I<b>’ve been writing</b> emails all morning.” How many → simple: “I<b>’ve written</b> ten emails.” With <b>live</b> and <b>work</b>, either: “I<b>’ve lived</b> here for a year.”`]
 },
 /* ============ FUTURE ============ */
 { id:'future-simple', time:'future', aspect:'Simple', name:'Future simple',
@@ -217,11 +218,12 @@ export const T: readonly Tense[] = [
     [`Decisions made while speaking`,`I<b>’ll get</b> the door.`],
     [`Predictions and beliefs`,`I think she<b>’ll win</b>.`],
     [`Promises, offers, requests`,`I<b>’ll call</b> you tonight. <b>Will</b> you <b>help</b> me?`],
-    [`Future facts`,`She<b>’ll be</b> thirty next year.`]],
+    [`Future facts`,`She<b>’ll be</b> thirty next year.`],
+    [`An assumption about now`,`Call her at home. She<b>’ll be</b> back by now.`]],
   ex:[`I <b>will call</b> you tomorrow.`,`It <b>won’t take</b> long.`,`<b>Will</b> they <b>come</b>?`],
   signals:['tomorrow','next week','soon','in 2030','I think','probably'],
   watch:[
-    `No <b>will</b> in a time or condition clause (after when, if, until, as soon as): <s>when I will arrive</s> → when I <b>arrive</b>.`,
+    `<b>Will</b> is not normally used in a time or condition clause (after when, if, until, as soon as): <s>when I will arrive</s> → when I <b>arrive</b>.`,
     `A plan already made more often takes <b>be going to</b> or the present continuous: I<b>’m going to visit</b> my parents this weekend. With <b>will</b>, the decision is made while speaking.`,
     `In British English, <b>shall</b> with I / we makes offers and suggestions: <b>Shall</b> I open the window? American English more often says <b>Should</b> I…? or <b>Do you want me to</b>…?`]
 },
@@ -238,19 +240,19 @@ export const T: readonly Tense[] = [
   ex:[`At ten I<b>’ll be sitting</b> in the exam.`,`She <b>won’t be joining</b> us.`,`<b>Will</b> you <b>be working</b> late?`],
   signals:['this time tomorrow','at 5 p.m. tomorrow','all day tomorrow','in ten years’ time'],
   watch:[
-    `Stative verbs stay simple: <s>I’ll be knowing</s> → I<b>’ll know</b> by then.`,
+    `Stative verbs normally stay simple: <s>I’ll be knowing</s> → I<b>’ll know</b> by then.`,
     `“<b>Will</b> you <b>bring</b> it?” is a request; “<b>Will</b> you <b>be bringing</b> it?” only asks about your plans.`]
 },
 { id:'future-perfect', time:'future', aspect:'Perfect', name:'Future perfect',
   formula:`will + have + past participle`,
-  sum:`Something that will be complete before a moment in the future.`,
-  start:`Any time before a future moment — it may already have started.`, end:`Finished before that future moment.`,
+  sum:`An event that will be complete before a moment in the future, or a state that will have lasted up to it.`,
+  start:`Any time before a future moment — it may already have started.`, end:`Finished before that future moment. A state may last right up to it.`,
   short:`I <b>will have finished</b> by Friday.`,
   marks:[{k:'span',a:36,b:86,fl:1},{k:'point',x:61,label:'done'},{k:'ref',x:86,label:'future moment',lv:1},{k:'link',a:61,b:86}],
   uses:[
     [`Complete before a future deadline`,`By Friday I<b>’ll have finished</b> the report.`],
-    [`A state measured at a future point`,`Next month we<b>’ll have been</b> married for ten years.`],
-    [`An assumption about now`,`You<b>’ll have heard</b> the news by now.`]],
+    [`A state measured at a future point`,`Next month I<b>’ll have had</b> this job for ten years.`],
+    [`An assumption that it has happened by now`,`You<b>’ll have heard</b> the news by now.`]],
   ex:[`By 2030 she <b>will have graduated</b>.`,`I <b>won’t have finished</b> by noon.`,`<b>Will</b> you <b>have eaten</b> by eight?`],
   signals:['by tomorrow','by then','by the time','by 2030','in a week’s time'],
   watch:[
@@ -269,8 +271,8 @@ export const T: readonly Tense[] = [
   ex:[`By six we<b>’ll have been driving</b> for ten hours.`,`He <b>won’t have been waiting</b> long.`,`How long <b>will</b> you <b>have been studying</b> by then?`],
   signals:['for','by then','by the time','by next year'],
   watch:[
-    `The least common of the twelve. It usually comes with <b>for</b> + a length of time.`,
-    `Stative verbs take the future perfect: I<b>’ll have known</b> her for ten years.`]
+    `It usually comes with <b>for</b> + a length of time.`,
+    `Stative verbs normally take the future perfect: I<b>’ll have known</b> her for ten years.`]
 }];
 
 /* A plain object, read by key as the page always has: see tenseById. */

@@ -10,6 +10,10 @@ Status, 2026-12-19: the linguist's brief and review. The whole file is
 **(unreviewed)** until the owner has read it (decision #10). Points the
 linguist could not confirm are marked **(unreviewed)** where they stand.
 
+On 2026-12-27 the text above the first review was brought into line with
+the last section, § Check against Cambridge and Oxford 2026-12-27. The
+owner approved that section's wording, and has not read the page yet.
+
 The page as built: its prose in `src/english/tenses.html`; its rules,
 examples and marks in `src/english/tenses/data.ts`; its fixed labels in
 `markup.ts`; its drawings in `draw.ts`.
@@ -32,10 +36,10 @@ examples and marks in `src/english/tenses/data.ts`; its fixed labels in
   *been*, *gone*; the spelling of *-s*, *-ing* and *-ed*; the common
   irregular verbs.
 - **Left out**, each a topic of its own or of none: the passive; the
-  modal verbs other than *will*, *shall*, *would* and *used to*;
-  conditionals and reported speech as systems (only the tense in them is
-  shown); the *-ing* form as a noun; phrasal verbs; a full list of
-  irregular verbs.
+  modal verbs other than *will*, *shall*, *would* and *used to* (*can*
+  has one line, with verbs of the senses); conditionals and reported
+  speech as systems (only the tense in them is shown); the *-ing* form
+  as a noun; phrasal verbs; a full list of irregular verbs.
 - **For whom.** A reader who knows some English and wants to see how a
   form works, or to settle a question of usage. Not a course: no order
   of study, no levels, no exercises (decision #11).
@@ -137,19 +141,21 @@ Struck through is the wrong form; the arrow gives the right one.
 - **Form.** *had* + past participle, for every person (*she'd gone*).
   Negative *hadn't*; question *Had you …?*
 - **Meaning.** A situation before a past moment, seen from that moment.
+  An event is over before it; a state may last right up to it.
 - **Uses.**
   - The earlier of two past events, where the order matters: *When we
     got to the platform, the train had gone.*
-  - Experience or a state up to a past moment: *I had never seen snow
-    until I moved to Oslo.* *They had known each other for years when
-    they married.*
+  - Experience up to a past moment: *I had never seen snow until I moved
+    to Oslo.*
+  - A state lasting up to a past moment: *They had known each other for
+    years when they married.*
   - Reported speech, one step back: *He told me he had lost his job.*
   - An unreal past, after *if* and *wish*: *If you had told me, I would
     have helped.* *I wish I had listened.*
 - **Examples.** *By the time I found my phone, she had hung up.* *We
   hadn't eaten all day.* *Had you met him before?*
 - **Signal words.** *by the time*, *already*, *never … before*, *when*,
-  *until*, *by then*, *just*.
+  *until*, *by then*, *just*; with a state, *for* and *since*.
 - **Traps.**
   - A single past event with no later moment takes the past simple:
     ~~I had visited Rome in 2019.~~ → *I visited Rome in 2019.*
@@ -191,11 +197,11 @@ Struck through is the wrong form; the arrow gives the right one.
   *watches*, *studies*; *has*, *does*, *goes*). Negative *don't /
   doesn't* + base form; question *do / does* + subject + base form.
   *Be* has *am / is / are* and takes no *do*.
-- **Meaning.** A situation not seen as limited in time: true now and
-  more widely. With a verb of action, a habit; with a verb of state, the
-  state now; also what is generally true. Apart from that, it refers to
-  the future in timetables and in time clauses, and to the past in
-  stories.
+- **Meaning.** A situation not seen as limited in time: true now, and
+  often more widely. With a verb of action, a habit; with a verb of
+  state, the state now; also what is generally true. Apart from that, it
+  refers to the future in timetables and in time clauses, and to the
+  past in stories.
 - **Uses.**
   - Habits: *He cycles to work.*
   - Permanent situations: *They live near the sea.*
@@ -205,7 +211,8 @@ Struck through is the wrong form; the arrow gives the right one.
   - The future, in time and condition clauses: *Tell me when she
     arrives.*
   - Commentary and instructions: *He passes to Silva, and Silva
-    shoots …* *You turn left at the lights.*
+    shoots …* *You turn left at the lights.* (Left off the page, to keep
+    the card short.)
   - Stories told in the present, and headlines: *So she looks at me and
     says …* *Storm hits coast.*
   - Doing a thing by saying it: *I promise.* *I agree.*
@@ -277,7 +284,7 @@ Struck through is the wrong form; the arrow gives the right one.
   British English has the present perfect, above all with *just*,
   *already*, *yet* and for news: *Did you eat yet?* *I just saw Tom.*
   Both are standard. *Have got* for possession is used in both;
-  *have gotten* (obtained, become) is American.
+  *have gotten* (obtained, become) is the usual American form.
 
 ### Present perfect continuous
 
@@ -291,14 +298,17 @@ Struck through is the wrong form; the arrow gives the right one.
     you been fixing the bike?*
   - Repeated over a recent stretch: *She's been calling me every night.*
   - Temporary, beside the simple form for what lasts: *I've been staying
-    with my parents*, but *I've lived here all my life*.
+    with my parents*, but *I've lived here all my life*. With *live* and
+    *work*, how long takes either form: *I've lived here for a year*,
+    *I've been living here for a year*.
 - **Examples.** *It's been snowing since lunchtime.* *We haven't been
   talking much lately.* *What have you been doing?*
 - **Signal words.** *for*, *since*, *how long*, *all day*, *all morning*,
   *lately*, *recently*.
 - **Traps.**
   - ~~I've been knowing her since 2010.~~ → *I've known her since 2010.*
-  - ~~I've been drinking three coffees.~~ → *I've had three coffees.*
+  - ~~I've been drinking three coffees.~~ → *I've had three coffees.* How
+    many takes the simple form; how long, usually the continuous.
   - ~~I'm working here since May.~~ → *I've been working here since May.*
 
 ### Future simple (*will*)
@@ -315,18 +325,22 @@ Struck through is the wrong form; the arrow gives the right one.
   - Prediction: *You'll love this film.* *It'll probably rain.*
   - A decision made while speaking: *It's cold. I'll close the window.*
   - Offers, promises, refusals: *I'll carry that for you.* *I won't tell
-    anyone.* *The car won't start.*
+    anyone.* *The car won't start.* (Refusals are left off the page, to
+    keep the card short.)
   - Requests: *Will you pass the salt?*
   - Future facts: *The shop will be closed on Monday.*
-  - An assumption about now: *That'll be the delivery.* (More usual in
-    British English. **(unreviewed)**)
+  - An assumption about now: *Call her at home. She'll be back by now.*
+    *That'll be the delivery.* (This use, and the future perfect's like
+    it, may be more usual in British English **(unreviewed)**; the page
+    does not say so.)
 - **Examples.** *I'm sure you'll find it.* *They won't mind.* *Will it be
   ready by five?*
 - **Signal words.** *tomorrow*, *next week*, *soon*, *later*, *one day*,
   *in 2030*, *I think*, *I'm sure*, *probably*, *perhaps*.
 - **Traps.**
   - ~~I'll call you when I will get there.~~ → *I'll call you when I get
-    there.*
+    there.* *Will* is not normally used in a time or condition clause;
+    where it stays is below.
   - ~~Will I open the window?~~ (an offer) → *Shall I open the window?*
     (British); *Should I open the window?* or *Do you want me to open
     the window?* (both varieties).
@@ -363,15 +377,16 @@ Struck through is the wrong form; the arrow gives the right one.
 ### Future perfect
 
 - **Form.** *will have* + past participle.
-- **Meaning.** A situation complete before a future moment, seen from
-  that moment. It may already be complete now.
+- **Meaning.** A situation before a future moment, seen from that moment.
+  An event is complete before it, and may already be complete now; a
+  state may last right up to it.
 - **Uses.**
   - Complete by a future time: *By the end of the month we'll have paid
     off the loan.*
-  - A state up to a future time: *In May she'll have lived here for
-    twenty years.*
-  - An assumption about the past: *Don't worry, he'll have found the
-    address.* (More usual in British English. **(unreviewed)**)
+  - A state up to a future time: *Next month I'll have had this job for
+    ten years.*
+  - An assumption that it has happened by now: *Don't worry, he'll have
+    found the address.* *You'll have heard the news by now.*
 - **Examples.** *The film will have started by the time we get there.*
   *I won't have finished by Monday.* *Will they have left by then?*
 - **Signal words.** *by Friday*, *by then*, *by the time*, *by 2030*,
@@ -403,9 +418,9 @@ Struck through is the wrong form; the arrow gives the right one.
 - **Traps.**
   - ~~I'll have been knowing him for ten years.~~ → *I'll have known him
     for ten years.*
-- **Note.** The least common of the twelve in speech and in writing
-  **(unreviewed: from the corpus grammars named below, not counted
-  here)**.
+- **Note.** It usually comes with *for* + a length of time. That it is
+  the least common of the twelve was taken out on 2026-12-27: no source
+  counts it.
 
 ## Beside the twelve
 
@@ -431,16 +446,18 @@ Struck through is the wrong form; the arrow gives the right one.
 
 - *used to* + base form: past habits and past states that are no longer
   so: *I used to play the violin.* *There used to be a bakery here.*
-- *would* + base form: repeated past actions, not states: *Every summer
-  we would rent a boat.*
+- *would* + base form: repeated past actions, not states, once the past
+  time is clear: *Every summer we would rent a boat.* *As children we
+  would play outside for hours.* With no past time in view, *we would
+  play* reads as a conditional.
 - Negative and question: *didn't use to*, *Did you use to …?* in careful
-  writing. *Didn't used to* is common, sounds the same, and is marked as
-  an error in writing by most usage guides. *Used not to* is formal
-  British English.
+  writing. *Didn't used to* is common and sounds the same, but many call
+  it a mistake. *Used not to* is formal British English.
 - *be used to* + noun or *-ing*: accustomed to. *get used to*: becoming
-  accustomed. *She's used to working nights.*
+  accustomed. *She's used to working nights.* *I'm used to the noise.*
 - Traps:
-  - ~~I would have a cat.~~ (a state) → *I used to have a cat.*
+  - ~~As a child I would have a dog.~~ (a state) → *As a child I used to
+    have a dog.*
   - ~~I use to walk to work.~~ (meaning in the past) → *I used to walk to
     work.*
   - ~~I'm used to work late.~~ → *I'm used to working late.*
@@ -475,10 +492,14 @@ even for "right now". By meaning:
 - Senses and seeming: *see, hear, smell, taste, seem, appear, sound*.
 - Having and containing: *have, own, belong, contain, consist, cost*.
 
+For what is seen or heard now, *can* is usual: *I can hear a train.*
+
 Many have a second, active meaning, which takes the continuous freely:
 *think* (opinion / considering), *have* (own / eat, take), *see*
 (understand / meet), *taste* and *smell* (quality / trying), *feel*,
-*look*, *weigh*, *expect*, *be* (character / behaviour now).
+*look*, *weigh*, *expect*, *be* (character / behaviour now). Of how a
+person is, *feel* takes either form with one meaning: *I feel ill*, *I'm
+feeling ill* (left off the page, to keep it short).
 
 In speech, verbs of feeling and wanting do take the continuous for a
 feeling that is new, growing or for now: *I'm loving this weather.*
@@ -490,13 +511,16 @@ that is outside the page's scope.
 ### *will* in time and condition clauses
 
 - After *when, if, unless, until, before, after, as soon as, once, by
-  the time, in case*, the present carries the future: *I'll call you
-  when I get there.* The present perfect says it is done first: *I'll
-  wait until she has finished.*
+  the time, in case*, the present normally carries the future: *I'll
+  call you when I get there.* The present perfect says it is done first:
+  *I'll wait until she has finished.*
 - *Will* stays when the clause is a question or a reported question:
   *I don't know when he'll be back.*
 - *Will* stays after *if* when it means "be willing" or "insist": *If
   you'll take a seat, the doctor will see you soon.*
+- *Will* stays after *if* when the clause names a result of the other
+  clause, not a condition that comes before it: *If it'll help, I'll
+  drive.*
 
 ### Present perfect or past simple
 
@@ -505,7 +529,9 @@ that is outside the page's scope.
 - *Today*, *this morning*, *this week*: the present perfect while the
   period runs and the event could still happen (*I've seen her twice
   this morning*, said at eleven); the past simple for an event at a
-  point now over (*I saw her this morning*, said in the afternoon).
+  point now over (*I saw her this morning*, said in the afternoon), or
+  when the period counts as over (*I didn't see her today*, said in the
+  evening).
 - *For* goes with both: *I've lived here for a year* (and still do);
   *I lived there for a year* (and no longer do).
 - A question with *when* asks for a finished time and takes the past
@@ -516,29 +542,32 @@ that is outside the page's scope.
 
 ### *for*, *since*, *ago*
 
-- *for* + a length of time; *since* + a starting point; *ago* after a
+- *for* + a length of time, often with the perfect but with any tense
+  (*I'm staying for a week*); *since* + a starting point; *ago* after a
   length, with the past simple: *two years ago*.
 - ~~since two years~~ → *for two years*.
 
 ### *been* and *gone*
 
-- *has been to*: went and is back. *has gone to*: went and is not back.
+- *has been to*: went and is back. *has gone to*: went and is not back
+  yet; the person may be there, or on the way.
 - In American English *gone* also appears for repeated visits: *I've
   gone there many times.* **(unreviewed)**
 
 ### Spelling of the endings
 
-- *-s*: *-es* after *s, z, sh, ch, x*, and in *goes*, *does*, *echoes*;
-  consonant + *y* becomes *-ies* (*studies*); vowel + *y* keeps it
-  (*plays*).
-- *-ing*: a silent *e* drops (*making*), but *being*, *seeing*,
-  *dyeing*; *ie* becomes *y* (*lying*, *dying*); a final consonant
-  doubles after one vowel letter in a stressed last syllable (*running*,
-  *beginning*), not otherwise (*visiting*, *raining*, *fixing*); *w*,
-  *x* and *y* never double.
+- *-s*: *-es* after *s, z, sh, ch, x*, and in *goes*, *does*, *echoes*,
+  but not after every *o* (*videos*); consonant + *y* becomes *-ies*
+  (*studies*); vowel + *y* keeps it (*plays*).
+- *-ing*: a silent *e* drops (*making*), but not in *dyeing*, nor an *e*
+  that is not silent (*being*, *seeing*); *ie* becomes *y* (*lying*,
+  *dying*); a final consonant doubles after one vowel letter in a
+  stressed last syllable (*running*, *beginning*), not otherwise
+  (*visiting*, *raining*); *w*, *x* and *y* never double (*showing*,
+  *fixing*, *playing*).
 - *-ed*: after *e*, add *d* (*loved*); consonant + *y* becomes *-ied*
   (*tried*); vowel + *y* keeps it (*played*), except *paid*, *said*,
-  *laid*; doubling as for *-ing* (*stopped*, *preferred*).
+  *laid*; doubling as for *-ing* (*stopped*, *planned*, *preferred*).
 - British English doubles a final *l* after one vowel even in an
   unstressed syllable (*travelled*, *travelling*, *cancelled*); American
   English does not (*traveled*, *traveling*, *canceled*).
@@ -550,10 +579,11 @@ that is outside the page's scope.
 
 - The past simple uses the second form, every perfect the third (the
   past participle); after *did*, the base form.
-- British and American: *got* (British) and *got* or *gotten*
-  (American) as past participle; *learnt / learned*, *dreamt /
-  dreamed*, *burnt / burned*, *spelt / spelled*: British has both,
-  American mostly the *-ed* form.
+- British and American: the past participle of *get* is *got* in British
+  English; in American English usually *gotten*, with *got* kept in *have
+  got* for possession. *Learnt / learned*, *dreamt / dreamed*, *burnt /
+  burned*, *spelt / spelled*: British has both, American mostly the
+  *-ed* form. The page has these in one line, without *dreamt*.
 
 ## What a drawing of each form may claim
 
@@ -565,15 +595,15 @@ is fixed; a ring is the reference moment.
 |---|---|---|---|---|
 | Past simple | one event (or a state or habit) | at a known past time | within that past time; nothing about now | none needed |
 | Past continuous | a stretch around a past moment | not stated | not stated | a ring at the past moment (a time or an event) |
-| Past perfect | an event before a past moment | before it; the time need not be known | before it | a ring at the past moment |
+| Past perfect | an event before a past moment | before it; the time need not be known | before it; a state may last right up to it | a ring at the past moment |
 | Past perfect continuous | a stretch up to a past moment | stated by *for* / *since*, or not | at or just before the ring; may go on | a ring at the past moment |
-| Present simple | true now and widely; repeats for a habit | not stated | not stated | now |
+| Present simple | true now, and often more widely; repeats for a habit | not stated | not stated | now |
 | Present continuous | a stretch around now | not stated | not stated; temporary | now |
 | Present perfect | an event or state in a stretch reaching now | the time is not said | its result or its period reaches now | now |
 | Present perfect continuous | a stretch up to now | stated or not | at now or just before; may go on | now |
-| Future simple | one event after now | after now | not stated | none needed |
+| Future simple | one event after now | after now, often at a stated time | not stated | none needed |
 | Future continuous | a stretch around a future moment | not stated | not stated | a ring at the future moment |
-| Future perfect | an event before a future moment | the time is not said; may be before now | before the ring | a ring at the future moment |
+| Future perfect | an event before a future moment | the time is not said; may be before now | before the ring; a state may last right up to it | a ring at the future moment |
 | Future perfect continuous | a stretch up to a future moment | often before now | at the ring; may go on | a ring at the future moment |
 
 ## Terms
@@ -638,6 +668,8 @@ no copy was opened page by page in this session, so no page is cited.
 Checked on the web on 2026-12-19: the usage notes on *didn't use to* /
 *didn't used to* (Merriam-Webster, Dictionary.com, Wiktionary); *Shall
 I …?* in British and American English (British Council, LearnEnglish).
+On 2026-12-27 the page was checked against Cambridge and Oxford: what was
+read, and how, is in the last section.
 
 ## Questions for the owner
 
@@ -1431,3 +1463,68 @@ on varieties and registers, where a native speaker's judgement is the
 point (*shall*, *gotten*, *didn't used to*, the shift in reported speech,
 *I'm loving it*, *I may have found them since*, *if I were / was*), and
 the lead, the grid's caption and the legend's words.
+
+## Check against Cambridge and Oxford 2026-12-27
+
+At the owner's word, the same check as the prepositions page had
+([prepositions.md](prepositions.md), same heading). Two readers who had
+not written the page (`linguist-english`, one for the twelve cards, the
+overview and the grid, one for the exceptions) looked for places where
+Cambridge Dictionary with its English Grammar Today, or Oxford Learner's
+Dictionaries, says otherwise; then Longman, Collins, Merriam-Webster and
+the British Council.
+
+**What it rests on.** Cambridge and Oxford refuse the project's page
+reader, so they were read as search summaries, never as pages; some
+Longman and British Council pages were opened. No line of the page names
+any of them.
+
+**Result.** The twenty irregular verbs are right, and no struck-out form
+is standard English in the sense meant. Two spelling rules gave wrong
+forms when followed as written; other lines were more absolute than the
+dictionaries, or a main use was missing. The owner read the list with
+its new wording and approved all of it. **Where this section and the
+text above differ, this section holds**, and the page follows it.
+
+| Where | Now on the page | Why |
+|---|---|---|
+| Spelling, *-ing* | Never doubled: *w, x, y*; *dyeing* keeps its *e* | The rule as written gave *fixxing*; Merriam-Webster, Cambridge |
+| Spelling, *-s* | *Goes, does, echoes*, but *videos* | Not every verb in *-o* takes *-es*; Oxford, Collins |
+| Spelling, *travelled* | The rule: British doubles a final *l* without stress | It read as a fact about one verb |
+| Stative verbs, five cards | "normally" | Cambridge: *want* in the perfect continuous; the page itself has *I've been wanting to tell you* |
+| Past and future perfect, their end | "A state may last right up to it" | Both, for *know, live, be married* |
+| Past perfect | A state lasting up to a past moment; *for, since* | A main use of both |
+| Present perfect continuous | "Usually" for how long; *live, work* take either | Both |
+| *Will* | An assumption about now; "not normally" in a time or condition clause | Both have the sense; the exceptions note has the cases where *will* stays |
+| Future perfect | "An assumption that it has happened by now" | It is about something already past |
+| Grid | *Simple*: a state too; *perfect*: "completed" taken out; *perfect continuous*: or on the activity | *We've had this car since 2019* is not completed |
+| *Today* | The past simple also when it counts as over | Cambridge |
+| Stative verbs, senses | *Can* for what is seen or heard now | Cambridge, Longman |
+| *Will* after *if* | Also when the clause names a result | Cambridge |
+| *Would* for habits | Once the past time is clear; both examples framed | Without a frame they read as conditionals |
+| *Didn't used to* | Many call it a mistake | Cambridge, Oxford |
+| *Be used to* | A noun too | Both |
+| *For, since, been, gone* | "Often used with"; *gone*: not back yet | *For* goes with every time; they may be on the way |
+| *Gotten* | American *usually* | Oxford, Cambridge, Longman |
+| *Learnt, learned* | One line, with *burnt* and *spelt* | Q50, which had not reached the page |
+
+A third reader then read the changed lines in their place. None was
+wrong; seven others no longer agreed with them and were changed too: the
+summaries of the past and the future perfect (a state as well as an
+event), "double as for *-ing*" under *-ed*, the heading "Normally no
+*will*", "past perfect" for "past perfect simple", and "British English"
+for "British" in two notes.
+
+**Taken out:** "the least common of the twelve", which no source counts.
+**Two examples changed**, being close to stock sentences of teaching
+books: *Look at those clouds* and *married for ten years*.
+
+**Left out, to keep the cards short** (the owner agreed): *I feel ill, I'm
+feeling ill*; the present simple for instructions and commentary; *will*
+for refusals (*the car won't start*).
+
+**What no dictionary settles:** *would* needing a named past time, which
+only their examples show; how far *were* after *if* is careful and how
+far formal; how many stative verbs now take *-ing* in speech, where Oxford
+goes further than Cambridge; *gone to* for repeated visits in American
+English, still **(unreviewed)**.

@@ -166,6 +166,17 @@ script and one tab too (11 of 7,879 reloads later than 3 s with ten
 browsers, none of 2,581 with one). Chromium and Firefox did not. It
 is not the site's; only fewer browsers at once made it rarer.
 
+The same day one whole run on Windows was slow in Firefox from end to
+end (a test took 8 s, by the median, and the run 7.4 minutes) and six
+Firefox tests ran out of time, four of them on the prepositions page.
+Nothing failed for another reason. The next run, with nothing changed,
+passed (6 s, 6.5 minutes); no other program was taking much of the PC
+then. What slowed the first is not known: it was not measured. What is
+known is where there is little room: the accessibility rules on the
+prepositions page take 30 to 36 s of their 60 in Firefox and 33 to 39 in
+WebKit, in a run that passes. If they run out again, the page is to be
+read by section, not the limit raised.
+
 Two runs of the suite at once break each other: each build empties
 `dist/`, Vitest holds `coverage/`, and the browser tests' server is
 on a fixed port (4173) that a second run reuses, from another
