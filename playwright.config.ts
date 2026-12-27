@@ -40,7 +40,16 @@ export default defineConfig({
     },
     {
       name: 'webkit',
-      use: { ...devices['Desktop Safari'], viewport: { width: 1700, height: 900 } },
+      use: {
+        ...devices['Desktop Safari'],
+        viewport: { width: 1700, height: 900 },
+        /* On Windows, WebKit's browser process takes the trace's pictures of every
+           open tab all the time, even of a still page: with two tabs at this size
+           one round trip to a page grew from 3 ms to 200, and the test that holds
+           two tabs open ran out of its 30 s with no step hanging (2026-12-27).
+           The trace keeps the page's own state at each step, not the film strip. */
+        ...(process.platform === 'win32' ? { trace: { mode: 'retain-on-failure', screenshots: false } } : {}),
+      },
       testIgnore: [/visual\.spec/, /offline\.spec/, /folder\.spec/],
     },
     { name: 'phone', use: { ...devices['Pixel 7'] }, testMatch: [/narrow\.spec/, /pages\.spec/, /a11y\.spec/] },
