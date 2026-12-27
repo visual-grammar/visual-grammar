@@ -2034,8 +2034,15 @@ Three Windows pictures renewed and looked at. The exceptions, the grid
 and two cards were looked at wide in light, and the grid, the exceptions
 and one card at 375 px in dark: no sideways scroll.
 
-Not shown: the Linux pictures; the owner's reading, which the page still
-waits for (decision #10).
+**The owner's reading**, 2026-12-27, of the page in the preview as it
+stands at 3c81523. Asked whether the drawings make sense, whether
+anything is confusing or too much, and whether any English sounds wrong,
+the owner wrote: "it looks good". With no finding of the linguist open,
+the page is **reviewed** (decision #10). The calls of variety and
+register were on the page they read, not asked about one by one; none
+was overturned.
+
+Not shown: the Linux pictures.
 
 ### 1.3 Contrast of every colour pair
 

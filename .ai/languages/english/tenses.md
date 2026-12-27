@@ -6,13 +6,14 @@ brief; it was not the source of what follows, and is reviewed against it
 at the end. The general rules are in [../../content.md](../../content.md);
 the variety and the terms in [../english.md](../english.md).
 
-Status, 2026-12-19: the linguist's brief and review. The whole file is
-**(unreviewed)** until the owner has read it (decision #10). Points the
-linguist could not confirm are marked **(unreviewed)** where they stand.
+Status, 2026-12-27: the page is reviewed: no finding of the linguist is
+open, and the owner read the page and found it good (decision #10). They
+read the page, not this file. Points the linguist could not confirm are
+marked **(unreviewed)** where they stand.
 
 On 2026-12-27 the text above the first review was brought into line with
 the last section, § Check against Cambridge and Oxford 2026-12-27. The
-owner approved that section's wording, and has not read the page yet.
+owner approved that section's wording, then read the page with it in.
 
 The page as built: its prose in `src/english/tenses.html`; its rules,
 examples and marks in `src/english/tenses/data.ts`; its fixed labels in

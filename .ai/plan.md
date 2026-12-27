@@ -69,7 +69,8 @@ thirty findings (1.1), and two of its three overview views, found close
 to a chart in the research folder, were removed on the owner's word
 (Q47). On 2026-12-20 the findings were fixed, the marks redrawn and the
 grid given drawings (Q51), and the linguist and the designer found
-nothing open (1.2); the owner's reading is still to come. The owner
+nothing open (1.2); on 2026-12-27 it was checked against Cambridge and
+Oxford, and the owner read it: it is reviewed (decision #10). The owner
 approved the site in the preview (0.8). Inputs are held to their first
 commit (0.34). The security review is done and the threat model agreed
 (0.12, #23); the repository will live in an organisation of the

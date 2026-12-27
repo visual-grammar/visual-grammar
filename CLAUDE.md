@@ -50,12 +50,13 @@ decided and written down (Q43). The designer reviewed the shell and its
 eight findings were fixed (0.23). The tenses page has a brief and the
 linguist's review (1.1); two overview views close to another's chart
 came off it (Q47); the review's fixes are built and looked at again,
-with drawings in its grid (1.2, Q51). The worker answers from its copy
-when the network has not begun within four seconds (0.55, Q52). The
-colours were measured and mended (1.3). The prepositions page is built,
-reviewed and read by the owner, and waits to be published (1.5 to 1.8).
-Next: 1.8, 1.4; 0.55 ends once CI shows Firefox's hang gone, 0.40 and
-0.54 once the token is regenerated.
+with drawings in its grid (1.2, Q51); the owner has read it, so it is
+reviewed (2026-12-27). The worker answers from its copy when the
+network has not begun within four seconds (0.55, Q52). The colours were
+measured and mended (1.3). The prepositions page is built, reviewed and
+read by the owner; it and the changed tenses page wait to be published
+(1.5 to 1.8). Next: 1.8, 1.4; 0.55 ends once CI shows Firefox's hang
+gone, 0.40 and 0.54 once the token is regenerated.
 See `.ai/plan.md`.
 
 ## Read these before changing anything
