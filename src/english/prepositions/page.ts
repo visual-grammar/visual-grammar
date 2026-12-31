@@ -8,6 +8,7 @@ import { BREAKS, FIRST, FIRST_KEYS, IDEAS, LEGEND, MAP_ROWS, PAIRS, PREPOSITIONS
 import { breaksHtml, cardsHtml, firstHtml, fortyHtml, ideasHtml, keysHtml, legendHtml, mapHtml, pairsHtml, timeLineHtml, varietiesHtml } from './markup.ts';
 import { TIME_LINE } from './scenes.ts';
 import { wirePanels } from '../../topic/panels.ts';
+import { fill } from '../../topic/parts.ts';
 
 /** What each container of the page holds. */
 const PARTS: Readonly<Record<string, () => string>> = {
@@ -27,10 +28,6 @@ const PARTS: Readonly<Record<string, () => string>> = {
 /** Starts the page: fills it and wires the map's panel.
     Throws if the document is not prepositions.html: a part it needs is missing. */
 export function init(doc: Document = document): void {
-  for(const [id, html] of Object.entries(PARTS)){
-    const el = doc.getElementById(id);
-    if(!el) throw new Error(`prepositions: the page has no #${id}`);
-    el.innerHTML = html();
-  }
+  fill(doc, 'prepositions', PARTS);
   wirePanels(doc);
 }

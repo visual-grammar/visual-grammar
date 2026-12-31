@@ -135,9 +135,12 @@ VoiceOver (1.4, 2026-12-31). Ten runs of CI passed with no page left
 hanging (0.55). Topic pages share one style file, and a new one has its
 template (1.9, #26); the built pages are checked harder (1.20), and a
 page can start no worker but the site's own (1.19, Q59);
-the Quantity and Conjunctions pages have their scope (Q56, Q57) and are
-read by the owner as finished pages (Q58); their briefs and drawings
-are settled (1.10, 1.11, 1.14, 1.15). Next: the two pages.
+the Quantity and Conjunctions pages have their scope (Q56, Q57), their
+briefs and their drawings (1.10, 1.11, 1.14, 1.15), and are built
+(1.12, 1.16) and reviewed by the linguist, the designer and the
+reviewer; the drawings of every topic page suit the computer's contrast
+mode (1.21). Next: the owner reads the two finished pages (Q58; 1.13,
+1.17), then all four (1.18).
 0.40 and 0.54 end once the token is regenerated.
 
 ## The phases

@@ -2267,9 +2267,9 @@ the Prepositions icon.
 Each has a file of its own, as every later topic will (Q43):
 [drawings/english-quantity.md](drawings/english-quantity.md) (1.11) and
 [drawings/english-conjunctions.md](drawings/english-conjunctions.md)
-(1.15), designed on 2026-12-31 and read by the linguist the same day;
-not built **(planned)**. The four topics are designed again for Arabic
-where the grammar differs (2.6, 2.10, 2.14, 2.18).
+(1.15), designed on 2026-12-31, read by the linguist, built (1.12, 1.16)
+and looked at as built the same day. The four topics are designed again
+for Arabic where the grammar differs (2.6, 2.10, 2.14, 2.18).
 
 ### Mixed directions
 

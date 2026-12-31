@@ -207,6 +207,10 @@ describe('the tables', () => {
     expect(list('#map-table tbody tr').map(r => list('td', r).map(c => list('a', c).map(a => [a.getAttribute('href'), said(a), must('b', a).textContent, ...list('.scene', a).map(s => s.dataset['scene'])]))))
       .toEqual(MAP_ROWS.map(r => [r.eggs, r.milk].map(c => c.map(w => [`#${w.to}`, w.text, w.text, ...(w.scene === undefined ? [] : [w.scene])]))));
     for(const c of list('#map-table td').filter(d => !d.querySelector('a'))) expect(c.textContent).toBe('–');
+    /* a screen reader may pass over a dash, so each one has words, in the map, in the table of forms and on the cards */
+    const dashes = list('td, dd').filter(c => c.textContent === '–');
+    expect(dashes.length).toBeGreaterThan(80);
+    expect(dashes.every(c => c.querySelector('[role="img"]')?.getAttribute('aria-label') === 'not possible')).toBe(true);
   });
 
   it('make the table of forms: a row for each word, a dash where it cannot stand', () => {

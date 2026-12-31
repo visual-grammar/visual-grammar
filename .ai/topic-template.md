@@ -78,7 +78,9 @@ laid out, and where it differs.
 
 A panel that scrolls sideways is wired with `wirePanels` from
 `src/topic/panels.ts`, so that the word the keyboard reaches shows
-whole. A module there is bundled into each page that imports it.
+whole. The keys, the legend and the points of two varieties are built by
+`src/topic/parts.ts`, and its `fill` puts a page's parts in place. A
+module there is bundled into each page that imports it.
 
 ## The tests
 

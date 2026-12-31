@@ -9,6 +9,7 @@ import type { ADVERBS, Conjunction, FIRST, Figure, Key, Pair, Use, VARIETIES, Wi
 import { iconSvg, lineOfTimeSvg, sceneSvg } from './draw.ts';
 import { scene } from './scenes.ts';
 import type { SceneId } from './scenes.ts';
+import { keysOf, legendOf, varietiesOf } from '../../topic/parts.ts';
 
 /* ---------- a scene ---------- */
 /** A scene where the words beside it say what it shows: hidden from a screen reader. */
@@ -22,13 +23,9 @@ export const firstHtml = (pairs: typeof FIRST): string => pairs.map(p => `
 <li><ul class="two">${p.pair.map(id => `<li>${drawn(id)}${phrase(captionHtml(id))}</li>`).join('')}</ul>${p.one ? `<p class="one">${WORDS.oneLink}</p>` : ''}</li>`).join('');
 
 /* ---------- the legend ---------- */
-export const keysHtml = (keys: readonly Key[]): string =>
-  keys.map(k => `<span>${iconSvg(k.icon)}<span><b>${k.name}</b> — ${k.means}</span></span>`).join('');
-export const legendHtml = (clusters: readonly { name: string; keys: readonly Key[] }[]): string => clusters.map(c => `
-<section class="cluster">
-  <h3>${c.name}</h3>
-  <div class="legend">${c.keys.map(k => `<div>${iconSvg(k.icon)}<span><b>${k.name}</b> — ${k.means}</span></div>`).join('')}</div>
-</section>`).join('');
+const icon = (k: Key): string => iconSvg(k.icon);
+export const keysHtml = (keys: readonly Key[]): string => keysOf(keys, icon);
+export const legendHtml = (clusters: readonly { name: string; keys: readonly Key[] }[]): string => legendOf(clusters, icon);
 
 /* ---------- the thirty at a glance ---------- */
 const tileHtml = (c: Conjunction): string =>
@@ -119,9 +116,4 @@ export const adverbsHtml = (all: typeof ADVERBS): string => all.map(a => `
 </div>`).join('');
 
 /* ---------- British and American ---------- */
-export const varietiesHtml = (points: typeof VARIETIES): string => points.map(v => `
-<div>
-  <h3>${v.name}</h3>
-  <p><strong>${WORDS.british}</strong> ${v.british}</p>
-  <p><strong>${WORDS.american}</strong> ${v.american}</p>
-</div>`).join('');
+export const varietiesHtml = (points: typeof VARIETIES): string => varietiesOf(points, WORDS);

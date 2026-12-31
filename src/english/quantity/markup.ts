@@ -9,6 +9,7 @@ import type { Drawn, Figure, Form, Key, MAP_ROWS, NumberLine, Pair, SAME_EGGS, S
 import { iconSvg, sceneSvg } from './draw.ts';
 import { says, scene } from './scenes.ts';
 import type { SceneId } from './scenes.ts';
+import { keysOf, legendOf, varietiesOf } from '../../topic/parts.ts';
 
 /* ---------- a scene ---------- */
 /** The class of a scene's box: a jug alone is half as wide as the others, so that one unit is as long in both. */
@@ -31,13 +32,9 @@ export const stepsHtml = (steps: typeof STEPS): string => `
 export const sameEggsHtml = (same: typeof SAME_EGGS): string => same.map(s => `<li>${drawn(s.scene)}<b>${s.word}</b></li>`).join('');
 
 /* ---------- the legend and the keys ---------- */
-export const keysHtml = (keys: readonly Key[]): string =>
-  keys.map(k => `<span>${iconSvg(k.icon)}<span><b>${k.name}</b> — ${k.means}</span></span>`).join('');
-export const legendHtml = (clusters: readonly { name: string; keys: readonly Key[] }[]): string => clusters.map(c => `
-<section class="cluster">
-  <h3>${c.name}</h3>
-  <div class="legend">${c.keys.map(k => `<div>${iconSvg(k.icon)}<span><b>${k.name}</b> — ${k.means}</span></div>`).join('')}</div>
-</section>`).join('');
+const icon = (k: Key): string => iconSvg(k.icon);
+export const keysHtml = (keys: readonly Key[]): string => keysOf(keys, icon);
+export const legendHtml = (clusters: readonly { name: string; keys: readonly Key[] }[]): string => legendOf(clusters, icon);
 
 /* ---------- the twenty-eight at a glance ---------- */
 /** What stands at the glance: all of a card's drawings but those that are on the card alone. */
@@ -53,10 +50,13 @@ export const glanceHtml = (all: readonly Word[]): string => GROUPS.map(g => `
   <ul class="tiles">${all.filter(w => w.group === g.id).map(tileHtml).join('')}</ul>
 </div>`).join('');
 
+/** Where a word cannot stand: a dash to the eye; to a screen reader, which may pass over a dash, words. */
+const NONE = `<span role="img" aria-label="${WORDS.noneSaid}">${WORDS.none}</span>`;
+
 /* ---------- the map by meaning ---------- */
 export function mapHtml(rows: typeof MAP_ROWS): string {
   const link = (w: Way): string => `<a href="#${w.to}">${w.scene === undefined ? '' : drawn(w.scene)}<b>${w.text}</b></a>`;
-  const cell = (ways: readonly Way[]): string => `<td>${ways.length ? ways.map(link).join('') : WORDS.none}</td>`;
+  const cell = (ways: readonly Way[]): string => `<td>${ways.length ? ways.map(link).join('') : NONE}</td>`;
   return `<thead><tr>${MAP_COLUMNS.map(c => `<th scope="col">${c}</th>`).join('')}</tr></thead>`
     + `<tbody>${rows.map(r => `<tr><th scope="row">${r.want}</th>${cell(r.eggs)}${cell(r.milk)}</tr>`).join('')}</tbody>`;
 }
@@ -71,7 +71,7 @@ export function tableHtml(t: Table): string {
   return `<thead${is('rowgroup')}>${row(t.heads.map(h => h ? `<th scope="col"${is('columnheader')}>${h}</th>` : `<td${is('cell')}></td>`).join(''))}</thead>`
     + `<tbody${is('rowgroup')}>${t.rows.map(r => row(r.map((c, i) => i ? `<td${is('cell')}>${c}</td>` : `<th scope="row"${is('rowheader')}>${c}</th>`).join(''))).join('')}</tbody>`;
 }
-const formText = (f: Form): string => f ?? WORDS.none;
+const formText = (f: Form): string => f ?? NONE;
 export const formHtml = (all: readonly Word[]): string => tableHtml({ heads: ['Word', ...FORM_COLUMNS], rows: all.map(w => [w.word, ...w.form.map(formText)]) });
 
 /* ---------- the cards ---------- */
@@ -143,9 +143,4 @@ export const numbersHtml = (lines: readonly NumberLine[]): string => lines.map(n
 </div>`).join('');
 
 /* ---------- British and American ---------- */
-export const varietiesHtml = (points: typeof VARIETIES): string => points.map(v => `
-<div>
-  <h3>${v.name}</h3>
-  <p><strong>${WORDS.british}</strong> ${v.british}</p>
-  <p><strong>${WORDS.american}</strong> ${v.american}</p>
-</div>`).join('');
+export const varietiesHtml = (points: typeof VARIETIES): string => varietiesOf(points, WORDS);

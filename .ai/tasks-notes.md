@@ -2604,6 +2604,100 @@ built page (1.13, 1.17).
 2026-12-31: designed, read and changed with that of Quantity; the
 evidence is under 1.11.
 
+### 1.12 Quantity: the page
+
+2026-12-31, by `frontend` from the brief and the drawings:
+`src/english/quantity.html` with its script. A first drawing from none to
+all, twenty-eight words at a glance in six groups, a map by meaning,
+countable or not, the forms and agreement, a card for each word, the sets
+that are confused, the lines beside a number, British and American. A
+change to shared code came with it: a word the keyboard reaches in a wide
+table is not left under the first column, which stays in sight.
+
+Joined with Conjunctions on one branch, so that the owner runs the Linux
+pictures once and approves one deploy. All four English topics are ready
+now, so the tests of how a planned topic looks take a site map with one
+topic planned, or the Arabic page.
+
+What the pages share grew with the third and the fourth: the rules they
+had copied from one another are in `topic.css`, 9,949 bytes of its
+10,000, and the keys, the legend, the two varieties and the filling of a
+page in `src/topic/parts.ts`. Every element's computed style was compared
+before and after on the four pages, wide, narrow, dark and printed: the
+same, but for the tenses page, where a heading now stays with what
+follows it on paper and a jump to a group stops 20 px higher.
+
+Decided (Q43): the headings of the map, the confused words, the varieties
+and the closing note are those of its sister pages.
+
+Run on the joined branch: types and lint clean; 1931 unit, DOM, built-site
+and repository tests, coverage 98 / 95.47 / 98.8 / 97.99; browsers, 845
+passed: Chromium and phone 354, WebKit and iPhone 249, Firefox 242. The 62
+skipped name their reason. Eleven new Windows pictures, each looked at.
+
+### 1.13 Quantity: the reviews
+
+2026-12-31. `linguist-english` read the page twice: 68 findings, twenty
+of them wrong statements, then eleven more on what the corrections had
+said too broadly; all 79 are built word for word, no finding is open, and
+all twenty-eight drawings were true to their words. The gravest: a rule
+on *of* that its own table contradicted, *whole milk* and *all day*
+missing from the forms, and good English struck out (*the half of the
+cake*, *many peoples*).
+
+`designer` looked at the page as built, asked for seventeen changes and
+confirmed them. `reviewer`, who had not seen the page, found nothing that
+must be fixed; tabbed through the wide tables of this page and of
+Prepositions at four widths in Chromium and Firefox; and planted nine
+faults, of which the tests caught six. The three are caught now: a phrase
+of the map without a drawing that leads to the wrong card (two), and a
+first column that lets the phrases show through. Mended with them: a dash
+for "cannot stand" has words for a screen reader, and a long word on a
+card stays in its column in a wide font.
+
+Every scene, number line and pair is built again by a test from the
+tables of the drawings file and compared; 28 wrong pictures were caught.
+
+Left: the owner's reading (Q58) and the publishing. For the first
+right-to-left page (2.5): `kept` in `src/topic/panels.ts` takes the
+column that stays to be at the left. Not checked: a real screen reader, a
+printed sheet by eye.
+
+### 1.16 Conjunctions: the page
+
+2026-12-31, by `frontend`: `src/english/conjunctions.html` with its
+script. Six pairs in the first drawing, thirty words at a glance in five
+groups, a map, how the sentence is built, a card for each word, the words
+that are confused, linking adverbs (Q57), where the pattern breaks,
+British and American. Run with Quantity: the evidence is under 1.12.
+
+Decided (Q43): in the map each row of time draws its own word's line,
+since one shared picture was untrue of *before*; *unless* is labelled
+"Except in one case".
+
+### 1.17 Conjunctions: the reviews
+
+2026-12-31. `linguist-english` read the page twice: 67 findings and five
+more, twelve of them wrong statements, all 72 built word for word, none
+open. A part of the sentence is now "true", "not true" or "open", and no
+longer "so", which is one of the thirty words.
+
+`designer` asked for ten changes and confirmed them, and had the first
+key stand in columns. `reviewer`, who had not seen the page, found all 42
+scenes as the design's tables have them, and nothing that must be fixed.
+Of twelve faults they planted seven passed every test, all of them wrong
+pictures: the tests held the states of a scene and not its parts. Every
+scene is held to every column of the tables now, and those seven and 21
+more were caught. The drawings in contrast mode, which that review found,
+are 1.21; a struck example, which a screen reader reads as if it were
+right, on all four pages, is 1.22.
+
+Left: the owner's reading (Q58) and the publishing. Small and left as it
+is: on paper a row with a very long card may break across two sheets, on
+Prepositions too; in the map at 320 px the column "Also" is out of sight
+until it is scrolled to. Not checked: a real screen reader, a printed
+sheet by eye.
+
 ## Session log
 
 ### 2026-12-12

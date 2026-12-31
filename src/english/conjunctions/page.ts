@@ -7,6 +7,7 @@
 import { ADVERBS, ADVERB_FIGURES, CONJUNCTIONS, FIRST, FIRST_KEYS, LEGEND, MAP, PAIRS, VARIETIES } from './data.ts';
 import { adverbsHtml, cardsHtml, figuresHtml, firstHtml, keysHtml, legendHtml, mapHtml, pairsHtml, thirtyHtml, varietiesHtml } from './markup.ts';
 import { wirePanels } from '../../topic/panels.ts';
+import { fill } from '../../topic/parts.ts';
 
 /** What each container of the page holds. */
 const PARTS: Readonly<Record<string, () => string>> = {
@@ -25,10 +26,6 @@ const PARTS: Readonly<Record<string, () => string>> = {
 /** Starts the page: fills it and wires the map's panel.
     Throws if the document is not conjunctions.html: a part it needs is missing. */
 export function init(doc: Document = document): void {
-  for(const [id, html] of Object.entries(PARTS)){
-    const el = doc.getElementById(id);
-    if(!el) throw new Error(`conjunctions: the page has no #${id}`);
-    el.innerHTML = html();
-  }
+  fill(doc, 'conjunctions', PARTS);
   wirePanels(doc);
 }

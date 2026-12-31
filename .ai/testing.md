@@ -42,7 +42,7 @@ runs, in this order, and stops at the first that fails:
 | The release | `tests/e2e/release.spec.ts` | Chromium, Firefox and WebKit, on two builds the test makes and serves itself with `max-age=600` and an `ETag`, as Pages does (`releases.ts`): an open page learns of a new release within the hour (Playwright's clock) and Refresh brings it in; the check carries no cookie or referrer and the worker keeps no copy of it; a page opened after a deploy runs the new shell past the browser's cache (Chromium, Firefox: a worker runs); a host still behind loads once and offers it again; closed, it stays away in another tab and on the next page while settings offers Refresh; the keyboard; where it sits; a phone and a drawer; print; the accessibility rules with it shown and in settings |
 | From a folder | `tests/e2e/folder.spec.ts` | Chromium: `dist/` opened with no server draws and links |
 | Accessibility rules | `tests/e2e/a11y.spec.ts` | axe-core, WCAG 2.1 A and AA: every page in both themes, the chrome on every tone, settings open, a drawer open, panes compact; and the colours of the drawings on every topic page in contrast mode, on a dark and a light ground, against the theme chosen (not in WebKit, which has none; in Firefox only the light ground, since Playwright's Firefox keeps a white one). Contrast included, for text on a plain colour; text on a tone's gradient is worked out by `tone-contrast.test.ts` instead |
-| Screenshots | `tests/e2e/visual.spec.ts` | Chromium: pages, a tense card, settings up to date and with a new version ready, the refresh notice wide in both themes, on a phone and under its drawer, every tone, both panes compact on a tone, a phone with its drawer, the tenses overview at 320 px, the grid with its drawings, the present simple's card, the top of the prepositions page, its forty in both themes, the card of *over* and, at 320 px, of *in*, compared with the pictures kept in `tests/e2e/__screenshots__/`. Settings and the notice are taken on a build stamped by the test, so a new version or commit changes no picture |
+| Screenshots | `tests/e2e/visual.spec.ts` | Chromium: pages, a tense card, settings up to date and with a new version ready, the refresh notice wide in both themes, on a phone and under its drawer, every tone, both panes compact on a tone, a phone with its drawer, the tenses overview at 320 px, the grid with its drawings, the present simple's card, the top of the prepositions page, its forty in both themes, the card of *over* and, at 320 px, of *in*, the top of the quantity and the conjunctions pages, their words at a glance in both themes, the lines beside a number, the cards of *each* and *while* and, at 320 px, of *any* and *in case*, compared with the pictures kept in `tests/e2e/__screenshots__/`. Settings and the notice are taken on a build stamped by the test, so a new version or commit changes no picture |
 | Security rules | spread over the above | No request leaves the site (browser); no other host in the built files (site); the content security policy first in every page (site), obeyed by each engine (browser); no cookie, no storage beyond five keys, the fifth only a full commit (unit, DOM, browser); `release.json` asked with no cookie, referrer or query, read to 1 KB and to exact patterns, nothing of it shown (unit, DOM, browser); `fetch` in one module of the shell (lint, repository); the preview server serves nothing outside its folder, nothing a link takes out of it, and nothing to a request for another host (unit); the build stops at a link and git tracks none (unit, repository); the build loads no file from outside `src/`, from `topics-research/` or that names a source map into a script, and reads no TypeScript settings but the project's (unit); the worker touches only this site's caches, answers only under its scope, never `release.json`, and keeps only the files of its list (unit) |
 | Weight | `tests/site/` | The shell under 40 kB, `site.css` under 8 kB, `topic.css` under 10 kB, the worker under 3 kB, a topic page with its script under 160 kB |
 
@@ -74,15 +74,19 @@ contract 10):
    every mark lies on its axis; the markup inside strings is the
    small set the page uses, and closed.
 2. `tests/unit/<language>-<topic>-draw.test.ts`: the drawing code, as
-   functions.
+   functions; and every scene held, part by part, to the tables of its
+   file under `.ai/drawings/`, read by the test and not copied into it.
+   On the conjunctions page the states alone were held at first, and
+   seven of twelve wrong pictures planted by the review passed (1.17).
 3. `tests/dom/<language>-<topic>-page.test.ts`: the page, with its real HTML.
 4. `tests/e2e/<language>-<topic>.spec.ts`: what a reader does on it.
 
 The built-site tests, the style tests and the browser tests that open
 every page read the site map, so they pick a new page up with no change
-(1.9, 2026-12-31). A new language is added to the lists in
-`tests/unit/site.test.ts`, written by hand on purpose: they say what the
-map should hold.
+(1.9, 2026-12-31). The tests of how a planned topic looks take a site
+map with one topic planned, not the site's own (1.13). A new language is
+added to the lists in `tests/unit/site.test.ts`, written by hand on
+purpose: they say what the map should hold.
 
 ## Screenshots
 

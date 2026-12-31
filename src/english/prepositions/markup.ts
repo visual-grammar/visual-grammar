@@ -9,6 +9,7 @@ import type { Figure, Idea, Key, MAP_ROWS, Pair, Point, Preposition, VARIETIES }
 import { iconSvg, sceneSvg, timeLineSvg } from './draw.ts';
 import { scene } from './scenes.ts';
 import type { SceneId, TimeLine } from './scenes.ts';
+import { keysOf, legendOf, varietiesOf } from '../../topic/parts.ts';
 
 /* ---------- a scene ---------- */
 /** A scene where the words beside it say what it shows: hidden from a screen reader. */
@@ -23,13 +24,9 @@ export const firstHtml = (words: readonly { word: string; scene: SceneId }[]): s
 export const timeLineHtml = (t: TimeLine): string => `<div class="time-line" role="img" aria-label="${t.says}">${timeLineSvg(t)}</div>`;
 
 /* ---------- the legend ---------- */
-export const keysHtml = (keys: readonly Key[]): string =>
-  keys.map(k => `<span>${iconSvg(k.icon)}<span><b>${k.name}</b> — ${k.means}</span></span>`).join('');
-export const legendHtml = (clusters: readonly { name: string; keys: readonly Key[] }[]): string => clusters.map(c => `
-<section class="cluster">
-  <h3>${c.name}</h3>
-  <div class="legend">${c.keys.map(k => `<div>${iconSvg(k.icon)}<span><b>${k.name}</b> — ${k.means}</span></div>`).join('')}</div>
-</section>`).join('');
+const icon = (k: Key): string => iconSvg(k.icon);
+export const keysHtml = (keys: readonly Key[]): string => keysOf(keys, icon);
+export const legendHtml = (clusters: readonly { name: string; keys: readonly Key[] }[]): string => legendOf(clusters, icon);
 
 /* ---------- the forty at a glance ---------- */
 const tileHtml = (p: Preposition): string =>
@@ -125,9 +122,4 @@ export const breaksHtml = (b: { time: readonly Point[]; place: readonly Point[] 
   pointsHtml(WORDS.inTime, b.time) + pointsHtml(WORDS.inPlace, b.place);
 
 /* ---------- British and American ---------- */
-export const varietiesHtml = (points: typeof VARIETIES): string => points.map(v => `
-<div>
-  <h3>${v.name}</h3>
-  <p><strong>${WORDS.british}</strong> ${v.british}</p>
-  <p><strong>${WORDS.american}</strong> ${v.american}</p>
-</div>`).join('');
+export const varietiesHtml = (points: typeof VARIETIES): string => varietiesOf(points, WORDS);

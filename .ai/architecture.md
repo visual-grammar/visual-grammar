@@ -21,13 +21,14 @@ src/                          the site's source
     site.css                  styles of the generated pages
     topic.css                 what every topic page shares: colours, type, panels, cards, notes (#26)
     icons/                    the app's icons, drawn by tools/make-icons.ts
-  topic/                      small modules a topic page's script may import (panels.ts)
+  topic/                      small modules a topic page's script may import (panels.ts, parts.ts)
   english/
     index.html                the English page: its topics
     tenses.html               a topic page: markup, and the style of what it draws
     tenses.ts, tenses/        that page's script: data, drawing, wiring
     prepositions.html         the second topic page, laid out the same way
     prepositions.ts, prepositions/  its script; its scenes in scenes.ts, apart from the words
+    quantity.*, conjunctions.*  the third and the fourth, the same way
     topics-research/          reference images, never in git, never built (#16)
   arabic/
     index.html                the Arabic page: its topics, all planned

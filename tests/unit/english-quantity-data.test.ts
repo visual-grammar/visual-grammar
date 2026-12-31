@@ -192,6 +192,14 @@ describe('the map by meaning', () => {
     }
   });
 
+  it('leads each phrase with no drawing to the card that speaks of it', () => {
+    /* written by hand: nothing in the data ties such a phrase to its card */
+    const led = MAP_ROWS.flatMap(r => [...r.eggs, ...r.milk]).filter(w => w.scene === undefined).map(w => [w.text, w.to]);
+    expect(led).toEqual([['eggs', 'countable'], ['milk', 'countable'], ['any milk', 'any'], ['not any eggs', 'any'], ['not any milk', 'any'], ['many eggs', 'many'], ['so much milk', 'much'],
+      ['not many eggs', 'few'], ['not much milk', 'little'], ['not enough eggs', 'too-many'], ['too few eggs', 'too-many'], ['not enough milk', 'too-many'], ['too little milk', 'too-many'],
+      ['as many eggs as …', 'more'], ['as much milk as …', 'more']]);
+  });
+
   it('gives every phrase with a drawing its own word\'s scene, and leaves under another\'s only what is another name for it', () => {
     for(const w of MAP_ROWS.flatMap(r => [...r.eggs, ...r.milk])) if(w.scene !== undefined && !w.scene.startsWith('x.')) expect(w.scene.startsWith(`${w.to}.`), w.text).toBe(true);
     /* a phrase with no drawing is read as a second name for the drawing over it, so it must be true of that one */

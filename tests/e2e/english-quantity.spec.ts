@@ -162,6 +162,11 @@ test('keeps the meaning of a row of the map in sight while its phrases scroll, a
   await map.evaluate(el => { el.scrollLeft = 80; });
   expect(await map.evaluate(el => el.scrollLeft)).toBeGreaterThan(20);
   expect(await heads()).toEqual(before);
+  /* and on a ground of its own, that of the panel, or the phrases would show through it */
+  const grounds = await map.evaluate(el => [...el.querySelectorAll('tbody th')].map(h => getComputedStyle(h).backgroundColor));
+  const panel = await page.locator('#map .panel').evaluate(el => getComputedStyle(el).backgroundColor);
+  expect(panel).toMatch(/^rgb\(/);
+  expect(new Set(grounds)).toEqual(new Set([panel]));
   const forms = page.getByRole('region', { name: 'The twenty-eight words, with a noun and without one' });
   await forms.focus();
   await page.keyboard.press('ArrowRight');

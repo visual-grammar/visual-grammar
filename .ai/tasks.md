@@ -71,15 +71,16 @@
 - [x] 1.19 Workers under the policy: the architect weighs a `worker-src` naming the site's `sw.js` alone, then the owner decides (SEC-019, SEC-009, #24)
 - [x] 1.20 The built-site tests read `srcset` and allow only the shell's script and the page's own (SEC-020, SEC-022)
 - [x] 1.21 The drawings of a topic page stand out in the computer's contrast mode, whatever theme is chosen
+- [ ] 1.22 A struck wrong example says that it is wrong to a screen reader, on every topic page
 - [x] 1.9 Decide what topic pages share, from two real pages; write the topic template
 - [x] 1.10 Quantity: the brief
 - [x] 1.11 Quantity: the drawing vocabulary
-- [ ] 1.12 Quantity: build the page
-- [ ] 1.13 Quantity: language review and general review; publish
+- [x] 1.12 Quantity: build the page
+- [~] 1.13 Quantity: language review and general review; publish
 - [x] 1.14 Conjunctions: the brief
 - [x] 1.15 Conjunctions: the drawing vocabulary
-- [ ] 1.16 Conjunctions: build the page
-- [ ] 1.17 Conjunctions: language review and general review; publish
+- [x] 1.16 Conjunctions: build the page
+- [~] 1.17 Conjunctions: language review and general review; publish
 - [ ] 1.18 Phase exit: the owner reads all four pages
 
 ## Phase 2: Arabic

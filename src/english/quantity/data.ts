@@ -37,7 +37,7 @@ export interface Word {
 
 /** The page's fixed words. */
 export const WORDS = {
-  forms: 'With a noun, and without one', none: '–',
+  forms: 'With a noun, and without one', none: '–', noneSaid: 'not possible',
   usage: 'Usage', signals: 'Signal words', also: 'Related words', watch: 'Watch out',
   bothRight: 'Both right:', british: 'British:', american: 'American:',
   amountIs: 'The amount is', numberIn: 'Is the number itself in?',

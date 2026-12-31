@@ -7,6 +7,7 @@
 import { AGREEMENT, COUNTED, FIRST_KEYS, KINDS, LEGEND, MAP_ROWS, MEANINGS, NUMBERS, NUMBER_KEYS, PAIRS, QUANTITY, SAME_EGGS, STEPS, SURPRISES, UNITS, VARIETIES } from './data.ts';
 import { cardsHtml, countedHtml, formHtml, glanceHtml, keysHtml, legendHtml, mapHtml, numbersHtml, pairsHtml, sameEggsHtml, stepsHtml, tableHtml, varietiesHtml } from './markup.ts';
 import { wirePanels } from '../../topic/panels.ts';
+import { fill } from '../../topic/parts.ts';
 
 /** What each container of the page holds. */
 const PARTS: Readonly<Record<string, () => string>> = {
@@ -33,10 +34,6 @@ const PARTS: Readonly<Record<string, () => string>> = {
 /** Starts the page: fills it and wires its panels.
     Throws if the document is not quantity.html: a part it needs is missing. */
 export function init(doc: Document = document): void {
-  for(const [id, html] of Object.entries(PARTS)){
-    const el = doc.getElementById(id);
-    if(!el) throw new Error(`quantity: the page has no #${id}`);
-    el.innerHTML = html();
-  }
+  fill(doc, 'quantity', PARTS);
   wirePanels(doc);
 }
