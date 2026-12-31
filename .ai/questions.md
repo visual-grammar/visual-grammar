@@ -58,12 +58,15 @@ A number is never reused.
 | Q53 | Which uses of English prepositions does the Prepositions page cover (1.5)? | Place, movement and time, other uses in a short note; those plus means, agent, cause and possession; place and movement only | 2026-12-25: place, movement and time (the recommendation) | languages/english/prepositions.md § Scope |
 | Q54 | How many prepositions does the page draw (1.5)? | About 40, the everyday set; about 20, the most used; about 60, with formal ones | 2026-12-25: about 40 (the recommendation) | languages/english/prepositions.md § Scope |
 | Q55 | What does the page do with phrasal verbs (*give up*) and fixed pairs (*depend on*) (1.5)? | Leave them out, with one line saying the word belongs to the verb or adjective; a short list of common pairs; include both | 2026-12-25: leave out, with one line (the recommendation) | languages/english/prepositions.md § Scope |
+| Q8 | Once two topic pages exist, what do they share? The two repeat 58 lines of style word for word. | One shared style file, each page keeping its own drawings; nothing but the shell, as before; styles and a drawing library | 2026-12-31: one shared style file (the recommendation) | #26 |
+| Q56 | How far does the Quantity page go into articles (1.10)? | Only where they count: *a/an* as one of a kind, no article for the uncountable and the general, one line saying *the* is left out; articles in full; no articles at all | 2026-12-31: only where they count (the recommendation) | languages/english/quantity.md § Scope |
+| Q57 | Does the Conjunctions page cover linking adverbs, *however*, *therefore* (1.14)? | A short section, each beside the conjunction it is confused with; in full; left out, with one line | 2026-12-31: a short section (the recommendation) | languages/english/conjunctions.md § Scope |
+| Q58 | When does the owner read the Quantity and Conjunctions work? | The finished pages, before they are published; each brief first, then the page | 2026-12-31: the finished pages (the recommendation) | 1.10 to 1.17 |
 
 ## Open
 
 | Q | Question | Options (recommended first) | Needed by | Answer |
 |---|---|---|---|---|
-| Q8 | Once two topic pages exist, what do they share? | The colour and type tokens in one stylesheet, drawing code staying in each page; nothing but the shell, as now; tokens and a small drawing library | 1.9 | |
 | Q9 | Which Arabic does the site draw? | Modern Standard Arabic; Modern Standard with notes on Egyptian usage; a spoken dialect as its own language later | 2.1 | |
 | Q10 | How are Arabic examples marked for a reader who is learning? | Full vowel marks on every example and an English translation under it, no transliteration; the same plus a transliteration that can be switched on; vowel marks only where a word would be misread | 2.1 | |
 | Q11 | On an Arabic page, which way does a timeline run? The explanations are in English, the examples in Arabic. | Left to right, as on the English pages, while the explanations are English; right to left; each page decides | 2.3 | |

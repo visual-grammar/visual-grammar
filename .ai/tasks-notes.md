@@ -2243,7 +2243,14 @@ overview's names keep 22 px from the axis; set for print from the dark
 theme, the cards are white, the bar is gone and the grid ends 21 px
 inside the sheet.
 
-Still open: what a screen reader says, which needs one run by hand.
+Closed 2026-12-31. The owner followed a list of six steps with
+VoiceOver on an iPhone, at the public address, and said all of it was
+as described: the top bar; the topics menu, with "planned" beside the
+other two; the legend, its words alone; the filters, saying which is
+pressed; the drawing of the past simple, its start and end; the first
+drawing of *on*. And before that, without VoiceOver, the gear's name
+under a finger that holds. Not heard: NVDA, a desktop, the refresh
+notice's status (design.md § The release and the refresh notice).
 
 ### 1.5 Prepositions: the brief
 

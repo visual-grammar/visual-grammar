@@ -129,10 +129,13 @@ light, fades that say "not stated" by their broken shape, a focus ring
 on the filters. The prepositions page was drawn, built, reviewed and
 read by the owner the same day (1.5 to 1.8), and published with the
 tenses page as checked against Cambridge and Oxford. The keyboard's
-faults are mended, the tenses page prints whole, and the names of the
-icons show on Tab and touch (1.4), which waits for one run with a
-screen reader. Ten runs of CI passed with no page left hanging (0.55).
-Next: 1.9 and 1.10. 0.40 and 0.54 end once the token is regenerated.
+faults are mended, the tenses page prints whole, the names of the
+icons show on Tab and touch, and the owner heard the pages with
+VoiceOver (1.4, 2026-12-31). Ten runs of CI passed with no page left
+hanging (0.55). Topic pages come to share one style file (Q8, 1.9);
+the Quantity and Conjunctions pages have their scope (Q56, Q57) and are
+read by the owner as finished pages (Q58). Next: 1.9, 1.10 and 1.14.
+0.40 and 0.54 end once the token is regenerated.
 
 ## The phases
 

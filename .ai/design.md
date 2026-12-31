@@ -233,7 +233,7 @@ button in the bar, its shadow on the page side only.
   opened. The open pane, the drawer and the language page still list
   every planned topic with the word "planned". In the compact pane a
   screen reader had no words for them either, their label and tag
-  being hidden (to verify, 1.4). For the owner to overturn (Q43); if
+  being hidden **(to verify)**. For the owner to overturn (Q43); if
   so, the fallback is the icon in full `--c-ink-2` inside a dashed
   1 px ring of the same ink, the dash saying "not yet" as on the home
   page's "Add a language".
@@ -843,8 +843,9 @@ as what it names: a thin bar, breaking up at both ends.
 
 Heard: each icon has `aria-hidden="true"` (built 2026-12-20, after
 the review below), so that a screen reader hears the words alone
-("Dot — one complete event"); a DOM test holds the attributes. What
-a screen reader really says is **(to verify, 1.4)**.
+("Dot — one complete event"); a DOM test holds the attributes. The
+owner heard the words alone with VoiceOver on an iPhone, 2026-12-31
+(1.4).
 
 #### The twelve, as drawn
 
@@ -1327,8 +1328,8 @@ a time pressed: its swatch in a 2 px --surface ring
   presses one and releases the others (as built).
 - **Heard.** "Filter by time", a group, then each a toggle button,
   pressed or not (`aria-pressed`, as built). The swatch is an empty
-  `<i>`: nothing is heard for it, and the label says the time. What
-  a screen reader really says is **(to verify, 1.4)**.
+  `<i>`: nothing is heard for it, and the label says the time. The
+  owner heard it so with VoiceOver on an iPhone, 2026-12-31 (1.4).
 - **Tokens.** `--surface`, `--border`, `--ink` and the three time
   colours; the page shows under the ring. No new one.
 - **Directions.** On a right-to-left page the swatch moves to the

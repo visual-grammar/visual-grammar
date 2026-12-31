@@ -56,8 +56,9 @@ network has not begun within four seconds (0.55, Q52). The colours were
 measured and mended (1.3). The prepositions page is built, reviewed and
 read by the owner; it and the changed tenses page are published
 (1.5 to 1.8). The keyboard's faults and the printed page are mended
-(1.4), published, which waits for one run with a screen reader. Next:
-1.9; 0.40 and 0.54 end once the token is regenerated.
+and published, and the owner heard the pages with VoiceOver (1.4).
+Next: 1.9, 1.10 and 1.14; 0.40 and 0.54 end once the token is
+regenerated.
 See `.ai/plan.md`.
 
 ## Read these before changing anything
