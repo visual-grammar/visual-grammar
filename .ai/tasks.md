@@ -68,7 +68,7 @@
 - [x] 1.6 Prepositions: the drawing vocabulary
 - [x] 1.7 Prepositions: build the page
 - [x] 1.8 Prepositions: language review and general review; publish
-- [ ] 1.19 Workers under the policy: the architect weighs a `worker-src` naming the site's `sw.js` alone, then the owner decides (SEC-019, SEC-009, #24)
+- [x] 1.19 Workers under the policy: the architect weighs a `worker-src` naming the site's `sw.js` alone, then the owner decides (SEC-019, SEC-009, #24)
 - [x] 1.20 The built-site tests read `srcset` and allow only the shell's script and the page's own (SEC-020, SEC-022)
 - [x] 1.9 Decide what topic pages share, from two real pages; write the topic template
 - [ ] 1.10 Quantity: the brief
@@ -113,7 +113,7 @@
 - [ ] 3.4 Code of conduct (Q14)
 - [ ] 3.11 A pull request's own copy of the workflows: its green counts only when it changes no workflow, configuration or test of the rules; nobody opens its artifact before the safety step; the workflow tests as allow-lists; CI's tests and its upload on one build (SEC-026, SEC-027, SEC-029, SEC-030, SEC-031)
 - [ ] 3.5 CI for a pull request from a fork: the check runs with no secret and no write access
-- [ ] 3.6 Extend the tests to everything a contributed page must keep: the contract in `architecture.md`
+- [ ] 3.6 Extend the tests to everything a contributed page must keep: the contract in `architecture.md`, no window opened by a page, no worker but the site's (SEC-040, SEC-009)
 - [ ] 3.7 Dry run: a fresh session adds a topic from `CONTRIBUTING.md` alone; fix what it trips on
 - [ ] 3.8 Security review of the path a contribution takes
 - [ ] 3.9 The owner invites contributors

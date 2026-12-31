@@ -58,9 +58,9 @@ read by the owner; it and the changed tenses page are published
 (1.5 to 1.8). The keyboard's faults and the printed page are mended
 and published, and the owner heard the pages with VoiceOver (1.4).
 Topic pages share one style file and a new one has its template (1.9,
-#26). Next: Quantity and Conjunctions (1.10 to 1.17), and 1.19; 0.40
-and 0.54 end once the token is regenerated.
-See `.ai/plan.md`.
+#26). A page can start no worker but the site's own (1.19, Q59). Next:
+Quantity and Conjunctions (1.10 to 1.17); 0.40 and 0.54 end once the
+token is regenerated. See `.ai/plan.md`.
 
 ## Read these before changing anything
 
