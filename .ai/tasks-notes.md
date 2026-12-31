@@ -2651,6 +2651,21 @@ each side, for the letter. Both measure the letters now, in Verdana too,
 and the faults they are there for were planted again and caught in all
 three engines. The page did not change. The last is Firefox's hang (0.55).
 
+Second run (52952366425): 828 passed, 17 failed, the pictures alone. The
+owner ran "Screenshots for Linux" (52957729592) at the same commit: 11 new
+pictures and 16 changed, each looked at. The changed ones show the two
+topics in the menus and on the home page, and the dash in the key of
+Prepositions. On the tenses page the heads *past* and *now* stand 20 to 40
+px further right than before: that is the change of 2026-12-27 to its name
+column (802bce3), made after the last Linux pictures and too small for the
+tolerance; the public page and this one place them alike.
+
+For the next time pictures are taken: the cards of *each* and *while* are
+nearly as high as the tests' window, so their pictures miss the last 5 to
+25 px, which a reader sees; the window should be higher. And at 320 px in a
+wide font "(whichever)" on the card of *any* breaks before its last letter;
+it should break after "which".
+
 ### 1.13 Quantity: the reviews
 
 2026-12-31. `linguist-english` read the page twice: 68 findings, twenty
