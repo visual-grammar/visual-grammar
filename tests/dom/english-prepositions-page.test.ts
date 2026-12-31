@@ -93,10 +93,11 @@ describe('the page once filled', () => {
     expect(ids.filter((id, i) => ids.indexOf(id) !== i)).toEqual([]);
   });
 
-  it('leads every link within the page to a part that is there', () => {
+  it('leads every link to a part that is there: of this page, and one, of numbers, of the Quantity page', () => {
     const targets = list('a[href]').map(a => a.getAttribute('href') ?? '');
-    expect(targets.every(h => h.startsWith('#'))).toBe(true);
-    for(const h of targets) expect(document.getElementById(h.slice(1)), h).not.toBeNull();
+    expect(targets.filter(h => !h.startsWith('#'))).toEqual(['quantity.html#numbers']);
+    expect(readFileSync(resolve(import.meta.dirname, '../../src/english/quantity.html'), 'utf8')).toContain(' id="numbers"');
+    for(const h of targets.filter(t => t.startsWith('#'))) expect(document.getElementById(h.slice(1)), h).not.toBeNull();
   });
 
   it('gives the pane "On this page" fourteen entries: seven parts, and the seven groups under Each preposition', () => {
@@ -113,7 +114,7 @@ describe('the page once filled', () => {
 
   it('gives the keyboard links only, and nothing else to stop at', () => {
     const stops = list(FOCUSABLE, must('main'));
-    expect(stops.every(e => e.matches('a[href^="#"]'))).toBe(true);
+    expect(stops.every(e => e.matches('a[href]'))).toBe(true);
     /* forty tiles, seventeen words of the map, and the links written in a sentence */
     expect([list('#tiles a').length, list('#map-table a').length]).toEqual([40, 17]);
     expect(stops.length).toBe(57 + list('.notes a, .card a').length);
@@ -147,7 +148,7 @@ describe('the first drawing', () => {
     const line = must('#first-line .time-line');
     expect([line.getAttribute('role'), line.getAttribute('aria-label')]).toEqual(['img', TIME_LINE.says]);
     expect(must('svg', line).getAttribute('aria-hidden')).toBe('true');
-    expect(texts('#first-keys > span')).toEqual(FIRST_KEYS.map(k => `${k.name} ${k.means}`));
+    expect(texts('#first-keys > span > span')).toEqual(FIRST_KEYS.map(k => `${k.name} — ${k.means}`));
   });
 });
 

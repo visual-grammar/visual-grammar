@@ -219,13 +219,14 @@ test.describe('the topics pane (1.3)', () => {
     test(`draws no planned topic when compact, and lists each with its tag when open again, at ${width} px`, async ({ page }) => {
       await page.setViewportSize({ width, height: 900 });
       await startWith(page, { 'vg-left': 'compact' });
-      await open(page, TOPIC);
+      await open(page, 'arabic/index.html');
       const planned = shell(page).locator('.left nav span.item');
-      await expect(planned).toHaveCount(1);
+      await expect(planned).toHaveCount(4);
       for (const p of await planned.all()) await expect(p).toBeHidden();
+      /* the overview alone: every English topic is ready, and shell.test.ts holds a pane with both kinds */
       const topics = shell(page).locator('.left nav a.item');
-      await expect(topics).toHaveCount(4);
-      for (const a of await topics.all()) await expect(a).toBeVisible();
+      await expect(topics).toHaveCount(1);
+      await expect(topics).toBeVisible();
       await shell(page).locator('.left .fold').click();
       expect((await bodyMargins(page))[2]).toBe('264px');
       for (const p of await planned.all()) {

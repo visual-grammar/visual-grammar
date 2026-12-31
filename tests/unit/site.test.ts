@@ -111,6 +111,8 @@ describe('reading the site map', () => {
 
   it('counts what is ready', () => {
     const s = copy();
+    expect(progress(en(s))).toBe('4 of 4 topics ready');
+    delete en(s).topics[2]!.href;
     expect(progress(en(s))).toBe('3 of 4 topics ready');
     expect(progress(s.languages[1]!)).toBe('4 topics planned');
   });
@@ -118,7 +120,7 @@ describe('reading the site map', () => {
   it('lists every page once, home first', () => {
     const pages = pagesOf(SITE);
     expect(pages[0]).toBe('index.html');
-    expect(pages).toEqual(['index.html', 'english/index.html', 'english/tenses.html', 'english/prepositions.html', 'english/conjunctions.html', 'arabic/index.html']);
+    expect(pages).toEqual(['index.html', 'english/index.html', 'english/tenses.html', 'english/prepositions.html', 'english/quantity.html', 'english/conjunctions.html', 'arabic/index.html']);
     expect(new Set(pages).size).toBe(pages.length);
   });
 

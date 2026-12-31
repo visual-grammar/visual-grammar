@@ -294,10 +294,13 @@ describe('a topic page, wide', () => {
     /* happy-dom keeps an element's computed style once read, so each state is a shell of its own */
     const shown = (el: HTMLElement): boolean => getComputedStyle(el).display !== 'none';
     const planned = (s: ShadowRoot): HTMLElement[] => all(s, '.left nav span.item');
+    /* the site before its English quantity page, so that one topic of the four is planned */
+    const site = structuredClone(SITE);
+    delete site.languages[0]!.topics[2]!.href;
     const fresh = (state: 'open' | 'compact', width: number): ShadowRoot => {
       shell?.dispose();
       localStorage.setItem('vg-left', state);
-      const s = open('topic', { width });
+      const s = open('topic', { width, site });
       expect(shell?.host?.dataset.left).toBe(state);
       return s;
     };

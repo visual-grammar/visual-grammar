@@ -11,6 +11,8 @@ const tools: PageTools = {
   installButton: cls => Object.assign(document.createElement('button'), { className: cls, textContent: 'Install as an app' }),
 };
 const copy = (): Site => structuredClone(SITE);
+/** The site before its English quantity page: a language with a topic planned among those that are ready. */
+const before = (): Site => { const s = copy(); delete s.languages[0]!.topics[2]!.href; return s; };
 let app: HTMLElement;
 beforeEach(() => {
   document.body.innerHTML = '<main id="app"></main>';
@@ -50,11 +52,11 @@ describe('the home page', () => {
     expect([name.textContent, name.getAttribute('lang'), name.getAttribute('dir')]).toEqual(['العربية', 'ar', 'auto']);
     expect(ar.querySelector('h3 a')?.getAttribute('href')).toBe('https://site.test/arabic/index.html');
     expect(ar.querySelector('.meta')?.textContent).toBe('Arabic · 4 topics planned');
-    expect(cards[0]!.querySelector('.meta')?.textContent).toBe('3 of 4 topics ready');
+    expect(cards[0]!.querySelector('.meta')?.textContent).toBe('4 of 4 topics ready');
   });
 
   it('links a topic that exists and marks the others as planned', () => {
-    renderHome(app, SITE, tools);
+    renderHome(app, before(), tools);
     const en = app.querySelector('.lang-card')!;
     const lines = [...en.querySelectorAll('.tlist li')];
     expect(lines).toHaveLength(4);
@@ -185,11 +187,11 @@ describe('a language page', () => {
 
   it('says how much is ready', () => {
     renderLanguage(app, SITE.languages[0]!, tools);
-    expect(texts('h2')).toEqual(['Topics · 3 of 4 topics ready']);
+    expect(texts('h2')).toEqual(['Topics · 4 of 4 topics ready']);
   });
 
   it('makes a ready topic one link and a planned topic no link', () => {
-    renderLanguage(app, SITE.languages[0]!, tools);
+    renderLanguage(app, before().languages[0]!, tools);
     const cards = [...app.querySelectorAll('.card.topic')];
     expect(cards.map(c => c.tagName)).toEqual(['A', 'A', 'DIV', 'A']);
     const ready = cards.filter(c => c.tagName === 'A'), planned = cards.filter(c => c.tagName === 'DIV');
