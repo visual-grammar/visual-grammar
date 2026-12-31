@@ -2487,6 +2487,30 @@ Ran on Windows: typecheck and lint clean; Vitest 29 files, 1342 passed,
 coverage 97.44/95.05/97.89/97.32; Playwright, in three parts, 570
 passed, 38 skipped.
 
+### 1.21 The drawings in contrast mode
+
+2026-12-31. Found by the general review of Conjunctions (1.17), and older
+than it: with a dark contrast theme on the computer and Light chosen on
+the site, the ink of every drawing was #191919 on black, so boxes, walls
+and the words inside a drawing were nearly gone. The other way round, a
+dark theme on a light ground, was the same.
+
+`topic.css` now gives the drawings the colours of the computer's ground;
+nothing changes for a reader without contrast mode. The key of the three
+times on the tenses page had lost its colours there and has them again.
+
+Held in the browsers on every topic page, dark and light ground, with the
+opposite theme chosen and with none: ink at 4.5:1 and marks at 3:1 or
+more. The test failed in the four opposite cases without the change.
+Chromium and the phone: 8 of 8 each. Firefox: 4, the light ground only,
+since its emulation keeps a white ground when it says dark, on an empty
+page too. WebKit has no such mode. The unit test holds the four copies of
+the colours equal. Looked at: Prepositions and Tenses in Chromium, both
+grounds.
+
+Not checked: a real contrast theme on a computer **(to verify)**; it was
+emulated. The axis stays faint there, as it is in both themes.
+
 ### 1.19 Workers under the policy
 
 2026-12-31. A page may start any file of the site as a worker, and a

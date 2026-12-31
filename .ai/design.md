@@ -146,6 +146,13 @@ through, at 4.5:1, the plain chrome's ink in both themes, and the
 path's slashes at 3:1; and it was measured from the pixels in 0.23,
 and again with every other pair in 1.3.
 
+**Contrast mode** (`forced-colors: active`, as Windows' contrast themes
+set it). The browser paints text, grounds and edges in the computer's own
+colours and leaves a drawing as it is. So the tokens follow the computer's
+ground, dark or light, and not the theme chosen in settings; the light
+ground takes the colours of paper. A swatch that says which colour is
+which keeps its own (`forced-color-adjust: none`).
+
 ## The shell
 
 Built 2026-12-12 ([architecture.md](architecture.md) § The shell as

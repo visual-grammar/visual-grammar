@@ -70,6 +70,7 @@
 - [x] 1.8 Prepositions: language review and general review; publish
 - [x] 1.19 Workers under the policy: the architect weighs a `worker-src` naming the site's `sw.js` alone, then the owner decides (SEC-019, SEC-009, #24)
 - [x] 1.20 The built-site tests read `srcset` and allow only the shell's script and the page's own (SEC-020, SEC-022)
+- [x] 1.21 The drawings of a topic page stand out in the computer's contrast mode, whatever theme is chosen
 - [x] 1.9 Decide what topic pages share, from two real pages; write the topic template
 - [ ] 1.10 Quantity: the brief
 - [ ] 1.11 Quantity: the drawing vocabulary

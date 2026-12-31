@@ -26,4 +26,9 @@ export const tokensOf = (css: string): { light: Tokens; system: Tokens; chosen: 
   system: declared(css, /@media \(prefers-color-scheme: dark\)\{\s*:root:not\(\[data-theme="light"\]\)\{([^}]*)\}/),
   chosen: declared(css, /:root\[data-theme="dark"\]\{([^}]*)\}/),
 });
-export const TOKENS = { ...tokensOf(SHARED), print: declared(SHARED, /@media print\{\s*:root[^{]*\{([^}]*)\}/) };
+/** The shared style's, with those of contrast mode on a dark ground; on a light one it takes those of paper. */
+export const TOKENS = {
+  ...tokensOf(SHARED),
+  print: declared(SHARED, /@media print, \(forced-colors: active\) and \(prefers-color-scheme: light\)\{\s*:root\[data-theme\],:root:not\(\[data-theme\]\)\{([^}]*)\}/),
+  contrast: declared(SHARED, /@media \(forced-colors: active\) and \(prefers-color-scheme: dark\)\{\s*:root\[data-theme="light"\]\{([^}]*)\}/),
+};

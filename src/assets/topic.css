@@ -21,6 +21,15 @@
   --grid:#303030; --axis:#474747; --border:rgba(255,255,255,.10); --wash:rgba(255,255,255,.06);
   --past:#e76624; --present:#00a888; --future:#338ced; --thing:#9670f5;
 }
+/* contrast mode: the computer sets the ground, so a drawing follows it and not the theme chosen
+   here; the light ground takes the colours of paper, at the end */
+@media (forced-colors: active) and (prefers-color-scheme: dark){
+  :root[data-theme="light"]{
+    --page:#0b0b0b; --surface:#191919; --ink:#efefef; --ink-2:#9c9c9c;
+    --grid:#303030; --axis:#474747; --border:rgba(255,255,255,.10); --wash:rgba(255,255,255,.06);
+    --past:#e76624; --present:#00a888; --future:#338ced; --thing:#9670f5;
+  }
+}
 
 *{box-sizing:border-box}
 html{scroll-behavior:smooth}
@@ -153,13 +162,15 @@ tbody th{font-weight:650}
 }
 
 /* on paper: the light colours, whatever the theme */
-@media print{
-  :root,:root[data-theme="dark"],:root:not([data-theme="light"]){
+@media print, (forced-colors: active) and (prefers-color-scheme: light){
+  :root[data-theme],:root:not([data-theme]){
     color-scheme: light;
     --page:#f9f9f9; --surface:#ffffff; --ink:#191919; --ink-2:#666666;
     --grid:#e7e7e7; --axis:#c2c2c2; --border:rgba(11,11,11,.10); --wash:rgba(11,11,11,.045);
     --past:#ea580c; --present:#00957a; --future:#257de0; --thing:#7c3aed;
   }
+}
+@media print{
   body{background:#fff}
   .card,.note,.cluster,.tile,.scenes li{break-inside:avoid}
 }

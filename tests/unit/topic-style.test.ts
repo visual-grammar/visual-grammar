@@ -7,8 +7,9 @@ import { SHARED, TOKENS, ownStyle, tokensOf } from '../helpers/topic.ts';
 const PAGES = SITE.languages.flatMap(l => l.topics.flatMap(t => t.href ? [t.href] : []));
 
 describe('the shared colours', () => {
-  it('are written once for light and twice for dark, the two dark blocks the same, and paper takes the light ones', () => {
+  it('are the same wherever light or dark is written again: by the system, by choice, on paper, in contrast mode', () => {
     expect(TOKENS.system).toEqual(TOKENS.chosen);
+    expect(TOKENS.contrast).toEqual(TOKENS.chosen);
     expect(TOKENS.print).toEqual(TOKENS.light);
     expect(Object.keys(TOKENS.chosen)).toEqual(Object.keys(TOKENS.light));
     expect(TOKENS.light).not.toEqual(TOKENS.chosen);
