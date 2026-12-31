@@ -5,8 +5,9 @@ any drawing. The general rules are in
 [../../content.md](../../content.md); the variety and the terms in
 [../english.md](../english.md).
 
-Status, 2026-12-31: **(unreviewed)**. No second linguist and no owner
-has read it; the owner reads the finished page, not this file (Q58).
+Status, 2026-12-31: this file is **(unreviewed)**. No second linguist and
+no owner has read it; the owner read the finished page that day, not this
+file (Q58), and the page is reviewed (1.17).
 The page as built was read against it the same day (1.17): the findings
 are in § Language review, 2026-12-31, and what they change in a rule or
 in a word is changed here too, so that this file says what the page

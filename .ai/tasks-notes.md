@@ -2666,6 +2666,12 @@ nearly as high as the tests' window, so their pictures miss the last 5 to
 wide font "(whichever)" on the card of *any* breaks before its last letter;
 it should break after "which".
 
+A correction to the message of 213246a, which says that the repository
+tests passed, 162: in the run before that commit one of them, the drift
+test's new input, ran past its 5 s on a busy computer (161 passed), and the
+commit was made all the same. Run again alone, all 162 passed. It is one of
+the tests of B.11.
+
 ### 1.13 Quantity: the reviews
 
 2026-12-31. `linguist-english` read the page twice: 68 findings, twenty
@@ -2689,7 +2695,15 @@ card stays in its column in a wide font.
 Every scene, number line and pair is built again by a test from the
 tables of the drawings file and compared; 28 wrong pictures were caught.
 
-Left: the owner's reading (Q58) and the publishing. For the first
+**The owner's reading**, 2026-12-31, of the page in the preview as it
+stands at d780ecd. Asked whether the drawings make sense at first sight,
+whether anything is confusing or too much, and whether any English sounds
+wrong, the owner wrote: "all good". With no finding of the linguist open,
+the page is **reviewed** (decision #10). The points that rest on the
+linguist alone were on the page they read, not asked about one by one;
+none was overturned.
+
+Left: the publishing. For the first
 right-to-left page (2.5): `kept` in `src/topic/panels.ts` takes the
 column that stays to be at the left. Not checked: a real screen reader, a
 printed sheet by eye.
@@ -2723,11 +2737,29 @@ more were caught. The drawings in contrast mode, which that review found,
 are 1.21; a struck example, which a screen reader reads as if it were
 right, on all four pages, is 1.22.
 
-Left: the owner's reading (Q58) and the publishing. Small and left as it
+**The owner's reading**, 2026-12-31, of the page in the preview as it
+stands at d780ecd. Asked whether the drawings make sense at first sight,
+whether anything is confusing or too much, and whether any English sounds
+wrong, the owner wrote: "all good". With no finding of the linguist open,
+the page is **reviewed** (decision #10). That its labels say "true / not
+true" was pointed out before they read. The points that rest on the
+linguist alone were on the page they read, not asked about one by one;
+none was overturned.
+
+Left: the publishing. Small and left as it
 is: on paper a row with a very long card may break across two sheets, on
 Prepositions too; in the map at 320 px the column "Also" is out of sight
 until it is scrolled to. Not checked: a real screen reader, a printed
 sheet by eye.
+
+### 1.18 Phase exit
+
+2026-12-31. The owner has read all four pages, each when it was finished:
+Tenses and Prepositions on 2026-12-27 (1.1, 1.8), Quantity and
+Conjunctions today (1.13, 1.17). Changed on the first two since: keyboard,
+print and contrast mode, the dash in the key of Prepositions, and no word
+of what they teach. Left, for the phase's exit in plan.md: the last two at
+the public address.
 
 ## Session log
 

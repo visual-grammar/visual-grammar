@@ -14,8 +14,8 @@ captions, the legend and what a screen reader hears are settled, and the
 thirty drawings are true to their words, *unless*, *before* and *after* as
 changed among them. The designer reviewed the built page (§ Design review,
 2026-12-31); the ten changes asked for are built, and were looked at again
-the same day in pictures. Every number below is the page's. The page is
-**(unreviewed)** until the owner has read it.
+the same day in pictures. Every number below is the page's. The owner read
+the page on 2026-12-31, and it is reviewed (1.17).
 
 **What a reader should see at a glance:** two parts, whether each is
 true, and what joins them; and that *because* and *so* are one picture,

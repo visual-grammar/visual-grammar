@@ -47,5 +47,5 @@ defines it: planned, briefed, drawn, reviewed, published.
 |---|---|---|
 | Tenses | published; reviewed 2026-12-27, when the owner read it, and that version live the same day. Drawn 2026-12-12, before any brief; briefed after it and reviewed by the linguist 2026-12-19; the review's fixes built 2026-12-20 (1.2), its grid drawn (Q51); its overview the timeline alone since 2026-12-19, two views close to another's chart removed (Q47) | planned (2.5 to 2.8) |
 | Prepositions | published 2026-12-27: drawn (1.7), reviewed by the linguist and read by the owner the same day (1.8) | planned (2.9 to 2.12) |
-| Quantity | drawn 2026-12-31 (1.12), from its brief of the same day (1.10); reviewed twice by the linguist that day, no open finding; the owner reads the page (1.13) | planned (2.13 to 2.16) |
-| Conjunctions | drawn 2026-12-31 (1.16), from its brief of the same day (1.14); reviewed twice by the linguist that day, no open finding; the owner reads the page (1.17) | planned (2.17 to 2.20) |
+| Quantity | drawn 2026-12-31 (1.12), from its brief of the same day (1.10); reviewed twice by the linguist that day, no open finding, and read by the owner the same day, so reviewed; not published yet (1.13) | planned (2.13 to 2.16) |
+| Conjunctions | drawn 2026-12-31 (1.16), from its brief of the same day (1.14); reviewed twice by the linguist that day, no open finding, and read by the owner the same day, so reviewed; not published yet (1.17) | planned (2.17 to 2.20) |

@@ -3,7 +3,8 @@
 Owned by `linguist-english`. Written 2026-12-31 for task 1.10, before any
 drawing, and brought in line with
 [the drawings](../../drawings/english-quantity.md) the same day.
-**(unreviewed)**: the owner reads the finished page, not this file (Q58).
+This file is **(unreviewed)**: the owner read the finished page, on
+2026-12-31, and not this file (Q58); the page is reviewed (1.13).
 The page as built was read against it the same day (1.13): the findings
 are in § Language review, 2026-12-31, and what they change in a rule or in
 a word is changed here too, so that this file says what the page should

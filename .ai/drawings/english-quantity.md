@@ -10,9 +10,9 @@ review, 2026-12-31). The designer reviewed the page as built (§ Design
 review, 2026-12-31); the seventeen changes asked for are built, and were
 looked at again the same day in pictures. The words of the linguist's
 second reading are in too: the heads of the map and the line under it,
-one figure of the pairs, a heading on the cards. The page is
-**(unreviewed)** until the owner has read it. Words given for the page
-are the brief's, or the designer's as the linguist settled them. The
+one figure of the pairs, a heading on the cards. The owner read the page
+on 2026-12-31, and it is reviewed (1.13). Words given for the page are
+the brief's, or the designer's as the linguist settled them. The
 principles, the tokens and the Prepositions vocabulary this one follows
 are in [../design.md](../design.md).
 

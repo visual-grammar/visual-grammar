@@ -59,9 +59,9 @@ The keyboard's faults and the printed page are mended and published, and
 the owner heard the pages with VoiceOver (1.4). Topic pages share one
 style file and a new one has its template (1.9,
 #26). A page can start no worker but the site's own (1.19, Q59).
-Quantity and Conjunctions are built (1.12, 1.16) and reviewed but for
-the owner's reading (1.13, 1.17); drawings suit the computer's contrast
-mode (1.21). Next: the owner reads the two, then all four pages (1.18);
+Quantity and Conjunctions are built (1.12, 1.16), reviewed and read by
+the owner (1.13, 1.17); drawings suit the computer's contrast mode
+(1.21). Next: the two published, which ends Phase 1 (1.18); 1.22; B.9;
 0.40 and 0.54 end once the token is regenerated. See `.ai/plan.md`.
 
 ## Read these before changing anything

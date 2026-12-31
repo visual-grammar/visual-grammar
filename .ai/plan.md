@@ -129,19 +129,20 @@ light, fades that say "not stated" by their broken shape, a focus ring
 on the filters. The prepositions page was drawn, built, reviewed and
 read by the owner the same day (1.5 to 1.8), and published with the
 tenses page as checked against Cambridge and Oxford. The keyboard's
-faults are mended, the tenses page prints whole, the names of the
-icons show on Tab and touch, and the owner heard the pages with
-VoiceOver (1.4, 2026-12-31). Ten runs of CI passed with no page left
-hanging (0.55). Topic pages share one style file, and a new one has its
-template (1.9, #26); the built pages are checked harder (1.20), and a
-page can start no worker but the site's own (1.19, Q59);
-the Quantity and Conjunctions pages have their scope (Q56, Q57), their
-briefs and their drawings (1.10, 1.11, 1.14, 1.15), and are built
-(1.12, 1.16) and reviewed by the linguist, the designer and the
-reviewer; the drawings of every topic page suit the computer's contrast
-mode (1.21). Next: the owner reads the two finished pages (Q58; 1.13,
-1.17), then all four (1.18).
-0.40 and 0.54 end once the token is regenerated.
+faults are mended, the tenses page prints whole, the names of the icons
+show on Tab and touch, and the owner heard the pages with VoiceOver
+(1.4, 2026-12-31). Ten runs of CI passed with no page left hanging
+(0.55). Topic pages share one style file, and a new one has its template
+(1.9, #26); the built pages are checked harder (1.20), and a page can
+start no worker but the site's own (1.19, Q59); the Quantity and
+Conjunctions pages have their scope (Q56, Q57), their briefs and their
+drawings (1.10, 1.11, 1.14, 1.15), and are built (1.12, 1.16), reviewed
+by the linguist, the designer and the reviewer, and read by the owner
+(Q58; 1.13, 1.17); the drawings of every topic page suit the computer's
+contrast mode (1.21). Next: the two pages published, which ends the
+phase (1.18); then what a struck example says to a screen reader (1.22)
+and Firefox's rare hang on GitHub, which came back (B.9). 0.40 and 0.54
+end once the token is regenerated.
 
 ## The phases
 

@@ -81,7 +81,7 @@
 - [x] 1.15 Conjunctions: the drawing vocabulary
 - [x] 1.16 Conjunctions: build the page
 - [~] 1.17 Conjunctions: language review and general review; publish
-- [ ] 1.18 Phase exit: the owner reads all four pages
+- [~] 1.18 Phase exit: the owner reads all four pages
 
 ## Phase 2: Arabic
 
