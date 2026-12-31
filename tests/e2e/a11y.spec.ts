@@ -35,6 +35,19 @@ for (const scheme of ['light', 'dark'] as const) {
   }
 }
 
+for (const path of PAGES.filter(p => !p.endsWith('index.html'))) {
+  test(`${path}: a struck example says to a screen reader that it is wrong`, async ({ page }, info) => {
+    await open(page, path);
+    const said = await page.locator('s').evaluateAll(els => els.filter(e => e.checkVisibility()).map(e => getComputedStyle(e, '::before').content));
+    expect(said.length).toBeGreaterThan(5);
+    expect(new Set(said)).toEqual(new Set(['"" / "wrong: "']));
+    if (info.project.name !== 'chromium') return;
+    /* and it reaches what the browser hands to a screen reader, which only Chromium shows a test */
+    const tree = await (await page.context().newCDPSession(page)).send('Accessibility.getFullAXTree');
+    expect(tree.nodes.filter(n => !n.ignored && n.role?.value === 'StaticText' && n.name?.value === 'wrong: ')).toHaveLength(said.length);
+  });
+}
+
 for (const tone of TONES) {
   test(`the chrome on the ${tone} tone, in the light theme`, async ({ page }, info) => {
     test.skip(info.project.name !== 'chromium', 'the tones are the same in every engine');

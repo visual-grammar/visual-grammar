@@ -2703,7 +2703,8 @@ the page is **reviewed** (decision #10). The points that rest on the
 linguist alone were on the page they read, not asked about one by one;
 none was overturned.
 
-Left: the publishing. For the first
+**Published** 2026-12-31 at ffa6b8f, approved by the owner; the evidence is
+under 1.18. For the first
 right-to-left page (2.5): `kept` in `src/topic/panels.ts` takes the
 column that stays to be at the left. Not checked: a real screen reader, a
 printed sheet by eye.
@@ -2746,7 +2747,8 @@ true" was pointed out before they read. The points that rest on the
 linguist alone were on the page they read, not asked about one by one;
 none was overturned.
 
-Left: the publishing. Small and left as it
+**Published** 2026-12-31 at ffa6b8f, approved by the owner; the evidence is
+under 1.18. Small and left as it
 is: on paper a row with a very long card may break across two sheets, on
 Prepositions too; in the map at 320 px the column "Also" is out of sight
 until it is scrolled to. Not checked: a real screen reader, a printed
@@ -2757,9 +2759,61 @@ sheet by eye.
 2026-12-31. The owner has read all four pages, each when it was finished:
 Tenses and Prepositions on 2026-12-27 (1.1, 1.8), Quantity and
 Conjunctions today (1.13, 1.17). Changed on the first two since: keyboard,
-print and contrast mode, the dash in the key of Prepositions, and no word
-of what they teach. Left, for the phase's exit in plan.md: the last two at
-the public address.
+print and contrast mode, the dash in the key of Prepositions, its drawing
+of *towards the end* moved a little to the left, and no word of what they
+teach.
+
+**Published** 2026-12-31 at ffa6b8f (run 52990136277), approved by the
+owner. Opened at the public address the same day in Chromium, Firefox
+and WebKit at 1440 px: the seven pages one after another, as many
+drawings in each browser as in the others, no file missing, no request
+to another host, the worker active. Firefox logged two icons given up as
+the next page opened, the known message of 0.55. The first load in
+Chromium took 8 s, and 0.15 to 0.26 s six times after that; not
+explained, and not seen again. Not opened there: a phone.
+
+The exit in plan.md: four topic pages published, each with a brief, the
+linguist's review with no open finding, the owner's reading, and the
+checks. The colours of the two new pages are measured by their drawing
+tests (3:1 for the marks) and by axe (the text), in both themes.
+
+Left for Phase 2: what the topic pages share is to be weighed again with
+2.3 (#26); `topic.css` has 19 bytes left of its 10,000, so an Arabic page
+that needs more there needs that budget settled first.
+
+### 1.22 A struck example says that it is wrong
+
+2026-12-31. A screen reader read *I have car* as if it were right; the line
+through it was all that said otherwise. One rule in `topic.css`,
+`s::before{content:""/"wrong: "}`, says it before every struck example on
+the four pages, 209 in the source. The eye sees nothing new and no line
+moves.
+
+Read by the main session, all 199 different ones: each is wrong, or
+wrong for the meaning the page gives beside it (*I'll be back after ten
+minutes*, from now). One, *because tired*, is used in informal speech,
+and the page says so in the same line. None is struck for being rare,
+formal or of another variety; content.md has that as a rule now.
+
+Decided (Q43): a text alternative in the style and not words in the pages,
+since it cannot be forgotten on a new page, stays out of a copied sentence
+and of a search in the page, and costs 32 bytes. A browser too old for it
+(before 2024) says nothing, as until now.
+
+Held by `a11y.spec.ts` on every topic page: the rule's text on each
+struck example in Chromium, Firefox, WebKit and the phone project (the
+iPhone one does not run that file), and in Chromium that the browser's
+own accessibility tree has it as many times as there are examples.
+Without the rule it failed, tried on Tenses and Quantity in Chromium and
+Firefox. Not checked: a real screen reader **(to verify)**; the owner
+heard the pages with VoiceOver before this (1.4).
+
+Run on the PC: types and lint clean; 1931 unit, DOM, site and repository
+tests, coverage 97.88 / 95.47 / 98.67 / 97.88. All browsers together: 853
+passed, 10 failed, 63 skipped, the ten all in Firefox within one stretch of
+Tenses and Quantity, where the browser ran out of time opening and closing
+its own windows. Firefox again by itself: 247 passed, 14 skipped. What
+stalled it on the PC was not found.
 
 ### B.9 The page load that hangs in Firefox
 

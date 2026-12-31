@@ -139,8 +139,10 @@ Conjunctions pages have their scope (Q56, Q57), their briefs and their
 drawings (1.10, 1.11, 1.14, 1.15), and are built (1.12, 1.16), reviewed
 by the linguist, the designer and the reviewer, and read by the owner
 (Q58; 1.13, 1.17); the drawings of every topic page suit the computer's
-contrast mode (1.21). Next: the two pages published, which ends the
-phase (1.18); then what a struck example says to a screen reader (1.22).
+contrast mode (1.21). Both went live on 2026-12-31, which ends the phase
+(1.18), and a struck example now says to a screen reader that it is wrong
+(1.22). Next: Phase 2, which begins with the owner's answers to Q9 and
+Q10 (2.1).
 Firefox's rare hang on GitHub came back and was traced to the site's own
 worker, which no longer waits for its claim on the open pages (B.9).
 0.40 and 0.54 end once the token is regenerated.

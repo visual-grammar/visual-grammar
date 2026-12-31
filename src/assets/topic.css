@@ -41,6 +41,7 @@ h1,h2,h3,h4,h5,p,ul,dl,dd{margin:0}
 ul{padding:0;list-style:none}
 b,strong{font-weight:650}
 s{color:var(--ink-2);text-decoration-thickness:1.5px}
+s::before{content:""/"wrong: "}
 
 /* ---------- layout ---------- */
 main{max-width:1180px;margin:0 auto;padding:0 20px 80px}

@@ -61,8 +61,9 @@ style file and a new one has its template (1.9,
 #26). A page can start no worker but the site's own (1.19, Q59).
 Quantity and Conjunctions are built (1.12, 1.16), reviewed and read by
 the owner (1.13, 1.17); drawings suit the computer's contrast mode
-(1.21). Next: the two published, which ends Phase 1 (1.18); 1.22; B.9;
-0.40 and 0.54 end once the token is regenerated. See `.ai/plan.md`.
+(1.21). All four are live, so Phase 1 is done (1.18). Next: Phase 2,
+Arabic, from Q9 and Q10 (2.1); 0.40 and 0.54 end once the token is
+regenerated. See `.ai/plan.md`.
 
 ## Read these before changing anything
 

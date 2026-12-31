@@ -58,8 +58,11 @@ why.
 - **The same example verb or scene across a set** where that lets the
   reader see only the form change (the tenses page keeps *work* and
   *write*).
-- **A wrong form is always shown struck through next to the right
-  one**, never alone.
+- **A wrong form is always shown struck through next to the right one**,
+  never alone. The shared style says "wrong:" before it to a screen
+  reader (1.22), so only what is wrong is struck, or wrong for the
+  meaning given beside it: not what is rare, formal or of another
+  variety.
 - **A simplification is named as one.** The tenses page says that the
   twelve-tense grid is a teaching model and that English verbs have
   two tenses strictly speaking.
