@@ -2761,6 +2761,57 @@ print and contrast mode, the dash in the key of Prepositions, and no word
 of what they teach. Left, for the phase's exit in plan.md: the last two at
 the public address.
 
+### B.9 The page load that hangs in Firefox
+
+2026-12-31, by the main session, after two of the day's five runs on GitHub
+failed on it (52950466804, 52961407367), the second the run of `main` that
+was to publish Quantity and Conjunctions.
+
+**The cause.** The worker's activation waited for `clients.claim()`. In
+Firefox a claim made while a page is loading sometimes never ends; the
+worker then never becomes active, and Firefox holds every page of the
+site until it is. So the next page never opens, nor does it when it is
+opened again. Caught twice on GitHub, each time with the steps the
+worker itself sent: "claim begins" as the second page was arriving, and
+no "claim ends"; in the first, which told more, no end of the activation
+either, and no request for the third page. A reader could have met it on
+a first visit; none has said so.
+
+**The mend** (`src/sw.ts`): the claim is made as before and not waited for.
+
+**What was measured** on GitHub, first visits of three to five pages:
+
+| Worker | 52964810256, at random | 52966999484, at random | 52970455531, claim lined up with a page's arrival |
+|---|---|---|---|
+| As it was | 1 of 105 hung | 0 of 240 | 1 of 164 |
+| Does not wait | 0 of 105 | 0 of 240 | 0 of 164 |
+| Claims nothing | 0 of 105 | not tried | 0 of 171 |
+
+So 2 of 509 against 0 of 509: by the counts alone that could be chance
+(both of two hangs fall to the old worker one time in four). What the
+mend rests on is the two recordings and the test below. With the mended
+worker no claim was left unended in the 404 visits that recorded it, so
+a page opening past a claim that Firefox itself lost was not seen; it
+may be that the two waited for each other, and that the claim cannot be
+lost now **(to verify)**.
+
+**The guard.** `takeover.spec.ts` gives the worker a claim that never ends.
+With the old worker the next page did not open within 10 s, in Chromium and
+in Firefox; with this one it does. Playwright's WebKit runs no worker.
+
+Tried on Windows and never hung: 76 visits lined up and some 70 at random
+with the old worker, and a page opened inside a window of 400 ms between the
+activation and the claim, in three engines.
+
+Decided (Q43): the worker goes on claiming, rather than claim nothing,
+which did as well: what a page open on the first visit still asks for
+then goes through the worker, as #25 has it. The measurement was in
+`claim-measure.spec.ts` at b927a3e, and is taken out.
+
+Run with the mended worker: types and lint clean; 1931 unit, DOM, site and
+repository tests, coverage 97.88 / 95.47 / 98.67 / 97.88; on GitHub the whole
+suite twice, the measurement in it: 855 and 856 browser tests passed.
+
 ## Session log
 
 ### 2026-12-12

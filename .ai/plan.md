@@ -140,9 +140,10 @@ drawings (1.10, 1.11, 1.14, 1.15), and are built (1.12, 1.16), reviewed
 by the linguist, the designer and the reviewer, and read by the owner
 (Q58; 1.13, 1.17); the drawings of every topic page suit the computer's
 contrast mode (1.21). Next: the two pages published, which ends the
-phase (1.18); then what a struck example says to a screen reader (1.22)
-and Firefox's rare hang on GitHub, which came back (B.9). 0.40 and 0.54
-end once the token is regenerated.
+phase (1.18); then what a struck example says to a screen reader (1.22).
+Firefox's rare hang on GitHub came back and was traced to the site's own
+worker, which no longer waits for its claim on the open pages (B.9).
+0.40 and 0.54 end once the token is regenerated.
 
 ## The phases
 

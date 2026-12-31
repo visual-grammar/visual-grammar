@@ -556,7 +556,8 @@ installed app not yet, 0.52)**
     exists (`getRegistration` on the site's root), `update()`, then
     wait, at most ten seconds, until no worker of it is installing
     or waiting. The worker keeps what it does today: `skipWaiting()`
-    once installed and `clients.claim()` once active. No waiting
+    once installed and `clients.claim()` once active, for which its
+    activation does not wait since 2026-12-31 (B.9). No waiting
     worker is added: network first already gives an open page the
     new files, so a worker that takes over at once mixes nothing
     that the network does not. (3) Fetch again, with

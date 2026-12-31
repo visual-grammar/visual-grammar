@@ -143,12 +143,12 @@ icon tests that draw at 512 px, 30 s (`icons.test.ts`), about 2 s
 each under coverage alone. The colour tones are one browser test
 each, since six in one test ran past 30 s in WebKit.
 
-Known and rare: once in CI (2026-12-13), a Firefox page load never
-finished, and the browser sent no request for the page. It passed
-when the job was run again, and in 105 repeats on the PC. Playwright
-has reports of the same on GitHub Actions. The owner chose to rerun
-such a job by hand rather than retry tests (Q34). It came back on
-2026-12-31, so its cause is to be found: B.9.
+Now and then in CI, from 2026-12-13 to 2026-12-31, a Firefox page load
+never finished, always the third page of a first visit. It was the
+site's fault and not the runner's: the worker waited for a claim that
+never ended (B.9). `takeover.spec.ts` makes such a claim on purpose, in
+Chromium and Firefox. No test is retried; a load that hangs again is
+looked into, not run again until it passes.
 
 2026-12-19 (0.55): in Firefox, a load the worker had begun to
 answer, given up when a test went to the next page, was logged as

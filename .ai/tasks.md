@@ -137,6 +137,6 @@
 - [ ] B.6 Practice exercises
 - [ ] B.7 Mutation testing, to measure the tests themselves
 - [ ] B.8 A performance budget measured in a browser, beyond file sizes
-- [ ] B.9 If a Firefox page load hangs in CI again: find its cause, or move to the Playwright whose Firefox fixes it (Q34)
+- [x] B.9 If a Firefox page load hangs in CI again: find its cause, or move to the Playwright whose Firefox fixes it (Q34)
 - [ ] B.10 Let two runs of the suite share a machine: the browser tests' port set per run, the build swapped into `dist/` whole
 - [ ] B.11 Three tests near their time limit under load: make them cheaper, or give each a limit with its reason
