@@ -14,54 +14,15 @@ import { describe, expect, it } from 'vitest';
 import { T } from '../../src/english/tenses/data.ts';
 import type { Time } from '../../src/english/tenses/data.ts';
 import { timelineSvg } from '../../src/english/tenses/draw.ts';
+import { VISIONS, apart, contrast, hex, over, rgba, type Rgb } from '../helpers/colour.ts';
+import { TOKENS, styleOf } from '../helpers/topic.ts';
 
 const PAGE = readFileSync(resolve(import.meta.dirname, '../../src/english/tenses.html'), 'utf8');
-const STYLE = /<style>([\s\S]*)<\/style>/.exec(PAGE)?.[1] ?? '';
-
-/* ---------- colours ---------- */
-type Rgb = readonly [number, number, number];
-
-/** A colour written as #rrggbb; anything else fails the test. */
-function hex(text: string): Rgb {
-  const m = /^#([0-9a-f]{2})([0-9a-f]{2})([0-9a-f]{2})$/i.exec(text.trim());
-  if (!m) throw new Error(`not a colour of the form #rrggbb: ${text}`);
-  return [parseInt(m[1] ?? '', 16), parseInt(m[2] ?? '', 16), parseInt(m[3] ?? '', 16)];
-}
-/** A colour written as rgba(r,g,b,a), split into its colour and its alpha. */
-function rgba(text: string): { colour: Rgb; alpha: number } {
-  const m = /^rgba\((\d+),\s*(\d+),\s*(\d+),\s*([\d.]+)\)$/.exec(text.trim());
-  if (!m) throw new Error(`not a colour of the form rgba(r,g,b,a): ${text}`);
-  return { colour: [Number(m[1]), Number(m[2]), Number(m[3])], alpha: Number(m[4]) };
-}
-/** A colour laid over another at an alpha, exactly, as a browser composites before it rounds. */
-const over = (top: Rgb, alpha: number, under: Rgb): Rgb =>
-  [0, 1, 2].map(i => alpha * (top[i] ?? 0) + (1 - alpha) * (under[i] ?? 0)) as unknown as Rgb;
-
-/** An sRGB channel, 0 to 255, made linear (IEC 61966-2-1). WCAG 2 writes 0.03928 for the
-    knee; no 8-bit value lies between the two, so for these colours they are the same. */
-const linear = (v: number): number => { const s = v / 255; return s <= 0.04045 ? s / 12.92 : ((s + 0.055) / 1.055) ** 2.4; };
-const luminance = (c: Rgb): number => 0.2126 * linear(c[0]) + 0.7152 * linear(c[1]) + 0.0722 * linear(c[2]);
-/** WCAG's contrast ratio of two opaque colours. */
-function contrast(a: Rgb, b: Rgb): number {
-  const [hi, lo] = [luminance(a), luminance(b)].sort((x, y) => y - x) as [number, number];
-  return (hi + 0.05) / (lo + 0.05);
-}
+const STYLE = styleOf('english/tenses.html');
 
 /* ---------- the page's tokens ---------- */
-/** The custom properties declared in the first rule the pattern finds; the test fails if it finds none. */
-function declared(re: RegExp): Record<string, string> {
-  const body = re.exec(STYLE)?.[1];
-  if (body === undefined) throw new Error(`the page's style has no ${re.source}`);
-  return Object.fromEntries([...body.matchAll(/--([\w-]+):\s*([^;]+);/g)].map(m => [m[1] ?? '', (m[2] ?? '').trim()]));
-}
-const BLOCKS = {
-  light: declared(/(?:^|\n):root\{([^}]*)\}/),
-  system: declared(/@media \(prefers-color-scheme: dark\)\{\s*:root:not\(\[data-theme="light"\]\)\{([^}]*)\}/),
-  chosen: declared(/:root\[data-theme="dark"\]\{([^}]*)\}/),
-};
-
 interface Tokens { page: Rgb; surface: Rgb; ink: Rgb; ink2: Rgb; wash: { colour: Rgb; alpha: number }; past: Rgb; present: Rgb; future: Rgb }
-function tokens(block: Record<string, string>): Tokens {
+function tokens(block: Readonly<Record<string, string>>): Tokens {
   const get = (name: string): string => {
     const v = block[name];
     if (v === undefined) throw new Error(`no --${name} in the block`);
@@ -73,8 +34,8 @@ function tokens(block: Record<string, string>): Tokens {
   };
 }
 const THEMES = [
-  { name: 'light', t: tokens(BLOCKS.light) },
-  { name: 'dark', t: tokens(BLOCKS.chosen) },
+  { name: 'light', t: tokens(TOKENS.light) },
+  { name: 'dark', t: tokens(TOKENS.chosen) },
 ] as const;
 const TIMES: readonly Time[] = ['past', 'present', 'future'];
 const MARK = 3;
@@ -87,14 +48,7 @@ const washes = (t: Tokens): Rgb[] => {
 };
 const onWash = (c: Rgb, t: Tokens): number => Math.min(...washes(t).map(w => contrast(c, w)));
 
-describe('the contrast worked out here is the standard\'s', () => {
-  it('gives black on white 21, a colour on itself 1, and the grey of 4.5:1 on white where it is known to be', () => {
-    expect(contrast([0, 0, 0], [255, 255, 255])).toBeCloseTo(21, 5);
-    expect(contrast([90, 90, 90], [90, 90, 90])).toBe(1);
-    expect(contrast(hex('#767676'), [255, 255, 255])).toBeGreaterThanOrEqual(4.5);
-    expect(contrast(hex('#777777'), [255, 255, 255])).toBeLessThan(4.5);
-  });
-
+describe('the wash, as this test works it out', () => {
   it('lays the wash over the surface exactly: 244.02 in light, 38.8 in dark', () => {
     expect(washes(THEMES[0].t)[0]?.map(c => c.toFixed(2))).toEqual(['244.02', '244.02', '244.02']);
     expect(washes(THEMES[1].t)[0]?.map(c => c.toFixed(2))).toEqual(['38.80', '38.80', '38.80']);
@@ -102,14 +56,6 @@ describe('the contrast worked out here is the standard\'s', () => {
 });
 
 describe('the page\'s tokens, as this test reads them', () => {
-  it('are written once for light and twice for dark, the two dark blocks the same', () => {
-    for (const b of Object.values(BLOCKS)) {
-      expect(Object.keys(b)).toEqual(expect.arrayContaining(['page', 'surface', 'ink', 'ink-2', 'wash', 'past', 'present', 'future']));
-    }
-    expect(BLOCKS.system).toEqual(BLOCKS.chosen);
-    expect(BLOCKS.light).not.toEqual(BLOCKS.chosen);
-  });
-
   it('colour the marks, the swatches and the washes the way this test assumes', () => {
     /* the marks, in their time's colour; the span, the link and the now line in --ink-2 */
     expect(STYLE).toContain('.m-past{fill:var(--past)} .m-present{fill:var(--present)} .m-future{fill:var(--future)}');
@@ -159,7 +105,7 @@ describe('the light time colours before 1.3', () => {
 /* A faded piece is fainter than its mark, and in light the past and the present reach only a
    little over 3:1 at full strength: no faded piece of theirs could reach it. */
 describe('no mark has an opacity', () => {
-  /** The widths the drawing tests use, and those the page draws at (tenses-draw.test.ts). */
+  /** The widths the drawing tests use, and those the page draws at (english-tenses-draw.test.ts). */
   const WIDTHS = [61, 120, 140, 168, 175, 180, 194, 204, 210, 220, 234, 240, 246, 304, 316, 333, 497, 522, 544, 552, 560, 640, 900, 1052, 1400];
 
   it('in any tense\'s drawing, full or compact, at every width the tests use', () => {
@@ -185,58 +131,12 @@ describe('no mark has an opacity', () => {
 });
 
 /* ---------- the three times under colour blindness ---------- */
-/* The simulation of Machado, Oliveira and Fernandes (2009), at full severity, applied to
-   linear sRGB and clamped; the result compared as CIE 1976 ΔE in CIELAB, white D65. About
-   10 is told apart side by side; the times are held to 12. */
-type Matrix = readonly [Rgb, Rgb, Rgb];
-const VISION: Readonly<Record<'normal' | 'protan' | 'deutan' | 'tritan', Matrix>> = {
-  normal: [[1, 0, 0], [0, 1, 0], [0, 0, 1]],
-  protan: [[0.152286, 1.052583, -0.204868], [0.114503, 0.786281, 0.099216], [-0.003882, -0.048116, 1.051998]],
-  deutan: [[0.367322, 0.860646, -0.227968], [0.280085, 0.672501, 0.047413], [-0.011820, 0.042940, 0.968881]],
-  tritan: [[1.255528, -0.076749, -0.178779], [-0.078411, 0.930809, 0.147602], [0.004733, 0.691367, 0.303900]],
-};
+/* As CIE 1976 ΔE in CIELAB. About 10 is told apart side by side; the times are held to 12. */
 const APART = 12;
-
-/** A colour as seen with this vision, in linear sRGB, clamped to what a screen can show. */
-const seen = (c: Rgb, m: Matrix): Rgb => {
-  const l = c.map(linear);
-  return m.map(row => Math.min(1, Math.max(0, row[0] * (l[0] ?? 0) + row[1] * (l[1] ?? 0) + row[2] * (l[2] ?? 0)))) as unknown as Rgb;
-};
-/** Linear sRGB in CIELAB, white D65. */
-function lab(l: Rgb): Rgb {
-  const [r, g, b] = l;
-  const X = 0.4124564 * r + 0.3575761 * g + 0.1804375 * b;
-  const Y = 0.2126729 * r + 0.7151522 * g + 0.0721750 * b;
-  const Z = 0.0193339 * r + 0.1191920 * g + 0.9503041 * b;
-  const d = 6 / 29;
-  const f = (v: number): number => v > d ** 3 ? Math.cbrt(v) : v / (3 * d * d) + 4 / 29;
-  const fx = f(X / 0.95047), fy = f(Y), fz = f(Z / 1.08883);
-  return [116 * fy - 16, 500 * (fx - fy), 200 * (fy - fz)];
-}
-const deltaE = (a: Rgb, b: Rgb): number => Math.hypot(a[0] - b[0], a[1] - b[1], a[2] - b[2]);
-
-describe('the simulation and the colour space are as published', () => {
-  it('keeps white white and grey grey: every row of every matrix sums to 1', () => {
-    for (const [name, m] of Object.entries(VISION)) {
-      for (const row of m) expect(row[0] + row[1] + row[2], name).toBeCloseTo(1, 5);
-    }
-  });
-
-  it('puts white at L 100 with no colour, black at 0, and sRGB red at its known place, L 53.24, a 80.09, b 67.20', () => {
-    const at = (c: Rgb): Rgb => lab(seen(c, VISION.normal));
-    const [L, a, b] = at([255, 255, 255]);
-    expect(L).toBeCloseTo(100, 2);
-    expect([Math.abs(a) < 0.01, Math.abs(b) < 0.01]).toEqual([true, true]);
-    expect(at([0, 0, 0]).map(v => Math.abs(v) < 1e-9)).toEqual([true, true, true]);
-    expect(at([255, 0, 0]).map(v => v.toFixed(2))).toEqual(['53.24', '80.09', '67.20']);
-  });});
 
 describe.each(THEMES)('$name: the three times stay apart', ({ t }) => {
   const PAIRS = [['past', 'present'], ['present', 'future'], ['past', 'future']] as const;
-  it.each(Object.keys(VISION) as (keyof typeof VISION)[])('%s: each pair by ΔE 12 or more', vision => {
-    for (const [a, b] of PAIRS) {
-      const d = deltaE(lab(seen(t[a], VISION[vision])), lab(seen(t[b], VISION[vision])));
-      expect(d, `${a} and ${b}`).toBeGreaterThanOrEqual(APART);
-    }
+  it.each(VISIONS)('%s: each pair by ΔE 12 or more', vision => {
+    for (const [a, b] of PAIRS) expect(apart(t[a], t[b], vision), `${a} and ${b}`).toBeGreaterThanOrEqual(APART);
   });
 });

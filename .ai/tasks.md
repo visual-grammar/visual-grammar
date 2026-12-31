@@ -69,8 +69,8 @@
 - [x] 1.7 Prepositions: build the page
 - [x] 1.8 Prepositions: language review and general review; publish
 - [ ] 1.19 Workers under the policy: the architect weighs a `worker-src` naming the site's `sw.js` alone, then the owner decides (SEC-019, SEC-009, #24)
-- [ ] 1.20 The built-site tests read `srcset` and allow only the shell's script and the page's own (SEC-020, SEC-022)
-- [ ] 1.9 Decide what topic pages share, from two real pages; write the topic template
+- [x] 1.20 The built-site tests read `srcset` and allow only the shell's script and the page's own (SEC-020, SEC-022)
+- [x] 1.9 Decide what topic pages share, from two real pages; write the topic template
 - [ ] 1.10 Quantity: the brief
 - [ ] 1.11 Quantity: the drawing vocabulary
 - [ ] 1.12 Quantity: build the page

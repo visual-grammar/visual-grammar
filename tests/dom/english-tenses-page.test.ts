@@ -10,13 +10,14 @@ import { afterEach, beforeEach, describe, expect, it, vi } from 'vitest';
 import { T, tenseById } from '../../src/english/tenses/data.ts';
 import { timelineSvg } from '../../src/english/tenses/draw.ts';
 import { init } from '../../src/english/tenses/page.ts';
+import { styleOf } from '../helpers/topic.ts';
 
 const PAGE = readFileSync(resolve(import.meta.dirname, '../../src/english/tenses.html'), 'utf8');
 const SCRIPT = '<script src="tenses.js"></script>';
 /** The page's body, without the tag that loads its script. */
 const BODY = (/<body>([\s\S]*)<\/body>/.exec(PAGE)?.[1] ?? '').replace(SCRIPT, '');
-/** The page's own style sheet. */
-const STYLE = /<style>([\s\S]*)<\/style>/.exec(PAGE)?.[1] ?? '';
+/** The page's style: what topic pages share, then its own. */
+const STYLE = styleOf('english/tenses.html');
 
 /* The overview had three views until 2026-12-19: "Timeline", "Arrow sketch" and
    "Patterns", in a carousel. The last two followed another person's chart and
@@ -43,7 +44,7 @@ const GONE = {
    finding. The marks it sent to the designer (the ends in 10, and 11 to 13) are not here;
    nor 8 and 21, which were about the two views taken off. The labels of 9 and 31, and the
    double space of 26, which a reader's text does not keep, are held by
-   tests/unit/tenses-data.test.ts. ("still going" stays on the page, in "still going on at
+   tests/unit/english-tenses-data.test.ts. ("still going" stays on the page, in "still going on at
    that moment"; 9 took it off a label.) */
 const REVIEW = {
   gone: [
@@ -118,7 +119,7 @@ const REVIEW = {
   struck: [/* 3 */ 'This bag is belonging to me', /* 28 */ 'I live here since 2019', /* 29 */ 'When have you arrived?'],
 };
 /* The linguist's follow-up of 2026-12-20 (same file, § Follow-up 2026-12-20), by the number
-   of its answer. The labels of 1 and 12 are held by tests/unit/tenses-data.test.ts. */
+   of its answer. The labels of 1 and 12 are held by tests/unit/english-tenses-data.test.ts. */
 const FOLLOW_UP = {
   gone: [
     /* 1 */ 'the moment we are talking about',

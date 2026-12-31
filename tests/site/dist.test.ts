@@ -20,18 +20,56 @@ const text = (f: string): string => readFileSync(join(DIST, f), 'utf8');
 const pages = files.filter(f => f.endsWith('.html'));
 const textFiles = files.filter(f => /\.(html|css|js|json|map|webmanifest)$/.test(f));
 
-/* every src, href and url() of a page */
+/* Every address a page or a style writes, in whatever attribute a browser would fetch or go to,
+   and however it is quoted (security.md SEC-020): Firefox sends the request for an image a
+   `srcset` names before it asks the policy. */
 function references(html: string): string[] {
   const out: string[] = [];
-  for (const m of html.matchAll(/\s(?:src|href)\s*=\s*"([^"]*)"/g)) out.push(m[1]!);
-  for (const m of html.matchAll(/url\(\s*['"]?([^'")]+)['"]?\s*\)/g)) out.push(m[1]!);
+  const attr = /(?<=[\s"'/])(background|src|href|xlink:href|poster|data|action|formaction|ping|srcset|imagesrcset)\s*=\s*(?:"([^"]*)"|'([^']*)'|([^\s"'>]+))/gi;
+  for (const m of html.matchAll(attr)) {
+    const value = m[2] ?? m[3] ?? m[4] ?? '';
+    if (/srcset$/i.test(m[1]!)) out.push(...value.split(',').map(c => c.trim().replace(/\s+[\d.]+[wx]$/, '')));
+    else if (/^ping$/i.test(m[1]!)) out.push(...value.trim().split(/\s+/));
+    else out.push(value);
+  }
+  for (const m of html.matchAll(/url\(\s*['"]?([^'")]+)['"]?\s*\)/gi)) out.push(m[1]!);
   return out;
+}
+
+/* The only way an address is written: a place on the page, or a file from where the page
+   stands, by plain names. It has no `//`, no `\\`, no scheme, and does not start at the root. */
+const ADDRESS = /^(?:#[\w-]*|(?:\.\.\/)*\w[\w.-]*(?:\/\w[\w.-]*)*(?:#[\w-]*)?)$/;
+/* What `references` cannot read, or a browser reads as something else: so no page and no style
+   writes it at all. The four named entities are the ones the pages use in their words. */
+const UNREADABLE = /(?<!\*)\/\s*\/|\\|h\s*t\s*t\s*p\s*s?\s*:|@import|image-set\(|&(?:#|(?!(?:amp|lt|gt|nbsp);)\w+;)/i;
+/* What loads a document or moves the page's addresses, by a tag or an attribute. */
+const FRAMES = /<(?:base|i?frame|object|embed|form)\b|srcdoc/i;
+
+/** What is wrong with the way a page, or a style of the site, writes its addresses (SEC-020). */
+const badAddresses = (css: string): string[] => [
+  ...references(css).filter(ref => !ADDRESS.test(ref)),
+  ...(UNREADABLE.exec(css) ?? []),
+];
+/** What a page loads and runs besides the shell, its own script and its one style sheet. Any file
+    of the site runs as a script when a script tag names it, a style sheet too, since Pages sends
+    no `nosniff` (SEC-022): so the tags are compared whole, but for the shell's `data-` names. */
+function badLoads(f: string, html: string): string[] {
+  const up = '../'.repeat(f.split('/').length - 1);
+  const topic = SITE.languages.some(l => l.topics.some(t => t.href === f));
+  const good = [`<script src="${up}assets/shell.js">`, ...(topic ? [`<script src="${posix.basename(f).replace(/\.html$/, '.js')}">`] : []),
+    `<link rel="stylesheet" href="${up}assets/${topic ? 'topic' : 'site'}.css">`];
+  const found = [...html.matchAll(/<(?:script|link)\b[^>]*>/gi)].map(m => m[0].replace(/(?<=") data-[a-z]+="[\w-]*"/g, ''));
+  return [
+    ...found.filter((tag, i) => !good.includes(tag) || found.indexOf(tag) !== i),
+    ...good.filter(tag => !found.includes(tag)).map(tag => `no ${tag}`),
+    ...(FRAMES.exec(html) ?? []),
+  ];
 }
 
 describe('what is published', () => {
   it('is every page of the site map, with the shell, the worker and the app\'s files', () => {
     for (const p of pagesOf(SITE)) expect(files, p).toContain(p);
-    for (const f of ['assets/shell.js', 'assets/site.css', 'sw.js', 'manifest.webmanifest', '.nojekyll']) expect(files).toContain(f);
+    for (const f of ['assets/shell.js', 'assets/site.css', 'assets/topic.css', 'sw.js', 'manifest.webmanifest', '.nojekyll']) expect(files).toContain(f);
   });
 
   it('has a script for every topic page, and each page loads its own', () => {
@@ -79,14 +117,54 @@ describe('every page', () => {
 
   it.each(pages)('%s points only at files that exist', f => {
     for (const ref of references(text(f))) {
-      if (ref.startsWith('#') || ref.startsWith('data:')) continue;
+      if (ref.startsWith('#')) continue;
       const target = posix.join(posix.dirname(f), ref.split('#')[0]!);
       expect(existsSync(join(DIST, target)), `${f} -> ${ref}`).toBe(true);
     }
   });
 
-  it.each([...pages, ...files.filter(f => f.endsWith('.css'))])('%s names every address from where it stands, so that the site holds in a folder, as under /visual-grammar/ on Pages', f => {
-    for (const ref of references(text(f))) expect(ref, `${f} -> ${ref}`).not.toMatch(/^\//);
+  it.each([...pages, ...files.filter(f => f.endsWith('.css'))])('%s names every address by plain names from where it stands, so that the site holds in a folder, as under /visual-grammar/ on Pages', f => {
+    expect(badAddresses(text(f))).toEqual([]);
+  });
+
+  it.each(pages)('%s runs the shell and its own script, loads one style sheet of the site, and nothing else', f => {
+    expect(badLoads(f, text(f))).toEqual([]);
+  });
+
+  /* the two tests above are only as good as what they find */
+  const HOST = '//203.0.113.7/p';
+  it.each([
+    `<img srcset="${HOST} 1x" alt="">`, `<img srcset="a.png 1x, ${HOST} 2x">`, `<source srcset='${HOST}'>`, `<img src="tenses.html"srcset="${HOST} 1x">`, `<img alt=' src="#' srcset="${HOST}">`,
+    `<video poster=${HOST}></video>`, `<body background="${HOST}">`, `<button formaction="${HOST}">`, `<a href="#x" ping="x ${HOST}">`, `<use xlink:href="${HOST}"/>`, `<image href="${HOST}"/>`,
+    `<img alt=""src="${HOST}">`, `<IMG SRC = "${HOST}">`, '<img src="http:203.0.113.7/p">', '<img src="http://203.0.113.7/../../tenses.html">', '<img src="\\\\203.0.113.7\\p">', '<img src="&#47;&#47;203.0.113.7/p">', '<img src="&sol;&sol;203.0.113.7/p">',
+    `<i style="background:url(${HOST})">`, `<i style="background:URL(${HOST})">`, '<i style="background:url(&quot;x&quot;)">', `<style>@import "${HOST}";</style>`, '<style>@import "tenses.html";</style>', '<style>.a{background:image-set("x.png" 1x)}</style>', '<img src="/tenses.html">',
+    /* a browser drops a tab or a line's end inside an address */
+    `<img alt=' srcset="tenses.html ' src="/\t/203.0.113.7/p">`, '<set attributeName="href" to="/\n/203.0.113.7/p">', '<set attributeName="href" to="ht\ntp:203.0.113.7/p">',
+  ])('an address written as %s would be caught', html => {
+    expect(badAddresses(html)).not.toEqual([]);
+  });
+
+  it.each([
+    '<script src="tenses.js"></script>', '<script src="prepositions.css"></script>', '<script src="../assets/topic.css"></script>', '<SCRIPT SRC="tenses.js"></SCRIPT>', '<script src="prepositions.js"></script>', '<script type="module" src="prepositions.js"></script>',
+    `<script title='<script src="prepositions.js"></script>' src="prepositions.css"></script>`, `<iframe srcdoc="&lt;script src='prepositions.css'>&lt;/script>"></iframe>`, '<link rel="preload" href="tenses.js" as="script">', '<link rel="stylesheet" href="tenses.css">',
+    '<base href="../arabic/">', '<object data="tenses.html"></object>', '<embed src="tenses.html">', '<form action="tenses.html"></form>',
+  ])('a page that also held %s would be caught', html => {
+    const f = 'english/prepositions.html', page = text(f);
+    expect(badLoads(f, page)).toEqual([]);
+    expect(badLoads(f, page.replace('</main>', `${html}</main>`))).not.toEqual([]);
+  });
+
+  it('would be caught without its own script or its style', () => {
+    const f = 'english/prepositions.html', page = text(f);
+    for (const tag of ['<script src="prepositions.js"></script>', '<link rel="stylesheet" href="../assets/topic.css">']) {
+      expect(page).toContain(tag);
+      expect(badLoads(f, page.replace(tag, '')), tag).toEqual([`no ${tag.replace('</script>', '')}`]);
+    }
+  });
+
+  it('may name a place on the page, a page beside it, and one in another folder', () => {
+    expect(references('<i data-src="x" data-href="y"></i> <p>src</p>')).toEqual([]);
+    expect(badAddresses('<a href="#past-simple">a</a><a href="tenses.html#past-simple">b</a><a href="../index.html">c</a> bread &amp; butter')).toEqual([]);
   });
 
   it('carries the policy security.md states', () => {
@@ -219,7 +297,7 @@ describe('the app', () => {
 
 describe('weight', () => {
   /* budgets, in bytes: a page should open quickly on a slow connection */
-  const BUDGET: Record<string, number> = { 'assets/shell.js': 40_000, 'assets/site.css': 8_000, 'sw.js': 3_000 };
+  const BUDGET: Record<string, number> = { 'assets/shell.js': 40_000, 'assets/site.css': 8_000, 'assets/topic.css': 10_000, 'sw.js': 3_000 };
 
   it.each(Object.entries(BUDGET))('%s stays under its budget', (f, max) => {
     expect(statSync(join(DIST, f)).size).toBeLessThanOrEqual(max);

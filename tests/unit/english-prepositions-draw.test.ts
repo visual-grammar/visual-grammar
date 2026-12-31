@@ -3,13 +3,13 @@
    (.ai/design.md § Prepositions). A scene's numbers are outer edges, so contact is
    arithmetic; the first tests hold that the drawing code keeps them so. */
 import fc from 'fast-check';
-import { readFileSync } from 'node:fs';
-import { resolve } from 'node:path';
 import { describe, expect, it } from 'vitest';
 import { LEGEND, PREPOSITIONS } from '../../src/english/prepositions/data.ts';
 import { AXIS, AXIS_FROM, AXIS_TO, BROKEN, HEIGHT, RADIUS, ROUND, WIDTH, iconSvg, sceneSvg, timeLineSvg } from '../../src/english/prepositions/draw.ts';
 import { SCENE_IDS, TIME_LINE, scene } from '../../src/english/prepositions/scenes.ts';
 import type { Box, Mark, MarkKind, SceneId } from '../../src/english/prepositions/scenes.ts';
+import { VISIONS, apart, contrast, hex, over, rgba, type Rgb } from '../helpers/colour.ts';
+import { TOKENS, styleOf, type Tokens } from '../helpers/topic.ts';
 
 /* ---------- reading a scene ---------- */
 type Pt = readonly [number, number];
@@ -459,7 +459,7 @@ describe('time, drawn', () => {
 
 describe('every mark', () => {
   /* The letters of a wide bold face, in em, about those of DejaVu Sans Bold. An estimate, on the wide side:
-     tests/e2e/prepositions.spec.ts measures the words in the fonts each engine really uses. */
+     tests/e2e/english-prepositions.spec.ts measures the words in the fonts each engine really uses. */
   const EM: Record<string, number> = { ' ': 0.35, a: 0.68, c: 0.6, d: 0.72, e: 0.68, f: 0.44, g: 0.72, h: 0.72, i: 0.35, k: 0.67, l: 0.35, m: 1.05, n: 0.72, o: 0.69,
     r: 0.5, s: 0.6, t: 0.48, u: 0.72, v: 0.66, w: 0.93, x: 0.65, y: 0.66, F: 0.69, M: 1 };
   /** Half the width of a label at 11 units. A letter with no width here fails the test. */
@@ -563,74 +563,20 @@ describe('the legend\'s icons', () => {
 /* ---------- the colours ---------- */
 /* The colour of the thing against what it lies on, read from the page's own style in both
    themes and worked out with the WCAG formula; and told from the landmark's ink and the
-   frame's grey under the three kinds of colour blindness. The same method, and the same
-   floors, as tests/unit/tenses-contrast.test.ts; a copy until the topic template (1.9), so the
-   first test below holds these formulas to answers known from elsewhere. */
-type Rgb = readonly [number, number, number];
-type Matrix = readonly [Rgb, Rgb, Rgb];
-const STYLE = /<style>([\s\S]*)<\/style>/.exec(readFileSync(resolve(import.meta.dirname, '../../src/english/prepositions.html'), 'utf8'))?.[1] ?? '';
-
-function hex(text: string | undefined): Rgb {
-  const m = /^#([0-9a-f]{2})([0-9a-f]{2})([0-9a-f]{2})$/i.exec(text ?? '');
-  if(!m) throw new Error(`not a colour of the form #rrggbb: ${text ?? 'none'}`);
-  return [parseInt(m[1] ?? '', 16), parseInt(m[2] ?? '', 16), parseInt(m[3] ?? '', 16)];
-}
-const linear = (v: number): number => { const s = v / 255; return s <= 0.04045 ? s / 12.92 : ((s + 0.055) / 1.055) ** 2.4; };
-const luminance = (c: Rgb): number => 0.2126 * linear(c[0]) + 0.7152 * linear(c[1]) + 0.0722 * linear(c[2]);
-const contrast = (a: Rgb, b: Rgb): number => (Math.max(luminance(a), luminance(b)) + 0.05) / (Math.min(luminance(a), luminance(b)) + 0.05);
-
-/** The custom properties declared in the first rule the pattern finds. */
-function declared(re: RegExp): Record<string, string> {
-  const body = re.exec(STYLE)?.[1];
-  if(body === undefined) throw new Error(`the page's style has no ${re.source}`);
-  return Object.fromEntries([...body.matchAll(/--([\w-]+):\s*([^;]+);/g)].map(m => [m[1] ?? '', (m[2] ?? '').trim()]));
-}
-const LIGHT = declared(/(?:^|\n):root\{([^}]*)\}/), DARK = declared(/:root\[data-theme="dark"\]\{([^}]*)\}/);
-const SYSTEM = declared(/@media \(prefers-color-scheme: dark\)\{\s*:root:not\(\[data-theme="light"\]\)\{([^}]*)\}/);
-const PRINT = declared(/@media print\{[\s\S]*?:root[^{]*\{([^}]*)\}/);
-const colour = (t: Record<string, string>, name: string): Rgb => hex(t[name]);
+   frame's grey under the three kinds of colour blindness. The same floors as in
+   tests/unit/english-tenses-contrast.test.ts. */
+const STYLE = styleOf('english/prepositions.html');
+const LIGHT = TOKENS.light, DARK = TOKENS.chosen;
+const colour = (t: Tokens, name: string): Rgb => hex(t[name]);
 /** The wash of a hovered tile over the surface. */
-function wash(t: Record<string, string>): Rgb {
-  const m = /^rgba\((\d+),(\d+),(\d+),([\d.]+)\)$/.exec(t['wash'] ?? ''), under = colour(t, 'surface'), a = Number(m?.[4]);
-  const mix = (i: 0 | 1 | 2): number => a * Number(m?.[i + 1]) + (1 - a) * under[i];
-  return [mix(0), mix(1), mix(2)];
+function wash(t: Tokens): Rgb {
+  const w = rgba(t['wash']);
+  return over(w.colour, w.alpha, colour(t, 'surface'));
 }
-
-/* Machado, Oliveira and Fernandes (2009), full severity, on linear sRGB, clamped */
-const VISION: Readonly<Record<'normal' | 'protan' | 'deutan' | 'tritan', Matrix>> = {
-  normal: [[1, 0, 0], [0, 1, 0], [0, 0, 1]],
-  protan: [[0.152286, 1.052583, -0.204868], [0.114503, 0.786281, 0.099216], [-0.003882, -0.048116, 1.051998]],
-  deutan: [[0.367322, 0.860646, -0.227968], [0.280085, 0.672501, 0.047413], [-0.011820, 0.042940, 0.968881]],
-  tritan: [[1.255528, -0.076749, -0.178779], [-0.078411, 0.930809, 0.147602], [0.004733, 0.691367, 0.303900]],
-};
-/** A colour as seen with this vision, in CIELAB, white D65. */
-function seen(c: Rgb, m: Matrix): Rgb {
-  const l = c.map(linear) as unknown as Rgb;
-  const [r, g, b] = m.map(row => Math.min(1, Math.max(0, row[0] * l[0] + row[1] * l[1] + row[2] * l[2]))) as unknown as Rgb;
-  const f = (v: number): number => v > (6 / 29) ** 3 ? Math.cbrt(v) : v / (3 * (6 / 29) ** 2) + 4 / 29;
-  const x = f((0.4124564 * r + 0.3575761 * g + 0.1804375 * b) / 0.95047), y = f(0.2126729 * r + 0.7151522 * g + 0.0721750 * b);
-  const z = f((0.0193339 * r + 0.1191920 * g + 0.9503041 * b) / 1.08883);
-  return [116 * y - 16, 500 * (x - y), 200 * (y - z)];
-}
-const apart = (a: Rgb, b: Rgb, m: Matrix): number => { const p = seen(a, m), q = seen(b, m); return Math.hypot(p[0] - q[0], p[1] - q[1], p[2] - q[2]); };
 
 describe('the page\'s colours', () => {
-  it('are worked out by formulas that give the known answers', () => {
-    const black: Rgb = [0, 0, 0], white: Rgb = [255, 255, 255], red: Rgb = [255, 0, 0];
-    expect(contrast(black, white)).toBeCloseTo(21, 5);
-    expect(contrast(hex('#767676'), white)).toBeCloseTo(4.54, 2);
-    /* CIELAB of white and of sRGB red, D65 */
-    [100, 0, 0].forEach((v, i) => { expect(seen(white, VISION.normal)[i]).toBeCloseTo(v, 1); });
-    [53.24, 80.09, 67.20].forEach((v, i) => { expect(seen(red, VISION.normal)[i]).toBeCloseTo(v, 1); });
-    /* no kind of colour blindness tints a grey: each row of a matrix adds up to 1 */
-    for(const m of Object.values(VISION)) for(const r of m) expect(r[0] + r[1] + r[2]).toBeCloseTo(1, 5);
-  });
-
-  it('are written once for light and twice for dark, the two dark blocks the same, and print takes the light ones', () => {
+  it('are a violet, lighter in the dark', () => {
     expect([LIGHT['thing'], DARK['thing']]).toEqual(['#7c3aed', '#9670f5']);
-    expect(SYSTEM).toEqual(DARK);
-    for(const [name, v] of Object.entries(PRINT)) expect(v, `--${name} in print`).toBe(LIGHT[name]);
-    expect(Object.keys(PRINT)).toEqual(expect.arrayContaining(['page', 'surface', 'ink', 'ink-2', 'grid', 'axis', 'thing']));
   });
 
   it('are given to the drawings by class: the thing, the landmark\'s ink, the frame\'s grey, the tone and what is empty', () => {
@@ -650,7 +596,7 @@ describe.each([['light', LIGHT], ['dark', DARK]] as const)('%s: a mark held to 3
     expect(contrast(colour(t, 'thing'), colour(t, 'ink'))).toBeGreaterThanOrEqual(3);
   });
 
-  it.each(Object.keys(VISION) as (keyof typeof VISION)[])('%s: the thing apart from the ink and from the frame by ΔE 12 or more', vision => {
-    for(const other of ['ink', 'ink-2']) expect(apart(colour(t, 'thing'), colour(t, other), VISION[vision]), other).toBeGreaterThanOrEqual(12);
+  it.each(VISIONS)('%s: the thing apart from the ink and from the frame by ΔE 12 or more', vision => {
+    for(const other of ['ink', 'ink-2']) expect(apart(colour(t, 'thing'), colour(t, other), vision), other).toBeGreaterThanOrEqual(12);
   });
 });

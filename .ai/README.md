@@ -30,6 +30,7 @@ input's design tasks ([plan.md](plan.md)).
 | [overview.md](overview.md) | What Visual Grammar is, what is decided, what is open |
 | [questions.md](questions.md) | Every question for the owner, with its options, the recommendation, the answer and the task that needs it |
 | [architecture.md](architecture.md) | The files, the three kinds of page, the site map, the shell, the app, the contract a topic page keeps |
+| [topic-template.md](topic-template.md) | A new topic page, file by file: its head, its parts, its style, its script, its tests |
 | [design-decisions.md](design-decisions.md) | Numbered decisions with rationale, cost and alternatives |
 | [plan.md](plan.md) | Phases, each with a goal, owners and a checkable exit |
 | [tasks.md](tasks.md) | The tasks, and only the tasks |

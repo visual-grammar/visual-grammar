@@ -57,8 +57,9 @@ measured and mended (1.3). The prepositions page is built, reviewed and
 read by the owner; it and the changed tenses page are published
 (1.5 to 1.8). The keyboard's faults and the printed page are mended
 and published, and the owner heard the pages with VoiceOver (1.4).
-Next: 1.9, 1.10 and 1.14; 0.40 and 0.54 end once the token is
-regenerated.
+Topic pages share one style file and a new one has its template (1.9,
+#26). Next: Quantity and Conjunctions (1.10 to 1.17), and 1.19; 0.40
+and 0.54 end once the token is regenerated.
 See `.ai/plan.md`.
 
 ## Read these before changing anything
@@ -78,6 +79,7 @@ See `.ai/plan.md`.
 | How others contribute | `.ai/contributing.md` |
 | Threats, principles, findings | `.ai/security.md` |
 | Hosting, the build, the app, how to run things | `.ai/infra.md`, `.ai/usage.md` |
+| What goes into each file of a new topic page? | `.ai/topic-template.md` |
 | Which feature and which topic is built? | `.ai/features.md` |
 
 ## Non-negotiables
@@ -103,7 +105,7 @@ See `.ai/plan.md`.
    dependency is a tool, pinned to an exact version.
 6. **A topic page keeps the contract** in `.ai/architecture.md`: a
    page and its typed script, with their tests. The shell is the
-   only shared script.
+   only shared script, `src/assets/topic.css` the only shared style.
 7. **A reference, not a course.** A page shows how a language works;
    what it says comes from that language's linguist's brief, and no
    page is called reviewed without the linguist and a human who knows

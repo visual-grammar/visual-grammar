@@ -664,10 +664,10 @@ installed app not yet, 0.52)**
 
 **(accepted, 2026-12-31, Q8)**
 
-- **Decision.** The colours, the type, the panels, the cards and the
-  notes of a topic page live in one style sheet of the site, which
-  every topic page loads. What a page draws, its script and the style
-  of its drawings stay its own.
+- **Decision.** The colours, the type, the panels, the cards, the notes,
+  the tiles and the frame of a small drawing live in one style sheet of
+  the site, which every topic page loads. What a page draws, its script
+  and the style of its drawings stay its own.
 - **Why.** The tenses and prepositions pages repeated 58 lines of style
   word for word, some 3 kB, and two more pages were about to. A colour
   measured again (1.3) had to be changed in each. The two pages share

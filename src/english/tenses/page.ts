@@ -7,6 +7,7 @@
 import { T, tenseById } from './data.ts';
 import { timelineSvg } from './draw.ts';
 import { overviewHtml, tenseGroupsHtml, tipHtml } from './markup.ts';
+import { wirePanels } from '../../topic/panels.ts';
 
 /* ---------- the parts of the page ---------- */
 function byId(doc: Document, id: string): HTMLElement {
@@ -101,21 +102,6 @@ function wireTip(doc: Document, ov: HTMLElement): void {
     hideTip();
     sent = row;
   });
-}
-
-/* ---------- a panel that scrolls sideways ---------- */
-/** The room left beside a focused word for its ring, which lies outside it. */
-const RING_ROOM = 4;
-/** Brings the word the keyboard reaches wholly into its panel: a browser
-    lets it be once any part of it shows. A mouse's focus moves nothing,
-    so that no word slides away under a click. */
-function wirePanels(doc: Document): void {
-  doc.querySelectorAll('.scroll').forEach(panel => panel.addEventListener('focusin', e => {
-    if(!(e.target instanceof Element) || !e.target.matches(':focus-visible')) return;
-    const word = e.target.getBoundingClientRect(), box = panel.getBoundingClientRect();
-    const before = box.left + RING_ROOM - word.left, after = word.right - (box.right - RING_ROOM);
-    if(before > 0) panel.scrollLeft -= before; else if(after > 0) panel.scrollLeft += after;
-  }));
 }
 
 /* ---------- theme ---------- */

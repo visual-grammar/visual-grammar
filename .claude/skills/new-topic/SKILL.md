@@ -23,9 +23,8 @@ task in `.ai/tasks.md`; do the step whose task is next, land it with
 2. **Drawing vocabulary.** `/design` for this topic, from the brief.
    The linguist reads the result: does each mark say what the grammar
    says, and no more?
-3. **Build.** As `frontend`, from the topic template (planned, 1.9;
-   until then from the tenses page), keeping the contract in
-   `.ai/architecture.md`:
+3. **Build.** As `frontend`, from `.ai/topic-template.md`, keeping
+   the contract in `.ai/architecture.md`:
    - `src/<language>/<topic>.html`: the markup and style, the one
      line that loads the shell, and the line that loads the page's
      own built script. No inline script.
@@ -34,14 +33,14 @@ task in `.ai/tasks.md`; do the step whose task is next, land it with
      typed data, the drawings as functions of it, the wiring to the
      page.
    - Its tests, four files (`.ai/testing.md` § What a new topic page
-     brings with it): `tests/unit/<topic>-data.test.ts`,
-     `tests/unit/<topic>-draw.test.ts`,
-     `tests/dom/<topic>-page.test.ts`, and a file in `tests/e2e/`
-     for what a reader does on the page. The `tester` agent helps
+     brings with it): `tests/unit/<language>-<topic>-data.test.ts`,
+     `tests/unit/<language>-<topic>-draw.test.ts`,
+     `tests/dom/<language>-<topic>-page.test.ts`, and
+     `tests/e2e/<language>-<topic>.spec.ts` for what a reader does on
+     the page. The `tester` agent helps
      where a test cannot reach.
-   - The topic's `href` in `src/site-data.ts`, and the page in
-     `PAGES` in `tests/e2e/fixtures.ts`, the list of pages the
-     browser tests open.
+   - The topic's `href` in `src/site-data.ts`, from which the tests
+     find the page.
 
    The state becomes **drawn**.
 4. **Check** as `.ai/usage.md` § Check: `npm test`, all of it,

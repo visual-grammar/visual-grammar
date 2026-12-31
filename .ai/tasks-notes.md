@@ -2431,6 +2431,84 @@ no error, no request to another host, no sideways scroll. That closes
 Not shown: a real phone, a screen reader, paper; the dictionaries' own
 pages.
 
+### 1.9 What topic pages share, and the template
+
+2026-12-31, on decision #26. `src/assets/topic.css` (9.0 kB, budget 10)
+holds the colours in both themes and on paper, the type, the panels, the
+table, the cards and the notes; and, since the Quantity and Conjunctions
+designs both ask for them, the small scenes, the tiles, the legend in
+clusters and the lists of the prepositions page. The two pages lost
+those lines and keep the style of what they draw. `wirePanels`, the same
+in both scripts, is one module, `src/topic/panels.ts`, bundled into
+each.
+
+**Nothing a reader sees changed.** The computed style of every element
+of both pages, 1,921 and 5,071 of them with their `::before`, was
+compared with the build before, at 1440 px light and dark, 700 and 400
+px light, 320 px dark, and printed from the dark theme at 676 px, at the
+first move and again at the second: no difference. Hover, focus and
+target were compared by reading the rules.
+
+Decided (Q43): the template is a document,
+[topic-template.md](topic-template.md), and not a folder of empty files.
+A page that nobody opens drifts from the real ones; the head is what
+must be the same, and a test compares the document's with every page's.
+A command that writes the files is weighed after the dry run (3.7).
+Topic tests are named by language and topic
+(`english-tenses-data.test.ts`), since Arabic has a tenses page too. The
+colour formulas, copied in two tests, are one helper held once to known
+answers. The browser tests take their pages from the site map.
+
+Held by `tests/unit/topic-style.test.ts`; each of five faults planted in
+a page or a style, one at a time, failed it: a colour set by a page, a
+shared token set again, a token nobody sets, a head that is not the
+template's, and an ink of the home page that is not the topic pages'.
+
+Ran on Windows: typecheck and lint clean; Vitest and the browsers as
+under 1.20. The kept pictures did not change.
+
+### 1.20 The addresses and the scripts of a built page
+
+2026-12-31. The built-site tests read every attribute that holds an
+address, `srcset` and its kin included, and a page may load the shell,
+its own script and one style sheet, and nothing else. `security` read
+the first version and got past it on paper six ways: an attribute with
+no space before it, a host hidden behind `../`, `@import` and
+`image-set` with bare words, entities, a script tag inside another's
+`title`, an `<iframe srcdoc>`; and the second version twice, by a tab or
+a line's end inside an address, which a browser drops. So the tests now
+say how an address may be written, not how it may not; compare script
+and link tags whole; and refuse frames, `<base>`, objects and forms.
+Forty-two forms planted in a page's markup are each caught by a test of
+their own, so the checks cannot loosen unseen. SEC-020 and SEC-022 are
+closed.
+
+Ran on Windows: typecheck and lint clean; Vitest 29 files, 1342 passed,
+coverage 97.44/95.05/97.89/97.32; Playwright, in three parts, 570
+passed, 38 skipped.
+
+### 1.19 Workers under the policy: the weighing
+
+2026-12-31. A page may start any file of the site as a worker, and a
+worker is held by no policy (SEC-019), so a contributed page could run
+another host's code out of the policy's sight. Tried in a scratch copy
+of the built site, in Chromium, Firefox and WebKit, at the root and
+under `/visual-grammar/`: `worker-src` with a fixed list, the site's
+`sw.js` at its public address and at `127.0.0.1` on any port.
+
+| `worker-src` | The site's own worker | A page's `Worker`, `SharedWorker` | Another service worker |
+|---|---|---|---|
+| `'self'`, as now | starts | both run (WebKit's shared one gave no answer) | not refused by the policy |
+| The list | starts | refused | refused |
+
+Recommended: the list, the same line in every page, so that the build
+writes nothing into a page. It costs two things: the line changes with
+the site's address (B.4), and a preview at `localhost`, not at
+`127.0.0.1`, has no offline copy. The other ways: the build writes one
+address into each page, and then a page's source and its built file
+differ; or a word list in the linter alone, which a computed name passes
+(SEC-010). Waits for the owner (Q59).
+
 ## Session log
 
 ### 2026-12-12

@@ -1,5 +1,5 @@
 /* Styles for the generated pages: the home page and each language page.
-   Topic pages are self-contained and do not load this file. */
+   Topic pages load topic.css instead; a test holds the colours of the two the same. */
 :root{
   color-scheme: light;
   --page:#f9f9f9; --surface:#ffffff; --ink:#191919; --ink-2:#666666;

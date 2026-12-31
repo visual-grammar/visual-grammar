@@ -18,7 +18,7 @@ fix here, and `frontend` built each fix the same day: the light time
 colours (§ Tokens), the fading end and the pressed filter's swatches (§
 Tenses → Contrast), the filters' focus ring (§ Tenses → The filters),
 and the compact pane's planned topics (§ The shell).
-`tenses-contrast.test.ts` works the new ratios of the time colours out
+`english-tenses-contrast.test.ts` works the new ratios of the time colours out
 from the page's own tokens and agrees with the figures here to rounding;
 they were not measured again in a browser. The designer looked at the
 new pictures on 2026-12-25 and accepted them, but for four things, which
@@ -53,10 +53,10 @@ reviewed). What the automated rules hold is said under Tokens.
 
 ## Tokens
 
-The values in use, as written in `src/assets/site.css`, in the shell
-(`src/shell/css.ts`) and in the tenses page
-(`src/english/tenses.html`). They are repeated in each of those three
-places (decision #7; Q8).
+The values in use, as written in `src/assets/topic.css`, which every
+topic page loads (#26), in `src/assets/site.css` for the generated
+pages, and in the shell (`src/shell/css.ts`). A test holds the first two
+to the same values (`tests/unit/topic-style.test.ts`).
 
 | Token | Light | Dark | Used for |
 |---|---|---|---|
@@ -126,7 +126,7 @@ and the wash.
 
 Until 2026-12-20 the light past was `#f47230` and the light present
 `#00b894`: 2.88 and 2.54 on the surface, 2.62 and 2.31 on the wash,
-under 3:1. A unit test, `tests/unit/tenses-contrast.test.ts`, works
+under 3:1. A unit test, `tests/unit/english-tenses-contrast.test.ts`, works
 the time colours and `--ink-2` out from the page's own tokens in
 both themes and fails when a change brings one under 3:1 (§ Tenses →
 Contrast says against which grounds).
@@ -927,7 +927,7 @@ narrowed the cell could not shrink, the strip stayed 235 px wide and
 the table overflowed its panel (found by `frontend`, 2026-12-20).
 
 **The fades that meet now or a ring, worked out.** Built 2026-12-26
-(1.3), and every row held by `tenses-draw.test.ts`. From
+(1.3), and every row held by `english-tenses-draw.test.ts`. From
 the rules in § How the marks combine, in px from the strip's left
 edge; each piece is given as its two ends. The overview's strip is
 140 px wide in a 320 px window and 210 px in a 390 px one; the grid's
@@ -995,7 +995,7 @@ outline; the wash of a hovered or focused row or cell; and for a
 swatch on the pressed filter, the ring of surface round it. What
 failed was fixed the same day. The new figures are worked out from
 the tokens with the WCAG formula, by hand and by
-`tenses-contrast.test.ts`, which agree; the others are measured.
+`english-tenses-contrast.test.ts`, which agree; the others are measured.
 
 | Mark | Light | Dark | Before 1.3 |
 |---|---|---|---|
@@ -1116,7 +1116,7 @@ ringed; elsewhere a swatch lies on the surface or the page, which it
 meets at 3:1 or more.
 
 **Held by a test** (2026-12-20).
-`tests/unit/tenses-contrast.test.ts` reads the tokens from the page
+`tests/unit/english-tenses-contrast.test.ts` reads the shared tokens
 in both themes and fails when a time colour falls under 3:1 against
 the surface, the page or the wash, or `--ink-2` under 3:1 against
 the surface or the wash; when a mark drawn by `timelineSvg`, or a

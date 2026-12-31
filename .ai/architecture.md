@@ -19,10 +19,12 @@ src/                          the site's source
     main.ts                   its entry
   assets/
     site.css                  styles of the generated pages
+    topic.css                 what every topic page shares: colours, type, panels, cards, notes (#26)
     icons/                    the app's icons, drawn by tools/make-icons.ts
+  topic/                      small modules a topic page's script may import (panels.ts)
   english/
     index.html                the English page: its topics
-    tenses.html               a topic page: markup and style
+    tenses.html               a topic page: markup, and the style of what it draws
     tenses.ts, tenses/        that page's script: data, drawing, wiring
     prepositions.html         the second topic page, laid out the same way
     prepositions.ts, prepositions/  its script; its scenes in scenes.ts, apart from the words
@@ -94,7 +96,7 @@ What is published is `dist/` and nothing else.
 |---|---|---|---|
 | Home | `index.html` | the shell, from the site map | Top bar |
 | Language | `english/index.html` | the shell, from that language's topics | Top bar, left pane |
-| Topic | `english/tenses.html` | itself: its markup, and its own script | Top bar, left pane, right pane |
+| Topic | `english/tenses.html` | itself: its markup and its own script, over the shared `topic.css` | Top bar, left pane, right pane |
 
 A page says which it is on its one shell tag: `data-page="home"`;
 `data-lang`; or `data-lang` and `data-topic`.
@@ -314,11 +316,12 @@ worker, now revalidated with the host.
 ## The contract a topic page keeps
 
 1. Two files in its language's folder: `<topic>.html`, its markup and
-   style, and `<topic>.ts`, its script, with any modules in a folder
-   `<topic>/` (#19). The HTML loads the built script with
-   `<script src="<topic>.js"></script>`, and carries no inline script
-   and no inline handler.
-2. In `<head>`, after its own style:
+   the style of what it draws, and `<topic>.ts`, its script, with any
+   modules in a folder `<topic>/` (#19). The HTML loads the built
+   script with `<script src="<topic>.js"></script>`, and carries no
+   inline script and no inline handler.
+2. In `<head>`, the shared style, then its own, which sets no colour
+   and repeats no shared rule (#26); after them
    `<script src="../assets/shell.js" data-lang="…" data-topic="…"></script>`,
    and a matching `href` for that topic in the site map.
 3. It loads nothing from another host: no script, style, font, image
@@ -334,8 +337,9 @@ worker, now revalidated with the host.
    and fixes nothing to the top or the sides of the window.
 6. A bar of its own (its name, its sections, a theme button) is marked
    `data-vg-standalone`: the shell hides it and shows its own.
-7. It styles both themes: light and dark from `prefers-color-scheme`,
-   overridden by `data-theme="light"` or `"dark"` on `<html>`.
+7. It holds in both themes: `topic.css` sets the colours, light and dark
+   from `prefers-color-scheme`, overridden by `data-theme="light"` or
+   `"dark"` on `<html>`, and the page names them.
 8. If it hides parts of itself, it listens for `vg:navigate` and shows
    the target.
 9. It gives `#vg-shell` no style, registers no service worker, and
@@ -345,6 +349,8 @@ worker, now revalidated with the host.
     ([testing.md](testing.md)).
 11. It prints without the shell and reads without colour
     ([design.md](design.md)).
+
+What goes into each file: [topic-template.md](topic-template.md).
 
 ## What does not exist
 

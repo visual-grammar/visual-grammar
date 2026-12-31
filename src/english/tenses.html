@@ -6,38 +6,8 @@
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>English Tenses — A Visual Guide</title>
 <meta name="description" content="The twelve English tenses, each drawn on a timeline: where it starts and ends, how it is formed, and the forms it is confused with.">
+<link rel="stylesheet" href="../assets/topic.css">
 <style>
-:root{
-  color-scheme: light;
-  --page:#f9f9f9; --surface:#ffffff; --ink:#191919; --ink-2:#666666;
-  --grid:#e7e7e7; --axis:#c2c2c2; --border:rgba(11,11,11,.10); --wash:rgba(11,11,11,.045);
-  --past:#ea580c; --present:#00957a; --future:#257de0;
-}
-@media (prefers-color-scheme: dark){
-  :root:not([data-theme="light"]){
-    color-scheme: dark;
-    --page:#0b0b0b; --surface:#191919; --ink:#efefef; --ink-2:#9c9c9c;
-    --grid:#303030; --axis:#474747; --border:rgba(255,255,255,.10); --wash:rgba(255,255,255,.06);
-    --past:#e76624; --present:#00a888; --future:#338ced;
-  }
-}
-:root[data-theme="dark"]{
-  color-scheme: dark;
-  --page:#0b0b0b; --surface:#191919; --ink:#efefef; --ink-2:#9c9c9c;
-  --grid:#303030; --axis:#474747; --border:rgba(255,255,255,.10); --wash:rgba(255,255,255,.06);
-  --past:#e76624; --present:#00a888; --future:#338ced;
-}
-
-*{box-sizing:border-box}
-html{scroll-behavior:smooth}
-body{margin:0;background:var(--page);color:var(--ink);
-  font:16px/1.55 system-ui,-apple-system,"Segoe UI",sans-serif;-webkit-text-size-adjust:100%}
-a{color:inherit}
-h1,h2,h3,h4,p,ul,dl,dd{margin:0}
-ul{padding:0;list-style:none}
-b{font-weight:650}
-s{color:var(--ink-2);text-decoration-thickness:1.5px}
-
 .t-past{--c:var(--past)} .t-present{--c:var(--present)} .t-future{--c:var(--future)}
 .sw{display:inline-block;width:10px;height:10px;border-radius:3px;background:var(--c);flex:none}
 
@@ -54,30 +24,17 @@ nav a.brand:hover{background:none}
   border-radius:8px;padding:5px 10px;cursor:pointer}
 #theme:hover{color:var(--ink)}
 
-/* ---------- layout ---------- */
-main{max-width:1180px;margin:0 auto;padding:0 20px 80px}
-.hero{padding:56px 0 8px;max-width:760px}
-h1{font-size:clamp(30px,5vw,44px);line-height:1.1;letter-spacing:-.02em}
-.lead{font-size:18px;color:var(--ink-2);margin-top:14px}
+/* ---------- the head of the page ---------- */
 .hero .eq{margin-top:22px;display:flex;flex-wrap:wrap;gap:8px;align-items:center;font-size:15px}
 .pill{display:inline-flex;align-items:center;gap:7px;background:var(--surface);border:1px solid var(--border);
   border-radius:999px;padding:5px 12px}
 .eq .op{color:var(--ink-2)}
 
-section.block{padding-top:56px;scroll-margin-top:40px}
-h2{font-size:26px;letter-spacing:-.01em;line-height:1.2}
-.sub{color:var(--ink-2);margin-top:6px;max-width:760px}
-.panel{background:var(--surface);border:1px solid var(--border);border-radius:14px;margin-top:20px}
-
 /* ---------- legend ---------- */
 .legend{display:grid;grid-template-columns:repeat(auto-fit,minmax(230px,1fr));gap:4px 20px;padding:16px 20px}
-.legend div{display:flex;align-items:center;gap:12px;font-size:14px;padding:6px 0}
-.legend svg{flex:none}
-.legend span{color:var(--ink-2)}
-.legend b{color:var(--ink);font-weight:600}
 .lg{fill:var(--ink)}
-.keys{display:flex;gap:18px;flex-wrap:wrap;padding:12px 20px;border-top:1px solid var(--grid);font-size:14px;color:var(--ink-2)}
-.keys span{display:inline-flex;align-items:center;gap:7px}
+.keys{gap:18px}
+.keys > span{gap:7px}
 
 /* ---------- timeline svg ---------- */
 .tl{display:block;width:100%;min-width:0}
@@ -140,24 +97,20 @@ h2{font-size:26px;letter-spacing:-.01em;line-height:1.2}
 #tip i{font-style:normal;opacity:.7}
 
 /* ---------- matrix ---------- */
-.scroll{overflow-x:auto}
-table{border-collapse:collapse;width:100%;font-size:14.5px}
-th,td{text-align:left;vertical-align:top;padding:14px 16px;border-top:1px solid var(--grid)}
-thead th{border-top:0;font-size:12px;letter-spacing:.08em;text-transform:uppercase;white-space:nowrap}
+th,td{padding:14px 16px}
+thead th{white-space:nowrap}
 thead th span{display:inline-flex;gap:8px;align-items:center}
-tbody th{font-weight:650;min-width:190px}
+tbody th{min-width:190px}
 tbody th small{display:block;font-weight:400;color:var(--ink-2);font-size:13px;margin-top:3px;line-height:1.4}
 /* the labels wrap, so that the room they leave goes to the drawings */
 .mx tbody th small{max-width:250px}
 .mx td{min-width:200px}
-.mx td a{display:block;text-decoration:none;margin:-8px -10px;padding:8px 10px;border-radius:9px}
-.mx td a:hover{background:var(--wash)}
-.mx td a:focus-visible{outline:2px solid var(--ink);outline-offset:0}
+.mx td a{margin:-8px -10px;padding:8px 10px}
 /* the drawing takes no part in the cell's width, so that the cell can narrow and the drawing follow it */
 .mx td a .tl{margin-bottom:6px;contain:inline-size}
 .mx code{display:block;font:inherit;font-size:13px;color:var(--ink-2)}
 .mx .eg{display:block;margin-top:2px;font-size:15.5px}
-.foot{padding:12px 16px;border-top:1px solid var(--grid);font-size:13px;color:var(--ink-2)}
+.foot{padding:12px 16px}
 
 /* ---------- tense cards ---------- */
 .filters{display:flex;gap:8px;flex-wrap:wrap;margin-top:18px}
@@ -166,52 +119,32 @@ tbody th small{display:block;font-weight:400;color:var(--ink-2);font-size:13px;m
 .filters button[aria-pressed="true"]{background:var(--ink);color:var(--surface);border-color:var(--ink)}
 .filters button:focus-visible{outline:2px solid var(--ink);outline-offset:2px}
 .filters button[aria-pressed="true"] .sw{box-shadow:0 0 0 2px var(--surface)}
-.group{margin-top:34px}
 .group[hidden]{display:none}
-.group-h{display:flex;align-items:center;gap:10px;font-size:13px;letter-spacing:.08em;text-transform:uppercase}
-.group-h small{font-weight:400;letter-spacing:0;text-transform:none;color:var(--ink-2);font-size:14px}
-.cards{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,470px),1fr));gap:20px;margin-top:14px}
-.card{background:var(--surface);border:1px solid var(--border);border-radius:14px;padding:22px 22px 20px;
-  scroll-margin-top:70px;min-width:0;display:flex;flex-direction:column;gap:16px}
+.group-h small{text-transform:none}
+.cards{grid-template-columns:repeat(auto-fit,minmax(min(100%,470px),1fr))}
+.card{scroll-margin-top:70px}
 .card:target{box-shadow:0 0 0 2px var(--c)}
-.eyebrow{display:flex;gap:8px;align-items:center;font-size:11.5px;letter-spacing:.08em;text-transform:uppercase;
-  font-weight:650;color:var(--ink-2)}
+.eyebrow{display:flex;gap:8px;align-items:center}
 .card h3{font-size:22px;letter-spacing:-.01em;margin-top:6px}
-.formula{display:inline-block;margin-top:8px;font:inherit;font-size:14px;font-weight:600;background:var(--wash);
-  border-radius:7px;padding:3px 9px}
-.sum{color:var(--ink-2);font-size:15px;margin-top:8px}
 .card .tl{border-top:1px solid var(--grid);border-bottom:1px solid var(--grid);padding:4px 0}
 .se{display:grid;grid-template-columns:1fr 1fr;gap:10px}
 .se div{background:var(--wash);border-radius:10px;padding:10px 12px}
 .se dt,.card h4{font-size:11.5px;letter-spacing:.08em;text-transform:uppercase;font-weight:650;color:var(--ink-2)}
 .se dd{font-size:14.5px;margin-top:3px;line-height:1.4}
-.uses li{font-size:14.5px;padding:5px 0 5px 16px;position:relative;line-height:1.45}
-.uses li::before{content:"";position:absolute;left:0;top:13px;width:6px;height:6px;border-radius:50%;background:var(--c)}
-.uses li span{display:block;color:var(--ink-2)}
-.uses li span b,.ex b{color:var(--ink)}
+.uses li::before{background:var(--c)}
+.ex b{color:var(--ink)}
 .card h4{margin-bottom:5px}
 .ex li{display:flex;gap:10px;font-size:15px;padding:4px 0;color:var(--ink-2)}
 .ex .sign{flex:none;width:20px;height:20px;border-radius:6px;background:var(--wash);color:var(--ink);
   font-size:13px;font-weight:700;display:grid;place-items:center;margin-top:2px}
-.chips{display:flex;flex-wrap:wrap;gap:6px}
-.chip{font-size:13px;border:1px solid var(--border);border-radius:999px;padding:2px 10px;color:var(--ink-2)}
-.watch{border-left:3px solid var(--ink);background:var(--wash);border-radius:0 10px 10px 0;padding:11px 14px;margin-top:auto}
-.watch li{font-size:14.5px;line-height:1.45;padding:3px 0}
-.watch li + li{border-top:1px solid var(--grid);margin-top:4px;padding-top:7px}
 
 /* ---------- notes ---------- */
-.notes{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,340px),1fr));gap:20px;margin-top:20px}
-.note{background:var(--surface);border:1px solid var(--border);border-radius:14px;padding:20px;min-width:0}
-.note.wide{grid-column:1/-1}
-.note h3{font-size:18px;line-height:1.25}
-.note p{font-size:14.5px;color:var(--ink-2);margin-top:6px}
-.note p b,.note li b,.note td b{color:var(--ink)}
+.notes{grid-template-columns:repeat(auto-fit,minmax(min(100%,340px),1fr))}
+.note td b{color:var(--ink)}
 .note ul{margin-top:10px}
 .note li{font-size:14.5px;padding:5px 0;border-top:1px solid var(--grid);color:var(--ink-2);line-height:1.45}
-.note li strong{color:var(--ink);font-weight:650}
 .note table{margin-top:10px;font-size:14px}
 @media (max-width:420px){
-  .note{padding:16px}
   .note th,.note td{padding:8px 6px}
   .note thead th{white-space:normal;letter-spacing:.02em;font-size:11px}
 }
@@ -228,24 +161,13 @@ tbody th small{display:block;font-weight:400;color:var(--ink-2);font-size:13px;m
 .irr div b{font-weight:600;color:var(--ink)}
 .irr div:first-child{border-top:0}
 
-@media (prefers-reduced-motion: reduce){
-  html{scroll-behavior:auto}
-  #tip,#tip.on{transition:none}
-}
+@media (prefers-reduced-motion: reduce){#tip,#tip.on{transition:none}}
 
 footer{margin-top:56px;padding-top:18px;border-top:1px solid var(--border);font-size:13.5px;color:var(--ink-2);max-width:760px}
 
-/* on paper: the light tokens, whatever the theme */
 @media print{
-  :root,:root[data-theme="dark"],:root:not([data-theme="light"]){
-    color-scheme: light;
-    --page:#f9f9f9; --surface:#ffffff; --ink:#191919; --ink-2:#666666;
-    --grid:#e7e7e7; --axis:#c2c2c2; --border:rgba(11,11,11,.10); --wash:rgba(11,11,11,.045);
-    --past:#ea580c; --present:#00957a; --future:#257de0;
-  }
   nav,.filters,#tip,#theme{display:none}
-  body{background:#fff}
-  .card,.note,.panel{break-inside:avoid}
+  .panel{break-inside:avoid}
   .mx td,.mx tbody th{min-width:0}
   .mx thead th:first-child{white-space:normal}
   .mx tbody th small{max-width:130px}

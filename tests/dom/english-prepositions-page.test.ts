@@ -1,7 +1,7 @@
 // @vitest-environment happy-dom
 /* english/prepositions.html with its script: what a reader sees and can do.
    Nothing on this page is measured or drawn again, so happy-dom, which has no
-   layout, needs no help; what needs layout is in tests/e2e/prepositions.spec.ts. */
+   layout, needs no help; what needs layout is in tests/e2e/english-prepositions.spec.ts. */
 import { readFileSync } from 'node:fs';
 import { resolve } from 'node:path';
 import { afterEach, beforeEach, describe, expect, it, vi } from 'vitest';
@@ -11,12 +11,13 @@ import { init } from '../../src/english/prepositions/page.ts';
 import { SCENE_IDS, TIME_LINE, scene } from '../../src/english/prepositions/scenes.ts';
 import type { SceneId } from '../../src/english/prepositions/scenes.ts';
 import { readToc } from '../../src/shell/toc.ts';
+import { styleOf } from '../helpers/topic.ts';
 
 const PAGE = readFileSync(resolve(import.meta.dirname, '../../src/english/prepositions.html'), 'utf8');
 const SCRIPT = '<script src="prepositions.js"></script>';
 /** The page's body, without the tag that loads its script. */
 const BODY = (/<body>([\s\S]*)<\/body>/.exec(PAGE)?.[1] ?? '').replace(SCRIPT, '');
-const STYLE = /<style>([\s\S]*)<\/style>/.exec(PAGE)?.[1] ?? '';
+const STYLE = styleOf('english/prepositions.html');
 /** The places the script fills. */
 const FILLED = ['first-words', 'first-line', 'first-keys', 'legend', 'tiles', 'map-table', 'cards', 'sets', 'ideas', 'break-notes', 'variety-points'];
 /** What the keyboard can stop at. */

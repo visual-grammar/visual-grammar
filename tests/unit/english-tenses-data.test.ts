@@ -291,7 +291,7 @@ describe('the marks, as they combine', () => {
 });
 
 /* The language review of 2026-12-19 (.ai/languages/english/tenses.md, § Review 2026-12-19).
-   The rest of what it changed, as a reader reads it, is held by tests/dom/tenses-page.test.ts. */
+   The rest of what it changed, as a reader reads it, is held by tests/dom/english-tenses-page.test.ts. */
 describe('the data after its language review of 2026-12-19', () => {
   const labels = (id: string): string[] => (tenseById(id)?.marks ?? []).flatMap(m => 'label' in m ? [m.label] : []);
   /** Every string in the data that a reader can read. */

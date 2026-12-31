@@ -132,9 +132,10 @@ tenses page as checked against Cambridge and Oxford. The keyboard's
 faults are mended, the tenses page prints whole, the names of the
 icons show on Tab and touch, and the owner heard the pages with
 VoiceOver (1.4, 2026-12-31). Ten runs of CI passed with no page left
-hanging (0.55). Topic pages come to share one style file (Q8, 1.9);
+hanging (0.55). Topic pages share one style file, and a new one has its
+template (1.9, #26); the built pages are checked harder (1.20);
 the Quantity and Conjunctions pages have their scope (Q56, Q57) and are
-read by the owner as finished pages (Q58). Next: 1.9, 1.10 and 1.14.
+read by the owner as finished pages (Q58). Next: 1.10 to 1.17, 1.19.
 0.40 and 0.54 end once the token is regenerated.
 
 ## The phases

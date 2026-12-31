@@ -22,7 +22,7 @@ test('one visit keeps the whole site, in one cache named for the build', async (
   });
   expect(kept.names).toHaveLength(1);
   expect(kept.names[0]).toMatch(/^vg-[0-9a-f]{12}$/);
-  for (const p of [...PAGES, 'assets/shell.js', 'assets/site.css', 'english/tenses.js', 'manifest.webmanifest', 'assets/icons/icon-192.png']) {
+  for (const p of [...PAGES, 'assets/shell.js', 'assets/site.css', 'assets/topic.css', 'english/tenses.js', 'manifest.webmanifest', 'assets/icons/icon-192.png']) {
     expect(kept.paths, p).toContain('/' + p);
   }
   expect(kept.paths).not.toContain('/sw.js');

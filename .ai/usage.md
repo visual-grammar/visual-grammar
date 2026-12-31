@@ -69,16 +69,17 @@ reload.
 
 The `new-topic` skill is the full routine: a brief, a design, the
 page, its tests, the reviews. The mechanical part, for English
-prepositions as the example:
+prepositions as the example, and file by file in
+[topic-template.md](topic-template.md):
 
 1. `src/english/prepositions.html`: the page's markup and style, with
    no inline script and no inline handler. It keeps the contract in
    [architecture.md](architecture.md). Its first four lines are those
    of `src/english/tenses.html`, the fourth being the content
    security policy, copied unchanged: a test compares it.
-2. In its `<head>`, after its own style, the one line that loads the
-   shell (below). At the end of its `<body>`, the line that loads its
-   own built script.
+2. In its `<head>`, the line that loads the shared `topic.css`, its own
+   style, then the one line that loads the shell (below). At the end of
+   its `<body>`, the line that loads its own built script.
 3. `src/english/prepositions.ts`: the page's script, in strict
    TypeScript, with its modules in `src/english/prepositions/`: the
    data it shows, typed; the code that draws it; the wiring to the

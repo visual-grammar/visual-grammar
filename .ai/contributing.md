@@ -44,11 +44,12 @@ enough. A contributor needs:
 This is a higher step than before, and decision #19 names it as its
 cost: the first input's "others will add to it" now asks a person
 who knows a language to also write typed code and tests, or to work
-with someone who does. What is meant to lower the step, none of it
-built:
+with someone who does. What is meant to lower the step:
 
-- a topic template with its script and its tests already in place, so
-  that a new page starts by changing data (planned, 1.9);
+- a topic template: [topic-template.md](topic-template.md) names every
+  file of a page and what goes in it (1.9). A command that writes those
+  files, script and tests in place, so that a new page starts by
+  changing data, is weighed after the dry run (3.7);
 - `CONTRIBUTING.md` taking a stranger through the set-up with no step
   left to guess (planned, 3.2), tried by a dry run (3.7);
 - CI running `npm test` on a pull request, so that a contributor who
@@ -71,7 +72,7 @@ Recommended, pending Q12: pull requests from forks.
    ([content.md](content.md) § The brief). The language's linguist
    reviews the brief before the page is drawn, so nobody draws a
    wrong rule well.
-3. **Build the page** from the topic template (planned, 1.9): the
+3. **Build the page** from [the template](topic-template.md): the
    page, its script and its tests, keeping the contract in
    [architecture.md](architecture.md), and its line in the site map.
    `npm test` passes before the pull request is opened.

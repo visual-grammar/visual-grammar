@@ -4,8 +4,11 @@
    the form and for the load it names: Firefox's, for a load the page itself
    gave up (unexplained, below; tests/unit/watch.test.ts, watch.spec.ts). */
 import { expect, test as base, type Locator, type Page } from '@playwright/test';
+import { pagesOf } from '../../src/shell/site.ts';
+import { SITE } from '../../src/site-data.ts';
 
-export const PAGES = ['index.html', 'english/index.html', 'arabic/index.html', 'english/tenses.html', 'english/prepositions.html'] as const;
+/** Every page of the site map, so that a new topic is opened by every test that opens them all. */
+export const PAGES: readonly string[] = pagesOf(SITE);
 export const TOPIC = 'english/tenses.html';
 
 export interface Watch {

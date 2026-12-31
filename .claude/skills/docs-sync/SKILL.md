@@ -9,7 +9,7 @@ description: Bring Visual Grammar's .ai/ documentation back in line with the sit
    tree (before the repository exists: the files changed this
    session). Map each changed path to its owning doc
    (`.ai/README.md`, "Who owns what"):
-   - `src/shell/`, `src/assets/site.css` to architecture.md § The
+   - `src/shell/`, `src/assets/` to architecture.md § The
      shell as built, and design.md if the look moved;
    - `src/site-data.ts` to architecture.md § The site map,
      features.md § The topics and the language's file under

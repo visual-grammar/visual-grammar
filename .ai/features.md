@@ -31,7 +31,7 @@ moves only with a ticked task ([tasks.md](tasks.md)). Status: **built**
 | Public address | built 2026-12-13 | 0.15 | https://visual-grammar.github.io/visual-grammar/, deployed by CI for each push to `main` that passes, once the owner approves it (since 2026-12-18, Q39); every page opened there in Chrome |
 | Session token | built 2026-12-18 | 0.40 | Sessions reach GitHub with a fine-grained token for this repository only, from the ignored `.claude/settings.local.json`; refused secrets, settings and workflow changes |
 | "Contribute" links | planned | 0.13 | Appear when the site map's `repo` is set |
-| Topic template | planned | 1.9 | |
+| Topic template | built 2026-12-31 | 1.9 | One shared style file (#26) and [topic-template.md](topic-template.md), every file of a page and what goes in it; a test compares its head with every topic page's |
 | Licence files | built 2026-12-12 | 0.25 | MIT in `LICENSE`, CC BY-SA 4.0 in `LICENSE-CONTENT` |
 | `CONTRIBUTING.md`, templates, the licences said on the site | planned | 3.1 to 3.4 | |
 | The release's number and build in settings | built 2026-12-19 | 0.49, 0.50, 0.53 | #25; a number raised by hand, and the commit; "Up to date" or "A new version is ready" with Refresh; 0.1.0 since 2026-12-19, raised when the owner says ([conventions.md](conventions.md) § 5) |
