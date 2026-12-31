@@ -133,10 +133,11 @@ faults are mended, the tenses page prints whole, the names of the
 icons show on Tab and touch, and the owner heard the pages with
 VoiceOver (1.4, 2026-12-31). Ten runs of CI passed with no page left
 hanging (0.55). Topic pages share one style file, and a new one has its
-template (1.9, #26); the built pages are checked harder (1.20);
+template (1.9, #26); the built pages are checked harder (1.20), and a
+page can start no worker but the site's own (1.19, Q59);
 the Quantity and Conjunctions pages have their scope (Q56, Q57) and are
 read by the owner as finished pages (Q58); their briefs and drawings
-are settled (1.10, 1.11, 1.14, 1.15). Next: the two pages, and 1.19.
+are settled (1.10, 1.11, 1.14, 1.15). Next: the two pages.
 0.40 and 0.54 end once the token is regenerated.
 
 ## The phases
