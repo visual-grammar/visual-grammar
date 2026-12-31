@@ -5,7 +5,8 @@ The rules particular to English, and the state of its topics. Owned by
 from the tenses page as drawn; checked by the linguist agent on
 2026-12-19 (1.1), which completed § The variety, § The terms and
 § Sources (each change marked *(1.1)*). On 2026-12-26 the linguist added
-what the prepositions brief brings (1.5; marked *(1.5)*).
+what the prepositions brief brings (1.5; marked *(1.5)*), and on
+2026-12-31 what the quantity and conjunctions briefs bring (1.10, 1.14).
 **(unreviewed)** by the owner (decision #10). The general rules are in
 [../content.md](../content.md).
 
@@ -47,7 +48,8 @@ All three are read in a review.
 ## The terms
 
 As used on the tenses page; other pages keep them. Those marked *(1.5)*
-come with the prepositions brief; no page uses them yet.
+come with the prepositions page; those marked *(1.10)* and *(1.14)* with
+the quantity and conjunctions briefs, and no page uses these yet.
 
 | Term | Used for | Also called |
 |---|---|---|
@@ -68,7 +70,21 @@ come with the prepositions brief; no page uses them yet.
 | Place, movement, time | The three uses of a preposition that are drawn *(1.5)* | Not "position" or "direction" beside them |
 | Start, route, goal | The parts of a movement: *from*, *through*, *to* *(1.5)* | "Source", "path", "goal" |
 | Point, surface, line, space, group | What a preposition takes its landmark to be; a space has an inside *(1.5)* | "Container" |
-| Limit | The latest time or farthest place allowed: *by six*, *within a mile* *(1.5)* | Deadline, for a time |
+| Limit | The latest time or farthest place allowed: *by six*, *within a mile* *(1.5)*; the most that is allowed: *too many* *(1.10)* | Deadline, for a time |
+| Quantity word | A word or phrase before a noun that says how much or how many: *some*, *a lot of* *(1.10)* | "Quantifier", "determiner" |
+| Countable, uncountable noun | A noun that names separate things, with a singular and a plural; one that names stuff with no unit of its own. *Things* and *stuff* are the plain words for the two *(1.10)* | "Count", "mass", "noncount" |
+| Unit | What makes the uncountable countable: *a glass of*, *a piece of* *(1.10)* | "Partitive" |
+| Measured against | What an amount is compared with: what was expected, a need, another amount, the whole *(1.10)* | |
+| The whole, a share | All that is spoken of; a part of it *(1.10)* | |
+| Conjunction | A word that joins two parts and says how they are linked. Two or three words that work as one count too: *as soon as* *(1.14)* | |
+| Part | Each of the two things a conjunction joins: a word, a phrase or a clause *(1.14)* | |
+| Link | What a conjunction says of its two parts *(1.14)* | Not "relation" beside it |
+| It is so, it is open, it is not so | What a conjunction says of each part *(1.14)* | "Stated, open, denied" in the brief |
+| Clause, main clause, subordinate clause | A group of words with its own subject and verb; one that can stand alone; one that cannot *(1.14)* | Not "dependent clause" |
+| Between, either order, double | The three ways to join *(1.14)* | "Coordinating", "subordinating", "correlative", given once |
+| Aim, condition | What an action is for; what must be so for the other to follow *(1.14)* | Not "purpose"; no "first" or "second conditional" |
+| Linking adverb | *however*, *therefore* and their like: they link two sentences and do not join them *(1.14)* | "Conjunctive adverb", "connective" |
+| Comma splice | Two sentences joined by a comma alone *(1.14)* | |
 
 ## The topics
 
@@ -76,8 +92,8 @@ come with the prepositions brief; no page uses them yet.
 |---|---|---|---|
 | Tenses | `src/english/tenses.html`, with `tenses.ts` and `tenses/`; published as `english/tenses.html` | published; reviewed 2026-12-27; drawn 2026-12-12; brief written and the page reviewed by the linguist 2026-12-19; the review's fixes built 2026-12-20, no open finding (1.2) | Twelve forms on a timeline; a grid by meaning; exceptions. Its script was moved into typed modules the same day (0.29) and tests hold its data whole, which is not a review. Its brief and the review's thirty findings are in [english/tenses.md](english/tenses.md); fixed and looked at again by the linguist and the designer 2026-12-20 (1.2), its grid drawn (Q51); checked against Cambridge and Oxford 2026-12-27, as far as search summaries show them; read by the owner the same day, so reviewed (decision #10). That version is at the public address since the same day |
 | Prepositions | `src/english/prepositions.html`, with `prepositions.ts` and `prepositions/`; published as `english/prepositions.html` | drawn 2026-12-27 (1.7); reviewed the same day by the linguist and read by the owner, and published (1.8) | Forty prepositions of place, movement and time in seven groups, the pairs that are confused, how place carries over to time, British and American usage (Q53, Q54). Phrasal verbs and fixed pairs are out, with one line (Q55). The brief is [english/prepositions.md](english/prepositions.md), checked against Cambridge and Oxford as far as search summaries show them |
-| Quantity | | planned (1.10) | Countable and uncountable, some and any, much and many, few and little and their kin; articles only where they count (Q56) |
-| Conjunctions | | planned (1.14) | Coordinating, subordinating, correlative; a short section of linking adverbs beside the conjunctions they are confused with (Q57) |
+| Quantity | | briefed 2026-12-31 (1.10) | Twenty-eight words by what the amount is measured against, eggs beside milk; countable or not; the pairs that are confused; words beside a number; articles only where they count (Q56). The brief is [english/quantity.md](english/quantity.md) |
+| Conjunctions | | briefed 2026-12-31 (1.14) | Thirty words by the link they make, in one scene; how the sentence is built; the pairs that are confused; a short section of linking adverbs beside the conjunctions they are confused with (Q57). The brief is [english/conjunctions.md](english/conjunctions.md) |
 
 Briefs are written to `english/<topic>.md` beside this file when each
 topic starts.
@@ -106,4 +122,6 @@ known so far only as others cite it; and Google Books Ngrams, for
 counting two phrases against each other in British and in American
 books. A count is of print, not of speech, and says nothing of meaning.
 What each gave is in [english/prepositions.md](english/prepositions.md)
-§ Sources.
+§ Sources. Added with the third and fourth *(1.10, 1.14)*: the *Longman
+Dictionary of Contemporary English*, which opens on the web, and *The
+Chicago Manual of Style* on commas.

@@ -36,7 +36,8 @@ input's design tasks ([plan.md](plan.md)).
 | [tasks.md](tasks.md) | The tasks, and only the tasks |
 | [tasks-notes.md](tasks-notes.md) | The evidence behind each tick, and the session log |
 | [features.md](features.md) | What the site does, and which topic exists in which language |
-| [design.md](design.md) | The look: principles, tokens, the shell's anatomy, the colour tones, the drawing vocabulary of each topic |
+| [design.md](design.md) | The look: principles, tokens, the shell's anatomy, the colour tones, the drawing vocabulary of tenses and prepositions |
+| `drawings/` | The drawing vocabulary of each later topic, a file each: [quantity](drawings/english-quantity.md), [conjunctions](drawings/english-conjunctions.md) |
 | [content.md](content.md) | What a topic page contains, how it is written, how its claims are checked |
 | [languages/english.md](languages/english.md) | English: the variety, the terms, the topics and their state |
 | [languages/arabic.md](languages/arabic.md) | Arabic: the variety, the script rules, the topics and their state |
@@ -66,7 +67,7 @@ skill.
 | overview.md, questions.md, conventions.md, README.md | project-manager |
 | architecture.md, design-decisions.md | architect |
 | architecture.md § The shell as built | frontend |
-| design.md | designer |
+| design.md, `drawings/` | designer |
 | content.md | linguist (the language lead) |
 | languages/english.md and the briefs under languages/english/ | linguist-english |
 | languages/arabic.md and the briefs under languages/arabic/ | linguist-arabic |
