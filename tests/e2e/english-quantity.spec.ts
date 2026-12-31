@@ -162,7 +162,7 @@ test('keeps the meaning of a row of the map in sight while its phrases scroll, a
   await map.evaluate(el => { el.scrollLeft = 80; });
   expect(await map.evaluate(el => el.scrollLeft)).toBeGreaterThan(20);
   expect(await heads()).toEqual(before);
-  const forms = page.getByRole('region', { name: 'The forms of the twenty-eight words' });
+  const forms = page.getByRole('region', { name: 'The twenty-eight words, with a noun and without one' });
   await forms.focus();
   await page.keyboard.press('ArrowRight');
   await expect.poll(() => forms.evaluate(el => el.scrollLeft)).toBeGreaterThan(0);

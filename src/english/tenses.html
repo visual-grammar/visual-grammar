@@ -33,7 +33,7 @@ nav a.brand:hover{background:none}
 /* ---------- legend ---------- */
 .legend{display:grid;grid-template-columns:repeat(auto-fit,minmax(230px,1fr));gap:4px 20px;padding:16px 20px}
 .lg{fill:var(--ink)}
-.keys{gap:18px}
+.keys{gap:18px;line-height:inherit;padding:12px 20px}
 .keys > span{gap:7px}
 
 /* ---------- timeline svg ---------- */
@@ -121,8 +121,8 @@ tbody th small{display:block;font-weight:400;color:var(--ink-2);font-size:13px;m
 .filters button[aria-pressed="true"] .sw{box-shadow:0 0 0 2px var(--surface)}
 .group[hidden]{display:none}
 .group-h small{text-transform:none}
-.cards{grid-template-columns:repeat(auto-fit,minmax(min(100%,470px),1fr))}
-.card{scroll-margin-top:70px}
+.cards{grid-template-columns:repeat(auto-fit,minmax(min(100%,470px),1fr));gap:20px}
+.card{scroll-margin-top:70px;padding:22px 22px 20px}
 .card:target{box-shadow:0 0 0 2px var(--c)}
 .eyebrow{display:flex;gap:8px;align-items:center}
 .card h3{font-size:22px;letter-spacing:-.01em;margin-top:6px}
@@ -133,7 +133,7 @@ tbody th small{display:block;font-weight:400;color:var(--ink-2);font-size:13px;m
 .se dd{font-size:14.5px;margin-top:3px;line-height:1.4}
 .uses li::before{background:var(--c)}
 .ex b{color:var(--ink)}
-.card h4{margin-bottom:5px}
+.card h4{margin:0 0 5px;line-height:inherit}
 .ex li{display:flex;gap:10px;font-size:15px;padding:4px 0;color:var(--ink-2)}
 .ex .sign{flex:none;width:20px;height:20px;border-radius:6px;background:var(--wash);color:var(--ink);
   font-size:13px;font-weight:700;display:grid;place-items:center;margin-top:2px}

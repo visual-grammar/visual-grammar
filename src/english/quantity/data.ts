@@ -37,7 +37,7 @@ export interface Word {
 
 /** The page's fixed words. */
 export const WORDS = {
-  forms: 'What can follow it', none: '–',
+  forms: 'With a noun, and without one', none: '–',
   usage: 'Usage', signals: 'Signal words', also: 'Related words', watch: 'Watch out',
   bothRight: 'Both right:', british: 'British:', american: 'American:',
   amountIs: 'The amount is', numberIn: 'Is the number itself in?',
@@ -233,7 +233,7 @@ export const QUANTITY: readonly Word[] = [
   form: ['all day, all week', 'all eggs (in general)', 'all milk (in general)', 'all the eggs, all of the eggs; all the milk, all of the milk', 'all (mostly formal)'],
   uses: [...plain(`I’ve finished <b>all</b> my work.`, `<b>All</b> the shops were closed.`), when('A whole kind, with no <b>the</b>:', `<b>All</b> birds have feathers.`),
     when('Beside the verb:', `We <b>all</b> laughed.`, `They’re <b>all</b> asleep.`), when('After a pronoun:', `I know them <b>all</b>.`)],
-  usage: [`With no noun after it, <b>all</b> is mostly formal. The everyday words are <b>everyone</b> and <b>everything</b>: “<b>Everything</b> was wet.” But “That’s <b>all</b>” and “<b>All</b> I want is some sleep” are everyday English.`,
+  usage: [`By itself, in place of a noun, <b>all</b> is mostly formal. The everyday words are <b>everyone</b> and <b>everything</b>: “<b>Everything</b> was wet.” But “That’s <b>all</b>” and “<b>All</b> I want is some sleep” are everyday English.`,
     `For people in general, <b>everyone</b>: <b>Everyone</b> needs friends.`, `With <b>day</b>, <b>night</b>, <b>week</b>, no <b>the</b>: It rained <b>all day</b>.`],
   signals: [],
   traps: [`“<b>Not all</b> the shops were closed” says that some were open. “<b>All</b> the shops weren’t closed” can be read two ways, so avoid it.`] },
@@ -381,9 +381,9 @@ export const NUMBER_KEYS: readonly Key[] = [
 /** A way to say it: where it leads, and the drawing that goes with it. */
 export interface Way { text: string; to: string; scene?: SceneId }
 const go = (text: string, to: string, scene?: SceneId): Way => ({ text, to, ...(scene === undefined ? {} : { scene }) });
-export const MAP_COLUMNS = ['You want to say', 'Eggs', 'Milk'] as const;
+export const MAP_COLUMNS = ['You want to say', 'Things, like eggs', 'Stuff, like milk'] as const;
 export const MAP_ROWS: readonly { want: string; eggs: readonly Way[]; milk: readonly Way[] }[] = [
-  { want: 'Which kind of thing, not how much', eggs: [go('eggs', 'countable')], milk: [go('milk', 'countable')] },
+  { want: 'The kind, and not how much', eggs: [go('eggs', 'countable')], milk: [go('milk', 'countable')] },
   { want: 'One, and not a particular one', eggs: [go('an egg', 'a', 'a.eggs')], milk: [go('a glass of milk', 'countable', 'x.glass')] },
   { want: 'An amount, without saying how much', eggs: [go('some eggs', 'some', 'some.eggs')], milk: [go('some milk', 'some', 'some.milk')] },
   { want: 'Is there an amount at all?', eggs: [go('any eggs?', 'any', 'any.eggs')], milk: [go('any milk?', 'any', 'any.milk')] },
@@ -454,10 +454,10 @@ export const UNITS: Table = {
 export const AGREEMENT: Table = {
   heads: ['Before the verb', 'The verb'],
   rows: [['some, any, no, all, most, half, more, enough, a lot of, plenty of',
-    'Goes with the noun after the word: A lot of eggs <b>are</b> broken. A lot of milk <b>is</b> wasted. Most of them <b>are</b> here.'],
-  ['none of', 'Plural or singular. The plural is more common, the singular more formal: “None of them <b>are</b> ready”, “None of them <b>is</b> ready”. With an uncountable noun, singular: “None of the milk <b>is</b> fresh.”'],
+    'Goes with the noun after the word, or with <b>them</b>, <b>it</b> or <b>us</b>: A lot of eggs <b>are</b> broken. A lot of milk <b>is</b> wasted. Most of them <b>are</b> here.'],
+  ['none of, any of', 'Plural or singular. The plural is more common, the singular more formal: “None of them <b>are</b> ready”, “None of them <b>is</b> ready”. With an uncountable noun, singular: “None of the milk <b>is</b> fresh.”'],
   ['every, each, either, neither + noun', 'Singular: Every seat <b>is</b> taken.'],
-  ['each of, every one of + plural', 'Singular: “Each of the rooms <b>has</b> a balcony.” A plural verb is heard in informal speech.'],
+  ['one of, each of, every one of + plural', 'Singular: “One of the eggs <b>is</b> broken.” “Each of the rooms <b>has</b> a balcony.” After <b>each of</b> a plural verb is heard in informal speech.'],
   ['neither of, either of + plural', 'Singular in careful writing; the plural is common in speech: “Neither of them <b>is</b> ready”, “Neither of them <b>are</b> ready”.'],
   ['each after its noun', 'Goes with the word before <b>each</b>: They each <b>have</b> a key.'],
   ['a number of + plural', 'Plural: A number of people <b>have</b> called.'],
@@ -488,8 +488,8 @@ export const PAIRS: readonly Pair[] = [
   { words: 'some, any', difference: `<b>Some</b>: there is an amount. <b>Any</b>: there may be none.`, figures: fig('some.eggs', 'any.eggs'),
     compare: [`I’ve got <b>some</b> questions.`, `Have you got <b>any</b> questions?`],
     both: `In questions: “Is there <b>any</b> milk?” (I don’t know). “Is there <b>some</b> milk?” (I think there is). After <b>if</b>: “if you need <b>some</b> help” or “if you need <b>any</b> help”.` },
-  { words: 'some of, any of', difference: `<b>Some of</b>: a part, not all. <b>Any of</b>: no matter which.`, figures: fig('x.some-of.eggs', 'any.which'),
-    compare: [`<b>Some</b> of these keys fit.`, `<b>Any</b> of these keys will fit.`] },
+  { words: 'some of, any of', difference: `<b>Some of</b>: a part, not all. <b>Any of</b>: no matter which.`, figures: [{ scene: 'x.some-of.eggs' }, { scene: 'any.which', words: 'any of the eggs' }],
+    compare: [`<b>Some of</b> these keys fit.`, `<b>Any of</b> these keys will fit.`] },
   { words: 'much, many, a lot of', difference: `<b>Many</b> things, <b>much</b> stuff; <b>a lot of</b> for both, and the everyday word in statements.`,
     figures: [{ scene: 'many.eggs', words: 'many eggs, a lot of eggs' }, { scene: 'much.milk', words: 'much milk, a lot of milk' }],
     compare: [`How <b>many</b> eggs?`, `How <b>much</b> milk?`, `We’ve got <b>a lot of</b> eggs and <b>a lot of</b> milk.`],

@@ -180,9 +180,9 @@ umpteen*, which are formal or rare and which a dictionary settles.
 
 "What do you want to say?" to the word.
 
-| You want to say | Eggs | Milk |
+| You want to say | Things, like eggs | Stuff, like milk |
 |---|---|---|
-| Which kind of thing, not how much | *eggs* | *milk* |
+| The kind, and not how much | *eggs* | *milk* |
 | One, and not a particular one | *an egg* | *a glass of milk* |
 | An amount, without saying how much | *some eggs* | *some milk* |
 | Is there an amount at all? | *any eggs?* | *any milk?* |
@@ -206,6 +206,14 @@ umpteen*, which are formal or rare and which a dictionary settles.
 | The whole, one by one | *every egg, each egg* | – |
 | Not one of a known group, or nothing of a known amount | *none of the eggs* | *none of the milk* |
 | The two together; one of the two; not one of the two | *both eggs; either egg; neither egg* | – |
+
+The map asks for a meaning, so its dash is not that of § Form. *Whole
+milk* can be said, but it is a kind of milk and not "with no part missing".
+Under the map, for the page:
+
+```
+"–" means that this meaning does not go with that kind of noun.
+```
 
 ## Countable or not
 
@@ -318,12 +326,13 @@ you cannot pour them.
 ## Form
 
 One table on the page; each card shows its own row, under the heading
-*What can follow it*. Over the table, for the page:
+*With a noun, and without one*. Over the table, for the page:
 
 ```
 Each row shows what can follow a word: one thing, things, stuff, a group
 or an amount that is already known, or no noun at all. "–" means that the
-word cannot stand there.
+word cannot stand there. Where another word takes its place, the row shows
+that one: one for a, none for no, every one for every.
 Here egg is one thing and milk is stuff. With another meaning other words
 fit: "some egg on your chin", "two milks, please".
 ```
@@ -364,15 +373,16 @@ The rules behind it, for the page:
 1. **Before a noun with no *the, this* or *my*, no *of***: ~~some of
    people~~, ~~most of people~~ → *some people, most people*.
 2. ***Of* before a known group or amount**, that is, before *the, this,
-   my*, before *them, it, us*, and before a name: ~~some the eggs~~ →
-   *some of the eggs*; ~~many them~~ → *many of them*; ~~most Egypt~~ →
-   *most of Egypt*.
+   my*, before *them, it, us*, and before the name of a place: ~~some the
+   eggs~~ → *some of the eggs*; ~~many them~~ → *many of them*; ~~most
+   Egypt~~ → *most of Egypt*.
 3. ***All, both, half*** may do without *of* before *the, this, my*: *all
-   the eggs* or *all of the eggs*. Before *them, it, us* they need it: ~~I
-   know all them.~~ → *I know all of them.*
-4. ***A lot of* and *plenty of*** are the exception to the first rule: they
-   keep *of* before any noun. They lose it before *more*, *a lot more
-   time*, and when no noun follows: *We've got plenty.*
+   the eggs* or *all of the eggs*. Before *them, it, us* the *of* must
+   stay: ~~I know all them.~~ → *I know all of them.*
+4. **Phrases with *of***, such as *a lot of, plenty of, a couple of* and *a
+   third of*, are exceptions to the first rule: they keep *of* before any
+   noun. They lose it before *more*, *a lot more time*, and when no noun
+   follows: *We've got plenty.*
 5. ***No* and *every*** never take *of*: ~~no of them~~ → *none of them*;
    ~~every of them~~ → *every one of them*.
 
@@ -386,10 +396,10 @@ Which verb goes with the word: is or are, has or have.
 
 | Before the verb | The verb |
 |---|---|
-| *some, any, no, all, most, half, more, enough, a lot of, plenty of* | Goes with the noun after the word: *A lot of eggs are broken.* *A lot of milk is wasted.* *Most of them are here.* |
-| *none of* | Plural or singular. The plural is more common, the singular more formal: *None of them are ready*, *None of them is ready*. With an uncountable noun, singular: *None of the milk is fresh.* |
+| *some, any, no, all, most, half, more, enough, a lot of, plenty of* | Goes with the noun after the word, or with *them, it* or *us*: *A lot of eggs are broken.* *A lot of milk is wasted.* *Most of them are here.* |
+| *none of, any of* | Plural or singular. The plural is more common, the singular more formal: *None of them are ready*, *None of them is ready*. With an uncountable noun, singular: *None of the milk is fresh.* |
 | *every, each, either, neither* + noun | Singular: *Every seat is taken.* |
-| *each of, every one of* + plural | Singular: *Each of the rooms has a balcony.* A plural verb is heard in informal speech |
+| *one of, each of, every one of* + plural | Singular: *One of the eggs is broken.* *Each of the rooms has a balcony.* After *each of* a plural verb is heard in informal speech |
 | *neither of, either of* + plural | Singular in careful writing; the plural is common in speech: *Neither of them is ready*, *Neither of them are ready*. |
 | *each* after its noun | Goes with the word before *each*: *They each have a key.* |
 | *a number of* + plural | Plural: *A number of people have called.* |
@@ -681,11 +691,11 @@ by *or*, not by a comma alone.
   whole kind, with no *the*: *All birds have feathers.* Beside the verb:
   *We all laughed.* *They're all asleep.* After a pronoun: *I know them
   all.*
-- **Usage.** With no noun after it, *all* is mostly formal. The everyday
-  words are *everyone* and *everything*: *Everything was wet.* But *That's
-  all* and *All I want is some sleep* are everyday English. For people in
-  general, *everyone*: *Everyone needs friends.* With *day, night, week*, no
-  *the*: *It rained all day.*
+- **Usage.** By itself, in place of a noun, *all* is mostly formal. The
+  everyday words are *everyone* and *everything*: *Everything was wet.* But
+  *That's all* and *All I want is some sleep* are everyday English. For
+  people in general, *everyone*: *Everyone needs friends.* With *day,
+  night, week*, no *the*: *It rained all day.*
 - **Traps.** *Not all the shops were closed* says that some were open.
   *All the shops weren't closed* can be read two ways, so avoid it.
 - **Drawing.** Every place in the whole filled, and one line round the
@@ -807,6 +817,9 @@ by *or*, not by a comma alone.
 | eggs, some eggs | *Eggs*: the kind. *Some eggs*: an amount of it | *I don't eat eggs.* *I bought some eggs.* | On a list: *We need eggs* or *We need some eggs* |
 | a couple of, a few, several | *A couple of*: two, or about two. *A few*: a small number. *Several*: more than a few | *Give me a couple of minutes.* *Give me a few minutes.* *It took several hours.* | The three have no exact limits |
 
+In *some of, any of* the second figure is named *any of the eggs*, though
+its drawing is that of *any egg*: one of five, whichever.
+
 ## Beside a number
 
 The words of place that also stand before a number, handed over by the
@@ -862,15 +875,15 @@ have a part, which many readers will come for.
 1. **The idea**, with the first drawing.
 2. **The twenty-eight at a glance**, in six groups, eggs and milk, with
    the legend.
-3. **The map by meaning.**
+3. **The map: what do you want to say?**
 4. **Countable or not**: one, a kind and no article; nouns that surprise;
    one noun, two meanings; how the uncountable is counted.
 5. **Form and agreement**: the two tables.
 6. **Each word**: its cards, in the six groups.
-7. **Pairs that are confused.**
+7. **Words that are often confused.**
 8. **Beside a number.**
-9. **British and American.**
-10. **A note on terms** and on what is left out.
+9. **British and American English.**
+10. **A note on terms, and what is left out.**
 
 The exceptions have no part of their own: each stands where a reader meets
 it, in parts 4 to 7.
@@ -962,7 +975,7 @@ New with this page, for english.md § The terms:
 | Countable noun, uncountable noun | A noun that names separate things, with a singular and a plural; a noun that names stuff with no unit of its own. Explained in the page's first lines | "Count" and "mass" or "noncount" |
 | Things, stuff | The plain words for the two. *Things* here has its everyday meaning, not that of *the thing* on the prepositions page | |
 | Unit | What makes the uncountable countable: *a glass of, a piece of* | "Partitive" |
-| Measured against | What an amount is compared with: what was expected, a need, another amount, the whole | |
+| Measured against | What an amount is compared with: what is usual or expected, a need, a limit, another amount, the whole | |
 | The whole, a share | All that is spoken of; a part of it | |
 | Limit | As on the prepositions page: the most that is allowed | |
 
@@ -1066,6 +1079,8 @@ says nothing of the meaning in each sentence.
 | *has no wife / no wives* | all English | singular 150 to 1 |
 | *each of them has / have* | all English | *has* 6.8 to 1 |
 | *more than one person has / have* | all English | *has* 34 to 1 |
+| *one of them is / are* | all English | *is* 44 to 1 |
+| *if any of them are / is* | all English | *are* 5.7 to 1 |
 | *the number of people is / are* | all English | *is* 9.5 to 1 |
 | *in less than / under an hour* | all English | *less than* 4.7 to 1 |
 
@@ -1335,3 +1350,38 @@ the form; paper; and the page after these changes. No test was run.
 **(unreviewed)**: this whole file; and, resting on the linguist alone,
 *a fair few* as informal, *a bread* as a kind, and *most Egypt* as the
 form that learners write.
+
+### Second reading, the same day
+
+The page with all sixty-eight built (`40c4bb7`): `quantity.html` and
+`data.ts` read whole against this brief, and eight of the pictures: the
+map, the form, the pairs and a page of cards at 1440 px; *countable*, the
+form and two pages of cards at 390 px.
+
+**Verdict: accepted once the eleven changes below are built.** The
+sixty-eight are built as written. Five of my own replacements said too much
+or too little: 69, 70, 73, 74 and 77 take the place of those words in 16,
+19, 23, 24, 30 and 57. The body above has the new wording.
+
+| # | Place | What is wrong | Exact replacement | How grave |
+|---|---|---|---|---|
+| 69 | Page, rule 4 of the form | "The exception": the page also has *a couple of minutes*, *a number of people*, *hundreds of people* and *a third of* | Phrases with **of**, such as **a lot of**, **plenty of**, **a couple of** and **a third of**, are exceptions to the first rule: they keep **of** before any noun. They lose it before **more**, “**a lot** more time”, and when no noun follows: We’ve got **plenty**. | Wrong |
+| 70 | Data, *all*, usage 1 | "With no noun after it … formal": the same card has *We all laughed* and *They're all asleep*, which are not formal | The first sentence: By itself, in place of a noun, **all** is mostly formal. The rest stays | Wrong |
+| 71 | Page, the line under the map | "The word cannot stand": *whole* can, in *whole milk*. The map asks for a meaning, and that phrase has another | “–” means that this meaning does not go with that kind of noun. | Wrong |
+| 72 | Data, `MAP_COLUMNS`; map, row 1 | A cake stands under "Eggs". The new heads are the words of the lead; under them "kind of thing" would be untrue of milk | Heads: You want to say; Things, like eggs; Stuff, like milk. Row 1: The kind, and not how much | Wrong |
+| 73 | Data, `WORDS.forms`; page, line 1 over the form table | Not true of three words: *of the eggs* cannot follow *a*, *no* or *every*. Another word takes over, and nothing says so | `forms`: With a noun, and without one. After "cannot stand there.": Where another word takes its place, the row shows that one: **one** for **a**, **none** for **no**, **every one** for **every**. | Wrong |
+| 74 | Data, `AGREEMENT`, rows 1 and 2 | *Them* is no noun. And once *them* is named, *any of them is* must be allowed, as with *none of* | Row 1: Goes with the noun after the word, or with **them**, **it** or **us**: … Row 2, first cell: none of, any of | Unclear |
+| 75 | Data, `PAIRS`, *some of, any of* | The figure says "any egg" under a rule about *any of*; the bold leaves *of* out | The figure: `words: 'any of the eggs'`. **Some of** these keys fit. **Any of** these keys will fit. | Unclear |
+| 76 | Data, `AGREEMENT`, *each of* | *One of the eggs* is in the form table, and its verb is often got wrong | one of, each of, every one of + plural: Singular: “One of the eggs **is** broken.” “Each of the rooms **has** a balcony.” After **each of** a plural verb is heard in informal speech. | Small |
+| 77 | Page, rules 2 and 3 of the form | "A name" takes in *Germans*: ~~most of Germans~~. "They need it", straight after a bold **it** | Rule 2: …and before the name of a place: … Rule 3: Before **them**, **it**, **us** the **of** must stay: … | Small |
+| 78 | Page, the terms, "Measured against" | The pills now say "what is usual" and "the most that is wanted" | …what an amount is compared with: what is usual or expected, a need, a limit, another amount, the whole. | Small |
+| 79 | Page, the name of the form table for a screen reader | "The forms of the twenty-eight words": a word like *some* has one form (23) | The twenty-eight words, with a noun and without one | Small |
+
+The four points asked about: 71, 72, 75 (yes, *any of the eggs*; the "1"
+stays true, since any one of them will do) and 74 (not good enough).
+
+The test of the map's heads names the old ones and changes with 72.
+
+**Not checked**: the page after these eleven; how a screen reader says it;
+paper; 320 px; the pictures of the parts not opened. No test was run. The
+page stays **(unreviewed)** until the owner has read it.

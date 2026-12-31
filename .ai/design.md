@@ -71,7 +71,7 @@ to the same values (`tests/unit/topic-style.test.ts`).
 | `--past` | `#ea580c` | `#e76624` | Past, in a drawing |
 | `--present` | `#00957a` | `#00a888` | Present, in a drawing |
 | `--future` | `#257de0` | `#338ced` | Future, in a drawing |
-| `--thing` | `#7c3aed` | `#9670f5` | What a word places, moves or counts, and us, in a drawing (§ Prepositions; [drawings/](drawings/english-quantity.md)) |
+| `--thing` | `#7c3aed` | `#9670f5` | What a word places or moves, what it says how much there is of, and us, in a drawing (§ Prepositions; [drawings/](drawings/english-quantity.md)) |
 
 The three time colours are written in the tenses page only
 (`src/english/tenses.html`, once for light and twice for dark), and

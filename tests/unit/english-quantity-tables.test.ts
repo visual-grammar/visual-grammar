@@ -123,7 +123,6 @@ function partsOf(token: string, cell: readonly string[], width: number, right: n
     }
     case 'need': { const [top = NaN, foot = NaN] = given(text, /across the scene, y (\d+) to (\d+)/); return [{ layer: 'yardsticks', is: `block ik 0 ${top} ${width} ${foot - top}, corners 0` }]; }
     case 'expected': { const [top = NaN, foot = NaN] = given(text, /Across the scene, y ([\d.]+) to ([\d.]+)/); return [drawnPath('yardsticks', 'ik-l', `M0 ${(top + foot) / 2}H${width}`, stroke(foot - top, dashes(text)))]; }
-    /* the file says "centred on (x, y)": it is, sideways; y is where the sign stands, as for the other signs */
     case 'ask': return [ask(at(n, 0), at(n, 1))];
     case 'count': { const [a = NaN, b = NaN, d = NaN, y = NaN, high = NaN] = given(text, /at x ([\d.]+), ([\d.]+), ([\d.]+), baseline (\d+), (\d+) high/); return [a, b, d].map((x, i) => sign(String(i + 1), x, y, high)); }
     default: throw new Error(`the tables have no ${token}`);
@@ -260,12 +259,10 @@ describe('a number line is drawn as its row says', () => {
 
 describe('the pairs', () => {
   it('have the figures their table gives them, under the words it gives them', () => {
-    /* two titles changed after that table was written (the linguist, 2026-12-31, 66) */
-    const NOW: Record<string, string> = { 'some, any (which)': 'some of, any of', 'Two, or three and more': 'Two, or three or more' };
     const first = (word: string): SceneId | undefined => QUANTITY.find(w => w.id === word.replaceAll(' ', '-'))?.drawn[0]?.scene;
     const should = rowsOf('| Set | Figures |').flatMap(([sets = '', cell = '']) => {
       const names = sets.split('; '), each = names.length === 1 || !cell.includes(';') ? names.map(() => cell) : cell.split('; ');
-      return names.map((name, i): [string, [SceneId | undefined, string | undefined][]] => [NOW[name] ?? name, each[i]?.startsWith('The three') ? name.split(', ').map(w => [first(w), undefined])
+      return names.map((name, i): [string, [SceneId | undefined, string | undefined][]] => [name, each[i]?.startsWith('The three') ? name.split(', ').map(w => [first(w), undefined])
         : [...(each[i] ?? '').matchAll(/`([^`]+)`|\*([^*]+)\*(, whichever)?(?: for "([^"]+)")?/g)].map(m => [m[1] === undefined ? m[3] ? 'any.which' : first(m[2] ?? '') : m[1] as SceneId, m[4]])]);
     });
     expect(should).toHaveLength(PAIRS.length);

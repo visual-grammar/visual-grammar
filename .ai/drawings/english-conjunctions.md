@@ -8,15 +8,14 @@ method, and this page keeps its frame, its line widths and its two
 colours.
 
 Status, 2026-12-31: built on a branch for 1.16, not published. The
-linguist read the design the same day (§ Read by the linguist,
-2026-12-31): the captions, the legend and what a screen reader hears are
-settled. The two marks they asked to change (*unless*; *before* with
-*after*) were changed that day, and are **(unreviewed)** as they now
-stand. The designer looked at the built page from pictures, wide, narrow,
-light, dark and in a wide font (§ Design review, 2026-12-31). The numbers
-the builder changed after looking are written in below. What the review
-asked for is **(planned)** wherever it stands so; until it is built, the
-page has the number given as "built".
+linguist read the design (§ Read by the linguist, 2026-12-31) and then the
+page with its drawings (the brief, § Language review, 2026-12-31): the
+captions, the legend and what a screen reader hears are settled, and the
+thirty drawings are true to their words, *unless*, *before* and *after* as
+changed among them. The designer reviewed the built page (§ Design review,
+2026-12-31); the ten changes asked for are built, and were looked at again
+the same day in pictures. Every number below is the page's. The page is
+**(unreviewed)** until the owner has read it.
 
 **What a reader should see at a glance:** two parts, whether each is
 true, and what joins them; and that *because* and *so* are one picture,
@@ -91,13 +90,11 @@ figure   M-7 0V-4C-7 -9 -4.6 -11.6 -2.6 -13.2A4.5 4.5 0 1 1 2.6 -13.2
 
 - **The cross** over a denied part: `M-16 21L16 45M16 21L-16 45`, 3 thick,
   ends round, in `--ink`, over the same path 6 thick in `--surface`, so
-  that it is cut out of the part **(planned)**. Built:
-  `M-14 17L14 49M14 17L-14 49` over a cut 5 thick. The lower cross leaves
-  the tube of the thermometer sooner and passes over its bulb, not through
-  it.
+  that it is cut out of the part. It is wider than high: so it leaves the
+  tube of the thermometer soon and passes over its bulb, not through it.
 - **A denied part keeps only the lines the cross misses**: of the rain the
-  middle line, of the scale the ticks at y 18 and 32 **(planned)**; built,
-  the one at y 32. A cut end of a line says nothing.
+  middle line, of the scale the ticks at y 18 and 32. A cut end of a line
+  says nothing.
 - The line is 1.75 centred on the shape's edge in all three states, so the
   silhouette never changes size. No state is paler than another.
 - **Dashes close evenly** by `pathLength`: cloud 95, sun 50, canopy 90,
@@ -134,7 +131,7 @@ the small rain of `stops` at 36. On the right `rain` and `cold` are at 94,
 | `together` | A line, both ends alike | The two go together. No order | `M40 36H70` | No head, so not the arrow; 4 clear of the thermometer, 5 of the cloud |
 | `on-top` | The line goes up a step | Together, and the second counts more | `M40 44H55V28H70`; the right part 8 higher | No head |
 | `choice` | A fork: a stem that splits into two arms | One of them, not yet chosen | `M50 54V50Q50 42 38 42M50 50Q50 42 62 42` | No heads; the same reach to each side, 6 clear |
-| `one` | The fork, and a wall between the parts | One of them, and not both | `choice`, and a wall x 48.25, y 8, 3.5 by 20 **(planned)**: the wall of `against`, at its height. Built: y 10, 3.5 by 24 | The wall ends 14 over the arms (built 8), so that neither a third arm nor the letter Ψ is seen |
+| `one` | The fork, and a wall between the parts | One of them, and not both | `choice`, and a wall x 48.25, y 8, 3.5 by 20: the wall of `against`, at its height | The wall ends 14 over the arms, so that neither a third arm nor the letter Ψ is seen |
 | `leads` | An arrow | Leads to | To `in`, `M46 42H81`; to `out`, `M46 42H61`; to `umbrella`, `M46 28H71` | The tip 4 clear of the part |
 | `degree` | A wedge that rises to an upright, and the arrow from there | So much that it leads to | A triangle (46, 54), (59, 54), (59, 26); the upright x 59, y 20, 2.5 by 36; `M61.5 42H81` | The arrow starts at the upright |
 | `against` | An arrow whose tip touches a wall before the house, which is empty | You would expect it to lead there, and it does not | `M46 18H77`; a wall x 80, y 8, 3.5 by 20 | No part is crossed; the wall 4.5 clear of the house; the arrow passes 8 over the figure |
@@ -199,9 +196,7 @@ seen to end at the same moment.
 
 **Nothing in a row reaches the arrowhead.** It takes x 108 to 116 and
 stands 2.5 into both rows, so a bar and its pieces end at x 107 at the
-latest, and a bar with a broken later end at x 90 **(planned)**. Built,
-the last piece covers it in *while, before, after.2* and *since*, and the
-open bar of *in case* and *before.2* touches it.
+latest, and a bar with a broken later end at x 90.
 
 **A span closes where it does on the prepositions page.** At the moment
 itself where the moment counts (*once*, *by the time*), and 8 clear of it
@@ -294,9 +289,7 @@ Every caption, here and in § Time scenes, is the brief's word for word.
 `a b` are the ends of a bar or span; `<` breaks the earlier end, `>` the
 later. "At" is the centre of the small part. The stem is at the moment
 named; l and r, the side of it the word is on. "Says" is what a screen
-reader hears, after "On a line of time,". The numbers of `while`,
-`before`, `before.2`, `after.2`, `since` and `in-case` are the review's
-**(planned)**; what is built is in § Design review, 2026-12-31.
+reader hears, after "On a line of time,".
 
 | Scene | The weather's row | At | Our row | At | Word: row, stem, side | Caption | Says |
 |---|---|---|---|---|---|---|---|
@@ -378,16 +371,17 @@ heading is an `h4`, which the shell does not list.
 and 220 in a card or a note. A tile's picture is 120 px wide at the least,
 so one unit is one pixel or more, and its parts stand in the upper 60 px.
 
-**1. Six pairs.** A panel: a list of six, in the brief's order (*and, or*;
-*because, so*; *although, but*; *if, unless*; *before, after*; *when,
-until*), each a list of two scenes side by side, 12 px apart, with their
-captions under them at 13 px, the word in bold. The three that are one
-link (*because, so*; *although, but*; *before, after* with `after.2`) have
-a line under both: **One link, two ends.** Pairs to a row by the panel's
-own width: 1; 2 from 580 px; 3 from 860; gap 28 px between pairs. Then
-`.keys` with five: In, Full, Broken outline, Arrow, Stem **(planned)**.
-Built with six: Cloud stands before Full, with the very same picture. The
-captions say that it rains; the key is for what they do not say.
+**1. Six pairs.** A panel: a list of six, in the brief's order (*and,
+or*; *because, so*; *although, but*; *if, unless*; *before, after*;
+*when, until*), each a list of two scenes side by side, 12 px apart,
+with their captions under them at 13 px, the word in bold. The three
+that are one link (*because, so*; *although, but*; *before, after* with
+`after.2`) have a line under both: **One link, two ends.** Pairs to a
+row by the panel's own width: 1; 2 from 580 px; 3 from 860; gap 28 px
+between pairs. Then `.keys` with five, in columns of 360 px or more as
+on the quantity page: In, Full, Broken outline, Arrow, Stem. Not Cloud,
+which has the very same picture as Full: the captions say that it rains,
+and the key is for what they do not say.
 
 ```
 1440: three pairs to a row                            320: one pair
@@ -424,30 +418,27 @@ are one link; what differs is whether each part is true, and the line
 under the table says that. Four arrows would say that there are four
 links.
 
-The other nine have **the line of time of their own word**
-**(planned)**: the rows of its scene as they stand, bars, ball, span and
-now, without the small parts, the stem, the word and the name of now. It
-is `viewBox="3 26 114 30"`, 114 by 30 px, so a mark has the size it has in
-a scene and in the legend; the now line starts at y 27. The row's first
-word gives the scene: `as-long-as`, `in-case`, `when`, `while`, `before`,
+The other nine have **the line of time of their own word**: the rows of
+its scene as they stand, bars, ball, span and now, without the small
+parts, the stem, the word and the name of now. It is
+`viewBox="3 26 114 30"`, 114 by 30 px, so a mark has the size it has in a
+scene and in the legend; the now line starts at y 27. The row's first word
+gives the scene: `as-long-as`, `in-case`, `when`, `while`, `before`,
 `after`, `as-soon-as`, `until`, `since`. Nothing is drawn twice by hand,
-and each is true because its scene is. Built: two icons of their own for
-*as long as* and *in case*, and the legend's line of time, one picture,
-for the seven of time; beside *Earlier* it shows us later.
+and each is true because its scene is.
 
 ```
 wide: the mark beside the words            320: over them
 +----------------------------+--------+    +----------------+--------+
 | ─────▸           The reason| because|    | ──●───▬▬▬ ┄▸   | before |
 | ──●──────▬▬▬ ┄▸  Earlier   | before |    | Earlier        |        |
+|                  than that |        |    | than that      |        |
 +----------------------------+--------+    +----------------+--------+
 ```
 
 The mark and the words stand in one box, `.wish`, `display:flex;
 flex-wrap:wrap; align-items:center; gap:4px 12px`; a 46 px icon has
-68 px after it, so that the words start in one column **(planned)**.
-Built: the mark over the words at every width, which leaves half the
-first column empty and makes the wide table 27 px a row longer.
+68 px after it, so that the words start in one column.
 
 **4. How it is built.** Three `.note`s, *Between*, *Either order*,
 *Double*: the usual name, the words, what it does, whether a part can
@@ -464,7 +455,8 @@ open; the other is true.*
 | TIME                                             |
 | while                                            |
 | [Either order]                                   |
-| During the time that. What follows while lasts.  |
+| During the time that something lasts. What       |
+| follows while is what lasts.                     |
 | Both parts are true.                             |
 |--------------------------------------------------|
 |  scene `while`            scene `while.2`        |
@@ -472,7 +464,7 @@ open; the other is true.*
 |  We had lunch indoors ..  Saturday was wet, ...  |
 |--------------------------------------------------|
 | · uses, each with its examples                   |
-| NAMED BESIDE  whilst: the same; more formal ...  |
+| CLOSE IN MEANING  whilst: the same; more formal  |
 | ▌ WATCH OUT  ...                                 |
 +--------------------------------------------------+
 scenes: repeat(auto-fill, minmax(min(100%, 180px), 1fr)); one to a row
@@ -482,9 +474,8 @@ at 320 px, two in a card of 470
 The small label under a scene is its second use, or its link, and "In
 time" for every line of time, *in case* and *as long as* too: it names
 what is drawn, and the line over the word names the group. Under *unless*
-it says "Leads to", which over an arrow that passes the rain reads as if
-rain led to going out; "Except in one case", from the brief's map, is
-proposed to the linguist **(planned)**.
+it is "Except in one case", from the brief's map: "Leads to", over an
+arrow that passes the rain, would read as if rain led to going out.
 
 Two scenes: *when*, *before*, and the second links of *while*, *as*,
 *since*, *so*. The second link of *as long as* has no scene of its own:
@@ -516,11 +507,11 @@ drawn (*Take an umbrella in case it rains*); else the scene's own caption
 **7. Linking adverbs.** A panel with two figures side by side, `but` and
 `x.however`: the same parts and link. The second has **the full stop**: a
 disc, radius 3, in `--ink`, at (48, 72), on the word's line, nearer the
-first part, which it closes **(planned)**. Built at (58, 72), where it
-looks like the bullet of *however*. Under them one line: *The large dot is
-the full stop: two sentences, and the same link.* Then `.points`, six
-entries (*but, however*, …) with the brief's two sentences each. One
-drawing serves the six, since what it shows is the same for all.
+first part, which it closes; close to *however* it would look like the
+word's bullet. Under them one line: *The large dot is the full stop: two
+sentences, and the same link.* Then `.points`, six entries (*but,
+however*, …) with the brief's two sentences each. One drawing serves the
+six, since what it shows is the same for all.
 
 **8 to 10.** `.note`s and `.points`, in words, as on the prepositions page.
 
@@ -550,7 +541,7 @@ is drawn at 0.62, centred at x 23, its y 33 at 15.
 | A triangle (10, 26), (28, 26), (28, 8); an upright x 28, y 3, 2.5 by 25 | **Wedge** — so much that it leads to the other |
 | `M13 11H33M13 19H33M19 26L27 4` | **≠** — the two are not alike |
 | | *In time* |
-| A line at y 15 with its head; an ink bar over it, x 6 to 22, y 3 to 13; a bar of ours under it, x 16 to 32, y 17 to 27 **(planned)**; built x 18 to 36, against the head | **Line of time** — the weather over it, us under it |
+| A line at y 15 with its head; an ink bar over it, x 6 to 22, y 3 to 13; a bar of ours under it, x 16 to 32, y 17 to 27 | **Line of time** — the weather over it, us under it |
 | A disc, radius 5 | **Ball** — one event of ours |
 | A bar x 4 to 29, y 10 to 20; pieces at x 32, 6 long, and x 42, 4 long | **Bar** — it lasts: the rain starts where its bar begins, and stops where it ends. An end that breaks up is not stated |
 | A hairline x 14 to 42, y 24, closed at the left up to y 8; a disc, radius 5, at (30, 14) | **Span** — at some time in this stretch; the word does not say when |
@@ -575,8 +566,8 @@ sun and figure read as broken outlines, the figure least well, helped by
 its house and its open bar; "even though", "as soon as" and "by the time"
 stay inside the frame in a wide font, and a test holds it for the widest
 known; the broken wall with the arrow through it reads as a wall in broken
-outline. **(to verify)** once built: the flatter cross over the
-thermometer, and the wall 14 over the fork.
+outline; the thermometer reads through its cross; and the wall 14 over the
+fork makes no letter with it.
 
 ## States, keyboard, screen readers
 
@@ -690,12 +681,12 @@ alone, nor a bar with either.
 12. The umbrella stands in `so-that`, `so.2`, `in-case` and
     `x.if-umbrella` only.
 13. All marks lie within the frame. Each group has the brief's words.
-14. **(planned)** No bar and no piece of one reaches past x 107. In
-    `while` our bar and its pieces lie under the whole part of the rain's.
-15. **(planned)** Each of the nine rows of time in the map has the bars,
-    ball, span and now of its word's scene, and no other marks; no two of
-    the nine are alike.
-16. **(planned)** No two keys under the first drawing have one picture.
+14. No bar and no piece of one reaches past x 107. In `while` our bar and
+    its pieces lie under the whole part of the rain's.
+15. Each of the nine rows of time in the map has the bars, ball, span and
+    now of its word's scene, and no other marks; no two of the nine are
+    alike.
+16. No two keys under the first drawing have one picture.
 
 ## Tried and rejected
 
@@ -900,7 +891,8 @@ the whole page at 1440 in dark, its first screens at 1440 and 390 in
 light, the first panel and the thirty at 700, the thirty, the map and the
 pairs at 320, the thirty in a wide font. Not seen: paper, a hovered or a
 focused tile, the cards but one below 1440. What is asked for below was
-worked out by hand and has not been seen drawn.
+worked out by hand, before it was drawn. This section is the record of the
+page as it was then; what came of it is in § How the changes ended.
 
 **Verdict.** The page says what the design says. The thirty, the second
 scenes, the legend and the six pairs read at first sight at 120 px, in
@@ -909,7 +901,7 @@ with the prepositions page: the same frame, tiles, cards and line of time.
 One place is wrong, the marks of time in the map; five are unclear; four
 are small.
 
-### Changes asked for, all **(planned)**
+### Changes asked for
 
 In order of weight. "Wrong" says what is not so; "unclear" makes a reader
 stop; "small" is tidiness.
@@ -940,6 +932,25 @@ The numbers of change 4 (`<` and `>` as in § Time scenes):
 The last piece then ends at 107, one clear of the head. *When, when.2, as,
 after, until, once, as soon as, as long as* and *by the time* were clear
 already and do not move.
+
+### How the changes ended
+
+Compared by the designer on 2026-12-31 with the code, and with pictures at
+1440, 390 and 320 px, in both themes and in a wide font. All ten are built
+as asked.
+
+1. The map's nine rows of time: each has its own word's line, and *Earlier
+   than that* shows us earlier. The two old icons are gone.
+2. The cross: the thermometer is seen through it, bulb and scale.
+3. *Either … or*: a wall over a fork, and no Ψ.
+4. The bars: clear of the arrowhead in all six scenes.
+5. The first key: five, no two alike. At 1440 px they take four rows and
+   not the two foreseen, since each is one after another with no columns.
+6. *Unless*: "Except in one case". The linguist finds it true.
+7. The full stop: read as one, after the first part.
+8. The legend's line of time: clear of its head.
+9. The map's marks: beside the words when wide, over them at 390 and 320.
+10. *While*: ours lies under the whole part of the rain.
 
 ### The builder's changes
 
@@ -973,7 +984,7 @@ already and do not move.
 - ***Unless, if … not*** alone in its row before the wide set: the order is
   the brief's, and filling the gap would change it.
 - **The key's words with no dash** after the name, as on the prepositions
-  page.
+  page. (Changed since: the keys of all the topic pages have the dash.)
 - **The arrowhead of the line of time** in the pale `--axis`: a frame, held
   to no contrast (design.md § Tokens).
 
@@ -982,13 +993,13 @@ already and do not move.
 Changes 2, 3, 4, 7 and 10 are numbers in `draw.ts` and `scenes.ts`; 5, 6
 and 8 are one entry each; 1 and 9 are a function for the line of time
 alone, a map row with no icon of its own, and `.wish` in place of
-`.mx th svg`. Tests that hold the old numbers follow § What a test can
-hold, 14 to 16. If the pictures of 1.16 are kept already, these will
-differ: `conjunctions-light.png` (*before, after*, the key),
-`thirty-light.png` and `thirty-dark.png` (*nor, neither … nor, either …
-or, in case, while, before, since*), `card-while-dark.png` and
-`card-in-case-320-light.png`.
+`.mx th svg`. The tests follow § What a test can hold, 14 to 16. Of the
+pictures to keep, the changes alter these: `conjunctions-light.png`
+(*before, after*, the key), `thirty-light.png` and `thirty-dark.png`
+(*nor, neither … nor, either … or, in case, while, before, since*),
+`card-while-dark.png` and `card-in-case-320-light.png`.
 
-To be looked at once built, at 120 px in both themes: the crossed
-thermometer; the wall over the fork; the nine rows of the map at 1440 and
-at 320.
+Looked at once built: the crossed thermometer and the wall over the fork,
+at 120 px in both themes; the nine rows of the map at 1440, 390 and 320.
+Not judged from the pictures: a hovered or a focused tile, paper, a real
+phone, a screen reader. The designer ran no test.

@@ -126,6 +126,35 @@ test('the card of in at 320 px, light', async ({ page }) => {
   await expect(page.locator('#in')).toHaveScreenshot('card-in-320-light.png');
 });
 
+/* The quantity and conjunctions pages (their files in .ai/drawings/ → Pictures): the top of each, its words
+   at a glance, which hold every word's scene, and the parts whose marks stand closest. */
+for (const [name, path] of [['quantity', 'english/quantity.html'], ['conjunctions', 'english/conjunctions.html']] as const) {
+  test(`the ${name} page, light`, async ({ page }) => {
+    await page.emulateMedia({ colorScheme: 'light' });
+    await open(page, path);
+    await expect(page).toHaveScreenshot(`${name}-light.png`);
+  });
+}
+for (const [what, path, part, scheme, width, picture] of [
+  ['the twenty-eight at a glance', 'english/quantity.html', '#tiles', 'light', 0, 'twenty-eight-light.png'],
+  ['the twenty-eight at a glance', 'english/quantity.html', '#tiles', 'dark', 0, 'twenty-eight-dark.png'],
+  ['the lines beside a number', 'english/quantity.html', '#number-lines', 'light', 0, 'quantity-numbers-light.png'],
+  ['the card of each', 'english/quantity.html', '#each', 'dark', 0, 'card-each-dark.png'],
+  ['the card of any', 'english/quantity.html', '#any', 'light', 320, 'card-any-320-light.png'],
+  ['the thirty at a glance', 'english/conjunctions.html', '#tiles', 'light', 0, 'thirty-light.png'],
+  ['the thirty at a glance', 'english/conjunctions.html', '#tiles', 'dark', 0, 'thirty-dark.png'],
+  ['the card of while', 'english/conjunctions.html', '#while', 'dark', 0, 'card-while-dark.png'],
+  ['the card of in case', 'english/conjunctions.html', '#in-case', 'light', 320, 'card-in-case-320-light.png'],
+] as const) {
+  test(`${what}, ${scheme}${width ? `, at ${width} px` : ''}`, async ({ page }) => {
+    if (width) await page.setViewportSize({ width, height: 800 });
+    await page.emulateMedia({ colorScheme: scheme });
+    await open(page, path);
+    await page.locator('#vg-shell').evaluate(el => { el.style.visibility = 'hidden'; });
+    await expect(page.locator(part)).toHaveScreenshot(picture);
+  });
+}
+
 test('both panes compact, on a tone', async ({ page }) => {
   await page.emulateMedia({ colorScheme: 'light' });
   await open(page, TOPIC);

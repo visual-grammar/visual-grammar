@@ -60,8 +60,8 @@ describe('the page as it is written', () => {
   it('has the design\'s parts in its order: the idea, the twenty-eight, the map, countable or not, form, each word, the pairs, numbers, the varieties, the note', () => {
     expect([...must('main').children].map(e => e.id || e.className)).toEqual(['hero', 'panel first', 'glance', 'map', 'countable', 'form', 'words', 'pairs', 'numbers', 'varieties', 'note']);
     expect(texts('h1')).toEqual(['English quantity, drawn']);
-    expect(texts('main > section > h2')).toEqual(['The twenty-eight at a glance', 'The map by meaning', 'Countable or not', 'Form and agreement', 'Each word', 'Pairs that are confused', 'Beside a number',
-      'British and American', 'A note on terms, and on what is left out']);
+    expect(texts('main > section > h2')).toEqual(['The twenty-eight at a glance', 'The map: what do you want to say?', 'Countable or not', 'Form and agreement', 'Each word', 'Words that are often confused', 'Beside a number',
+      'British and American English', 'A note on terms, and what is left out']);
   });
 
   it('says nothing the brief or the drawings do not say, sentence by sentence', () => {
@@ -71,7 +71,7 @@ describe('the page as it is written', () => {
       /* how to use the page, and what it says when it has no script */
       'English quantity, drawn', 'Choose a word to go to its card.', 'This page draws its pictures and fills its cards with JavaScript.', 'Without it, only the headings and the notes are here.',
       /* two headings, and two lines whose words stand in two cells of the brief's table */
-      'A note on terms, and on what is left out', 'What is left out, and what is simplified',
+      'A note on terms, and what is left out', 'What is left out, and what is simplified',
       'Someone, anything, nowhere, everybody follow some, any, no, every; nothing new to draw.', 'Both … and, either … or, neither … nor: they join; the Conjunctions page has them.',
     ];
     const strange = list('main h1, main h2, main h3, main p, main li, main .foot').filter(e => !e.querySelector('p, li')).flatMap(e =>
@@ -133,7 +133,7 @@ describe('the page once filled', () => {
 
   it('gives the keyboard links only, and the one table that has none and scrolls, which is named', () => {
     const stops = list(FOCUSABLE, must('main')), panel = stops.filter(e => !e.matches('a[href^="#"]'));
-    expect(panel.map(e => [e.className, e.getAttribute('role'), e.getAttribute('aria-label'), e.getAttribute('tabindex')])).toEqual([['scroll', 'region', 'The forms of the twenty-eight words', '0']]);
+    expect(panel.map(e => [e.className, e.getAttribute('role'), e.getAttribute('aria-label'), e.getAttribute('tabindex')])).toEqual([['scroll', 'region', 'The twenty-eight words, with a noun and without one', '0']]);
     const ways = MAP_ROWS.reduce((n, r) => n + r.eggs.length + r.milk.length, 0);
     expect([list('#tiles a').length, list('#map-table a').length]).toEqual([28, ways]);
     expect(stops.length, 'and one link in a sentence').toBe(28 + ways + 2);

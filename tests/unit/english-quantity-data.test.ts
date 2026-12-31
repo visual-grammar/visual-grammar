@@ -137,7 +137,10 @@ describe('the tables', () => {
     const [THINGS, STUFF, KNOWN, NO_NOUN] = [1, 2, 3, 4], of = / of( |$)/;
     const at = (w: Word, i: number): string => w.form[i] ?? '';
     const keep = QUANTITY.filter(w => of.test(at(w, THINGS)) || of.test(at(w, STUFF)));
-    expect(keep.map(w => w.word), 'before any noun').toEqual(named(' are the exception to the first rule: they keep <b>of</b> before any noun'));
+    /* the rule names two phrases more, "a couple of" and "a third of", which have no row of their own */
+    const exceptions = named(', are exceptions to the first rule: they keep <b>of</b> before any noun');
+    expect(exceptions.length).toBeGreaterThan(keep.length);
+    expect(keep.map(w => w.word), 'before any noun').toEqual(exceptions.filter(e => QUANTITY.some(w => w.word === e)));
     for(const w of keep) expect([of.test(at(w, THINGS)), of.test(at(w, STUFF)), of.test(at(w, NO_NOUN))], w.word).toEqual([true, true, false]);
     /* before a group we know, every word has "of", and a few may do without */
     const known = (w: Word): string[] => at(w, KNOWN).split(/[;,] /);
@@ -175,7 +178,7 @@ describe('the map by meaning', () => {
   it('has the brief\'s twenty-four rows, each phrase in its place', () => {
     const rows = rowsOf(under(BRIEF, '## The map by meaning'));
     expect(rows).toHaveLength(24);
-    expect(MAP_COLUMNS).toEqual(['You want to say', 'Eggs', 'Milk']);
+    expect(MAP_COLUMNS).toEqual(['You want to say', 'Things, like eggs', 'Stuff, like milk']);
     expect(MAP_ROWS.map(r => [r.want, ...[r.eggs, r.milk].map(c => c.map(w => w.text).join(', ') || '–')])).toEqual(rows.map(r => [cell(0, r), ...[cell(1, r), cell(2, r)].map(c => c.replaceAll(';', ','))]));
   });
 
@@ -198,7 +201,7 @@ describe('the map by meaning', () => {
 
   it('draws the first phrase of a cell, and all three of the two eggs; five rows have words alone', () => {
     const alone = (r: (typeof MAP_ROWS)[number]): boolean => [...r.eggs, ...r.milk].every(w => w.scene === undefined);
-    expect(MAP_ROWS.filter(alone).map(r => r.want)).toEqual(['Which kind of thing, not how much', 'Less than is needed', 'The same amount as another']);
+    expect(MAP_ROWS.filter(alone).map(r => r.want)).toEqual(['The kind, and not how much', 'Less than is needed', 'The same amount as another']);
     for(const r of MAP_ROWS.filter(m => !alone(m))) for(const c of [r.eggs, r.milk]) c.forEach((w, i) => {
       const drawn = i === 0 ? w.text !== 'any milk' : r.want.startsWith('The two together') || r.want === 'The whole, one by one';
       expect(w.scene !== undefined, `${r.want}: ${w.text}`).toBe(drawn);
@@ -222,7 +225,7 @@ describe('the pairs', () => {
       'all, whole': ['all.eggs', 'whole.cake'], 'no, none, not any': ['no.eggs', 'none.eggs'], 'fewer, less': ['fewer.eggs', 'less.milk'],
       'both, either, neither': ['both.eggs', 'either.eggs', 'neither.eggs'], 'enough, plenty of, too many': ['enough.eggs', 'plenty-of.eggs', 'too-many.eggs'],
     });
-    expect(PAIRS.flatMap(p => p.figures.flatMap(f => f.words ?? []))).toEqual(['many eggs, a lot of eggs', 'much milk, a lot of milk', 'no eggs, not any eggs']);
+    expect(PAIRS.flatMap(p => p.figures.flatMap(f => f.words ?? []))).toEqual(['any of the eggs', 'many eggs, a lot of eggs', 'much milk, a lot of milk', 'no eggs, not any eggs']);
   });
 });
 
@@ -428,7 +431,7 @@ describe('the HTML inside the data', () => {
 
   it('sets an example sentence apart from the words that go on after it: in “ ”, unless it ends its line or is the right form of a wrong one', () => {
     /* words the page speaks of, in bold: no sentence among them */
-    const CITED = ['Quite a few', 'Both, either, neither', 'All, every, each', 'A cup of coffee', 'All, both, half', 'A couple of', 'A lot of'];
+    const CITED = ['Quite a few', 'Both, either, neither', 'All, every, each', 'A cup of coffee', 'All, both, half', 'A couple of'];
     for(const c of CITED) expect(examples).toContain(c);
     const longest = [...examples].sort((a, b) => b.length - a.length), sentences = longest.filter(e => /^[A-Z]/.test(e) && e.split(' ').length > 2 && !CITED.includes(e));
     expect(sentences.length).toBeGreaterThan(120);
