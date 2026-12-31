@@ -35,7 +35,8 @@ npm run preview
 builds `src/` into `dist/` and serves `dist/` at
 `http://127.0.0.1:8765/`, on this machine only. Stop it with Ctrl+C.
 It answers only an address that names it (`127.0.0.1` or
-`localhost`, with the port); any other gets "Not this host". A build
+`localhost`, with the port; the offline copy works at the first only,
+#24); any other gets "Not this host". A build
 that stops with "is not a plain file or folder" found a link under
 `src/`: replace it with the file itself. One that stops with "is
 outside src/" found a script importing a file from elsewhere: move

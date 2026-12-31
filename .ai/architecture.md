@@ -328,8 +328,8 @@ worker, now revalidated with the host.
    or request ([security.md](security.md)). Its `<head>` opens with
    the site's content security policy, copied unchanged from another
    page, under which the browser refuses what the page would load or
-   fetch from elsewhere; not a worker it starts, a navigation or
-   WebRTC (#24, 0.43; security.md SEC-019, SEC-021).
+   fetch from elsewhere, and any worker but the site's own (1.19); not
+   a navigation or WebRTC (#24, 0.43; security.md SEC-021).
 4. Its content is inside `<main>`, and each sub-topic is an `h2` or
    `h3` with an `id`, or the first heading of a `section` or `article`
    with one. That is its list in the right pane.

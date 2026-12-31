@@ -2487,7 +2487,7 @@ Ran on Windows: typecheck and lint clean; Vitest 29 files, 1342 passed,
 coverage 97.44/95.05/97.89/97.32; Playwright, in three parts, 570
 passed, 38 skipped.
 
-### 1.19 Workers under the policy: the weighing
+### 1.19 Workers under the policy
 
 2026-12-31. A page may start any file of the site as a worker, and a
 worker is held by no policy (SEC-019), so a contributed page could run
@@ -2507,7 +2507,29 @@ the site's address (B.4), and a preview at `localhost`, not at
 `127.0.0.1`, has no offline copy. The other ways: the build writes one
 address into each page, and then a page's source and its built file
 differ; or a word list in the linter alone, which a computed name passes
-(SEC-010). Waits for the owner (Q59).
+(SEC-010).
+
+The owner, 2026-12-31 (Q59): only the site's own worker. Built the same
+day. The line names two addresses, not three: nothing on this PC serves
+the site under `/visual-grammar/`. A browser test holds in the three
+engines that the site's worker is registered and that a page's `Worker`,
+its `SharedWorker` and a second service worker are refused; a built-site
+test holds the line, and that the address is the one
+[infra.md](infra.md) states.
+
+`security` reviewed it the same day and closed SEC-019
+([security.md](security.md)). SEC-009 stays open for the shell's sweep of
+other workers. Two findings are new and not of this change: SEC-040, a
+window opened on a file that carries no policy, read and not tried, for
+3.6; SEC-041, three tool packages `npm audit` names, which nothing here
+reaches with a stranger's input.
+
+Ran on Windows: typecheck and lint clean; Vitest 29 files, 1343 passed,
+coverage 97.44/95.05/97.89/97.32; Playwright in three parts, 573
+passed, 38 skipped; no kept picture changed.
+
+Not shown: the worker registered at the public address under the new
+line, which is looked at after the deploy.
 
 ### 1.10 Quantity: the brief
 

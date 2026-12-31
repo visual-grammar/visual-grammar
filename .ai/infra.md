@@ -89,7 +89,8 @@ source; `dist/` is never in it.
   self-review allowed), read back through the API that day; no deploy
   has waited yet, and that the session token cannot give the approval
   is to verify at the first that does (§ Agent sessions and GitHub).
-- No custom domain (B.4).
+- No custom domain (B.4). With one, the worker's address in every page's
+  policy changes too (#24); a test ties it to the address above.
 
 ## The app
 

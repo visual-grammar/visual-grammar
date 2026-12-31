@@ -8,15 +8,21 @@ import { RELEASE_FILE, offlineFiles } from '../../tools/build.ts';
 import { DIST, ROOT, read, walk } from '../helpers/repo.ts';
 
 /** The one content security policy every page carries (security.md SEC-002, decision #24).
-    Inline style stays allowed: the tenses page, the shell's own styles and the drawings use it. */
+    Inline style stays allowed: the tenses page, the shell's own styles and the drawings use it.
+    A worker obeys no page's policy, so the only one a page may start is the site's own, by its
+    address on Pages and on this machine, at any port (SEC-019). */
+const WORKERS = ['https://visual-grammar.github.io/visual-grammar/sw.js', 'http://127.0.0.1:*/sw.js'];
 const POLICY = [
   "default-src 'self'", "script-src 'self'", "style-src 'self' 'unsafe-inline'", "img-src 'self'",
-  "connect-src 'self'", "worker-src 'self'", "manifest-src 'self'", "object-src 'none'",
+  "connect-src 'self'", `worker-src ${WORKERS.join(' ')}`, "manifest-src 'self'", "object-src 'none'",
   "base-uri 'none'", "form-action 'none'", "frame-src 'none'",
 ].join('; ');
 
 const files = walk('dist').map(f => f.slice('dist/'.length));
 const text = (f: string): string => readFileSync(join(DIST, f), 'utf8');
+/** A page without its policy, which alone may name an address in full; that it is there, and is
+    word for word the one above, is a test of its own. */
+const besidePolicy = (f: string): string => text(f).replace(`content="${POLICY}"`, '');
 const pages = files.filter(f => f.endsWith('.html'));
 const textFiles = files.filter(f => /\.(html|css|js|json|map|webmanifest)$/.test(f));
 
@@ -124,7 +130,7 @@ describe('every page', () => {
   });
 
   it.each([...pages, ...files.filter(f => f.endsWith('.css'))])('%s names every address by plain names from where it stands, so that the site holds in a folder, as under /visual-grammar/ on Pages', f => {
-    expect(badAddresses(text(f))).toEqual([]);
+    expect(badAddresses(besidePolicy(f))).toEqual([]);
   });
 
   it.each(pages)('%s runs the shell and its own script, loads one style sheet of the site, and nothing else', f => {
@@ -165,6 +171,11 @@ describe('every page', () => {
   it('may name a place on the page, a page beside it, and one in another folder', () => {
     expect(references('<i data-src="x" data-href="y"></i> <p>src</p>')).toEqual([]);
     expect(badAddresses('<a href="#past-simple">a</a><a href="tenses.html#past-simple">b</a><a href="../index.html">c</a> bread &amp; butter')).toEqual([]);
+  });
+
+  it('lets a page start no worker but the one the shell registers, at the address the site has', () => {
+    expect(files.filter(f => /(?:^|\/)sw\.js$/.test(f))).toEqual(['sw.js']);
+    expect(read('.ai', 'infra.md')).toContain(`published at ${WORKERS[0]!.replace(/sw\.js$/, '')}`);
   });
 
   it('carries the policy security.md states', () => {
@@ -209,7 +220,7 @@ describe('nothing from another host', () => {
   const ALLOWED = [/^http:\/\/www\.w3\.org\/(2000\/svg|1999\/xhtml|1999\/xlink|1998\/Math\/MathML)$/];
 
   it.each(textFiles)('%s names no other host', f => {
-    const found = [...text(f).matchAll(/(?:https?:|wss?:|ftp:)?\/\/[a-z0-9.-]+\.[a-z]{2,}[^\s"'`)<>\\]*/gi)]
+    const found = [...besidePolicy(f).matchAll(/(?:https?:|wss?:|ftp:)?\/\/[a-z0-9.-]+\.[a-z]{2,}[^\s"'`)<>\\]*/gi)]
       .map(m => m[0])
       .filter(u => !ALLOWED.some(a => a.test(u)));
     expect(found).toEqual([]);

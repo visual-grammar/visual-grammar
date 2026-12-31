@@ -451,7 +451,7 @@ are the main session's choice: proposed)**
 
 ## 24. Every page carries one content security policy
 
-**(accepted, 2026-12-12, Q25)**
+**(accepted, 2026-12-12, Q25; the worker named, 2026-12-31, Q59)**
 
 - **Decision.** Every page carries the same content security policy
   as a `<meta>` element first in its `<head>`, allowing only the
@@ -466,9 +466,17 @@ are the main session's choice: proposed)**
   file from another host, which the contract asks already. A
   `<meta>` policy cannot forbid framing (accepted, #23). Found when
   it was built (0.43): it binds what a page loads and fetches, not a
-  worker the page starts, a navigation or WebRTC, so review stays
-  the control for those (security.md SEC-019, SEC-021).
-- **Alternatives.** With the topic template (1.9); none.
+  navigation, WebRTC or a window opened on a file that is no page, so
+  review stays the control for those (security.md SEC-021, SEC-040).
+- **The worker (1.19).** A worker obeys no page's policy, so a page may
+  start only the site's own `sw.js`, named by its address at the public
+  site and at `127.0.0.1` on any port. The line is the same in every
+  page and changes with the site's address (B.4); at `localhost` the
+  preview has no offline copy.
+- **Alternatives.** With the topic template (1.9); none. For the worker:
+  an address written into each page by the build, and then a page's
+  source and its built file differ; a word list in the linter, which a
+  computed name passes (SEC-010).
 
 ## 25. The site says which release it is, and offers the next
 
