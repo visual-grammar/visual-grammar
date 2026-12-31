@@ -20,7 +20,11 @@ self.addEventListener('install', e => {
   e.waitUntil(install(deps).then(() => self.skipWaiting()));
 });
 self.addEventListener('activate', e => {
-  e.waitUntil(activate(deps).then(() => self.clients.claim()));
+  const cleaned = activate(deps);
+  e.waitUntil(cleaned);
+  /* Not waited for (B.9): every page the reader opens waits until the worker is
+     active, and in Firefox a claim made while a page loads sometimes never ends. */
+  void cleaned.then(() => self.clients.claim()).catch(() => undefined);
 });
 self.addEventListener('fetch', e => {
   if (handles(e.request, deps.scope)) e.respondWith(respond(e.request, deps));
