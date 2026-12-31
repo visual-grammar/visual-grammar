@@ -169,7 +169,7 @@ describe('the first drawing', () => {
     const bracket = must('#first-steps .some');
     expect([bracket.getAttribute('role'), bracket.getAttribute('aria-label')]).toEqual(['img', 'some: an amount between none and all; the word does not say how much']);
     expect(must('b', bracket).getAttribute('aria-hidden')).toBe('true');
-    expect(texts('#first-keys > span > span')).toEqual(FIRST_KEYS.map(k => `${k.name} ${k.means}`));
+    expect(texts('#first-keys > span > span')).toEqual(FIRST_KEYS.map(k => `${k.name} — ${k.means}`));
   });
 
   it('shows the same three eggs over a few and over few', () => {
@@ -209,9 +209,9 @@ describe('the tables', () => {
     for(const c of list('#map-table td').filter(d => !d.querySelector('a'))) expect(c.textContent).toBe('–');
   });
 
-  it('make the table of forms: a row for each word, its card named where the form is said there', () => {
+  it('make the table of forms: a row for each word, a dash where it cannot stand', () => {
     expect(texts('#form-table thead th')).toEqual(['Word', ...FORM_COLUMNS]);
-    expect(list('#form-table tbody tr').map(r => texts('th, td', r))).toEqual(QUANTITY.map(w => [w.word, ...w.form.map(f => f === null ? '–' : typeof f === 'string' ? f : `see ${f.see}`)]));
+    expect(list('#form-table tbody tr').map(r => texts('th, td', r))).toEqual(QUANTITY.map(w => [w.word, ...w.form.map(f => f ?? '–')]));
   });
 
   it.each([['kinds', KINDS], ['units', UNITS], ['surprises', SURPRISES], ['meanings', MEANINGS], ['agreement-table', AGREEMENT]] as const)('make %s, with a head for each column and each row', (id, t) => {
@@ -244,7 +244,7 @@ describe('the twenty-eight cards', () => {
     expect(list('.scenes > li', card).map(li => [sceneOf(li), must('b', li).textContent, must('.phrase', li).textContent])).toEqual(w.drawn.map(d => [d.scene, scene(d.scene).phrase, d.text]));
     expect(must('.scenes', card).classList.contains('eggs-jug'), 'columns of two and one, unless the first two scenes are as wide').toBe(!w.drawn.slice(0, 2).every((d, _i, two) => two.length === 2 && scene(d.scene).size === 'wide'));
     expect(list('.forms > div', card).map(d => [must('dt', d).textContent, must('dd', d).textContent])).toEqual(
-      w.form.map((f, i) => [FORM_COLUMNS[i], f === null ? '–' : typeof f === 'string' ? f : 'see below']));
+      w.form.map((f, i) => [FORM_COLUMNS[i], f ?? '–']));
     expect(list('.uses > li', card).map(li => [[...li.childNodes].filter(c => c.nodeName !== 'SPAN').map(c => c.textContent).join(''), ...texts(':scope > span', li)])).toEqual(
       w.uses.map(u => [text(u.lead ?? ''), ...u.examples.map(text)]));
     expect(under(WORDS.usage)).toEqual(w.usage.map(text));
@@ -279,7 +279,7 @@ describe('the counted, the pairs, the numbers and the varieties', () => {
   it('says of each number line where the amount is and whether the number is in, and has its keys once', () => {
     expect(list('#number-lines > .number').map(n => [sceneOf(n), must('h3', n).textContent, ...texts('p', n)])).toEqual(
       NUMBERS.map(n => [n.scene, n.words, `The amount is ${n.amount}. Is the number itself in? ${n.itself}.`, text(n.example)]));
-    expect(texts('#number-keys > span > span')).toEqual(NUMBER_KEYS.map(k => `${k.name} ${k.means}`));
+    expect(texts('#number-keys > span > span')).toEqual(NUMBER_KEYS.map(k => `${k.name} — ${k.means}`));
   });
 
   it('gives each point both varieties', () => {

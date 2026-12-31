@@ -184,7 +184,7 @@ test('stacks the tables of three columns on a phone, and each is still a table t
         - row:
           - rowheader "One"
           - cell "an egg"
-          - cell "–"
+          - cell "–; with a unit, a glass of milk"
   `);
 });
 
@@ -215,6 +215,79 @@ test('keeps the 0 beside a jug clear of its wall, in the fonts this engine uses'
     return t ? 10 - (t.right - box.left) / (box.width / 48) : NaN;
   });
   expect(zero).toBeGreaterThan(0);
+});
+
+/* Verdana, and DejaVu Sans where there is none, are the widest a reader is likely to have */
+for (const width of [320, 390]) {
+  test(`sets "some" level in the break of its bracket, clear of the trays and of the panel's edge, at ${width} px`, async ({ page }) => {
+    await page.setViewportSize({ width, height: 800 });
+    await open(page, QUANTITY);
+    for (const font of ['', 'Verdana, "DejaVu Sans"']) {
+      const at = await page.locator('.some b').evaluate((word: HTMLElement, wide) => {
+        word.style.fontFamily = wide;
+        const letters = document.createRange();
+        letters.selectNodeContents(word);
+        const w = letters.getBoundingClientRect(), line = word.parentElement?.getBoundingClientRect() ?? w, panel = word.closest('.first')?.getBoundingClientRect() ?? w;
+        const trays = [...document.querySelectorAll('#first-steps .scene[data-scene$=".eggs"] rect.tn')].map(t => t.getBoundingClientRect().left);
+        return { rows: letters.getClientRects().length, wide: w.width > w.height, left: w.left - panel.left, right: Math.min(...trays) - w.right,
+          off: Math.abs((w.top + w.bottom - line.top - line.bottom) / 2), over: Math.min(line.left - w.left, w.right - line.left) };
+      }, font);
+      expect({ rows: at.rows, wide: at.wide }, 'one word on one line').toEqual({ rows: 1, wide: true });
+      expect(at.left, 'from the panel\'s edge').toBeGreaterThan(1.5);
+      expect(at.right, 'from the trays').toBeGreaterThan(1.5);
+      expect(at.off, 'half way down the bracket').toBeLessThan(1);
+      expect(at.over, 'the bracket\'s line runs into the word\'s place').toBeGreaterThan(10);
+    }
+  });
+}
+
+for (const width of [320, 390, 1280]) {
+  test(`cuts away the empty top of a drawing and nothing drawn, at ${width} px`, async ({ page }) => {
+    await page.setViewportSize({ width, height: 800 });
+    await open(page, QUANTITY);
+    const room = await page.locator('#same-eggs .scene, #counted > li:first-child .scene').evaluateAll(scenes => scenes.map(s => {
+      const drawn = [...s.querySelectorAll('svg :is(path, rect, circle, text)')].map(e => e.getBoundingClientRect()), box = s.getBoundingClientRect();
+      return { scene: s.getAttribute('data-scene'), over: Math.min(...drawn.map(d => d.top)) - box.top, under: box.bottom - Math.max(...drawn.map(d => d.bottom)) };
+    }));
+    expect(room.map(r => r.scene)).toEqual(['a-few.eggs', 'few.eggs', 'x.counted.eggs']);
+    for (const r of room) {
+      expect(r.over, `${r.scene ?? ''}, over it`).toBeGreaterThanOrEqual(-0.5);
+      expect(r.under, `${r.scene ?? ''}, under it`).toBeGreaterThanOrEqual(-0.5);
+    }
+    expect(room.find(r => r.scene === 'few.eggs')?.over, 'the line hoped for stands near the top').toBeLessThan(12);
+  });
+}
+
+test('starts a phrase of the map that has no drawing under the head of its column', async ({ page }) => {
+  await open(page, QUANTITY);
+  const off = await page.locator('#map table').evaluate(table => {
+    const heads = [...table.querySelectorAll('thead th')].map(h => h.getBoundingClientRect().left + parseFloat(getComputedStyle(h).paddingLeft));
+    return [...table.querySelectorAll('tbody td a')].filter(a => !a.querySelector('.scene')).map(a => {
+      /* its letters: the box round them has room for the ring */
+      const text = document.createRange(), cell = a.closest('td');
+      text.selectNodeContents(a.querySelector('b') ?? a);
+      return { phrase: a.textContent.trim(), off: text.getBoundingClientRect().left - (heads[cell?.cellIndex ?? 0] ?? NaN) };
+    });
+  });
+  expect(off.length).toBeGreaterThan(10);
+  expect(off.filter(o => !(Math.abs(o.off) < 1))).toEqual([]);
+});
+
+test('stands each drawing of "more" over its own sentence, and gives the words of a jug the room beside it', async ({ page }) => {
+  await open(page, QUANTITY);
+  const lefts = (sel: string): Promise<number[]> => page.locator(sel).evaluateAll(els => els.map(e => Math.round(e.getBoundingClientRect().left)));
+  const pictures = await lefts('#tiles li.two .pics > *');
+  expect(pictures).toHaveLength(2);
+  expect(await lefts('#tiles li.two .words > :not(b)')).toEqual(pictures);
+  const tall = await page.locator('#cards .scenes.eggs-jug > li:last-child').evaluateAll(els => els.map(e => {
+    const words = document.createRange(), scene = e.querySelector('.scene');
+    if (!scene) throw new Error('a jug has no drawing');
+    words.setStartAfter(scene);
+    words.setEndAfter(e.lastChild ?? scene);
+    return { say: words.toString().trim(), lines: new Set([...words.getClientRects()].map(r => Math.round(r.top))).size };
+  }));
+  expect(tall.length).toBeGreaterThan(8);
+  expect(tall.filter(t => t.lines > 4)).toEqual([]);
 });
 
 test('draws what stands on a line as standing on it, and what falls short as short, on the screen', async ({ page }) => {
@@ -248,14 +321,14 @@ for (const scheme of ['light', 'dark'] as const) {
     const other = scheme === 'light' ? 'dark' : 'light';
     const look = (): Promise<string[]> => page.evaluate(() => {
       const css = (sel: string, p: 'fill' | 'stroke'): string => { const e = document.querySelector(`#tiles ${sel}`); return e ? getComputedStyle(e)[p] : ''; };
-      return [css('[data-scene="enough.eggs"] path.th', 'fill'), css('[data-scene="neither.eggs"] path.fr-l', 'stroke'), css('[data-scene="enough.eggs"] rect.ik', 'fill'), css('[data-scene="every.eggs"] circle.sf', 'fill')];
+      return [css('[data-scene="enough.eggs"] path.th', 'fill'), css('[data-scene="neither.eggs"] path.fr-l', 'stroke'), css('[data-scene="enough.eggs"] rect.ik', 'fill'), css('[data-scene="every.eggs"] circle.ik', 'fill')];
     });
     const expected = { light: ['rgb(124, 58, 237)', 'rgb(102, 102, 102)', 'rgb(25, 25, 25)'], dark: ['rgb(150, 112, 245)', 'rgb(156, 156, 156)', 'rgb(239, 239, 239)'] };
     await page.emulateMedia({ colorScheme: scheme });
     await open(page, QUANTITY);
-    expect(await look()).toEqual([...expected[scheme], await token(page, 'surface')]);
+    expect(await look()).toEqual([...expected[scheme], await token(page, 'ink')]);
     await page.evaluate(t => { document.documentElement.dataset.theme = t; }, other);
-    expect(await look()).toEqual([...expected[other], await token(page, 'surface')]);
+    expect(await look()).toEqual([...expected[other], await token(page, 'ink')]);
   });
 }
 

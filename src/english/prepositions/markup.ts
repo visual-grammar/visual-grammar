@@ -24,7 +24,7 @@ export const timeLineHtml = (t: TimeLine): string => `<div class="time-line" rol
 
 /* ---------- the legend ---------- */
 export const keysHtml = (keys: readonly Key[]): string =>
-  keys.map(k => `<span>${iconSvg(k.icon)}<span><b>${k.name}</b> ${k.means}</span></span>`).join('');
+  keys.map(k => `<span>${iconSvg(k.icon)}<span><b>${k.name}</b> — ${k.means}</span></span>`).join('');
 export const legendHtml = (clusters: readonly { name: string; keys: readonly Key[] }[]): string => clusters.map(c => `
 <section class="cluster">
   <h3>${c.name}</h3>

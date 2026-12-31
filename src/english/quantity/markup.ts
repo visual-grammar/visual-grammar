@@ -32,7 +32,7 @@ export const sameEggsHtml = (same: typeof SAME_EGGS): string => same.map(s => `<
 
 /* ---------- the legend and the keys ---------- */
 export const keysHtml = (keys: readonly Key[]): string =>
-  keys.map(k => `<span>${iconSvg(k.icon)}<span><b>${k.name}</b> ${k.means}</span></span>`).join('');
+  keys.map(k => `<span>${iconSvg(k.icon)}<span><b>${k.name}</b> — ${k.means}</span></span>`).join('');
 export const legendHtml = (clusters: readonly { name: string; keys: readonly Key[] }[]): string => clusters.map(c => `
 <section class="cluster">
   <h3>${c.name}</h3>
@@ -71,8 +71,7 @@ export function tableHtml(t: Table): string {
   return `<thead${is('rowgroup')}>${row(t.heads.map(h => h ? `<th scope="col"${is('columnheader')}>${h}</th>` : `<td${is('cell')}></td>`).join(''))}</thead>`
     + `<tbody${is('rowgroup')}>${t.rows.map(r => row(r.map((c, i) => i ? `<td${is('cell')}>${c}</td>` : `<th scope="row"${is('rowheader')}>${c}</th>`).join(''))).join('')}</tbody>`;
 }
-/** A form as the table writes it: a word that says more on its card is named. */
-const formText = (f: Form): string => f === null ? WORDS.none : typeof f === 'string' ? f : `${WORDS.see} <b>${f.see}</b>`;
+const formText = (f: Form): string => f ?? WORDS.none;
 export const formHtml = (all: readonly Word[]): string => tableHtml({ heads: ['Word', ...FORM_COLUMNS], rows: all.map(w => [w.word, ...w.form.map(formText)]) });
 
 /* ---------- the cards ---------- */
@@ -96,7 +95,7 @@ export function cardHtml(w: Word): string {
   <ul class="scenes ${columns(w.drawn.map(d => d.scene))}">${w.drawn.map(d => `<li>${told(d.scene)}<b>${scene(d.scene).phrase}</b><span class="phrase">${d.text}</span></li>`).join('')}</ul>
   <div>
     <h5>${WORDS.forms}</h5>
-    <dl class="forms">${w.form.map((f, i) => `<div><dt>${FORM_COLUMNS[i] ?? ''}</dt><dd>${f !== null && typeof f === 'object' ? WORDS.seeBelow : formText(f)}</dd></div>`).join('')}</dl>
+    <dl class="forms">${w.form.map((f, i) => `<div><dt>${FORM_COLUMNS[i] ?? ''}</dt><dd>${formText(f)}</dd></div>`).join('')}</dl>
   </div>
   <ul class="uses">${w.uses.map(useHtml).join('')}</ul>${part(WORDS.usage, 'also', w.usage)}${w.signals.length ? `
   <div>

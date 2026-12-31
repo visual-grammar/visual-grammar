@@ -4,7 +4,7 @@
 import { describe, expect, it } from 'vitest';
 import { AGREEMENT, BESIDE, COUNTED, FIRST_KEYS, FORM_COLUMNS, GROUPS, KINDS, LEGEND, MAP_COLUMNS, MAP_ROWS, MEANINGS, NUMBERS, NUMBER_KEYS, PAIRS, QUANTITY, SAME_EGGS, STEPS,
   SURPRISES, UNITS, VARIETIES, WORDS } from '../../src/english/quantity/data.ts';
-import type { Form, Table, Word } from '../../src/english/quantity/data.ts';
+import type { Table, Word } from '../../src/english/quantity/data.ts';
 import { SCENE_IDS, sameAs, says, scene } from '../../src/english/quantity/scenes.ts';
 import type { SceneId } from '../../src/english/quantity/scenes.ts';
 import { read } from '../helpers/repo.ts';
@@ -40,6 +40,8 @@ const unquoted = (s: string): string => s.replace(/[“”]/g, '');
 const unstopped = (s: string): string => s.replace(/\.$/, '');
 const cell = (i: number, r: readonly string[]): string => r[i] ?? '';
 const words = (list: readonly Word[]): string[] => list.map(w => w.word);
+/** The paragraphs and the list items the page itself has, as HTML text. */
+const lines = (page: string): string[] => [...page.matchAll(/<(li|p)(?:\s[^<>]*)?>(.*?)<\/\1>/g)].map(m => m[2] ?? '');
 /** The words that stand at the glance: all but those of a drawing that is on the card alone. */
 const captions = (w: Word): string[] => w.drawn.filter(d => !d.alone).map(d => d.text);
 
@@ -92,8 +94,7 @@ describe('each card', () => {
     same(w.uses.flatMap(u => [...(u.lead === undefined ? [] : [u.lead]), ...u.examples]), brief['Uses']);
     same(w.usage, brief['Usage']);
     expect(w.signals.join(', ')).toBe(unstopped(brief['Signal words'] ?? '').replaceAll(';', ','));
-    /* one clause of the brief is a note to those who build the page */
-    same(w.traps, (brief['Traps'] ?? '').replace(', so no example here has whole before milk', ''));
+    same(w.traps, brief['Traps']);
   });
 
   it('has three examples or more', () => {
@@ -110,7 +111,7 @@ describe('each card', () => {
   it('names beside its word those the brief names there, and says of them what it says', () => {
     const id = (word: string): string => QUANTITY.find(w => w.word === word || w.word.startsWith(`${word}, `))?.id ?? `no card for ${word}`;
     const rows = rowsOf(under(BRIEF, '### Named beside another, not drawn apart'));
-    expect(BESIDE.map(b => [b.words, [...b.on], unstopped(textOf(b.text))])).toEqual(rows.map(r => [cell(0, r),
+    expect(BESIDE.map(b => [b.words, [...b.on], unstopped(unquoted(textOf(b.text)))])).toEqual(rows.map(r => [cell(0, r),
       /* two of the words share a card, and the last row stands beside the numbers */
       cell(1, r).startsWith('§') ? [] : [...new Set(cell(1, r).replace('a, an', 'a').replace('too many, too much', 'too many').split(', ').map(id))],
       cell(2, r).charAt(0).toLowerCase() + cell(2, r).slice(1)]));
@@ -120,14 +121,29 @@ describe('each card', () => {
 });
 
 describe('the tables', () => {
-  /** A form as the brief writes it. */
-  const written = (f: Form): string => f === null ? '–' : typeof f === 'string' ? f : `§ ${f.see}`;
   it('of forms is the brief\'s, a row for each word', () => {
     const text = under(BRIEF, '## Form'), rows = rowsOf(text);
     expect(FORM_COLUMNS).toHaveLength(5);
-    expect(text).toContain('| Word | *egg* | *eggs* | *milk* | Of a known group or amount | Alone |');
-    expect(QUANTITY.map(w => [w.word, ...w.form.map(written)])).toEqual(rows);
-    for(const w of QUANTITY) for(const f of w.form) if(f !== null && typeof f === 'object') expect(f.see, 'a form is sent to its own card alone').toBe(w.id);
+    expect(text).toContain(`| Word | ${FORM_COLUMNS.join(' | ')} |`);
+    expect(QUANTITY.map(w => [w.word, ...w.form.map(f => f ?? '–')])).toEqual(rows);
+  });
+
+  it('of forms agrees with the rules under it on where "of" stands', () => {
+    /** The words a rule of the page opens with, in bold, before it says so. */
+    const named = (says: string): string[] => {
+      const rule = lines(PAGE).find(l => l.includes(says)) ?? '';
+      return [...rule.slice(0, rule.indexOf(says)).matchAll(/<b>([^<]*)<\/b>/g)].flatMap(m => (m[1] ?? '').toLowerCase().split(', '));
+    };
+    const [THINGS, STUFF, KNOWN, NO_NOUN] = [1, 2, 3, 4], of = / of( |$)/;
+    const at = (w: Word, i: number): string => w.form[i] ?? '';
+    const keep = QUANTITY.filter(w => of.test(at(w, THINGS)) || of.test(at(w, STUFF)));
+    expect(keep.map(w => w.word), 'before any noun').toEqual(named(' are the exception to the first rule: they keep <b>of</b> before any noun'));
+    for(const w of keep) expect([of.test(at(w, THINGS)), of.test(at(w, STUFF)), of.test(at(w, NO_NOUN))], w.word).toEqual([true, true, false]);
+    /* before a group we know, every word has "of", and a few may do without */
+    const known = (w: Word): string[] => at(w, KNOWN).split(/[;,] /);
+    const without = QUANTITY.filter(w => known(w).some(f => f.startsWith(`${w.word} `) && !of.test(f)));
+    expect(without.map(w => w.word).sort()).toEqual(named(' may do without <b>of</b> before <b>the</b>').sort());
+    for(const w of QUANTITY) expect(known(w).some(f => of.test(f)), w.word).toBe(true);
   });
 
   const TABLES: [string, Table, string, number][] = [['one, a kind and no article', KINDS, '### One, a kind, and no article', 0], ['nouns that surprise', SURPRISES, '### Nouns that surprise', 0],
@@ -141,10 +157,12 @@ describe('the tables', () => {
     for(const r of table.rows) expect(r).toHaveLength(table.heads.length);
   });
 
-  it('strike out what is wrong in the column "Not", and nothing in the column "But"', () => {
-    for(const [not = '', but = ''] of SURPRISES.rows){
-      expect(not.replace(/<s>[^<>]*<\/s>/g, '').replace(/[;\s]/g, ''), not).toBe('');
-      expect(but).not.toContain('<s>');
+  it('strike out what is wrong in the column "Wrong", and nothing in the column "Right"', () => {
+    expect(SURPRISES.heads).toEqual(['Wrong', 'Right']);
+    for(const [wrong = '', right = ''] of SURPRISES.rows){
+      expect(wrong.replace(/<s>[^<>]*<\/s>/g, '').replace(/[;\s]/g, ''), wrong).toBe('');
+      expect(right).toMatch(/^[^<>]*\p{L}/u);
+      expect(right).not.toContain('<s>');
     }
   });
 
@@ -171,11 +189,18 @@ describe('the map by meaning', () => {
     }
   });
 
+  it('gives every phrase with a drawing its own word\'s scene, and leaves under another\'s only what is another name for it', () => {
+    for(const w of MAP_ROWS.flatMap(r => [...r.eggs, ...r.milk])) if(w.scene !== undefined && !w.scene.startsWith('x.')) expect(w.scene.startsWith(`${w.to}.`), w.text).toBe(true);
+    /* a phrase with no drawing is read as a second name for the drawing over it, so it must be true of that one */
+    const second = MAP_ROWS.flatMap(r => [r.eggs, r.milk]).filter(c => c[0]?.scene !== undefined).flatMap(c => c.filter(w => w.scene === undefined).map(w => w.text));
+    expect(second).toEqual(['not any eggs', 'not any milk', 'many eggs', 'so much milk', 'not many eggs', 'not much milk']);
+  });
+
   it('draws the first phrase of a cell, and all three of the two eggs; five rows have words alone', () => {
     const alone = (r: (typeof MAP_ROWS)[number]): boolean => [...r.eggs, ...r.milk].every(w => w.scene === undefined);
-    expect(MAP_ROWS.filter(alone).map(r => r.want)).toEqual(['Which kind of thing, not how much', 'Below what is needed', 'The same amount as another']);
+    expect(MAP_ROWS.filter(alone).map(r => r.want)).toEqual(['Which kind of thing, not how much', 'Less than is needed', 'The same amount as another']);
     for(const r of MAP_ROWS.filter(m => !alone(m))) for(const c of [r.eggs, r.milk]) c.forEach((w, i) => {
-      const drawn = i === 0 ? w.text !== 'any milk' : r.want.startsWith('The two together');
+      const drawn = i === 0 ? w.text !== 'any milk' : r.want.startsWith('The two together') || r.want === 'The whole, one by one';
       expect(w.scene !== undefined, `${r.want}: ${w.text}`).toBe(drawn);
     });
   });
@@ -190,10 +215,10 @@ describe('the pairs', () => {
   });
 
   it('have the figures the drawings give them, five sets in words alone', () => {
-    expect(PAIRS.filter(p => !p.figures.length).map(p => p.words)).toEqual(['Two, or three and more', 'most, most of, the most', 'an egg, one egg', 'eggs, some eggs', 'a couple of, a few, several']);
+    expect(PAIRS.filter(p => !p.figures.length).map(p => p.words)).toEqual(['Two, or three or more', 'most, most of, the most', 'an egg, one egg', 'eggs, some eggs', 'a couple of, a few, several']);
     expect(Object.fromEntries(PAIRS.filter(p => p.figures.length).map(p => [p.words, p.figures.map(f => f.scene)]))).toEqual({
       'a few, few': ['a-few.eggs', 'few.eggs'], 'a little, little': ['a-little.milk', 'little.milk'], 'some, any': ['some.eggs', 'any.eggs'],
-      'some, any (which)': ['x.some-of.eggs', 'any.which'], 'much, many, a lot of': ['many.eggs', 'much.milk'], 'all, every': ['all.eggs', 'every.eggs'], 'each, every': ['every.eggs', 'each.eggs'],
+      'some of, any of': ['x.some-of.eggs', 'any.which'], 'much, many, a lot of': ['many.eggs', 'much.milk'], 'all, every': ['all.eggs', 'every.eggs'], 'each, every': ['every.eggs', 'each.eggs'],
       'all, whole': ['all.eggs', 'whole.cake'], 'no, none, not any': ['no.eggs', 'none.eggs'], 'fewer, less': ['fewer.eggs', 'less.milk'],
       'both, either, neither': ['both.eggs', 'either.eggs', 'neither.eggs'], 'enough, plenty of, too many': ['enough.eggs', 'plenty-of.eggs', 'too-many.eggs'],
     });
@@ -281,7 +306,7 @@ describe('what a scene says', () => {
       'most.eggs': 'most of the eggs. For example nine of twelve, the rest in outline.',
       'half.eggs': 'half the eggs. Six of twelve, the rest in outline.',
       'every.eggs': 'every egg. All twelve, each marked.',
-      'each.eggs': 'each egg. All twelve, each marked, one at a time.',
+      'each.eggs': 'each egg. All twelve, one at a time.',
       'both.eggs': 'both eggs. Two, one line round them.',
       'either.eggs': 'either egg. Two in outline, one of them, whichever you like.',
       'neither.eggs': 'neither egg. Two, both in outline.',
@@ -342,7 +367,7 @@ const RICH = [
   ...NUMBERS.map(n => n.example), ...VARIETIES.flatMap(v => [v.british, v.american]),
 ];
 const PLAIN = [
-  ...QUANTITY.flatMap(w => [w.word, w.against, ...w.signals, ...w.drawn.map(d => d.text), ...w.form.flatMap(f => typeof f === 'string' ? [f] : [])]), ...GROUPS.flatMap(g => [g.name, g.asks]),
+  ...QUANTITY.flatMap(w => [w.word, w.against, ...w.signals, ...w.drawn.map(d => d.text), ...w.form.flatMap(f => f ?? [])]), ...GROUPS.flatMap(g => [g.name, g.asks]),
   ...BESIDE.map(b => b.words), ...[...LEGEND.flatMap(c => c.keys), ...FIRST_KEYS, ...NUMBER_KEYS].flatMap(k => [k.name, k.means]), ...LEGEND.map(c => c.name),
   ...MAP_ROWS.flatMap(r => [r.want, ...[...r.eggs, ...r.milk].map(w => w.text)]), ...PAIRS.flatMap(p => [p.words, ...p.figures.flatMap(f => f.words ?? [])]),
   ...NUMBERS.flatMap(n => [n.words, n.amount, n.itself]), ...VARIETIES.map(v => v.name), ...SCENE_IDS.flatMap(id => [scene(id).phrase, says(id)]), ...Object.values(WORDS),
@@ -353,10 +378,27 @@ describe('the HTML inside the data', () => {
     for(const s of PLAIN) expect(s, s).not.toMatch(/[<>&"]/);
   });
 
-  it('never strikes a wrong form out without the right one after it', () => {
-    const struck = [...RICH.filter(s => !SURPRISES.rows.some(r => r[0] === s)), PAGE];
-    for(const s of struck) for(const m of s.matchAll(/<s>[^<]*<\/s>([^→]{0,60})(→?)/g)) expect(m[2], m[0]).toBe('→');
-    expect(QUANTITY.filter(w => w.traps.some(t => t.includes('<s>'))).length).toBe(26);
+  it('never strikes a wrong form out without the right one after it, in the same line', () => {
+    /* the table of nouns has its right form in the next cell, and its own test */
+    const struck = [...RICH.filter(s => !SURPRISES.rows.some(r => r[0] === s)), ...lines(PAGE)].filter(s => s.includes('<s>'));
+    expect(struck.length).toBeGreaterThan(35);
+    /* after a struck form comes another, or the arrow and then words that are not struck */
+    for(const s of struck) for(const m of s.matchAll(/<\/s>/g)) expect(s.slice(m.index + 4), s).toMatch(/^(?:[,;] <s>[^<]*<\/s>)*[,;]? → (?!<s>)(?:“|<b>)*[\p{L}]/u);
+    expect(QUANTITY.filter(w => !w.traps.some(t => t.includes('<s>'))).map(w => w.word)).toEqual(['less', 'all']);
+  });
+
+  it('sends nobody on with "see": what a cell or a line has to say stands in it', () => {
+    for(const s of [...RICH, ...PLAIN, ...lines(PAGE)]) expect(textOf(s), s).not.toMatch(/^(?:see|as with)\b/i);
+  });
+
+  it('gives each example its own “ ”: no pair holds two with a comma between', () => {
+    let seen = 0;
+    for(const s of [...RICH, ...lines(PAGE)]) for(const m of s.matchAll(/“([^“”]+)”/g)){
+      /* each of two examples has its word in bold */
+      expect((m[1] ?? '').split(/[,;]/).filter(part => part.includes('<b>')).length, m[0]).toBeLessThan(2);
+      seen++;
+    }
+    expect(seen).toBeGreaterThan(50);
   });
 
   it('writes curly quotes and apostrophes, one space between words and none at the ends', () => {
@@ -368,7 +410,7 @@ describe('the HTML inside the data', () => {
   });
 
   /* An example inside running prose runs into the explanation unless something sets it apart (the coordinator, 2026-12-31). */
-  const prose = [...RICH, ...[...PAGE.matchAll(/<(li|p)[^<>]*>(.*?)<\/\1>/g)].map(m => m[2] ?? '')];
+  const prose = [...RICH, ...lines(PAGE)];
   /** What the brief sets in italics, with or without the stop that ends it. */
   const examples = [...new Set([...BRIEF.replace(/\*\*/g, '').matchAll(/\*([^*|]+?)\*/g)].map(m => unstopped(plain(m[1] ?? ''))))];
 
@@ -378,9 +420,7 @@ describe('the HTML inside the data', () => {
     let seen = 0;
     for(const s of prose) for(const m of textOf(s).matchAll(/“([^“”]+)”/g)){
       const q = unstopped((m[1] ?? '').replace(/,$/, '')), inItalics = (part: string): boolean => examples.some(e => e.includes(part));
-      /* two examples that stand side by side in the brief may share one pair of quotes */
-      const known = inItalics(q) || q.split(', ').every(inItalics) || quoted.has(q.toLowerCase());
-      expect(known, m[0]).toBe(true);
+      expect(inItalics(q) || quoted.has(q.toLowerCase()), m[0]).toBe(true);
       seen++;
     }
     expect(seen).toBeGreaterThan(35);
@@ -388,15 +428,15 @@ describe('the HTML inside the data', () => {
 
   it('sets an example sentence apart from the words that go on after it: in “ ”, unless it ends its line or is the right form of a wrong one', () => {
     /* words the page speaks of, in bold: no sentence among them */
-    const CITED = ['Quite a few', 'Less eggs, less people', 'Both, either, neither', 'All, every, each', 'A cup of coffee', 'All, both, half', 'A lot of, plenty of'];
+    const CITED = ['Quite a few', 'Both, either, neither', 'All, every, each', 'A cup of coffee', 'All, both, half', 'A couple of', 'A lot of'];
     for(const c of CITED) expect(examples).toContain(c);
     const longest = [...examples].sort((a, b) => b.length - a.length), sentences = longest.filter(e => /^[A-Z]/.test(e) && e.split(' ').length > 2 && !CITED.includes(e));
     expect(sentences.length).toBeGreaterThan(120);
-    const runs = prose.filter(s => {
+    /* the column "Right" has right forms and nothing else: there are no words of ours to run into */
+    const right = SURPRISES.rows.map(r => r[1]);
+    const runs = prose.filter(s => !right.includes(s)).filter(s => {
       let rest = textOf(s.replace(/<s>[^<]*<\/s>/g, '×')).replace(/“[^“”]*”/g, '”');
       for(const e of sentences) rest = rest.replaceAll(e, '§');
-      /* a second form of the same example, */
-      for(const e of longest) rest = rest.replaceAll(`§, ${e}`, '§');
       /* the right form after an arrow, and what an example's own brackets say of it */
       rest = rest.replace(/→ §([.?!]?)/g, '→').replace(/§([.?!]?) \([^()]*\)/g, '§$1');
       return /§[^§]*\p{L}/u.test(rest);

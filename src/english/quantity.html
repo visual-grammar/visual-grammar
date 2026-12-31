@@ -16,7 +16,7 @@
 .lb.one{font-size:14px}
 .lb.ask{font-size:18px}
 /* eggs with a jug beside them: two parts to one, or their lines would not meet */
-.scenes.eggs-jug{grid-template-columns:min(180px,calc((100% - 12px)*2/3)) min(90px,calc((100% - 12px)/3));gap:12px}
+.scenes.eggs-jug{grid-template-columns:min(180px,calc((100% - 12px)*2/3)) minmax(0,1fr);gap:12px}
 .scenes.equal{grid-template-columns:repeat(2,min(180px,calc((100% - 12px)/2)));gap:12px}
 
 /* ---------- the first drawing: a step is a row, and from 580 px of the panel a column ---------- */
@@ -27,9 +27,9 @@
 .steps .scene{width:96px}
 .steps .scene.jug{width:48px}
 .step-words b{display:block}
-/* the bracket runs over the three steps between none and all, whose rows or columns are all alike */
-.some{position:absolute;left:26px;width:8px;top:calc((100% + 12px)/5);bottom:calc((100% + 12px)/5);border:1.5px solid var(--ink-2);border-right:0}
-.some b{position:absolute;right:12px;top:0;bottom:0;width:20px;text-align:center;font-size:15px;line-height:20px;writing-mode:vertical-rl;text-orientation:upright}
+/* the bracket runs over the three steps between none and all, whose rows or columns are all alike; in rows its word stands level in a break of it */
+.some{position:absolute;left:17px;width:17px;top:calc((100% + 12px)/5);bottom:calc((100% + 12px)/5);border:1.5px solid var(--ink-2);border-right:0}
+.some b{position:absolute;left:-.75px;top:50%;transform:translate(-50%,-50%);padding:4px 0;background:var(--surface);text-align:center;font-size:15px;line-height:20px;white-space:nowrap}
 @container (min-width:580px){
   .steps{margin:12px 20px 18px;padding:34px 0 0}
   .steps ul{grid-template-columns:repeat(5,minmax(0,1fr))}
@@ -38,13 +38,16 @@
   .steps .scene{width:min(144px,100%)}
   .steps .scene.jug{width:min(72px,50%)}
   .some{left:calc((100% + 12px)/5);right:calc((100% + 12px)/5);width:auto;top:22px;bottom:auto;height:8px;border-right:1.5px solid var(--ink-2);border-bottom:0}
-  .some b{left:0;right:0;top:-22px;bottom:auto;width:auto;writing-mode:horizontal-tb}
+  .some b{left:0;right:0;top:-22px;transform:none;padding:0;background:none}
 }
 .same{border-top:1px solid var(--grid);padding:14px 20px;font-size:15px}
 .same ul{display:grid;grid-template-columns:repeat(2,minmax(0,180px));gap:12px 32px;justify-content:center;text-align:center}
+/* nothing stands in the upper 26 units of a few and few */
+.same .scene{overflow:hidden}
+.same .scene svg{margin-top:-27.1%}
 .same p{margin-top:10px;text-align:center;color:var(--ink-2)}
 .same p b{color:var(--ink)}
-.keys{gap:8px 22px;line-height:1.4}
+.keys{display:grid;grid-template-columns:repeat(auto-fill,minmax(min(100%,360px),1fr));gap:8px 22px;line-height:1.4}
 .keys > span{gap:8px}
 
 /* ---------- the twenty-eight: one or two scenes at one pixel to the unit, then the words ---------- */
@@ -58,7 +61,12 @@
 /* a few stands beside few, and where the row is short a little beside little */
 [data-word="a-few"]{grid-column-start:1}
 @container (max-width:689.98px){[data-word="a-little"]{grid-column-start:1}}
-@container (min-width:342px){.two{grid-column:span 2}}
+@container (min-width:342px){
+  /* two places, and in them two tiles' worth: the second begins where the next tile's scene would */
+  .two{grid-column:span 2}
+  .two .pics,.two .words{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));column-gap:22px}
+  .two .words b{grid-column:1/-1}
+}
 @container (max-width:341.98px){.tile{display:grid;grid-template-columns:152px minmax(0,1fr);gap:8px;align-items:center}}
 
 /* ---------- tables ---------- */
@@ -83,7 +91,10 @@ thead td{border-top:0}
 .note td{color:var(--ink-2)}
 .note td b{color:var(--ink)}
 .note thead th{font-size:13px;letter-spacing:0;text-transform:none}
+.note th:has(s){font-weight:400;color:var(--ink-2)}
 @media (max-width:560px){.mx td a{flex-direction:column;align-items:flex-start;gap:2px}}
+/* a phrase alone begins where the column's head does */
+@media (min-width:561px){.mx td a:not(:has(.scene)){margin-left:-6px}}
 
 /* ---------- the cards ---------- */
 .group{scroll-margin-top:20px}
@@ -98,6 +109,10 @@ thead td{border-top:0}
 #countable .notes{grid-template-columns:repeat(auto-fill,minmax(min(100%,440px),1fr))}
 .scenes.counted{grid-template-columns:min(180px,calc((100% - 24px)*2/5)) min(90px,calc((100% - 24px)/5)) min(180px,calc((100% - 24px)*2/5));gap:12px;margin-top:0}
 .counted + p{font-size:15px}
+
+/* ---------- the pairs ---------- */
+/* a wide note leaves no hole in the row before it */
+#sets{grid-auto-flow:dense}
 
 /* ---------- beside a number ---------- */
 #number-lines{grid-template-columns:repeat(auto-fill,minmax(min(100%,420px),1fr))}
@@ -117,6 +132,8 @@ thead td{border-top:0}
   /* the eggs over the glasses, 1 2 3 over 1 2 3, and the jug beside the glasses: one scale for all three */
   .scenes.counted{grid-template-columns:min(90px,calc((100% - 12px)/3)) min(180px,calc((100% - 12px)*2/3))}
   .counted li:first-child{grid-column:2}
+  .counted li:first-child .scene{overflow:hidden}
+  .counted li:first-child .scene svg{margin-top:-25%}
   .number{grid-template-columns:minmax(0,1fr);gap:4px}
   /* three columns of words are too many here: a row's head stands over its two cells */
   .stack tr{display:grid;grid-template-columns:repeat(2,minmax(0,1fr))}
@@ -150,7 +167,7 @@ thead td{border-top:0}
 <!-- ======================= THE IDEA ======================= -->
 <header class="hero">
   <h1>English quantity, drawn</h1>
-  <p class="lead">A quantity word says how much there is, and what that is measured against: what you expected, what you need, another amount, or the whole. But English asks something first: are these things you count, like eggs, or stuff you measure, like milk?</p>
+  <p class="lead">A quantity word says how much there is, and often what that is measured against: what you expected, what you need, another amount, or the whole. But English asks something first: are these things you count, like eggs, or stuff you measure, like milk?</p>
   <p class="sub">Things you count or stuff you measure × how much, from none to all × measured against what.</p>
   <noscript><p class="sub">This page draws its pictures and fills its cards with JavaScript. Without it, only the headings and the notes are here.</p></noscript>
 </header>
@@ -166,9 +183,9 @@ thead td{border-top:0}
 <!-- ======================= THE TWENTY-EIGHT ======================= -->
 <section class="block" id="glance">
   <h2>The twenty-eight at a glance</h2>
-  <p class="sub">The first question is about the noun. A <b>countable</b> noun names separate things: <b>one egg, two eggs</b>. An <b>uncountable</b> noun names stuff with no unit of its own: <b>milk, some milk, a glass of milk</b>. The noun decides which words can stand before it.</p>
+  <p class="sub">The first question is about the noun. A <b>countable</b> noun names separate things: “one egg”, “two eggs”. An <b>uncountable</b> noun names stuff with no unit of its own: “milk”, “some milk”, “a glass of milk”. What the noun means decides which words can stand before it.</p>
   <p class="sub">The second question is what the amount is measured against. It gives the six groups. Choose a word to go to its card.</p>
-  <p class="sub">The number of eggs drawn is an example, and so is the height of the milk. Only <b>a, an</b> (one), <b>both, either, neither</b> (two) and <b>no, none</b> (not one) fix a number. <b>All, every, each</b> and <b>half</b> fix a share.</p>
+  <p class="sub">The number of eggs drawn is an example, and so is the height of the milk. Only <b>a, an</b> (one), <b>both, either, neither</b> (two) and <b>no, none</b> (not one) fix a number. <b>All, every, each</b> and <b>half</b> fix a share. Two words can share a picture, as <b>some</b> and <b>several</b> do: the same eggs can be called by either. Their cards tell them apart.</p>
   <div class="panel" id="legend"></div>
   <div class="panel glance" id="tiles"></div>
 </section>
@@ -189,25 +206,25 @@ thead td{border-top:0}
   <div class="notes">
     <div class="note wide">
       <ul class="scenes counted" id="counted"></ul>
-      <p>Here the jug only holds the milk. Count jugs, and they are a unit too: <b>two jugs of milk</b>.</p>
+      <p>Here the jug only holds the milk. Count jugs, and they are a unit too: <b>two jugs of milk</b>. English treats <b>advice</b> and <b>furniture</b> as stuff too, though you cannot pour them.</p>
     </div>
     <div class="note">
       <h3>One, a kind, and no article</h3>
       <div class="scroll"><table class="stack" id="kinds" role="table"></table></div>
       <ul class="lines">
         <li><b>No article</b> names the kind and says nothing of the amount: “Eggs are good for you.” “We need eggs and milk.” <b>Some</b> makes it an amount: “I bought <b>some</b> eggs.”</li>
-        <li><b>A singular countable noun is not left bare</b>: <s>I have car.</s> → I have <b>a</b> car.</li>
-        <li>An uncountable noun has no <b>a</b> and no plural: <s>an advice</s>, <s>advices</s> → advice, <b>some</b> advice, <b>a piece of</b> advice.</li>
-        <li><b>A portion or a kind of the uncountable is counted</b>: “I’d like <b>a</b> coffee” (a cup). “They make <b>a</b> soft white cheese” (a kind).</li>
+        <li><b>A singular countable noun needs a word before it</b>, such as <b>a</b>, <b>the</b> or <b>my</b>: <s>I have car.</s> → I have <b>a</b> car. Some set phrases do without: by car, in bed, at school.</li>
+        <li>An uncountable noun has no <b>a</b> and no plural: <s>an advice</s>, <s>advices</s> → advice, <b>some</b> advice, or <b>a piece of</b> advice.</li>
+        <li><b>A portion of stuff, or a kind of it, can be counted</b>: “I’d like <b>a</b> coffee” (a cup). “They make <b>a</b> soft white cheese” (a kind).</li>
         <li>With an adjective, a few uncountable nouns take <b>a</b>, never a plural: <b>a</b> good knowledge of French.</li>
       </ul>
     </div>
     <div class="note">
       <h3>How the uncountable is counted</h3>
-      <p>A unit goes before it, with <b>of</b>. The unit is what is counted and what takes the plural: <s>two glass of milk</s> → two <b>glasses of</b> milk.</p>
+      <p>A unit goes before the noun, with <b>of</b>. The unit is what is counted and what takes the plural: <s>two glass of milk</s> → two <b>glasses of</b> milk.</p>
       <div class="scroll"><table id="units"></table></div>
       <ul class="lines">
-        <li>Units also gather countable things: “<b>a box of</b> eggs, <b>a bunch of</b> keys, <b>a pair of</b> scissors”. <b>A dozen</b> takes no <b>of</b>: <s>a dozen of eggs</s> → <b>a dozen</b> eggs.</li>
+        <li>Units also gather countable things: “<b>a box of</b> eggs”, “<b>a bunch of</b> keys”, “<b>a pair of</b> socks”. <b>A dozen</b> takes no <b>of</b> straight before a noun: <s>a dozen of eggs</s> → <b>a dozen</b> eggs.</li>
         <li><b>A cup of coffee</b> is the coffee; <b>a coffee cup</b> is the cup.</li>
       </ul>
     </div>
@@ -216,10 +233,10 @@ thead td{border-top:0}
       <p>Uncountable in English, countable in many other languages:</p>
       <div class="scroll"><table id="surprises"></table></div>
       <ul class="lines">
-        <li>Of the same sort: <b>equipment</b>, <b>baggage</b>, <b>research</b>, <b>progress</b>, <b>traffic</b>, <b>money</b>, <b>luck</b>, <b>rice</b>, <b>housework</b>. We do count money, but in pounds and coins: <s>two moneys</s> → two pounds, two coins.</li>
+        <li>Of the same sort: <b>equipment</b>, <b>baggage</b>, <b>research</b>, <b>progress</b>, <b>traffic</b>, <b>money</b>, <b>luck</b>, <b>rice</b>, <b>housework</b>. We do count money, but in pounds and coins: <s>two moneys</s> → two pounds, or two coins.</li>
         <li><b>Singular, with an -s</b>: news, maths, physics, measles. “Physics <b>is</b> hard.”</li>
-        <li><b>Plural, with no singular</b>: clothes, scissors, trousers, jeans, glasses (for the eyes). <s>a scissors</s> → <b>a pair of</b> scissors, <b>some</b> scissors. <b>Clothes</b> are counted as <b>a piece of clothing</b>. <b>People</b> is the plural of <b>person</b>: <s>many peoples</s> → <b>many</b> people.</li>
-        <li><b>Both are used</b>: data. “This data <b>is</b> new” is everyday; “These data <b>are</b> new” is usual in scientific writing.</li>
+        <li><b>Plural, with no singular</b>: clothes, scissors, trousers, jeans, glasses (for the eyes). <s>a trousers</s> → <b>a pair of</b> trousers, or <b>some</b> trousers. <b>Clothes</b> are counted in <b>pieces of clothing</b>. <b>People</b> is the plural of <b>person</b>: <s>I met many peoples.</s> → I met <b>many</b> people. <b>Peoples</b> are nations: <b>the peoples of the Andes</b>.</li>
+        <li><b>Data</b> is used both ways: “This data <b>is</b> new” is everyday; “These data <b>are</b> new” is usual in scientific writing.</li>
       </ul>
     </div>
     <div class="note">
@@ -233,7 +250,8 @@ thead td{border-top:0}
 <!-- ======================= FORM AND AGREEMENT ======================= -->
 <section class="block" id="form">
   <h2>Form and agreement</h2>
-  <p class="sub"><b>Of</b> stands before <b>the, this, my</b> and before <b>them, it, us</b>.</p>
+  <p class="sub">Each row shows what can follow a word: one thing, things, stuff, a group or an amount that is already known, or no noun at all. “–” means that the word cannot stand there.</p>
+  <p class="sub">Here <b>egg</b> is one thing and <b>milk</b> is stuff. With another meaning other words fit: “<b>some</b> egg on your chin”, “<b>two</b> milks, please”.</p>
   <div class="panel">
     <div class="scroll" tabindex="0" role="region" aria-label="The forms of the twenty-eight words"><table id="form-table"></table></div>
   </div>
@@ -241,15 +259,16 @@ thead td{border-top:0}
     <div class="note wide">
       <h3>The rules behind it</h3>
       <ul class="lines">
-        <li>No <b>of</b> for things in general or new to us: <s>some of people</s>, <s>most of people</s> → <b>some</b> people, <b>most</b> people.</li>
-        <li><b>Of</b> for a part of a known group: <s>some the eggs</s> → <b>some of</b> the eggs; <s>many them</s> → <b>many of</b> them.</li>
-        <li><b>All, both, half</b> may do without it before <b>the, this, my</b>: “<b>all</b> the eggs, <b>all of</b> the eggs”. Before <b>them, it, us</b> they need it: <s>I know all them.</s> → I know <b>all of</b> them.</li>
-        <li><b>A lot of, plenty of</b> keep <b>of</b> before any noun, and lose it alone: We’ve got <b>plenty</b>.</li>
+        <li>Before a noun with no <b>the</b>, <b>this</b> or <b>my</b>, no <b>of</b>: <s>some of people</s>, <s>most of people</s> → <b>some</b> people, <b>most</b> people.</li>
+        <li><b>Of</b> before a known group or amount, that is, before <b>the</b>, <b>this</b>, <b>my</b>, before <b>them</b>, <b>it</b>, <b>us</b>, and before a name: <s>some the eggs</s> → <b>some of</b> the eggs; <s>many them</s> → <b>many of</b> them; <s>most Egypt</s> → <b>most of</b> Egypt.</li>
+        <li><b>All, both, half</b> may do without <b>of</b> before <b>the</b>, <b>this</b>, <b>my</b>: “<b>all</b> the eggs” or “<b>all of</b> the eggs”. Before <b>them</b>, <b>it</b>, <b>us</b> they need it: <s>I know all them.</s> → I know <b>all of</b> them.</li>
+        <li><b>A lot of</b> and <b>plenty of</b> are the exception to the first rule: they keep <b>of</b> before any noun. They lose it before <b>more</b>, “<b>a lot</b> more time”, and when no noun follows: We’ve got <b>plenty</b>.</li>
         <li><b>No</b> and <b>every</b> never take <b>of</b>: <s>no of them</s> → <b>none of</b> them; <s>every of them</s> → <b>every one of</b> them.</li>
       </ul>
     </div>
     <div class="note wide" id="agreement">
       <h3>Agreement</h3>
+      <p>Which verb goes with the word: <b>is</b> or <b>are</b>, <b>has</b> or <b>have</b>.</p>
       <table id="agreement-table"></table>
     </div>
   </div>
@@ -276,9 +295,9 @@ thead td{border-top:0}
       <div class="keys" id="number-keys"></div>
       <ul class="lines">
         <li><b>Over fifty</b> and <b>more than fifty</b> say the same, and both are right. Some American editors used to allow only <b>more than</b> before a number.</li>
-        <li>Money and time have no steps, so the amount goes right up to the number, with the number itself out: “I got it for <b>under</b> ten pounds” may be £9.99. So too “in <b>under</b> an hour, in <b>less than</b> an hour”.</li>
-        <li>After a number, <b>hundred</b> and <b>thousand</b> stay singular, without <b>of</b>: <s>two hundreds people</s> → <b>two hundred</b> people. With no number before them: <s>hundred of people</s> → <b>hundreds of</b> people.</li>
-        <li><b>hundreds of, dozens of</b> — a large number, not counted.</li>
+        <li>Money and time are measured, not counted in whole steps, so the amount can come very close to the number: “I got it for <b>under</b> ten pounds” may be £9.99. The same with “in <b>under</b> an hour” and “in <b>less than</b> an hour”.</li>
+        <li>After a number, <b>hundred</b> and <b>thousand</b> stay singular, with no <b>of</b> straight before a noun: <s>two hundreds people</s> → <b>two hundred</b> people. With no number before them: <s>hundred of people</s> → <b>hundreds of</b> people.</li>
+        <li><b>hundreds of, dozens of</b> — a large number, not an exact one.</li>
       </ul>
     </div>
   </div>

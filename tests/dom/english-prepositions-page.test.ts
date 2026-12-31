@@ -148,7 +148,7 @@ describe('the first drawing', () => {
     const line = must('#first-line .time-line');
     expect([line.getAttribute('role'), line.getAttribute('aria-label')]).toEqual(['img', TIME_LINE.says]);
     expect(must('svg', line).getAttribute('aria-hidden')).toBe('true');
-    expect(texts('#first-keys > span')).toEqual(FIRST_KEYS.map(k => `${k.name} ${k.means}`));
+    expect(texts('#first-keys > span > span')).toEqual(FIRST_KEYS.map(k => `${k.name} — ${k.means}`));
   });
 });
 

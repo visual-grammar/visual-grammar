@@ -9,7 +9,7 @@
    The classes are colours, named in assets/topic.css: th fills with the
    amount's, ik with the ink of what holds or measures it, fr with the grey
    of what is not picked out; ik-l and fr-l draw a line in the last two; tn
-   and sf fill with the tone and the surface. The two arrowheads, #arr-hop
+   and sf fill with the tone and the surface. Nothing is drawn on an egg. The two arrowheads, #arr-hop
    and #arr-way, are <marker>s in quantity.html. The parts of the number
    line are those of the line of time in ../prepositions/draw.ts, and a test
    holds them alike. */
@@ -28,8 +28,8 @@ export const SHELL = 'M0 -5.75C2.46 -5.75 4.25 -1.42 4.25 1.33C4.25 3.8 2.38 5.7
 export const JUG = 'M7 7L11 14V54a5 5 0 0 0 5 5H30a5 5 0 0 0 5-5V6M35 12H38a5 5 0 0 1 5 5V22a5 5 0 0 1-5 5H35';
 /** The yardsticks, across the scene: the upper edge of each, and how thick it is. */
 export const ZERO = [60, 2] as const, NEED = [43, 2] as const, USUAL = [EXPECTED, 1.5] as const;
-/** The dot on an egg: its radius, and how far under the egg's middle it lies. */
-export const DOT = 2, DOT_DOWN = 2.5;
+/** The dot under an egg: its radius, and how far under the egg's middle its own is. On the egg it would look like an eye. */
+export const DOT = 1.75, DOT_DOWN = 9.5;
 /** The number line: its height, where it ends, and from one step to the next. */
 export const AXIS = 44, AXIS_FROM = 4, AXIS_TO = 116, STEP = 8, LAST_STEP = 104;
 /** The pieces of an end that is not stated, nearest first: each one's gap, then its length. */
@@ -37,7 +37,7 @@ export const BROKEN: readonly (readonly [number, number])[] = [[3, 6], [4, 4]];
 const SPAN_Y = 25, SPAN_FOOT = 31, HAIR = 1.5, BALL = 7;
 
 /** The order things are painted in: a later layer lies over an earlier one. */
-const LAYERS = ['tone', 'yardstick', 'outline', 'milk', 'wall', 'egg', 'on-egg', 'round', 'way', 'stream', 'sign'] as const;
+const LAYERS = ['tone', 'yardstick', 'outline', 'milk', 'wall', 'egg', 'dot', 'round', 'way', 'stream', 'sign'] as const;
 type Layer = (typeof LAYERS)[number];
 type Piece = readonly [Layer, string];
 
@@ -63,7 +63,7 @@ const eggSvg = (e: Egg, scale = 1): string => {
   const place = ` transform="translate(${e.x} ${e.y})${e.turn ? ` rotate(${e.turn})` : ''}${scale === 1 ? '' : ` scale(${scale})`}"`;
   return e.filled ? path('th', EGG, 0, place) : path('fr-l', SHELL, 1.5, place);
 };
-const dot = (e: { x: number; y: number }): string => circle('sf', e.x, e.y + DOT_DOWN, DOT);
+const dot = (e: { x: number; y: number }): string => circle('ik', e.x, e.y + DOT_DOWN, DOT);
 const whole = (x: number, y: number, scale = 1): string => eggSvg({ x, y, turn: 0, filled: true }, scale);
 const shell = (x: number, y: number): string => eggSvg({ x, y, turn: 0, filled: false });
 
@@ -111,11 +111,12 @@ function pieces(m: Mark, width: number): Piece[] {
   switch(m.k){
     case 'egg': case 'rest': case 'loose': case 'heap': return eggs();
     case 'tray': return [['tone', rect('tn', 3, 8, 90, 48, 8)], ...eggs()];
+    case 'two': return [['tone', rect('tn', 38, 8, 20, 48, 8)], ...eggs()];
     case 'open': return [['wall', walls(m.x, 30, 44, 30, 2.5)]];
     case 'box': return [['wall', walls(m.x, 30, 44, 30, 2.5)], ...eggs()];
     case 'closed': return [['wall', lined('ik-l tn', 26, 30, 44, 30, 2) + lined('ik-l tn', 23, 25, 50, 7, 2)], ['sign', ask(48, 52)]];
     case 'ring': return [['round', lined('ik-l', m.x, m.y, m.w, m.h, 2, m.r)]];
-    case 'stamps': return [['on-egg', TRAY.map(dot).join('')]];
+    case 'stamps': return [['dot', TRAY.map(dot).join('')]];
     case 'hops': return [['round', path('ik-l', `M13 12.5${'q7 -6 14 0'.repeat(5)}C94 12.5 94 33.5 83 33.5${'q-7 -6 -14 0'.repeat(5)}`, 1.5, ' marker-end="url(#arr-hop)"')]];
     case 'pick': return [['way', m.ways.map(way).join('')], ['sign', one(48, 57)]];
     case 'cake': return [['egg', cakeSvg(48, 32, 27, 2)]];
@@ -128,7 +129,7 @@ function pieces(m: Mark, width: number): Piece[] {
     case 'closed-jug': return [['tone', path('tn', 'M34 54a4 4 0 0 1-4 4H16a4 4 0 0 1-4-4V14L8 6.5H34Z')],
       ['wall', jugSvg(0) + lined('ik-l tn', 5, 3, 34, 5, 2)], ['sign', ask(23, 42)]];
     case 'glass': return [['milk', rect('th', m.x + 2, m.y + 8, 11, 12)], ['wall', walls(m.x, m.y, 15, 22, 2)]];
-    case 'zero': return [['yardstick', across('ik', ZERO)], ['sign', label(5, 58, '0', 'lb lb-w')]];
+    case 'zero': return [['yardstick', across('ik', ZERO)], ['sign', label(4, 58, '0', 'lb lb-w')]];
     case 'need': return [['yardstick', across('ik', NEED)]];
     case 'expected': return [['yardstick', path('ik-l', `M0 ${USUAL[0] + USUAL[1] / 2}H${width}`, USUAL[1], ' stroke-dasharray="3 2"')]];
     case 'count': return [['sign', [20.5, 48.5, 76.5].map((x, i) => label(x, 59, String(i + 1), 'lb lb-w')).join('')]];
@@ -148,6 +149,7 @@ export function sceneSvg(s: Pick<Scene, 'size' | 'marks'>): string {
 }
 
 /* ---------- the icons of the legend and the keys ---------- */
+const THREE = [14, 23, 32];
 const tickIcon = (x: number): string => rect('ik', x - 1.25, 6, 2.5, 12);
 const ICONS: Readonly<Record<IconId, string>> = {
   egg: whole(23, 9),
@@ -157,12 +159,12 @@ const ICONS: Readonly<Record<IconId, string>> = {
   tray: rect('tn', 3, 1, 40, 16, 4) + [11, 23, 35].map(x => shell(x, 9)).join(''),
   open: walls(13, 2, 20, 14, 2),
   closed: lined('ik-l tn', 13, 2, 20, 14, 2) + label(23, 13, '?', 'lb lb-w'),
-  zero: label(6, 15.5, '0', 'lb lb-w') + rect('ik', 12, 14, 32, 2),
+  zero: rect('ik', 2, 15, 42, 2) + label(7, 13, '0', 'lb lb-w'),
   broken: path('ik-l', 'M2 9H44', 1.5, ' stroke-dasharray="3 2"'),
   firm: rect('ik', 2, 8, 42, 2),
   rim: rect('th', 15, 2, 16, 13) + walls(13, 6, 20, 11, 2),
-  round: whole(17, 9, 0.7) + whole(29, 9, 0.7) + lined('ik-l', 6, 1, 34, 16, 2, 8),
-  dot: whole(23, 9) + dot({ x: 23, y: 9 }),
+  round: THREE.map(x => whole(x, 9, 0.7)).join('') + lined('ik-l', 6, 1, 34, 16, 2, 8),
+  dot: THREE.map(x => whole(x, 6.75, 0.7) + circle('ik', x, 14.25, 1.5)).join(''),
   hops: path('ik-l', `M4 12${'q6 -8 12 0'.repeat(3)}`, 1.5, ' marker-end="url(#arr-hop)"'),
   one: way('M13 9H29') + shell(39, 9) + one(6, 14),
   bracket: path('fr-l', 'M4 14V6H42V14', HAIR),

@@ -2,14 +2,15 @@
 
 Designed on 2026-12-31 for task 1.11, from the linguist's brief
 ([../languages/english/quantity.md](../languages/english/quantity.md)).
-Read by the linguist the same day, from its numbers and words alone; the
-two marks they asked for were changed the same day (§ Read by the
-linguist), and the new ones are **(unreviewed)**. Nothing
-here is built **(planned)**, and no picture of it has been seen: every
-distance is arithmetic, and what only an eye can judge is marked **(to
-verify)**. Words given for the page are the brief's, or the designer's as
-the linguist settled them. The principles, the tokens and the Prepositions
-vocabulary this one follows are in [../design.md](../design.md).
+Read by the linguist the same day, from its numbers and words alone (§ Read
+by the linguist). Built the same day for 1.12, on a branch: not published.
+Looked at as built by the designer the same day, in both themes, wide and
+narrow (§ Design review, 2026-12-31). What that review changes is written
+here as it should be and marked **(planned)** until it is built; its new
+marks and words are **(unreviewed)** by the linguist. Words given for the
+page are the brief's, or the designer's as the linguist settled them. The
+principles, the tokens and the Prepositions vocabulary this one follows are
+in [../design.md](../design.md).
 
 **What a reader should see at a glance**, which a paragraph cannot show:
 how much there is, and what that is measured against. The same three eggs
@@ -40,15 +41,15 @@ of". The three time colours are not used.
 | `--thing` on `--surface`; on `--wash` | An egg, milk, the cake; a hovered tile | 5.70; 5.18 | 4.97; 4.23 |
 | `--thing` on the tone (`--grid`) | An egg in the tray | 4.61 | 3.73 |
 | `--thing` against `--ink` | Milk at the wall of its jug | 3.09 | 3.08 |
-| `--surface` on `--thing` | The dot on an egg, the cuts of the cake | 5.70 | 4.97 |
+| `--surface` on `--thing` | The cuts of the cake | 5.70 | 4.97 |
 | `--ink-2` on `--surface`; on the tone | An outline | 5.74; 4.64 | 6.40; 4.81 |
-| `--ink` on the tone | The hops, the question mark | 14.22 | 11.48 |
+| `--ink` on the tone | The dots under the eggs **(planned)**, the hops, the question mark | 14.22 | 11.48 |
 
-These are design.md's figures for the same pairs, not measured on this
-page **(to verify)**. The lowest is milk against its jug: nothing rests on
-that edge alone, since the milk's top edge lies on the surface. The tone
-is 1.24 and 1.33 to the surface and carries no meaning: the twelve places
-in it do.
+These are design.md's figures for the same pairs; a unit test works each
+out from the tokens and holds it at 3:1. The lowest is milk against its
+jug: nothing rests on that edge alone, since the milk's top edge lies on
+the surface. The tone is 1.24 and 1.33 to the surface and carries no
+meaning: the places in it, twelve or two, do.
 
 ## The marks
 
@@ -71,7 +72,8 @@ in it do.
 
 | Mark | What it is | Means | Never to be confused with |
 |---|---|---|---|
-| Tray | A slab of the tone, corners 8, **no line round it**, with twelve places, 6 by 2 | A whole of twelve | The line round, which only *all* has |
+| Tray | A slab of the tone, corners 8, **no line round it**, with twelve places, 6 by 2 | A whole of twelve | The line round, which only *all* and *both* have |
+| Tray of two **(planned)** | One column of the tray, cut out: the same slab, height and places, 1 by 2 | A whole of two: *both, neither* | The same |
 | Open box | Three sides, no top, as on the prepositions page | A place for eggs. It shows no places, so it is not a whole | The tray |
 | Jug | Two walls, a floor, a lip and a handle; open at the top | A place for milk | |
 | Closed box, closed jug | Filled with the tone, with a lid and a "?" | Whether anything is in it is what is asked | The open box, empty: there the answer is seen |
@@ -91,8 +93,8 @@ in it do.
 | Mark | What it is | Means | Never to be confused with |
 |---|---|---|---|
 | Line round | One closed line, 2 thick, `--ink`, corners round, about all the filled eggs | Together | A box, square and open; the prepositions page's circle, a limit |
-| Mark on each | A round dot, radius 2, in `--surface`, on every egg, a little under its middle. It has no meaning of its own | One by one, none left out | The ball of the number line: violet, 14 wide against 4, and never in a scene of eggs. The rings of the other pages: a thin line round a wide hollow, where the egg stays a filled egg. The tenses page's small dots, in a time's colour on an axis |
-| Hops | One line 1.5 thick, `--ink`, from egg to egg, touching down over each, with a head at the end | One at a time | An arrow of movement, which is violet |
+| Dot under each **(planned)** | A round dot, radius 1.75, in `--ink`, on the tone under every egg, nearer to its own egg than to any other. It has no meaning of its own. Built as a light dot on the egg, which looks like an eye | One by one, none left out. *Every* only | The ball of the number line: violet, 14 wide against 3.5, and never in a scene of eggs. The tenses page's small dots, in a time's colour on an axis |
+| Hops | One line 1.5 thick, `--ink`, from egg to egg, touching down over each, with a head at the end. No dots beside it **(planned)**: it marks every egg itself | One at a time. *Each* only | An arrow of movement, which is violet |
 | One of them | A "1" in `--ink`, with a dashed arrow in `--ink-2` to every egg it may be | One, whichever you like | The hops, a full line that visits all |
 
 The bracket over the first drawing and the marks of the number line are
@@ -111,6 +113,12 @@ and mean what they mean there (§ Beside a number).
   divided. Where milk falls short, it crosses the empty jug.
 - **A tray fills as a jug does**: the bottom row first, from the left. So
   half a tray and half a jug are both the lower half.
+- **Two is a small whole** **(planned)**: *both* is *all* with two places,
+  *neither* is *none* with two. The two stand one over the other, since two
+  eggs side by side in a frame are a face. *Either* keeps its two apart and
+  on no tray, with a way open to each, as *any* has.
+- **Nothing lies on an egg**, and no egg is drawn over by a mark
+  **(planned)**.
 - **Loose has two looks.** With no yardstick (*some, several*) the eggs
   lie scattered and turned, in no row. With one, they lie in rows, or no
   height could be read.
@@ -127,8 +135,9 @@ and mean what they mean there (§ Beside a number).
 | *any*, a question | A closed box with a "?". The jug beside it is closed too |
 | *any*, whichever | Five eggs in outline and a "1" with a way to each. None is filled: that would say which |
 | *no*, *none* | *No*: an open box with nothing in it. *None*: a tray with twelve outlines, a group that is known |
-| *all*, *every*, *each* | The same twelve filled eggs. One line round; or a light dot on each; or that dot and the hops |
-| *either*, *neither* | Two outlines each. *Either* has the "1" and its two ways, *neither* has nothing |
+| *all*, *every*, *each* | The same twelve filled eggs. One line round them; or a dot under each; or the hops **(planned)** |
+| *both*, *neither* | A tray of two, both filled and one line round them; or both in outline **(planned)** |
+| *either*, *neither* | Two outlines each. *Either* has the "1" and its two ways, *neither* has only their places |
 | *many*, *too many* | *Many* passes a broken line in the open. *Too many* has a full box and one egg over the rim |
 | *enough*, *plenty of* | One firm line: one egg over it, or six |
 | *more*, *fewer* | The same two boxes, five beside three. The one the word names is filled |
@@ -144,9 +153,16 @@ a few                 few                   enough                too many
 a little              little                either                each
 
   │     │              ─│─ ─ ─│─             ○       ○             ⌒⌒⌒⌒⌒
-  │     │               │     │               ↖     ↗              ◉ ◉ ◉ ◉ ◉ ◉ ⌉
-  │▒▒▒▒▒│               │▒▒▒▒▒│                  1                 ◉ ◉ ◉ ◉ ◉ ◉ ⌋
+  │     │               │     │               ↖     ↗              ● ● ● ● ● ● ⌉
+  │▒▒▒▒▒│               │▒▒▒▒▒│                  1                 ● ● ● ● ● ● ⌋
 0 ┴─────┴──             └─────┘
+
+every                 both                  neither
+
+░●░●░●░●░●░●░           ╭───╮                 ░░░
+░·░·░·░·░·░·░           │ ● │                 ░○░
+░●░●░●░●░●░●░           │ ● │                 ░○░
+░·░·░·░·░·░·░           ╰───╯                 ░░░
 ```
 
 ## Sizes and coordinates
@@ -184,8 +200,9 @@ outline  M0 -5.75C2.46 -5.75 4.25 -1.42 4.25 1.33C4.25 3.8 2.38 5.75 0 5.75
 | `tray n` | The tone, `3 8 90 48`, corners 8. Places at x 13, 27, 41, 55, 69, 83 and y 42.5, then 21.5. The first n filled, the others outlined |
 | `open x` | Three sides, 2.5 thick, `x 30 44 30`, no top. `box x n`: with n eggs, `box x n o`: in outline; at x + 9, + 22, + 35 and y 51, then 37 |
 | `closed` | A solid box, tone and a line 2 thick, `26 30 44 30`; its lid the same, `23 25 50 7`; `ask 48 52` |
-| `ring x y w h` | The line round: 2 thick inside its numbers, outer corners 15, or 10 round the tray, whose edge it touches |
-| `stamps` | On every egg of the tray a disc of radius 2 in `--surface`, its centre 2.5 under the egg's: y 45 and 24. That leaves 2 of the egg under it and 7 over it |
+| `two n` **(planned)** | The tone, `38 8 20 48`, corners 8. Places at x 48 and y 42.5, then 21.5: a column of the tray. The first n filled, the others outlined |
+| `ring x y w h` | The line round: 2 thick inside its numbers, outer corners 10. It touches the edge of the tray it goes round. Built round *both* with corners 15 and no tray |
+| `stamps` | Under every egg of the tray a disc of radius 1.75 in `--ink`, its centre 9.5 under the egg's: y 52 and 31. That is 1.25 clear of its own egg, 3.25 of the egg below and 2.25 of the tone's edge **(planned)**. Built as a disc of radius 2 in `--surface`, 2.5 under the egg's centre |
 | `hops` | `M13 12.5`, `q7 -6 14 0` five times, `C94 12.5 94 33.5 83 33.5`, `q-7 -6 -14 0` five times |
 | `pick`, `d` … | "1" at x 48, baseline 57, 14 high; each `d` a dashed arrow, 1.5 thick, dashes 3 and 2 |
 | `cake` | A disc, centre (48, 32), radius 27; four lines through the centre at 22.5, 67.5, 112.5 and 157.5 degrees, 2 thick, in `--surface` |
@@ -216,7 +233,7 @@ a scene is the same drawing every time.
 | `jug` | Lines 2 thick, ends and joins round: `M7 7L11 14V54a5 5 0 0 0 5 5H30a5 5 0 0 0 5-5V6` and the handle `M35 12H38a5 5 0 0 1 5 5V22a5 5 0 0 1-5 5H35`. Outside x 10 to 36, inside x 12 to 34, floor at y 58, rim at y 6 |
 | `milk y` | `M12 yV54a4 4 0 0 0 4 4H30a4 4 0 0 0 4-4VyZ`, its top at y |
 | `was y` | Outlined milk: `14 y 18 (56 − y)`, line 1.5 inside, the two lower corners 3. Painted before the milk, which covers it from its own top down |
-| `spill` | Filled `M34 54a4 4 0 0 1-4 4H16a4 4 0 0 1-4-4V14L8 6.5C12 1.5 30 1.5 34 6Z`; over the wall, a line 3 thick `M10 5C5 3 3.5 7 3.5 12V56` and a pool `0 57 10 3`, corners 1.5 |
+| `spill` | Filled `M34 54a4 4 0 0 1-4 4H16a4 4 0 0 1-4-4V14L8 6.5C12 1.5 30 1.5 34 6Z`; over the wall, a line 3 thick `M10 5C5 3 3.5 7 3.5 12V58`, and the pool it ends in, `0 57 10 3`, corners 1.5 |
 | `closed-jug` | `jug`, its inside filled with the tone: `M34 54a4 4 0 0 1-4 4H16a4 4 0 0 1-4-4V14L8 6.5H34Z`; a lid as the box's, `5 3 34 5`; `ask 23 42` |
 | `glass x y` | Three sides, 2 thick, 15 by 22; milk 11 by 12 on its floor |
 | `jug l`, `jug r` | In a scene of two jugs, the left one at x 0, the right one moved 48. The `milk` or `was` after a jug is in that jug |
@@ -225,15 +242,15 @@ a scene is the same drawing every time.
 
 | Shorthand | Drawn as |
 |---|---|
-| `zero` | A rectangle across the scene, y 60 to 62; "0" centred at x 5, baseline 58, 11 high |
+| `zero` | A rectangle across the scene, y 60 to 62; "0" centred at x 4, baseline 58, 11 high **(planned)**; built at x 5. At 4 it is about 3 clear of the jug's wall, 2 in a wide font |
 | `expected` | Across the scene, y 31 to 32.5, dashes 3 and 2 from x 0. On a jug that leaves two whole dashes to see at each side |
 | `need` | A rectangle across the scene, y 43 to 45 |
 | `ask x y` | "?", 18 high, centred on (x, y) |
 | `count` | "1", "2", "3" at x 20.5, 48.5, 76.5, baseline 59, 11 high |
 
 Signs are weight 650, `--ink`. **Painted in this order**: tone; yardsticks;
-outlines; milk; walls and lids; eggs and cake; marks on eggs; line round
-and hops; ways; the stream of `spill`; signs.
+outlines; milk; walls and lids; eggs and cake; the dots; line round and
+hops; ways; the stream of `spill`; signs.
 
 ## The scenes
 
@@ -269,10 +286,10 @@ eggs filled, then outlined.
 | half | half the eggs; half the milk | `tray 6` | 6; 6 | `jug`; `milk 36`; `was 14` |
 | half, *card* | half the cake | `half-cake` | | – |
 | every | every egg | `tray 12`; `stamps` | 12; 0 | – |
-| each | each egg | `tray 12`; `stamps`; `hops` | 12; 0 | – |
-| both | both eggs | `egg 34 32`; `egg 62 32`; `ring 18 17 60 30` | 2; 0 | – |
+| each | each egg | `tray 12`; `hops` **(planned)** | 12; 0 | – |
+| both | both eggs | `two 2`; `ring 36 6 24 52` **(planned)** | 2; 0 | – |
 | either | either egg | `rest 22 14`; `rest 74 14`; `pick`, `M42.4 43.7L28.2 23.1`, `M53.6 43.7L67.8 23.1` | 0; 2 | – |
-| neither | neither egg | `rest 34 32`; `rest 62 32` | 0; 2 | – |
+| neither | neither egg | `two 0` **(planned)** | 0; 2 | – |
 
 On its card a scene has its phrase and, under it, the brief's sentence: the
 caption of the glance. The two *card* scenes have their own: *You can use
@@ -344,9 +361,9 @@ mark keeps one meaning across the site:
 So no hollow and filled end circles, the usual way in mathematics: a
 hollow circle is a ring on both other pages. The ball is one example, as
 an egg is. The steps are for what is counted, and so are the seven
-examples: *There are under ten seats left.* Money and time have no steps:
-*under ten pounds* goes right up to ten, with ten itself out, and the
-brief's line under the figures says so.
+examples: *There are under ten seats left.* Money and time are
+measured, not counted in whole steps: *under ten pounds* can come very
+close to ten, and the brief's line under the figures says so.
 
 ## The page
 
@@ -373,10 +390,10 @@ the six groups (`h3`); a card's heading is an `h4`.
 **The shared style, as it is:** the legend in clusters; the groups, the
 tile's hover, focus, padding and caption; the lists, the points and
 "both right"; the colour classes, where `.th` is the amount, `.ik` what
-holds or measures it, `.fr` an outline or a way, `.tn` the tray, `.sf` the
-dot and the cuts; `.lb` for the numerals of the number line, with `.lb-w`
-for "0" and "1 2 3". Not used: `.use`, since the phrase says eggs or milk,
-and `.breaks`.
+holds, measures or marks it, `.fr` an outline or a way, `.tn` the tray,
+`.sf` the cuts; `.lb` for the numerals of the number line, with `.lb-w` for
+"0" and "1 2 3". Not used: `.use`, since the phrase says eggs or milk, and
+`.breaks`.
 
 **Where this page differs**, in its own `<style>`:
 
@@ -386,9 +403,13 @@ and `.breaks`.
 | `.scene` in a tile and in the map | As wide as the tile | One pixel to the unit: 96 px, or 48 |
 | `.tile` | One scene, then the words | One or two scenes in a row, then the words; on a phone the words stand beside them |
 | `.tiles` | Tiles of 146 px, two to a row at the least | Tiles of 168 px, one to a row at the least |
-| `.scenes` on a card | Columns of 120 px or more | `2fr 1fr` for eggs and a jug, `1fr 1fr` for *more* |
+| `.scenes` on a card | Columns of 120 px or more | Two parts to one for eggs and a jug, the jug at most 90 px wide and its words in all the room that is left **(planned)**; equal columns for *more* |
 | `.scenes` in part 4 | The same | `2fr 1fr 2fr`, at most 474 px; up to 420 px of window the eggs above, then the jug and the glasses in `1fr 2fr`. One scale, or it would not be the same milk |
+| `.notes` in part 4 | Columns of 340 px or more | Of 440 px or more, so two to a row when wide: three leave a table's columns too narrow |
+| `.notes` in part 7 | Rows filled in order | `grid-auto-flow:dense`, or a wide note leaves a hole in the row before it **(planned)** |
 | `.points` in part 8 | Columns of 300 px or more | Of 420 px or more, a scene beside the words |
+| `.keys` | One after another, wrapping | A grid, columns of 360 px or more; a dash between a name and its meaning, as in the legend **(planned)** |
+| A table of three columns | A row is a row | Up to 420 px of window the row's head stands over its two cells |
 | "1" and "?" | `.lb`, 11 high | 14 and 18 high |
 
 ### 1. The first drawing
@@ -418,28 +439,37 @@ wide, from 580 px of the panel's own width
 |  The same three eggs can be a few or few. ...                  |
 
 320 px: a step is a row, and the bracket stands at the start
-|     ○○○○○○  │  │   none      |
-|  ┌  ●●●○○○  │▁▁│   a few     |
-| s│                 a little  |
-| o│  ●●●●●●  │▒▒│   half      |
-| m│                           |
-| e└  ●●●●●●  │▒▒│   most      |
-|    (●●●●●●) │▒▒│   all       |
+|      ○○○○○○  │  │   none      |
+|   ┌  ●●●○○○  │▁▁│   a few     |
+|   │                 a little  |
+| some ●●●●●●  │▒▒│   half      |
+|   │                           |
+|   └  ●●●●●●  │▒▒│   most      |
+|     (●●●●●●) │▒▒│   all       |
 ```
 
 Columns: five equal ones, gap 12 px, a tray at most 144 px wide and its
-jug half that. Rows: `20px 8px 152px 1fr`, gap 6 px, *some* set upright
-along its bracket. The bracket is a box with three borders, no SVG.
-`.keys` under the panel, five: filled egg, outlined egg, bracket, zero,
-broken line.
+jug half that. Rows: 40 px for the bracket, then `152px 1fr`, gap 6 px. The
+bracket is a box with three borders, no SVG. `.keys` under the panel, five:
+filled egg, outlined egg, bracket, zero, broken line.
+
+**In rows, *some* is a level word in a break of its line** **(planned)**,
+as a length is named on a plan: the bracket 19 px from the start and 15 wide,
+the word centred on its line at half its height, on `--surface`, 4 px clear
+over and under. It is about 38 px wide, 45 in a wide font, and the tray
+beside it begins at 43. Built with its four letters one under another,
+which takes the word apart.
+
+***A few* and *few* are cut above** **(planned)**: the scenes from y 26 down,
+since nothing stands higher. The same scenes, at the same scale; only here
+and, up to 420 px, over the three eggs of part 4, from y 24.
 
 ### 2. The twenty-eight at a glance
 
 A tile is one link: its scenes at 1 px to the unit (eggs 96 by 64, a jug
 48 by 64, gap 8 px), the word in bold, the brief's captions in `--ink-2` at
 13 px, each on a line of its own. The grid is
-`repeat(auto-fill,minmax(min(100%,168px),1fr))`. The widths below are
-worked out **(to verify)**.
+`repeat(auto-fill,minmax(min(100%,168px),1fr))`.
 
 ```
 +--------------------+ +--------------------+ +-----------+
@@ -455,7 +485,11 @@ worked out **(to verify)**.
 - 1440 px: six to a row. 700 px: three. From about 440 px: two.
 - *A few* always starts a row, so that it stands beside *few*; up to
   689 px of the group's own width *a little* starts one too.
-- *More* has two scenes 96 wide: its tile spans two columns.
+- *More* has two scenes 96 wide: its tile spans two columns, and lies on
+  them as two tiles would **(planned)**: the boxes over their sentence in the
+  first, the jugs over theirs in the second, the word over both. The second
+  column begins where the next tile's scene would, so the gap is 22 px (6
+  between tiles and 8 of padding each side).
 - **Under 342 px of the group's width a tile is a row**: the scenes at the
   start in 152 px, the words beside them; *more* spans nothing, its scenes
   one above the other. At 320 px the words have about 90 px.
@@ -466,11 +500,22 @@ worked out **(to verify)**.
 
 Three columns, the brief's twenty-four rows. A cell has one scene at 1 px
 to the unit inside its first link, then a link for each other phrase; *both
-eggs, either egg, neither egg* have a scene each. "One thing, with no part
-missing" has the cake of *whole*, in the eggs' column, which is the one for
-things; the milk's is empty. The phrase stands beside the scene, and under
-it up to 560 px. Least widths 92, 112 and 112 px: at 320 px the table
+eggs, either egg, neither egg* have a scene each, and so have *every egg*
+and *each egg* **(planned)**. "One thing, with no part missing" has the cake
+of *whole*, in the eggs' column, which is the one for things; the milk's is
+empty. The phrase stands beside the scene, and under it up to 560 px. It has
+6 px of padding at its sides, for the corners of the focus ring, and 6 px
+between it and the scene. From 561 px a phrase with no scene starts at the
+cell's edge, under the column's head and the dashes, 6 px before where it is
+built **(planned)**. Least widths 92, 112 and 112 px: at 320 px the table
 scrolls, the meaning staying in view (`position:sticky`, on `--surface`).
+
+**A phrase with no scene is read as another name for the scene over it**,
+so the scene must be true of it. It is of *not any eggs, not any milk, many
+eggs, not many eggs, not much milk*. It was not of *(not) much milk*, under a
+jug nearly full: read with the word in brackets, it says the opposite. The
+brief now has *so much milk* there; the page still shows the old words, and
+the new ones are **(planned)**.
 
 Words alone: the kind and not the amount; *any milk*, whichever; below
 what is needed; the same amount as another. A kind has no amount to draw,
@@ -480,10 +525,12 @@ and a row of three under a line for four does not look short.
 
 The three figures of § Milk counted by its unit in a `.note.wide`, the
 brief's line on the jug straight under them, where "here" is true; then
-notes and tables of words. A wrong form is struck through beside the right
-one. The form table has six columns and scrolls up to about 900 px, its
-first column sticky; it has no links. The agreement table has two columns
-and never scrolls.
+notes and tables of words, two notes to a row. A wrong form is struck
+through beside the right one, in the regular weight everywhere, at the head
+of a row too **(planned)**: bold under a stroke is hard to read. The form
+table has six columns and scrolls up to about 900 px, its first column
+sticky, and 92 px wide up to 420 px of window; it has no links. The
+agreement table has two columns and never scrolls.
 
 ### 6. A card
 
@@ -497,22 +544,24 @@ the words. A scene has its phrase in bold and the sentence under it
 |---|---|
 | a/an, some, several, no | a plain amount |
 | any | a plain amount, or a free choice |
-| none, all, whole, most, half | the whole |
-| many, much, a lot of | what is usual |
-| a few | none, counted up |
-| a little | none, measured up |
-| few, little | what was expected |
-| enough, plenty of | what is needed |
-| too many, too much | the most that is wanted |
-| more, fewer, less | another amount |
+| none, all, whole, most, half | measured against the whole |
+| many, much, a lot of | measured against what is usual |
+| a few | counted up from none |
+| a little | measured up from none |
+| few, little | measured against what was expected |
+| enough, plenty of | measured against what is needed |
+| too many, too much | measured against the most that is wanted |
+| more, fewer, less | measured against another amount |
 | every, each | the whole, one by one |
 | both, either, neither | a group of two |
 
-- Eggs and jug stand in a grid `2fr 1fr`, gap 12 px, at most 282 px (180,
-  12 and 90), so at 1.875 px to the unit; about 1.65 at 320 px, with the
-  card's padding at 14 px up to 420 px, as on the prepositions page. *More*
-  has `1fr 1fr`, at most 372 px. *Any*'s and *half*'s second drawing stands
-  under the first two.
+- Eggs and jug stand two parts to one, gap 12 px, at most 282 px (180, 12
+  and 90), so at 1.875 px to the unit; about 1.65 at 320 px, with the card's
+  padding at 14 px up to 420 px, as on the prepositions page. The jug's
+  words take what is left of the card's width, so that *There's enough milk
+  for the cake.* is one line when wide and not three **(planned)**. *More*
+  has two equal columns, at most 372 px. *Any*'s and *half*'s third drawing
+  stands under the first two.
 - Under the scenes, the word's own row of the form table; then the uses,
   the usage, the signal words, the traps.
 
@@ -547,10 +596,13 @@ A grid `repeat(auto-fill,minmax(min(100%,420px),1fr))`: two columns when
 wide, so that *over* faces *under*, *at least* faces *up to*, *about* faces
 *nearly*. An entry has its scene at the start, 120 to 180 px wide, then the
 words, what the amount is, whether the number is in, the example. Under
-420 px the words stand under the scene. Its own `.keys`: **Ball** the
-amount, one example; **Line above** it is somewhere in this stretch;
-**Closed at the number** the number is in; **Gap** it is not; **End that
-breaks up** where it stops is not said.
+420 px the words stand under the scene. Its own `.keys`: **Ball** one
+example of the amount; **Line above** the amount is somewhere in this
+stretch;
+**Closed at the number** the number is in; **Gap** the number is not in;
+**End that breaks up** where it stops is not said. **(planned)**: the words
+of the gap, built as "it is not", and on the page a dash between a name and
+its meaning.
 
 ### The legend
 
@@ -569,17 +621,17 @@ every, each* and *half* fix a share."
 | | *What the word does not pick out, in grey* |
 | `rest 23 9` | **Outline** — it is there, but the word does not pick it out |
 | | *What holds it* |
-| The tone `3 1 40 16`, corners 4, three `rest` at x 11, 23, 35 | **Tray** — a whole group, here of twelve |
+| The tone `3 1 40 16`, corners 4, three `rest` at x 11, 23, 35. The words **(planned)** | **Tray** — a whole group, here of twelve or of two |
 | Three walls, `13 2 20 14` | **Open box, jug** — a place for eggs or milk |
 | The same closed, in the tone, with "?" 11 high | **Closed box, closed jug** — is there anything in it? |
 | | *What it is measured against* |
-| "0" at x 6, a line x 12 to 44, y 14 to 16 | **Zero** — none: measured up from here |
+| "0" at x 7, baseline 13, on a line x 2 to 44, y 15 to 17, as in a scene **(planned)**; built beside its line | **Zero** — none: measured up from here |
 | Broken, x 2 to 44 | **Broken line** — what is usual, expected or hoped for |
 | Firm, x 2 to 44 | **Firm line** — what is needed, here for the cake |
 | Walls `13 6 20 11`, milk from y 2, over them | **Over the rim** — more than it will hold: past a limit |
 | | *How they are taken* |
-| A line round, `6 1 34 16`, two eggs at 0.7 | **Line round** — taken together |
-| `egg 23 9` with its dot, radius 2, at (23, 11.5) | **Mark on each** — one by one, none left out |
+| A line round, `6 1 34 16`, corners 8, three eggs at 0.7, x 14, 23, 32, y 9 **(planned)**; built with two, which is a face | **Line round** — taken together |
+| The same three eggs at y 6.75, a dot of radius 1.5 in `--ink` under each, y 14.25 **(planned)** | **Dot under each** — the full set, none left out |
 | `M4 12`, `q6 -8 12 0` three times, a head | **Hops** — one at a time |
 | "1", a dashed arrow, `rest 39 9` | **1 with arrows** — one of them, whichever you like |
 
@@ -630,7 +682,8 @@ each*, which fix a share of any whole.
 
 So: "Eggs: few eggs. For example three, short of what was expected.", "Milk:
 enough milk. Milk in a jug, as much as is needed." and "Eggs: each egg. All
-twelve, each marked, one at a time."
+twelve, one at a time." The last is **(planned)**: it is built with "each
+marked" too, for the dots that go.
 
 The number lines, one by one:
 
@@ -659,8 +712,9 @@ The number lines, one by one:
 
 1. Fill, for each word, as in the table; twelve places in every tray.
 2. *A few* and *few* have the same eggs, *a little* and *little* the same
-   level, *every* and *each* the same marked eggs. *Several* is *some*, *a
-   lot of* is *many* and *much*, by reference.
+   level, *all, every* and *each* the same twelve, *both* and *neither* the
+   same two places **(planned)**. *Several* is *some*, *a lot of* is *many*
+   and *much*, by reference.
 3. `expected` only on *many, much, a lot of, few, little*; `need` only on
    *enough, plenty of*; `zero` only on *a few, a little*. Never two in a
    scene, and none on any other word.
@@ -673,10 +727,12 @@ The number lines, one by one:
 7. *Too many* has six eggs under the rim and one wholly over it. Only
    `spill` is over a jug's rim; every other level is at y 14 or lower.
 8. A tray only for *none, all, most, half, every, each* and the first
-   drawing. A line round only for *all, both*. `stamps` only for *every,
-   each*: twelve discs alike, one wholly inside each egg, in the same place
-   on it, and no other shape on an egg anywhere. `hops` only for *each*;
-   `pick` only for *any, either*.
+   drawing; a tray of two only for *both, neither*. A line round only for
+   *all, both*, touching the tray's edge. `stamps` only for *every*: twelve
+   discs alike, each under the middle of its egg, off every egg and inside
+   the tone. No shape on an egg anywhere. `hops` only for *each*; `pick`
+   only for *any, either*. **(planned)**: the tray of two, the place of the
+   discs, and *each* without them.
 9. No filled egg in *any, no, none, either, neither*.
 10. A share is the same in both: a tray of n goes with a level 44 × n / 12
     high. Three glasses hold *some*'s milk: 3 × 11 × 12 = 22 × 18.
@@ -716,8 +772,20 @@ that *a lot of* is the everyday word; that *few* and *little* are formal.
 - **A tick (✓) on each egg.** It says "right".
 - **A light bar on each egg.** A minus, or "no entry": it would say that
   every egg is out (the linguist, 2026-12-31).
-- **The dot in the middle of the egg.** It makes a hole of itself and a
-  ring of the egg; lower down it is a mark on it **(to verify)**.
+- **A dot on the egg**, in its middle or lower down. Seen as built: an eye,
+  worst in the dark theme, where the dot is dark, and twelve of them look
+  back at the reader.
+- **Two eggs side by side in a line round.** Seen as built: a face. Closer
+  together, a snout.
+- Weighed against the dot under each egg, and not drawn. **A short line
+  under each**: at the tray's spacing the twelve make two broken lines, and
+  a broken line is what was expected. **A dot over each**: the egg becomes a
+  body with a head. **A line round each**: the eggs are 4 apart, which
+  leaves half a pixel between one ring and the next. **The dots with the
+  hops**, on *each*: the hops for the lower row run where the dots of the
+  upper one stand, and they touch every egg already.
+- ***Several* with another number of eggs than *some*.** It would rank the
+  two, which the words do not.
 - **The rest of the milk in the tone.** 1.24:1 in light, under the 3:1 of a
   mark.
 - **Expected as a pale outline of more eggs.** A hope is not an egg.
@@ -734,8 +802,14 @@ Each small and reversible:
 - The second amount of *more, fewer, less* is an outline: there, and not
   what the word names.
 - The zero carries a "0", or it would be a second firm line.
-- *Every* and *each* have a dot, the plainest mark there is. What it means
-  is said in the legend and nowhere else.
+- *Every* has a dot under each egg, the plainest mark there is. What it
+  means is said in the legend and nowhere else. *Each* has the hops alone:
+  one mark each, so the two are told apart at the size of a tile
+  **(planned)**.
+- *Several* keeps *some*'s drawing, as the brief allows. If the linguist
+  wants the two apart, *several* changes and *some* does not: the same five
+  eggs, spread in one loose row, each clear of the next: `egg 12 36 -12`,
+  `egg 30 30 10`, `egg 48 35 -6`, `egg 66 29 14`, `egg 84 34 -9`.
 - The number line has steps, or it would be a line of time. Its axis, and
   not the steps alone, begins at zero where zero is in the frame: a bare
   piece of line before it would still be numbers.
@@ -753,6 +827,16 @@ Asked by the designer; answered in § Read by the linguist.
 3. A jug as milk "with no unit" beside three glasses.
 4. The legend, the pills and what a scene says: the words.
 
+Asked after the design review, and not answered yet:
+
+5. *Each* with the hops and no dot: the brief asks for a mark on each egg.
+   Is the hop that touches every egg that mark?
+6. A tray of two for *both* and *neither*: the brief keeps the tray for a
+   share of twelve. Is a known group of two a whole in the same sense?
+7. The words "Dot under each", "a whole group, here of twelve or of two" and
+   "Gap — the number is not in".
+8. May *some* and *several* go on sharing one drawing?
+
 For the owner: nothing that is costly to undo.
 
 ## Pictures
@@ -760,7 +844,7 @@ For the owner: nothing that is costly to undo.
 To keep, few: `quantity-light.png`, the top of the page;
 `twenty-eight-light.png` and `twenty-eight-dark.png`, which hold every
 word's scene; `quantity-numbers-light.png`; `card-any-320-light.png`, three
-scenes at their narrowest; `card-each-dark.png`, the dots and the hops.
+scenes at their narrowest; `card-each-dark.png`, the hops.
 Changed by the site map alone, once the topic has its `href`: every
 picture that shows the English topics pane or the home page.
 
@@ -845,3 +929,97 @@ counted.
   no rank beside *a few*.
 - The ends of the number line agree with *by six* (in), *before six* (out)
   and *around six* (either side) on the prepositions page.
+
+## Design review, 2026-12-31
+
+By the designer, for 1.13: the built page compared with this file, mark by
+mark, from pictures at 1440, 700, 390 and 320 px, light and dark, in the
+page's own font and in a wide one, and on paper; and its code read.
+
+**Verdict: accepted once the changes below are built and looked at.** All
+seven number lines, the first drawing with its bracket when wide, and
+twenty-four of the twenty-eight drawings say at first sight what they
+should, at the size they are shown. Four do not yet: *every, each, both,
+neither*. Nor do three icons of the legend, and on a phone the word beside
+the bracket. No drawing makes a wrong claim; one phrase of the map comes
+near it. The page is plainly of one family with the prepositions page.
+
+Everything asked for here is **(planned)**. Its distances are arithmetic:
+the dots, the tray of two and the word in the bracket have to be seen before
+they are accepted **(to verify)**.
+
+### Changes, in order of weight
+
+| # | Place | What is seen | The exact change | How grave |
+|---|---|---|---|---|
+| 1 | *every*, wherever it stands | The dot makes an eye of each egg, twelve of them, in dark above all | `stamps`: radius 1.75, `--ink` (`.ik`), centres at y 31 and 52, x as the eggs. Nothing on an egg | Unclear |
+| 2 | *each*, wherever it stands | The same eyes, with the hops over them: the most crowded tile | Marks `tray 12`; `hops`, no `stamps`. It says "All twelve, one at a time." | Unclear |
+| 3 | *both* | Two eyes in a rounded head, in dark; in light too, a little | `two 2`; `ring 36 6 24 52`, corners 10 | Unclear |
+| 4 | *neither* | Two small outlines in an empty scene. Nothing says that the two are a known group, as the tray does for *none* | `two 0` | Unclear |
+| 5 | The map, "A large amount", milk | *(not) much milk* under a jug nearly full: read whole, "not much milk", the opposite | *so much milk*, as the brief's map now has it, and as at the glance | Unclear |
+| 6 | The map, "The whole, one by one" | *each egg* under the picture of *every egg*, which after 2 is not its own | Its own scene, `each.eggs`, as *both, either, neither* have | Unclear |
+| 7 | The legend | Line round: the same face, smaller. Mark on each: the same eye. Zero: its 0 stands beside its line, in the scenes on it | The three icons of § The legend; **Dot under each**; **Tray** — a whole group, here of twelve or of two | Unclear |
+| 8 | The first drawing up to 579 px of its panel | *some* taken apart, a letter under a letter | `.some{left:19px;width:15px}`; `.some b{left:-.75px;right:auto;top:50%;bottom:auto;width:auto;transform:translate(-50%,-50%);padding:4px 0;background:var(--surface);line-height:20px;white-space:nowrap}`, no writing mode. In the wide rule `.some b` takes back `transform:none;padding:0;background:none` | Unclear |
+| 9 | The number lines' keys | "Gap it is not" says nothing by itself | **Gap** — the number is not in | Unclear |
+| 10 | Every `.keys` | Name and meaning run together, and the keys stand in ragged rows | " — " between them; `display:grid;grid-template-columns:repeat(auto-fill,minmax(min(100%,360px),1fr))` | Small |
+| 11 | The tile *more* | Two cells, its four vessels close together in the first, then 160 px of nothing before *fewer* | From 342 px of the group: `.two .pics,.two .words{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));column-gap:22px}` and `.two .words b{grid-column:1/-1}`. Two cells still | Small |
+| 12 | Cards with eggs and a jug; the pair *much, many, a lot of* | The jug's words in 90 px, on three to five lines, beside 200 px of nothing | `.scenes.eggs-jug{grid-template-columns:min(180px,calc((100% - 12px)*2/3)) minmax(0,1fr);gap:12px}`. The drawings keep their size | Small |
+| 13 | *A little*, wherever it stands | The 0 is nearly on the jug | `zero`: "0" at x 4, not 5, for eggs too | Small |
+| 14 | The first drawing, *a few* and *few* | Some 60 px of nothing over them | `.same .scene{overflow:hidden}`, `.same .scene svg{margin-top:-27.1%}`: 26 units of the 64. Up to 420 px the same for `.counted li:first-child`, at `-25%` | Small |
+| 15 | The pairs, three to a row | A hole two notes wide after *fewer, less*, and one after *most* | `#sets{grid-auto-flow:dense}`. The order in the page stays the brief's | Small |
+| 16 | The map, phrases with no scene | They start 6 px in from the head of their column and from the dashes | From 561 px of window `.mx td a:not(:has(.scene)){margin-left:-6px}` | Small |
+| 17 | *Nouns that surprise*, first column | Bold under a stroke, in grey: the one place where a wrong form is bold | `.note th s{font-weight:400}` | Small |
+
+The same dash belongs in the keys of the prepositions page, or the two pages
+differ in it: a change of its own, for `frontend`.
+
+### Asked about, and decided
+
+1. *Every, each*: changes 1 and 2. *Both*: 3. *Neither*: 4. *A little*: 13.
+   *Some* beside the bracket: 8. *More*, and the room over *a few*: 11 and
+   14. The dash: agreed, 10.
+2. *Some* and *several* keep one drawing: five loose eggs are true of both,
+   and the brief allows it. How to part them, if the linguist wants that, is
+   under § Decided: the arrangement, never the number.
+3. **The builder's changes are all right**, and are written above as built:
+   the stream to 58, since at 56 it ended short of its pool; the notes of
+   part 4 two to a row; 92 px for the first column of the form table; 6 px
+   and 6 px of padding in the map, with change 16; the tables of three
+   columns that stack.
+4. **One picture on several rows of the map** is true of each phrase it
+   stands with, but for changes 5 and 6. The five loose eggs are "an amount,
+   without saying how much" and also "more than two or three, but not a
+   great many". The high jug and the heap are "a large amount" whichever
+   word names it. The empty box is *no eggs* and *not any eggs* alike.
+
+### Seen and accepted
+
+- *A few* beside *few*, and *a little* beside *little*: the best of the page.
+  The yardstick is read before the caption, wide and narrow.
+- *Either*, with its two apart and no tray: it is of a kind with *any*,
+  whichever, and says "a way open to each".
+- The right third of the glance is empty at 1440 px beside groups of three
+  and four words. Tiles in one grid are worth more than full rows.
+- On a phone the words of a tile keep one edge, though a tile with one
+  drawing then has a gap before them.
+- A card stretched to its neighbour has room before "Watch out", as on the
+  prepositions page.
+- A drawing with nothing in its upper half (*an egg, no, few*) keeps its
+  height on a card and in a pair, so that one line stays at one height.
+- *Some of the eggs* lies lower than *any egg* in their pair: each picture is
+  whole by itself.
+- At 320 px the map scrolls sideways, its meanings staying in view.
+
+### Pictures and tests
+
+Of the pictures to keep, these are not as they were pictured for this
+review: `quantity-light`, `twenty-eight-light`, `twenty-eight-dark`,
+`quantity-numbers-light` (its keys) and `card-each-dark`. Not
+`card-any-320-light`.
+
+The unit tests read the tables of this file. No test was run for this
+review; by reading them, they fail until the changes are built, on *each*,
+*both* and *neither*, on the legend and on the words of the gap. Two rules
+of the brief (§ What a drawing may claim, 4 and 7) speak of the tray and of
+a mark on each: whether they cover the new marks is asked under § For the
+linguist, 5 and 6.

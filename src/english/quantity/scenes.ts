@@ -24,6 +24,8 @@ export interface LooseMark { k: 'loose' }
 export interface HeapMark { k: 'heap'; n: number; room: 'need' | 'expected' }
 /** A whole of twelve, n of them filled, from the bottom left. */
 export interface TrayMark { k: 'tray'; n: number }
+/** A whole of two, one over the other, n of them filled, from the bottom. */
+export interface TwoMark { k: 'two'; n: number }
 /** A box open at the top, its left edge at x. */
 export interface OpenMark { k: 'open'; x: number }
 /** An open box with n eggs in it; out: they are in outline. */
@@ -40,7 +42,7 @@ export interface MilkMark { k: 'milk' | 'was'; y: number; x: number }
 export interface GlassMark { k: 'glass'; x: number; y: number }
 /** What is needed. spare: the amount passes it by far. */
 export interface NeedMark { k: 'need'; spare?: true }
-/** A mark with one place and one look: the boxes that are shut, the cake, the marks on all twelve eggs, milk over the rim, two lines, 1 2 3. */
+/** A mark with one place and one look: the boxes that are shut, the cake, a dot under each of the twelve, the hops over them, milk over the rim, two lines, 1 2 3. */
 export interface PlainMark { k: 'closed' | 'closed-jug' | 'cake' | 'half-cake' | 'stamps' | 'hops' | 'spill' | 'zero' | 'expected' | 'count' }
 /** The line of numbers: its first step at x stands for the number `first`. */
 export interface LineMark { k: 'line'; x: number; first: number }
@@ -51,7 +53,7 @@ export interface SpanMark { k: 'span'; a: number; b: number; fl?: true; fr?: tru
 /** The amount: one example of it. */
 export interface BallMark { k: 'ball'; x: number }
 
-export type Mark = EggMark | LooseMark | HeapMark | TrayMark | OpenMark | BoxMark | RingMark | PickMark | JugMark | MilkMark
+export type Mark = EggMark | LooseMark | HeapMark | TrayMark | TwoMark | OpenMark | BoxMark | RingMark | PickMark | JugMark | MilkMark
   | GlassMark | NeedMark | PlainMark | LineMark | TickMark | SpanMark | BallMark;
 export type MarkKind = Mark['k'];
 
@@ -75,6 +77,8 @@ export interface Egg { x: number; y: number; turn: number; filled: boolean }
 /** The twelve places of the tray: the bottom row first, as a jug fills. */
 const TRAY_X = [13, 27, 41, 55, 69, 83], TRAY_Y = [42.5, 21.5];
 export const TRAY: readonly { x: number; y: number }[] = TRAY_Y.flatMap(y => TRAY_X.map(x => ({ x, y })));
+/** The two places of the small tray: a column of the large one, cut out. */
+export const TWO: readonly { x: number; y: number }[] = TRAY_Y.map(y => ({ x: 48, y }));
 /** A heap's rows, in the order they are filled. A line needs room, so the rows over it stand higher. */
 const HEAP_X = [[38, 52, 24, 66], [45, 59, 31, 73], [38, 52, 24, 66], [45, 59]];
 const HEAP_Y = { need: [53.5, 34.5, 23], expected: [53.5, 42, 22.5, 11] };
@@ -97,6 +101,7 @@ export function eggsOf(m: Mark): Egg[] {
     case 'loose': return LOOSE.map(([x, y, turn]) => ({ x, y, turn, filled: true }));
     case 'heap': return heap(m);
     case 'tray': return TRAY.map((p, i) => ({ ...p, turn: 0, filled: i < m.n }));
+    case 'two': return TWO.map((p, i) => ({ ...p, turn: 0, filled: i < m.n }));
     case 'box': return BOX_Y.flatMap(y => BOX_X.map(x => ({ x: m.x + x, y, turn: 0, filled: !m.out }))).slice(0, m.n);
     default: return [];
   }
@@ -109,6 +114,7 @@ const egg = (x: number, y: number, turn = 0): EggMark => ({ k: 'egg', x, y, turn
 const rest = (x: number, y: number): EggMark => ({ k: 'rest', x, y });
 const loose: LooseMark = { k: 'loose' };
 const tray = (n: number): TrayMark => ({ k: 'tray', n });
+const two = (n: number): TwoMark => ({ k: 'two', n });
 const heapOf = (n: number, room: HeapMark['room']): HeapMark => ({ k: 'heap', n, room });
 const open = (x: number): OpenMark => ({ k: 'open', x });
 const box = (x: number, n: number): BoxMark => ({ k: 'box', x, n });
@@ -189,10 +195,10 @@ const WRITTEN = {
 
   /* one by one, and of two */
   'every.eggs': { ...eggs('every egg'), marks: [TWELVE, mark('stamps')] },
-  'each.eggs': { ...eggs('each egg'), marks: [TWELVE, mark('stamps'), mark('hops')] },
-  'both.eggs': { ...eggs('both eggs'), marks: [egg(34, 32), egg(62, 32), ring(18, 17, 60, 30, 15)] },
+  'each.eggs': { ...eggs('each egg'), marks: [TWELVE, mark('hops')] },
+  'both.eggs': { ...eggs('both eggs'), marks: [two(2), ring(36, 6, 24, 52, 10)] },
   'either.eggs': { ...eggs('either egg'), marks: [rest(22, 14), rest(74, 14), pick('M42.4 43.7L28.2 23.1', 'M53.6 43.7L67.8 23.1')] },
-  'neither.eggs': { ...eggs('neither egg'), marks: [rest(34, 32), rest(62, 32)] },
+  'neither.eggs': { ...eggs('neither egg'), marks: [two(0)] },
 
   /* for other parts of the page */
   'x.few-of.eggs': { ...eggs('a few'), ...example, marks: [tray(3)] },

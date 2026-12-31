@@ -4,7 +4,7 @@
    by number). The scenes are held to that file mark for mark. */
 import { describe, expect, it } from 'vitest';
 import { LEGEND, FIRST_KEYS, NUMBER_KEYS, QUANTITY, STEPS } from '../../src/english/quantity/data.ts';
-import { AXIS, AXIS_FROM, BOXES, BROKEN, DOT, DOT_DOWN, EGG, JUG, NEED, SHELL, STEP, USUAL, ZERO, iconSvg, sceneSvg } from '../../src/english/quantity/draw.ts';
+import { AXIS, AXIS_FROM, BOXES, BROKEN, EGG, JUG, NEED, SHELL, STEP, USUAL, ZERO, iconSvg, sceneSvg } from '../../src/english/quantity/draw.ts';
 import { EXPECTED, FLOOR, FULL, SCENE_IDS, TRAY, eggsIn, scene } from '../../src/english/quantity/scenes.ts';
 import type { Egg, Mark, MarkKind, SceneId } from '../../src/english/quantity/scenes.ts';
 import { sceneSvg as onTheLineOfTime } from '../../src/english/prepositions/draw.ts';
@@ -47,6 +47,31 @@ function outline(d: string): Pt[] {
   return out;
 }
 const EDGE = outline(EGG);
+/** The points a line runs through, for the letters the scenes' lines are written in: M L H V, C, and q. */
+function along(d: string): Pt[] {
+  const out: Pt[] = [];
+  let x = 0, y = 0;
+  for(const [, letter = '', rest = ''] of d.matchAll(/([A-Za-z])([^A-Za-z]*)/g)){
+    const n = (rest.match(/-?[\d.]+/g) ?? []).map(Number), at = (i: number): number => n[i] ?? NaN;
+    const to = (f: (t: number) => Pt): void => { for(let s = 1; s <= 40; s++) out.push(f(s / 40)); [x, y] = f(1); };
+    const x0 = x, y0 = y, line = (x1: number, y1: number): void => { to(t => [x0 + (x1 - x0) * t, y0 + (y1 - y0) * t]); };
+    if(letter === 'M'){ x = at(0); y = at(1); out.push([x, y]); }
+    else if(letter === 'L') line(at(0), at(1));
+    else if(letter === 'H') line(at(0), y0);
+    else if(letter === 'V') line(x0, at(0));
+    else if(letter === 'q') to(t => [x0 + 2 * (1 - t) * t * at(0) + t * t * at(2), y0 + 2 * (1 - t) * t * at(1) + t * t * at(3)]);
+    else if(letter === 'C') to(t => { const u = 1 - t; return [u ** 3 * x0 + 3 * u * u * t * at(0) + 3 * u * t * t * at(2) + t ** 3 * at(4), u ** 3 * y0 + 3 * u * u * t * at(1) + 3 * u * t * t * at(3) + t ** 3 * at(5)]; });
+    else throw new Error(`a line has the letter ${letter}`);
+  }
+  return out;
+}
+/** Whether a point lies in an egg. */
+function inEgg([px, py]: Pt, e: Egg): boolean {
+  const ring = edge(e);
+  let is = false;
+  ring.forEach(([x1, y1], i) => { const [x2, y2] = ring[(i + 1) % ring.length] ?? [NaN, NaN]; if((y1 > py) !== (y2 > py) && px < (x2 - x1) * (py - y1) / (y2 - y1) + x1) is = !is; });
+  return is;
+}
 /** An egg's outer edge where it lies. */
 const edge = (e: Egg): Pt[] => {
   const a = e.turn * Math.PI / 180;
@@ -61,7 +86,7 @@ const between = (a: Egg, b: Egg): number => Math.min(...edge(a).flatMap(p => edg
 function shorthand(m: Mark, two: boolean): string[] {
   switch(m.k){
     case 'egg': case 'rest': return [`${m.k} ${m.x} ${m.y}${m.turn ? ` ${m.turn}` : ''}`];
-    case 'heap': case 'tray': return [`${m.k} ${m.n}`];
+    case 'heap': case 'tray': case 'two': return [`${m.k} ${m.n}`];
     case 'open': return [`open ${m.x}`];
     case 'box': return [`box ${m.x} ${m.n}${m.out ? ' o' : ''}`];
     case 'ring': return [`ring ${m.x} ${m.y} ${m.w} ${m.h}`];
@@ -176,12 +201,12 @@ describe('a scene as SVG', () => {
       expect(size(EDGE), name).toBeCloseTo(i ? 13 : 10, 1);
       expect(size(EDGE) - size(shell), name).toBeCloseTo(1.5, 1);
     }
-    expect(drawn('neither.eggs').map(e => [e.at['class'], e.at['stroke-width']])).toEqual([['fr-l', '1.5'], ['fr-l', '1.5']]);
+    expect(drawn('neither.eggs').filter(isEgg).map(e => [e.at['class'], e.at['stroke-width']])).toEqual([['fr-l', '1.5'], ['fr-l', '1.5']]);
   });
 
   it('draws the line round and the boxes inside their numbers', () => {
     const outer = (e: El | undefined): number[] => { const n = (k: string): number => Number(e?.at[k]), s = n('stroke-width') / 2; return [n('x') - s, n('y') - s, n('width') + 2 * s, n('height') + 2 * s]; };
-    expect(outer(drawn('both.eggs').at(-1))).toEqual([18, 17, 60, 30]);
+    expect(outer(drawn('both.eggs').at(-1))).toEqual([36, 6, 24, 52]);
     expect(outer(drawn('all.eggs').at(-1))).toEqual([1, 6, 94, 52]);
     expect(drawn('any.eggs').filter(e => e.tag === 'rect').map(outer)).toEqual([[26, 30, 44, 30], [23, 25, 50, 7]]);
     expect(outer(drawn('any.milk').find(e => e.tag === 'rect'))).toEqual([5, 3, 34, 5]);
@@ -190,12 +215,12 @@ describe('a scene as SVG', () => {
 
 /* ---------- what is filled, and what it is measured against ---------- */
 describe('the same amount seen another way (2)', () => {
-  it('has the same eggs for a few and few, the same level for a little and little, the same marked eggs for every and each', () => {
+  it('has the same eggs for a few and few, the same level for a little and little, the same twelve for all, every and each, the same two places for both and neither', () => {
     expect(eggs('a-few.eggs')).toEqual(eggs('few.eggs'));
     expect(level('a-little.milk')).toBe(level('little.milk'));
-    const marked = (id: SceneId): string[] => drawn(id).filter(e => isEgg(e) || e.at['class'] === 'sf').map(e => JSON.stringify(e.at));
-    expect(marked('every.eggs')).toHaveLength(24);
-    expect(marked('each.eggs')).toEqual(marked('every.eggs'));
+    expect(eggs('every.eggs')).toHaveLength(12);
+    for(const id of ['all.eggs', 'each.eggs'] as const) expect(eggs(id), id).toEqual(eggs('every.eggs'));
+    expect(eggs('neither.eggs')).toEqual(eggs('both.eggs').map(e => ({ ...e, filled: false })));
     expect([level('some.milk'), level('much.milk')]).toEqual([level('enough.milk'), level('plenty-of.milk')]);
   });
 });
@@ -318,21 +343,47 @@ describe('a whole, and how it is taken (8)', () => {
     expect(words('tray')).toEqual(['none.eggs', 'all.eggs', 'most.eggs', 'half.eggs', 'every.eggs', 'each.eggs']);
     expect(withMark('tray').filter(id => id.startsWith('x.'))).toEqual(['x.few-of.eggs']);
     expect(withMark('ring')).toEqual(['all.eggs', 'both.eggs']);
-    expect([words('stamps'), words('hops'), words('pick')]).toEqual([['every.eggs', 'each.eggs'], ['each.eggs'], ['any.which', 'either.eggs']]);
+    expect([words('stamps'), words('hops'), words('pick'), withMark('two')]).toEqual([['every.eggs'], ['each.eggs'], ['any.which', 'either.eggs'], ['both.eggs', 'neither.eggs']]);
     for(const id of withMark('tray')) expect(eggs(id), id).toHaveLength(12);
     /* the line round the tray touches it: 2 thick, its inner edge on the tone's outer one */
     expect(drawn('all.eggs')[0]?.at).toMatchObject({ class: 'tn', x: '3', y: '8', width: '90', height: '48' });
   });
 
-  it('has the same light dot on every egg of every and each, wholly inside it, and no other shape on an egg anywhere', () => {
-    for(const id of ['every.eggs', 'each.eggs'] as const){
-      const dots = drawn(id).filter(e => e.at['class'] === 'sf');
-      expect(dots.map(d => [d.tag, d.at['r'], Number(d.at['cx']), Number(d.at['cy'])]), id).toEqual(TRAY.map(p => ['circle', String(DOT), p.x, p.y + DOT_DOWN]));
+  it('has no mark on an egg of every or of each, nor on any other egg', () => {
+    for(const id of SCENE_IDS) for(const e of eggs(id)) for(const el of drawn(id).filter(d => !isEgg(d) && d.at['class'] !== 'tn')){
+      const thick = Number(el.at['stroke-width'] ?? 0) / 2, near = (p: Pt): number => inEgg(p, e) ? 0 : Math.min(...edge(e).map(q => Math.hypot(p[0] - q[0], p[1] - q[1])));
+      const what = `${id}: ${el.at['class'] ?? ''} ${el.at['d'] ?? el.tag} and the egg at ${e.x} ${e.y}`;
+      if(el.tag === 'circle') expect(near([Number(el.at['cx']), Number(el.at['cy'])]) - Number(el.at['r']), what).toBeGreaterThanOrEqual(1);
+      /* the wall of a box and the zero are touched by the eggs that stand on them */
+      if(el.tag === 'path') expect(Math.min(...along(el.at['d'] ?? '').map(near)) - thick, what).toBeGreaterThan(-0.1);
+      if(el.tag === 'rect' && el.at['class'] === 'ik') expect(Number(el.at['y']) >= foot(e) - 0.25 || Number(el.at['y']) + Number(el.at['height']) <= top(e), what).toBe(true);
     }
-    for(const [x, y] of EDGE) expect(Math.hypot(x, y - DOT_DOWN), 'from the dot\'s middle to the egg\'s edge').toBeGreaterThan(DOT + 1.5);
-    expect(SCENE_IDS.filter(id => drawn(id).some(e => e.tag === 'circle' && e.at['class'] === 'sf'))).toEqual(['every.eggs', 'each.eggs']);
-    for(const id of SCENE_IDS) for(const e of drawn(id).slice(drawn(id).findLastIndex(isEgg) + 1)) if(drawn(id).some(isEgg))
-      expect(e.tag === 'text' || ['sf', 'ik-l', 'fr-l'].includes(e.at['class'] ?? ''), `${id}: ${e.at['class'] ?? ''} over the eggs`).toBe(true);
+  });
+
+  it('has a dot under every egg of every, nearer to it than to any other, on the tone; and on no other word', () => {
+    expect(SCENE_IDS.filter(id => drawn(id).some(e => e.tag === 'circle' && Number(e.at['r']) < 3))).toEqual(['every.eggs']);
+    const dots = drawn('every.eggs').filter(e => e.tag === 'circle');
+    expect(dots.map(d => [d.at['class'], d.at['r'], Number(d.at['cx']), Number(d.at['cy'])])).toEqual(TRAY.map(p => ['ik', '1.75', p.x, p.y + 9.5]));
+    for(const d of dots){
+      const at: Pt = [Number(d.at['cx']), Number(d.at['cy'])], far = eggs('every.eggs').map(e => Math.min(...edge(e).map(p => Math.hypot(p[0] - at[0], p[1] - at[1]))) - 1.75).sort((a, b) => a - b);
+      /* 1.25 clear of its own, 3.25 of the egg below it, 2.25 of the tone's edge at y 56 */
+      expect(far[0]).toBeCloseTo(1.25, 1);
+      expect(far[1]).toBeGreaterThan(3.2);
+      expect(56 - at[1] - 1.75).toBeGreaterThanOrEqual(2.25);
+    }
+  });
+
+  it('stands both and neither on a tray of exactly two places, one over the other: a column of the tray of twelve', () => {
+    for(const [id, filled] of [['both.eggs', 2], ['neither.eggs', 0]] as const){
+      const all = eggs(id), tone = drawn(id).filter(e => e.at['class'] === 'tn');
+      expect(all.map(e => [e.x, e.y]), id).toEqual([[48, 42.5], [48, 21.5]]);
+      expect(all.filter(e => e.filled), id).toHaveLength(filled);
+      expect(tone.map(e => ['x', 'y', 'width', 'height', 'rx'].map(k => Number(e.at[k]))), id).toEqual([[38, 8, 20, 48, 8]]);
+      for(const e of all) for(const [x, y] of edge(e)) expect(x > 38 && x < 58 && y > 8 && y < 56, id).toBe(true);
+    }
+    /* the line round it touches its tone, as round the tray of twelve */
+    expect(only('both.eggs', 'ring')).toEqual({ k: 'ring', x: 36, y: 6, w: 24, h: 52, r: 10 });
+    expect(TRAY.filter(p => p.x === 41).map(p => p.y), 'the heights of its places are those of the tray').toEqual([42.5, 21.5]);
   });
 
   it('hops from egg to egg over every one, clear of them, and ends in a head', () => {
