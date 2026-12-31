@@ -193,23 +193,32 @@ test('stacks the tables of three columns on a phone, and each is still a table t
   `);
 });
 
+/* Verdana, and DejaVu Sans where there is none, are the widest a reader is likely to have */
+const FONTS = ['', 'Verdana, "DejaVu Sans"'];
+
 test('keeps the words in a drawing inside it, in the fonts this engine uses, on the narrowest phone', async ({ page }) => {
   await page.setViewportSize({ width: 320, height: 800 });
   await open(page, QUANTITY);
-  /* sideways the text's own box; up and down the ink of its letters, since the box of a text is as high as its line */
-  const words = await page.locator('.scene svg text').evaluateAll(els => {
-    const pen = document.createElement('canvas').getContext('2d');
-    if (!pen) throw new Error('no canvas to measure with');
-    return els.map(e => {
-      const svg = e.closest('svg'), cs = getComputedStyle(e), t = e.getBoundingClientRect(), box = svg?.getBoundingClientRect() ?? t;
-      pen.font = `${cs.fontWeight} ${cs.fontSize} ${cs.fontFamily}`;
-      const ink = pen.measureText(e.textContent), y = Number(e.getAttribute('y')), [, top = NaN, , high = NaN] = (svg?.getAttribute('viewBox') ?? '').split(' ').map(Number);
-      return { text: e.textContent, scene: e.closest('.scene')?.getAttribute('data-scene'),
-        out: Math.max(box.left - t.left, t.right - box.right, top - y + ink.actualBoundingBoxAscent, y + ink.actualBoundingBoxDescent - top - high) };
-    });
-  });
-  expect(words.length).toBeGreaterThan(30);
-  expect(words.filter(w => w.out > 0.5)).toEqual([]);
+  for (const font of FONTS) {
+    /* In the drawing's own units: sideways where its first letter starts and its last one ends, and not the box
+       round them, which Firefox makes a pixel larger on each side; up and down the ink of the letters, since the
+       box of a text is as high as its line. */
+    const words = await page.locator('.scene svg text').evaluateAll((els, wide) => {
+      document.body.style.fontFamily = wide;
+      const pen = document.createElement('canvas').getContext('2d');
+      if (!pen) throw new Error('no canvas to measure with');
+      return els.filter((e): e is SVGTextElement => e instanceof SVGTextElement).map(e => {
+        const cs = getComputedStyle(e), [left = NaN, top = NaN, across = NaN, high = NaN] = (e.closest('svg')?.getAttribute('viewBox') ?? '').split(' ').map(Number);
+        pen.font = `${cs.fontWeight} ${cs.fontSize} ${cs.fontFamily}`;
+        const ink = pen.measureText(e.textContent), y = Number(e.getAttribute('y'));
+        const starts = e.getStartPositionOfChar(0).x, ends = e.getEndPositionOfChar(e.getNumberOfChars() - 1).x;
+        return { text: e.textContent, scene: e.closest('.scene')?.getAttribute('data-scene'),
+          out: Math.max(left - starts, ends - left - across, top - y + ink.actualBoundingBoxAscent, y + ink.actualBoundingBoxDescent - top - high) };
+      });
+    }, font);
+    expect(words.length).toBeGreaterThan(30);
+    expect(words.filter(w => !(w.out <= 0.5)), font).toEqual([]);
+  }
 });
 
 test('keeps the 0 beside a jug clear of its wall, in the fonts this engine uses', async ({ page }) => {
@@ -222,12 +231,11 @@ test('keeps the 0 beside a jug clear of its wall, in the fonts this engine uses'
   expect(zero).toBeGreaterThan(0);
 });
 
-/* Verdana, and DejaVu Sans where there is none, are the widest a reader is likely to have */
 for (const width of [320, 390]) {
   test(`sets "some" level in the break of its bracket, clear of the trays and of the panel's edge, at ${width} px`, async ({ page }) => {
     await page.setViewportSize({ width, height: 800 });
     await open(page, QUANTITY);
-    for (const font of ['', 'Verdana, "DejaVu Sans"']) {
+    for (const font of FONTS) {
       const at = await page.locator('.some b').evaluate((word: HTMLElement, wide) => {
         word.style.fontFamily = wide;
         const letters = document.createRange();
@@ -284,15 +292,26 @@ test('stands each drawing of "more" over its own sentence, and gives the words o
   const pictures = await lefts('#tiles li.two .pics > *');
   expect(pictures).toHaveLength(2);
   expect(await lefts('#tiles li.two .words > :not(b)')).toEqual(pictures);
-  const tall = await page.locator('#cards .scenes.eggs-jug > li:last-child').evaluateAll(els => els.map(e => {
-    const words = document.createRange(), scene = e.querySelector('.scene');
-    if (!scene) throw new Error('a jug has no drawing');
-    words.setStartAfter(scene);
-    words.setEndAfter(e.lastChild ?? scene);
-    return { say: words.toString().trim(), lines: new Set([...words.getClientRects()].map(r => Math.round(r.top))).size };
-  }));
-  expect(tall.length).toBeGreaterThan(8);
-  expect(tall.filter(t => t.lines > 4)).toEqual([]);
+  for (const font of FONTS) {
+    const tall = await page.locator('#cards .scenes.eggs-jug > li:has(> .scene.jug)').evaluateAll((jugs, wide) => {
+      document.body.style.fontFamily = wide;
+      return jugs.map(jug => {
+        /* its lines of text: the boxes of the letters alone, those level with one another counted once */
+        const lines: number[] = [], texts = document.createTreeWalker(jug, NodeFilter.SHOW_TEXT);
+        let say = '';
+        while (texts.nextNode()) {
+          const text = texts.currentNode, letters = document.createRange();
+          if (text.parentElement?.closest('svg')) continue;
+          say += text.textContent ?? '';
+          letters.selectNodeContents(text);
+          for (const r of letters.getClientRects()) if (!lines.some(at => Math.abs(at - r.bottom) < r.height / 2)) lines.push(r.bottom);
+        }
+        return { say, lines: lines.length };
+      });
+    }, font);
+    expect(tall.length).toBeGreaterThan(8);
+    expect(tall.filter(t => t.lines < 2 || t.lines > 3), font).toEqual([]);
+  }
 });
 
 test('draws what stands on a line as standing on it, and what falls short as short, on the screen', async ({ page }) => {

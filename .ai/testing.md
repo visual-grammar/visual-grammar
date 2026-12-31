@@ -147,8 +147,8 @@ Known and rare: once in CI (2026-12-13), a Firefox page load never
 finished, and the browser sent no request for the page. It passed
 when the job was run again, and in 105 repeats on the PC. Playwright
 has reports of the same on GitHub Actions. The owner chose to rerun
-such a job by hand rather than retry tests (Q34); if it comes back,
-B.9.
+such a job by hand rather than retry tests (Q34). It came back on
+2026-12-31, so its cause is to be found: B.9.
 
 2026-12-19 (0.55): in Firefox, a load the worker had begun to
 answer, given up when a test went to the next page, was logged as

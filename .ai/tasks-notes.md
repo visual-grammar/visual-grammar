@@ -1788,6 +1788,13 @@ after each. Three more runs, two of #15 and one of #16, failed on other
 faults (1.8, 1.4), with no page left unanswered. The cause of the hang
 is still not shown; B.9 stays for the day it comes back.
 
+It came back on 2026-12-31, in CI on PR #19 (run 52950466804): the same
+test of `narrow.spec.ts` at 768 px in Firefox, now over seven pages, sat
+its 30 s in `page.goto('english/tenses.html')`; the same test at the other
+widths took 1.4 to 1.9 s. The worker's four seconds had not ended it, so
+by the reasoning above the activation is what is left. B.9 is due, on a
+branch of its own.
+
 ## Phase 1
 
 ### 1.1 Tenses: the brief, the language review, the site's spelling
@@ -2634,6 +2641,15 @@ Run on the joined branch: types and lint clean; 1931 unit, DOM, built-site
 and repository tests, coverage 98 / 95.47 / 98.8 / 97.99; browsers, 845
 passed: Chromium and phone 354, WebKit and iPhone 249, Firefox 242. The 62
 skipped name their reason. Eleven new Windows pictures, each looked at.
+
+First run on GitHub (PR #19, 52950466804): 823 passed, 22 failed. Eleven
+had no Linux picture yet, and six pictures of the chrome are older than
+the two topics in its menu. Four were two faults of the tests, shown by
+Linux's wide font: one counted the boxes round the words as lines, on two
+cards with no jug; one took Firefox's box of a letter, a pixel larger on
+each side, for the letter. Both measure the letters now, in Verdana too,
+and the faults they are there for were planted again and caught in all
+three engines. The page did not change. The last is Firefox's hang (0.55).
 
 ### 1.13 Quantity: the reviews
 
