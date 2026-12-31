@@ -71,7 +71,7 @@ to the same values (`tests/unit/topic-style.test.ts`).
 | `--past` | `#ea580c` | `#e76624` | Past, in a drawing |
 | `--present` | `#00957a` | `#00a888` | Present, in a drawing |
 | `--future` | `#257de0` | `#338ced` | Future, in a drawing |
-| `--thing` | `#7c3aed` | `#9670f5` | What a preposition places or moves, in a drawing (§ Prepositions) |
+| `--thing` | `#7c3aed` | `#9670f5` | What a word places, moves or counts, and us, in a drawing (§ Prepositions; [drawings/](drawings/english-quantity.md)) |
 
 The three time colours are written in the tenses page only
 (`src/english/tenses.html`, once for light and twice for dark), and
@@ -2264,8 +2264,11 @@ the Prepositions icon.
 
 ### Quantity, conjunctions
 
-**(planned)** Designed with the `design` skill when each topic's brief
-exists (1.11, 1.15). The four topics are designed again for Arabic
+Each has a file of its own, as every later topic will (Q43):
+[drawings/english-quantity.md](drawings/english-quantity.md) (1.11) and
+[drawings/english-conjunctions.md](drawings/english-conjunctions.md)
+(1.15), designed on 2026-12-31 and read by the linguist the same day;
+not built **(planned)**. The four topics are designed again for Arabic
 where the grammar differs (2.6, 2.10, 2.14, 2.18).
 
 ### Mixed directions

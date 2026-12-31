@@ -221,10 +221,10 @@ test.describe('the topics pane (1.3)', () => {
       await startWith(page, { 'vg-left': 'compact' });
       await open(page, TOPIC);
       const planned = shell(page).locator('.left nav span.item');
-      await expect(planned).toHaveCount(2);
+      await expect(planned).toHaveCount(1);
       for (const p of await planned.all()) await expect(p).toBeHidden();
       const topics = shell(page).locator('.left nav a.item');
-      await expect(topics).toHaveCount(3);
+      await expect(topics).toHaveCount(4);
       for (const a of await topics.all()) await expect(a).toBeVisible();
       await shell(page).locator('.left .fold').click();
       expect((await bodyMargins(page))[2]).toBe('264px');

@@ -2552,8 +2552,57 @@ Ran on Windows: typecheck and lint clean; Vitest 29 files, 1343 passed,
 coverage 97.44/95.05/97.89/97.32; Playwright in three parts, 573
 passed, 38 skipped; no kept picture changed.
 
-Not shown: the worker registered at the public address under the new
-line, which is looked at after the deploy.
+After the deploy of `fa72b7f`, the same day, at the public address in
+Playwright's Chromium, Firefox and WebKit: the site's worker is
+registered, a page's `Worker` and a second service worker are refused,
+and no error is logged on load; in Chromium a page opened with the
+network off. Not shown: an installed app on a real device after it.
+
+### 1.10 Quantity: the brief
+
+2026-12-31, by `linguist-english`:
+[quantity.md](languages/english/quantity.md), twenty-eight words by what
+the amount is measured against, eggs beside milk, articles only where
+they count (Q56). Read through by the main session: each card has its
+meaning, uses, traps and what its drawing must and must not say. No
+question in it is costly to undo. The owner reads the finished page
+(Q58), so the brief stays **(unreviewed)** until then. Five points it
+could not settle are in its last section, for the language review
+(1.13): Cambridge and Oxford refuse the page reader, so their entries
+were read as search summaries; some of Longman's pages opened.
+
+### 1.14 Conjunctions: the brief
+
+2026-12-31, by `linguist-english`:
+[conjunctions.md](languages/english/conjunctions.md), thirty words by
+the link they make, in one scene, and six linking adverbs (Q57). Read
+through and left **(unreviewed)** as the one above; its five open points
+are for 1.17.
+
+### 1.11 Quantity: the drawing vocabulary
+
+2026-12-31, by `designer`, with that of Conjunctions beside it:
+[quantity](drawings/english-quantity.md) and
+[conjunctions](drawings/english-conjunctions.md), each with its marks, a
+table of every word's scene as data, the page, the legend, what a screen
+reader hears and what a test can hold. No new colour in either. Each was
+read by the linguist of its brief, who settled the words and asked for
+two marks to change; all four are changed: *unless* now shows the
+ordinary course too, *before* and *after* have the open span of *before
+six*, *every* and *each* mark an egg with a dot and not a bar, and a
+number line for counted things starts at zero.
+
+Decided (Q43): the drawings of a new topic have a file of their own under
+`.ai/drawings/`, as design.md is past 2,000 lines.
+
+Not shown: nothing has been seen drawn, and every distance is
+arithmetic. The changed marks are looked at again by the linguist on the
+built page (1.13, 1.17).
+
+### 1.15 Conjunctions: the drawing vocabulary
+
+2026-12-31: designed, read and changed with that of Quantity; the
+evidence is under 1.11.
 
 ## Session log
 
