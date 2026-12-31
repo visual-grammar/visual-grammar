@@ -79,7 +79,7 @@ the quantity and conjunctions briefs, and no page uses these yet.
 | Conjunction | A word that joins two parts and says how they are linked. Two or three words that work as one count too: *as soon as* *(1.14)* | |
 | Part | Each of the two things a conjunction joins: a word, a phrase or a clause *(1.14)* | |
 | Link | What a conjunction says of its two parts *(1.14)* | Not "relation" beside it |
-| It is so, it is open, it is not so | What a conjunction says of each part *(1.14)* | "Stated, open, denied" in the brief |
+| True, open, not true | What a conjunction says of each part *(1.14, 1.17)* | "Stated, open, denied" in the brief; not "it is so", since *so* is one of the thirty |
 | Clause, main clause, subordinate clause | A group of words with its own subject and verb; one that can stand alone; one that cannot *(1.14)* | Not "dependent clause" |
 | Between, either order, double | The three ways to join *(1.14)* | "Coordinating", "subordinating", "correlative", given once |
 | Aim, condition | What an action is for; what must be so for the other to follow *(1.14)* | Not "purpose"; no "first" or "second conditional" |

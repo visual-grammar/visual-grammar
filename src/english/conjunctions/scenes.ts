@@ -12,7 +12,7 @@
    linguistic content, from .ai/languages/english/conjunctions.md. */
 
 export type Part = 'rain' | 'dry' | 'cold' | 'in' | 'out' | 'umbrella';
-/** It is so; the word does not say; it is not so. */
+/** The part is true, or expected to be; the word does not say; it is not true. */
 export type State = 'stated' | 'open' | 'denied';
 export type Link = 'together' | 'on-top' | 'choice' | 'one' | 'leads' | 'degree' | 'against' | 'stops' | 'differs';
 
@@ -63,6 +63,8 @@ const happens = (part: Part, at: number, ball: number, span?: Ends): Row => ({ p
 const time = (weather: Row, ours: Row, now?: number): TimeMarks => ({ k: 'time', weather, ours, ...(now === undefined ? {} : { now }) });
 const overRow = (text: string, x: number, side: 'l' | 'r'): TimeWord => ({ text, row: 'weather', x, side });
 const underRow = (text: string, x: number, side: 'l' | 'r'): TimeWord => ({ text, row: 'ours', x, side });
+/* Nothing in a row reaches the arrowhead of the line of time, which begins at x 108: a bar and its
+   pieces end at 107 at the latest, so a bar with a broken later end at 90. */
 /** The rain that stops at 50, in every scene where what matters is what comes after it. */
 const RAIN_STOPS = lasts('rain', 34, ends(24, 50, '<'));
 
@@ -108,16 +110,16 @@ const WRITTEN = {
     marks: time(lasts('rain', 76, ends(60, 76, '>')), lasts('out', 58, ends(28, 88, '<>'))) },
   while: { words: [overRow('while', 60, 'l')], caption: 'We had lunch indoors while it was raining.',
     says: 'the rain lasts, and during it we are in',
-    marks: time(lasts('rain', 75, ends(24, 96, '<>')), lasts('in', 60, ends(42, 78, '<>'))) },
+    marks: time(lasts('rain', 75, ends(30, 90, '<>')), lasts('in', 60, ends(47, 73, '<>'))) },
   as: { words: [underRow('as', 60, 'l')], caption: 'It rained as we walked home.',
     says: 'the rain and our walk home go on side by side',
     marks: time(lasts('rain', 60, ends(32, 88, '<>')), lasts('out', 78, ends(32, 88, '<>'))) },
-  before: { words: [overRow('before', 82, 'l')], caption: 'We got home before it started to rain.',
+  before: { words: [overRow('before', 76, 'l')], caption: 'We got home before it started to rain.',
     says: 'we get home, and some time later the rain starts',
-    marks: time(lasts('rain', 98, ends(82, 97, '>')), happens('in', 34, 46, ends(24, 74, '<'))) },
-  'before.2': { words: [overRow('before', 82, 'l')], caption: 'We’ll get home before it rains.', use: 'What may never come',
+    marks: time(lasts('rain', 92, ends(76, 90, '>')), happens('in', 34, 46, ends(24, 68, '<'))) },
+  'before.2': { words: [overRow('before', 76, 'l')], caption: 'We’ll get home before it rains.', use: 'What may never come',
     says: 'we get home; later there may be rain, or not',
-    marks: time(lasts('rain', 98, ends(82, 108), 'open'), happens('in', 34, 46, ends(24, 74, '<'))) },
+    marks: time(lasts('rain', 92, ends(76, 102), 'open'), happens('in', 34, 46, ends(24, 68, '<'))) },
   after: { words: [overRow('after', 50, 'r')], caption: 'We went out after it stopped raining.',
     says: 'the rain stops, and some time later we go out',
     marks: time(RAIN_STOPS, happens('out', 88, 88, ends(58, 96, '>'))) },
@@ -128,7 +130,7 @@ const WRITTEN = {
     marks: time(RAIN_STOPS, lasts('in', 36, ends(22, 50, '<'))) },
   since: { words: [overRow('since', 38, 'l')], caption: 'We’ve been indoors since it started to rain.',
     says: 'we are in from the start of the rain up to now',
-    marks: time(lasts('rain', 54, ends(38, 54, '>')), lasts('in', 67, ends(38, 96, '>')), 96) },
+    marks: time(lasts('rain', 54, ends(38, 54, '>')), lasts('in', 64, ends(38, 90, '>')), 90) },
   'as-soon-as': { words: [overRow('as soon as', 50, 'r')], caption: 'We went out as soon as it stopped raining.',
     says: 'the rain stops, and at once we go out',
     marks: time(RAIN_STOPS, happens('out', 55, 55)) },
@@ -138,9 +140,9 @@ const WRITTEN = {
   'as-long-as': { words: [overRow('as long as', 68, 'l')], caption: 'We’ll stay out as long as it’s dry.',
     says: 'our being out lasts as long as the dry weather, and no longer; both are open',
     marks: time(lasts('dry', 82, ends(28, 92), 'open'), lasts('out', 60, ends(28, 92), 'open')) },
-  'in-case': { words: [overRow('in case', 82, 'l')], caption: 'We took an umbrella in case it rained.',
+  'in-case': { words: [overRow('in case', 76, 'l')], caption: 'We took an umbrella in case it rained.',
     says: 'we take an umbrella; later there may be rain, or not',
-    marks: time(lasts('rain', 98, ends(82, 108), 'open'), happens('umbrella', 34, 34)) },
+    marks: time(lasts('rain', 92, ends(76, 102), 'open'), happens('umbrella', 34, 34)) },
   'x.by-the-time': { words: [overRow('by the time', 44, 'r')], caption: 'By the time it stopped raining, we were home.',
     says: 'we get home at some time up to the moment the rain stops',
     marks: time(lasts('rain', 28, ends(21, 44, '<')), happens('in', 31, 31, ends(21, 44, '<'))) },

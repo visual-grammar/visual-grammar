@@ -5,8 +5,8 @@
 import { readFileSync } from 'node:fs';
 import { resolve } from 'node:path';
 import { afterEach, beforeEach, describe, expect, it, vi } from 'vitest';
-import { ADVERBS, ADVERB_FIGURES, CONJUNCTIONS, FIRST, FIRST_KEYS, GROUPS, LEGEND, MAP, PAIRS, SAME_DRAWING, VARIETIES, WORDS, captionHtml, linkName, says, statesHtml } from '../../src/english/conjunctions/data.ts';
-import { iconSvg, sceneSvg } from '../../src/english/conjunctions/draw.ts';
+import { ADVERBS, ADVERB_FIGURES, CONJUNCTIONS, FIRST, FIRST_KEYS, GROUPS, LEGEND, MAP, PAIRS, SAME_DRAWING, VARIETIES, WORDS, captionHtml, linkName, says, statesLine } from '../../src/english/conjunctions/data.ts';
+import { iconSvg, lineOfTimeSvg, sceneSvg } from '../../src/english/conjunctions/draw.ts';
 import { init } from '../../src/english/conjunctions/page.ts';
 import { SCENE_IDS, scene } from '../../src/english/conjunctions/scenes.ts';
 import type { SceneId } from '../../src/english/conjunctions/scenes.ts';
@@ -130,6 +130,20 @@ describe('the page once filled', () => {
   });
 });
 
+describe('the page\'s words for the three states', () => {
+  it('are true, not true and open: nowhere does a reader see or hear that a part "is so", which *so* is one of the thirty for', () => {
+    const heard = `${PAGE.slice(0, PAGE.indexOf('<body>'))} ${says('and')}`;
+    expect(heard, 'the head has a description').toContain('whether each part is true');
+    init(document);
+    const copy = document.body.cloneNode(true) as HTMLElement;
+    /* the conjunction itself is in bold, or in a drawing, or a tile's or a card's name */
+    for(const e of list('b, svg, h4, .phrase, .cap, .uses', copy)) e.replaceWith(' ');
+    const all = [heard, copy.textContent, ...list('[aria-label]').map(e => e.getAttribute('aria-label') ?? '')].join('\n');
+    expect(all.match(/.{0,30}\b(?:is|are|be|was|were)(?: \w+){0,2} so\b.{0,20}/g)).toBeNull();
+    expect(all).toMatch(/that is not true/);
+  });
+});
+
 describe('the first drawing', () => {
   beforeEach(() => { init(document); });
 
@@ -139,8 +153,8 @@ describe('the first drawing', () => {
     expect(texts('#first-pairs .one')).toHaveLength(3);
   });
 
-  it('has six keys', () => {
-    expect(list('#first-keys > span').map(said)).toEqual(FIRST_KEYS.map(k => `${k.name} ${k.means}`));
+  it('has five keys', () => {
+    expect(list('#first-keys > span').map(said)).toEqual(FIRST_KEYS.map(k => `${k.name} — ${k.means}`));
   });
 });
 
@@ -171,8 +185,10 @@ describe('the map', () => {
     expect(list('#map-table .too').map(c => texts('span', c))).toEqual(MAP.map(w => w.also.map(text)));
   });
 
-  it('has the icon of each wish, hidden', () => {
-    expect(list('#map-table tbody th svg').map(s => s.outerHTML)).toEqual(MAP.map(w => parsed(iconSvg(w.icon)).innerHTML));
+  it('has the mark of each wish beside its words, hidden: an icon of the legend, or its first word\'s line of time', () => {
+    expect(list('#map-table tbody th > .wish').map(w => [...w.children].map(e => e.tagName.toLowerCase()))).toEqual(MAP.map(() => ['svg', 'span']));
+    expect(list('#map-table tbody th svg').map(s => s.outerHTML)).toEqual(MAP.map(w => parsed(w.icon ? iconSvg(w.icon) : lineOfTimeSvg(scene(w.words[0] ?? 'and').marks)).innerHTML));
+    expect(MAP.filter(w => !w.icon)).toHaveLength(9);
   });
 });
 
@@ -187,11 +203,12 @@ describe('the thirty cards', () => {
   it.each(CONJUNCTIONS.map(c => [c.word, c] as const))('%s says what the data says', (_word, c) => {
     const card = must(`[id="${c.id}"]`);
     expect([must('.eyebrow', card).textContent, must('h4', card).textContent, must('.formula', card).textContent, must('.sum', card).textContent, must('.states', card).textContent])
-      .toEqual([GROUPS.find(g => g.id === c.group)?.name, c.word, WORDS.way[c.way], text(c.says), statesHtml(c)]);
+      .toEqual([GROUPS.find(g => g.id === c.group)?.name, c.word, WORDS.way[c.way], text(c.says), statesLine(c)]);
     expect(must('.way', card).textContent).toBe([WORDS.way[c.way], text(c.form)].filter(Boolean).join(' '));
     expect(list('.scenes > li', card).map(li => [sceneOf(li), must('.use', li).textContent, must('.phrase', li).textContent])).toEqual(c.scenes.map(id => [id, linkName(id), scene(id).caption]));
     expect(texts('.drawn > p', card)).toEqual(c.drawn === undefined ? [] : [c.drawn]);
-    expect(list('.uses > li', card).map(li => [li.firstChild?.nodeName === '#text' ? li.firstChild.textContent : '', ...texts(':scope > span', li)])).toEqual(c.uses.map(u => [u.name ?? '', ...u.examples.map(text)]));
+    expect(list('.uses > li', card).map(li => { const name = li.cloneNode(true) as HTMLElement; for(const e of list(':scope > span', name)) e.remove(); return [name.textContent, ...texts(':scope > span', li)]; }))
+      .toEqual(c.uses.map(u => [text(u.name ?? ''), ...u.examples.map(text)]));
     /* what a card has besides, each part under its small heading, and no heading over nothing */
     const parts = [...card.children].filter(e => !e.className && e.tagName === 'DIV').map(e => [...e.children].flatMap(x => x.tagName === 'UL' ? texts('li', x) : [x.textContent]));
     expect(parts).toEqual([[WORDS.tense, c.tense], [WORDS.register, c.register], [WORDS.oftenWith, c.oftenWith], [WORDS.beside, ...c.beside]]

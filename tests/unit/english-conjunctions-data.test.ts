@@ -3,10 +3,10 @@
    screen reader hears are in .ai/drawings/english-conjunctions.md). The tests read both files, so
    a correction made in one place alone fails here. They do not judge the English. */
 import { describe, expect, it } from 'vitest';
-import { ADVERBS, ADVERB_FIGURES, CONJUNCTIONS, FIRST, FIRST_KEYS, GROUPS, LEGEND, MAP, PAIRS, SAME_DRAWING, VARIETIES, WORDS, captionHtml, linkName, says, statesHtml } from '../../src/english/conjunctions/data.ts';
+import { ADVERBS, ADVERB_FIGURES, CONJUNCTIONS, FIRST, FIRST_KEYS, GROUPS, LEGEND, MAP, PAIRS, SAME_DRAWING, VARIETIES, WORDS, captionHtml, linkName, says, statesLine } from '../../src/english/conjunctions/data.ts';
 import type { Conjunction } from '../../src/english/conjunctions/data.ts';
 import { SCENE_IDS, sameAs, scene } from '../../src/english/conjunctions/scenes.ts';
-import type { SceneId, State } from '../../src/english/conjunctions/scenes.ts';
+import type { SceneId } from '../../src/english/conjunctions/scenes.ts';
 import { read } from '../helpers/repo.ts';
 
 const PAGE = read('src', 'english', 'conjunctions.html').replace(/\r\n/g, '\n');
@@ -15,6 +15,8 @@ const DRAWINGS = read('.ai', 'drawings', 'english-conjunctions.md').replace(/\r\
 
 /* ---------- reading the documents ---------- */
 const straight = (s: string): string => s.replace(/[’‘]/g, "'").replace(/[“”]/g, '"').replace(/\s+/g, ' ').trim();
+/** Its words alone. The brief sets an example in italics where the page has “ ”, and a stop or a colon goes with them. */
+const wordsOf = (s: string): string => s.replace(/[".,:;]/g, '').replace(/\s+/g, ' ').trim();
 /** A document's text as the page would have it: no marks of its own, its sections by the page's names, in lower case. */
 const plain = (md: string): string => straight(md.replace(/\\\|/g, '|').replace(/\[([^\]]+)\]\([^)]*\)/g, '$1').replace(/\s*\*\(1\.15\)\*/g, '').replace(/\s*\*\*\(to verify\)\*\*/g, '')
   .replace(/\*\*|~~|`/g, '').replace(/\*/g, '')).replace(/prepositions\.md/g, 'prepositions').replace(/§ The pairs/g, 'Words that are often confused')
@@ -40,7 +42,14 @@ function table(md: string, n = 0): string[][] {
   return lines.map(l => l.replace(/^\||\|$/g, '').split(/(?<!\\)\|/).map(plain));
 }
 const cell = (row: readonly string[], i: number): string => row[i] ?? '';
+/** The exact replacements of the brief's language review. Where the brief's body tells the same in other
+    words, these are what the page has. */
+const REVIEWED = new Set([...under('## Language review, 2026-12-31').matchAll(/`([^`]+)`/g)].map(m => said(m[1] ?? '')));
+/** Whether the page's string is one of those to the letter, or stands word for word in a piece of the brief. */
+const inBrief = (html: string, brief: string): boolean => REVIEWED.has(said(html)) || wordsOf(brief).includes(wordsOf(said(html)));
 const THIRTY = table(under('## The thirty'));
+/** The state of a word's own part, of the other, the line a card has for the two, and its cards. */
+const LINES = table(under('## The thirty'), 2);
 /** The brief's section on one conjunction. */
 const section = (c: Conjunction): string => {
   const m = [...BRIEF.matchAll(/^#### \d+\. (.*)$/gm)].find(h => h[1] === c.word);
@@ -70,12 +79,12 @@ function expectMarkup(s: string): void {
 }
 /** Every string of the data that may carry markup, and every one that may not. */
 const RICH = [
-  ...CONJUNCTIONS.flatMap(c => [c.form, c.says, c.register ?? '', c.oftenWith ?? '', c.tense ?? '', ...c.uses.flatMap(u => u.examples), ...c.traps, ...c.beside]),
+  ...CONJUNCTIONS.flatMap(c => [c.form, c.says, c.register ?? '', c.oftenWith ?? '', c.tense ?? '', ...c.uses.flatMap(u => [u.name ?? '', ...u.examples]), ...c.traps, ...c.beside]),
   ...PAIRS.flatMap(p => [p.difference, p.note ?? '', ...(p.compare ?? []), ...(p.figures ?? []).map(f => f.text ?? '')]),
   ...MAP.flatMap(w => w.also), ...ADVERBS.flatMap(a => [a.joined, a.apart]), ...VARIETIES.flatMap(v => [v.british, v.american]),
 ];
 const PLAIN = [
-  ...CONJUNCTIONS.flatMap(c => [c.word, c.drawn ?? '', ...c.uses.map(u => u.name ?? '')]), ...GROUPS.map(g => g.name),
+  ...CONJUNCTIONS.flatMap(c => [c.word, c.drawn ?? '']), ...GROUPS.map(g => g.name),
   ...LEGEND.flatMap(c => [c.name, ...c.keys.flatMap(k => [k.name, k.means])]), ...MAP.map(w => w.say), ...PAIRS.map(p => p.words),
   ...ADVERBS.flatMap(a => [a.conjunction, a.adverb]), ...VARIETIES.map(v => v.name),
   ...SCENE_IDS.flatMap(id => [scene(id).caption, scene(id).use ?? '', ...scene(id).words.map(w => w.text)]),
@@ -111,43 +120,53 @@ describe('the thirty', () => {
     const row = THIRTY[i] ?? [];
     expect(said(scene(c.id).caption)).toBe(cell(row, 5));
     if(c.word === 'before') return;
-    const state = (s: string): string => WORDS.state[(/stated|open|denied/.exec(s)?.[0] ?? '') as State];
-    const own = state(cell(row, 2)), other = state(cell(row, 3));
-    const expected = scene(c.id).words.length > 1 ? `Both parts: ${own}.` : `The part it stands with: ${own}. The other: ${other}.`;
-    if(scene(c.id).words.length > 1) expect(own, 'a double word treats both alike').toBe(other);
-    expect(statesHtml({ scenes: [c.id] })).toBe(expected);
+    const state = (s: string): string => /stated|open|denied/.exec(s)?.[0] ?? '';
+    const line = LINES.find(r => cell(r, 0) === state(cell(row, 2)) && cell(r, 1) === state(cell(row, 3)));
+    expect(statesLine({ scenes: [c.id] }).toLowerCase()).toBe(cell(line ?? [], 2));
   });
 
-  it('say of before that its part is so, or is open, which its two scenes show between them', () => {
+  it('have on each card the brief\'s line for its states, over all its drawings', () => {
+    expect(LINES).toHaveLength(5);
+    const lines = LINES.flatMap(r => cell(r, 3).split(/[,;] /).flatMap(w => w === 'the six of against' ? words(CONJUNCTIONS.filter(c => c.group === 'against')) : [w]).map(w => [w, cell(r, 2)]));
+    expect(CONJUNCTIONS.map(c => [c.word, statesLine(c).toLowerCase()]).sort()).toEqual(lines.sort());
+  });
+
+  it('say of before that its part is true, or is open, which its two scenes show between them', () => {
     expect(cell(THIRTY[24] ?? [], 2)).toBe('stated or not reached');
-    expect(statesHtml({ scenes: ['before'] })).toBe('The part it stands with: it is so. The other: it is so.');
-    expect(statesHtml({ scenes: ['before.2'] })).toBe('The part it stands with: it is open. The other: it is so.');
-    expect(statesHtml({ scenes: ['before', 'before.2'] })).toBe('The part it stands with: it is so, or it is open. The other: it is so.');
+    expect(statesLine({ scenes: ['before'] })).toBe('Both parts are true.');
+    expect(statesLine({ scenes: ['before.2'] })).toBe('The part it stands with is open; the other is true.');
+    expect(statesLine({ scenes: ['before', 'before.2'] })).toBe('Both parts are true, or the part it stands with is open.');
+    expect(() => statesLine({ scenes: ['nor', 'and'] }), 'no line for what no card has').toThrow('no line says');
   });
 
   it.each(CONJUNCTIONS.map(c => [c.word, c] as const))('%s says what its section of the brief says, word for word, and nothing else', (_word, c) => {
     const brief = plain(section(c));
-    for(const s of [c.form, c.says, c.register, c.oftenWith, c.tense, c.drawn, ...c.uses.flatMap(u => [u.name, ...u.examples]), ...c.traps]) if(s) expect(brief).toContain(bare(said(s)));
+    for(const s of [c.form, c.says, c.register, c.oftenWith, c.tense, c.drawn, ...c.uses.flatMap(u => [u.name, ...u.examples]), ...c.traps]) if(s) expect(inBrief(s, brief), s).toBe(true);
     expect(c.uses.length, 'uses').toBeGreaterThanOrEqual(3);
     expect(c.traps.length, 'traps').toBeGreaterThanOrEqual(1);
   });
 
+  /** What the brief's entries say to us and not to a reader, or say in words their review has since replaced. */
+  const NOT_SAID: Readonly<Record<string, string>> = {
+    'not only … but also': 'before a subject it turns nothing not only tom but also his sisters came',
+    'even though': 'even although is not struck it is met in scottish english which this page does not describe',
+    because: "(the speaker's reason for thinking or saying something has one they must be out because the lights are off)",
+    as: 'for a time of life (as a reason as i was a child is right so the whole sentence is shown)', since: "it's years since we met is in british and american english",
+  };
   it.each(CONJUNCTIONS.map(c => [c.word, c] as const))('%s leaves out nothing of what its section says: uses, register and traps', (_word, c) => {
     /* what is left of each entry once the card's own strings are taken out: punctuation, and pointers to the drawing */
     const entry = (name: string): string => plain(new RegExp(`- \\*\\*${name}\\.\\*\\*([\\s\\S]*?)(?=\\n- \\*\\*|$)`).exec(section(c).trimEnd())?.[1] ?? '');
     const rest = (from: string, parts: readonly (string | undefined)[]): string =>
-      parts.map(p => bare(said(p ?? ''))).filter(Boolean).sort((a, b) => b.length - a.length).reduce((s, p) => s.replace(p, ''), from).replace(/[\s.,:;"]/g, '');
-    expect(rest(entry('Says'), [c.says])).toBe('');
-    expect(rest(entry('Uses'), c.uses.flatMap(u => [u.name, ...u.examples]))).toBe('');
-    expect(rest(entry('Traps'), c.traps)).toBe('');
-    expect(rest(entry('Register'), [c.register])).toBe('');
-    expect(rest(entry('Often with'), [c.oftenWith])).toBe('');
-    expect(rest(entry('Tense'), [c.tense])).toBe('');
-    expect(rest(entry('Form'), [WORDS.way[c.way], c.form])).toBe('');
+      /* "or" between two right forms, and "(a time)" after a wrong one, are the page's; the brief has a comma, or says it otherwise */
+      parts.map(p => loose(said(p ?? ''))).filter(Boolean).sort((a, b) => b.length - a.length).reduce((s, p) => s.replace(p, ''), loose(from)).replace(/\s+/g, ' ').trim();
+    const loose = (s: string): string => wordsOf(s.replace(/, or /g, ' ').replace(/ \(a time\)/g, ''));
+    const left = [rest(entry('Says'), [c.says]), rest(entry('Uses'), c.uses.flatMap(u => [u.name, ...u.examples])), rest(entry('Traps'), c.traps), rest(entry('Register'), [c.register]),
+      rest(entry('Often with'), [c.oftenWith]), rest(entry('Tense'), [c.tense]), rest(entry('Form'), [WORDS.way[c.way], c.form])];
+    expect(left.filter(Boolean).join(' | ')).toBe(NOT_SAID[c.word] ?? '');
   });
 
   it('join as the brief says: between, either order, double, or in a way of its own', () => {
-    for(const c of CONJUNCTIONS) expect(plain(section(c)), c.word).toMatch(new RegExp(`^- form\\. ${WORDS.way[c.way].toLowerCase()}`));
+    for(const c of CONJUNCTIONS) expect(plain(section(c)), c.word).toMatch(new RegExp(`^- form\\. ${c.way === 'own' ? 'its own' : WORDS.way[c.way].toLowerCase()}`));
     expect(words(CONJUNCTIONS.filter(c => c.way === 'between'))).toEqual(['and', 'nor', 'or', 'but', 'yet', 'so']);
     expect(words(CONJUNCTIONS.filter(c => c.way === 'double'))).toEqual(['both … and', 'not only … but also', 'neither … nor', 'either … or']);
     expect(words(CONJUNCTIONS.filter(c => c.way === 'own'))).toEqual(['so … that']);
@@ -163,8 +182,12 @@ describe('the thirty', () => {
 
   it('have the words the brief names beside them, on the card it gives', () => {
     const named = table(under('### Named beside'));
-    const lines = CONJUNCTIONS.flatMap(c => c.beside.map(b => [c.word, bare(said(b))]));
-    expect(lines.sort()).toEqual(named.map(r => [cell(r, 1), bare(`${cell(r, 0)}: ${cell(r, 2)}`)]).sort());
+    const lines = CONJUNCTIONS.flatMap(c => c.beside.map(b => [c.word, b] as const));
+    expect(lines).toHaveLength(named.length);
+    for(const r of named){
+      const line = lines.find(([word, b]) => word === cell(r, 1) && said(b).startsWith(cell(r, 0)))?.[1] ?? '';
+      expect(inBrief(line, `${cell(r, 0)}: ${cell(r, 2)}`) && line !== '', `${cell(r, 0)}: ${line}`).toBe(true);
+    }
   });
 });
 
@@ -221,41 +244,46 @@ describe('the scenes', () => {
     const NAMES: Record<string, string[]> = {
       Together: ['and', 'both … and', 'not only … but also', 'nor', 'neither … nor'], Choice: ['or', 'either … or'],
       Against: ['but', 'yet', 'although', 'though', 'even though'], Difference: ['whereas'],
-      'Leads to': ['because', 'so', 'so … that', 'so that', 'if', 'unless'],
+      'Leads to': ['because', 'so', 'so … that', 'so that', 'if'],
+      /* the brief has it under "leads to"; its card names what the picture shows, in the words of the map */
+      'Except in one case': ['unless'],
       /* the brief links these two by "leads to"; their drawing is a line of time, with no arrow */
       'In time': ['as long as', 'in case', 'when', 'while', 'as', 'before', 'after', 'until', 'since', 'as soon as', 'once'],
     };
     expect(Object.fromEntries(Object.keys(NAMES).map(n => [n, words(CONJUNCTIONS.filter(c => linkName(c.id) === n))]))).toEqual(NAMES);
-    const system = Object.fromEntries(table(under('## The system')).map(r => [cell(r, 0), cell(r, 2).split(';')[0]?.split(', ').filter(w => w !== 'as long as' && w !== 'in case')]));
-    for(const [name, ws] of Object.entries(NAMES)) expect([...(system[name.toLowerCase()] ?? [])].sort(), name).toEqual(ws.filter(w => w !== 'as long as' && w !== 'in case').sort());
+    const NOT_ARROWS = ['as long as', 'in case', 'unless'];
+    const system = Object.fromEntries(table(under('## The system')).map(r => [cell(r, 0), cell(r, 2).split(';')[0]?.split(', ').filter(w => !NOT_ARROWS.includes(w))]));
+    for(const [name, ws] of Object.entries(NAMES)) if(name !== 'Except in one case') expect([...(system[name.toLowerCase()] ?? [])].sort(), name).toEqual(ws.filter(w => !NOT_ARROWS.includes(w)).sort());
   });
 });
 
 describe('what a scene says', () => {
+  /** The drawings' document in the words of the brief's review, § True, not true, open. */
+  const heard = (md: string): string => straight(md).replace(/that is (not )?so\b/g, (_, not?: string) => `that is ${not ?? ''}true`).replace(/both are so\b/g, 'both are true');
   it('is what the drawings\' document gives for four of them', () => {
-    const examples = straight(under('## States, keyboard, screen readers', DRAWINGS));
-    expect(says('because')).toBe('It rains: that is so. We are in: that is so. The first leads to the second. “Because” stands with the rain.');
+    const examples = heard(under('## States, keyboard, screen readers', DRAWINGS));
+    expect(says('because')).toBe('It rains: that is true. We are in: that is true. The first leads to the second. “Because” stands with the rain.');
     expect(says('if')).toBe('It is open whether it rains. It is open whether we are in. The first would lead to the second. “If” stands with the rain.');
     expect(says('unless')).toBe('It is open whether it rains. It is open whether we are out. We go out in the ordinary course; only the rain would stop it. “Unless” stands with the rain.');
     for(const id of ['because', 'if', 'unless'] as const) expect(examples, id).toContain(straight(says(id)));
-    expect(says('both-and')).toBe('It is cold: that is so. It rains: that is so. The two go together. “Both” stands with the cold, “and” with the rain.');
+    expect(says('both-and')).toBe('It is cold: that is true. It rains: that is true. The two go together. “Both” stands with the cold, “and” with the rain.');
   });
 
   it('tells each link by its words, and leads to by the states', () => {
-    const drawings = straight(DRAWINGS).toLowerCase();
+    const drawings = heard(DRAWINGS).toLowerCase();
     const middle: Partial<Record<SceneId, string>> = {
       and: 'The two go together', 'not-only': 'The two go together, and the second counts more', or: 'One of the two, not yet chosen', 'either-or': 'One of the two and not both, not yet chosen',
       because: 'The first leads to the second', if: 'The first would lead to the second', 'so-that': 'The first is meant to lead to the second', 'x.if-umbrella': 'The first would lead to the second',
       'so-degree': 'The first reaches a degree that leads to the second', but: 'You would expect the first to lead to our staying in; it does not', 'x.even-if': 'You would expect the first to lead to our staying in; it does not',
-      whereas: 'At one time or place it rains, at another it is dry: both are so. The two are not alike',
+      whereas: 'At one time or place it rains, at another it is dry: both are true. The two are not alike',
     };
     for(const [id, s] of Object.entries(middle)){
       expect(says(id as SceneId), id).toContain(`${s}. `);
       expect(drawings, id).toContain(s.toLowerCase());
     }
-    expect(says('whereas'), 'never that it rains and is dry at once').toBe('At one time or place it rains, at another it is dry: both are so. The two are not alike. “Whereas” stands with the dry weather.');
-    expect(says('nor')).toBe('It is cold: that is not so. It rains: that is not so. The two go together. “Nor” stands with the rain.');
-    expect(says('x.however')).toBe('It rains: that is so. We are out: that is so. You would expect the first to lead to our staying in; it does not. “However” stands with us. A full stop stands between them.');
+    expect(says('whereas'), 'never that it rains and is dry at once').toBe('At one time or place it rains, at another it is dry: both are true. The two are not alike. “Whereas” stands with the dry weather.');
+    expect(says('nor')).toBe('It is cold: that is not true. It rains: that is not true. The two go together. “Nor” stands with the rain.');
+    expect(says('x.however')).toBe('It rains: that is true. We are out: that is true. You would expect the first to lead to our staying in; it does not. “However” stands with us. A full stop stands between them.');
   });
 
   it('tells a line of time in the sentence of the drawings\' table, then the word at its part', () => {
@@ -288,8 +316,8 @@ describe('the first drawing', () => {
     expect(one.flatMap(p => p.pair.map(id => said(scene(id).caption)))).toEqual(ends);
   });
 
-  it('explains six marks, by the legend\'s own words', () => {
-    expect(FIRST_KEYS.map(k => k.name)).toEqual(['In', 'Cloud', 'Full', 'Broken outline', 'Arrow', 'Stem']);
+  it('explains five marks, by the legend\'s own words', () => {
+    expect(FIRST_KEYS.map(k => k.name)).toEqual(['In', 'Full', 'Broken outline', 'Arrow', 'Stem']);
     for(const k of FIRST_KEYS) expect(LEGEND.flatMap(c => c.keys), k.name).toContain(k);
   });
 });
@@ -299,7 +327,7 @@ describe('the legend', () => {
     expect(LEGEND.map(c => c.keys.length)).toEqual([3, 3, 4, 9, 5]);
     const legend = plain(under('## The legend, as on the page', DRAWINGS)), keys = LEGEND.flatMap(c => c.keys);
     for(const c of LEGEND) expect(legend, c.name).toContain(c.name.toLowerCase());
-    for(const k of keys) expect(legend, k.name).toContain(`${k.name.toLowerCase()} — ${straight(k.means).toLowerCase()}`);
+    for(const k of keys) expect(REVIEWED.has(said(k.means)) || legend.includes(`${k.name.toLowerCase()} — ${straight(k.means).toLowerCase()}`), k.name).toBe(true);
     expect(new Set(keys.map(k => k.icon)).size).toBe(24);
     expect(new Set(keys.map(k => k.name)).size).toBe(24);
   });
@@ -318,8 +346,9 @@ describe('the map', () => {
     expect([...new Set([...MAP.flatMap(w => w.words), ...links.map(l => l[0])])].sort()).toEqual(CONJUNCTIONS.map(c => c.id).sort());
   });
 
-  it('has the design\'s icons, in the order of its rows', () => {
-    expect(MAP.map(w => w.icon)).toEqual(['line', 'denied', 'fork', 'arrow-wall', 'differs', ...Array<string>(4).fill('arrow'), 'broken-wall', 'open-bars', 'ready', ...Array<string>(7).fill('time')]);
+  it('has the design\'s icons for its links, in the order of its rows, and none of its own for a row of time', () => {
+    expect(MAP.map(w => w.icon)).toEqual(['line', 'denied', 'fork', 'arrow-wall', 'differs', ...Array<string>(4).fill('arrow'), 'broken-wall', ...Array<undefined>(9).fill(undefined)]);
+    for(const w of MAP) expect(scene(w.words[0] ?? 'and').marks.k, w.say).toBe(w.icon ? 'link' : 'time');
   });
 });
 
@@ -327,7 +356,12 @@ describe('the sets that are confused', () => {
   const rows = table(under('## The pairs that are confused'));
   it('are the brief\'s twenty, in its order, each with its difference and its note', () => {
     expect(rows).toHaveLength(20);
-    expect(PAIRS.map(p => [p.words, bare(said(p.difference)), bare(said(p.note ?? ''))])).toEqual(rows.map(r => [cell(r, 0), cell(r, 1), bare(cell(r, 3))]));
+    expect(PAIRS.map(p => p.words)).toEqual(rows.map(r => cell(r, 0)));
+    PAIRS.forEach((p, i) => {
+      expect(inBrief(p.difference, cell(rows[i] ?? [], 1)), p.difference).toBe(true);
+      if(p.note === undefined) expect(cell(rows[i] ?? [], 3), p.words).toBe('');
+      else expect(inBrief(p.note, cell(rows[i] ?? [], 3)), p.note).toBe(true);
+    });
   });
 
   it.each(PAIRS.map((p, i) => [p.words, p, i] as const))('%s: every sentence of the brief stands under a drawing or under them all, once', (_words, p, i) => {
@@ -359,7 +393,9 @@ describe('the linking adverbs, British and American', () => {
   });
 
   it('are the brief\'s nine points, each with both varieties, and give no count', () => {
-    expect(VARIETIES.map(v => [v.name.toLowerCase(), bare(said(v.british)), bare(said(v.american))])).toEqual(table(under('## British and American')).map(r => r.map(bare)));
+    const rows = table(under('## British and American'));
+    expect(VARIETIES.map(v => v.name.toLowerCase())).toEqual(rows.map(r => cell(r, 0)));
+    VARIETIES.forEach((v, i) => { for(const [n, s] of [[1, v.british], [2, v.american]] as const) expect(inBrief(s, cell(rows[i] ?? [], n)), s).toBe(true); });
     expect(VARIETIES).toHaveLength(9);
     for(const v of VARIETIES) expect(`${v.british} ${v.american}`, v.name).not.toMatch(/\d/);
   });
@@ -370,13 +406,6 @@ describe('the prose in the page\'s HTML', () => {
   /** What is not the brief's word for word: the page's own few lines, and what it adapts. */
   const OWN = [
     'This page draws its pictures and fills its cards with JavaScript. Without it, only the headings and the notes are here.',
-    /* the brief has here "its own part", which it keeps for itself (§ Terms) */
-    'The two parts. In "It was raining, so we stayed in", the parts are the rain and our staying in. The word always stands with one of them: so stands with the staying in, because would stand with the rain.',
-    'One scene is kept through all thirty captions: the weather and us. It rains or it is dry; we are in or we are out. Only the link changes. Choose a word to go to its card.',
-    /* the brief says "stated" where the page says "it is so" (§ Terms) */
-    'Whether a part is so does as much work as the link. Because and if have the same link, "leads to"; with because both parts are so, with if both are open. So that leads from something that is so to something open, an aim. That is why a few marks can draw thirty words.',
-    'There are three ways to join. Each card names its way with the word.',
-    'Will is not used after most words of time and condition: see Where the pattern breaks. A card carries only its wrong form.',
     /* the drawings' document's line */
     'The large dot is the full stop: two sentences, and the same link.',
     /* two points of the brief in one */
@@ -385,10 +414,10 @@ describe('the prose in the page\'s HTML', () => {
   const blocks = [...PAGE.slice(PAGE.indexOf('<main')).matchAll(/<(p|li|div)(?: class="(?:sub|lead|foot)")?>((?:(?!<\/?(?:p|li|ul|div)\b)[\s\S])*)<\/\1>/g)]
     .map(m => straight(textOf((m[2] ?? '').replace(/<strong class="point">[^<]*<\/strong>/, ''))));
 
-  it('is the brief\'s, word for word, but for eight lines written down here', () => {
+  it('is the brief\'s, word for word, but for three lines written down here', () => {
     const brief = plain(BRIEF);
     expect(blocks.length).toBeGreaterThan(50);
-    expect(blocks.filter(b => !brief.includes(b.toLowerCase()))).toEqual(OWN);
+    expect(blocks.filter(b => !inBrief(b, brief))).toEqual(OWN);
   });
 
   it('has every point of how a sentence is built, in the brief\'s table', () => {
@@ -397,6 +426,20 @@ describe('the prose in the page\'s HTML', () => {
       const note = new RegExp(`<h3>${way}</h3>([\\s\\S]*?)</ul>`).exec(PAGE)?.[1] ?? '';
       expect([...note.matchAll(/<strong class="point">([^<]*)<\/strong> ([^<]*)</g)].map(m => [said(m[1] ?? ''), said(m[2] ?? '')]), way).toEqual(rows.map(r => [cell(r, 0), cell(r, i + 1)]));
     }
+  });
+
+  it('begins each note on where the pattern breaks as a sentence of its own: a capital, then its subject', () => {
+    /* a heading is not the first half of its paragraph: these are the first words of each, to be read when one changes */
+    const FIRST_WORDS = ['After when, while, as, before, after, until, as soon as, once and if, unless, as long as, in case, the present is used', 'Some languages mark both parts',
+      'After a negative word that opens the clause, the auxiliary verb stands', 'Two nouns with both … and take', 'A sentence with not … because can be read', 'It is good English',
+      'In careful writing a subordinate clause does not stand', 'After when, while, if, unless, until, once, although and though, the subject and be may go', "\"If you're hungry, there's some soup.\"", "\"If it rained, we'd stay in\" is"];
+    const part = /<section class="block" id="breaks">([\s\S]*?)<\/section>/.exec(PAGE)?.[1] ?? '';
+    const begins = [...part.matchAll(/<h3>[^<]*<\/h3>\s*<p>([\s\S]*?)<\/p>/g)].map(m => straight(textOf(m[1] ?? '')));
+    expect(begins).toHaveLength(FIRST_WORDS.length);
+    begins.forEach((b, i) => {
+      expect(b.startsWith(FIRST_WORDS[i] ?? 'no note'), b.slice(0, 60)).toBe(true);
+      expect(b).toMatch(/^"?[A-Z]/);
+    });
   });
 
   it('has each of the ten places where the pattern breaks', () => {
@@ -421,11 +464,16 @@ describe('the HTML inside the data', () => {
     expect(targets.filter(t => !(t.startsWith('#') && here.includes(t.slice(1))))).toEqual(['prepositions.html#before', 'tenses.html']);
   });
 
-  it('strikes a wrong form out beside the right one, which in eleven places is not after an arrow', () => {
-    const alone = [...RICH, PAGE].flatMap(s => [...s.matchAll(/<s>([^<]*)<\/s>(?=[^→]{0,60}(→?))/g)].filter(m => m[2] !== '→').map(m => straight(m[1] ?? '')));
-    /* the right one stands before it, in the sentences over it, or in the words after it */
-    expect(alone).toEqual(['Although it was raining, but we went out.', 'despite of the rain', 'despite it was raining', "I'll be surprised unless it rains.", "too hot that I couldn't drink it", "I can't neither.",
-      'So we stayed in, it was raining.', 'Although it was raining, but we went out.', 'Because it was raining, so we stayed in.', "If it rains, so we'll stay in.", 'and but']);
+  it('gives every struck form its right one, after an arrow, but for the two the review names', () => {
+    /* what may stand between them: a remark in brackets, and a second struck form for the same right one */
+    const RIGHT = /<\/s>(?: \([^)]*\))?(?:, <s>[^<]*<\/s>(?: \([^)]*\))?)*\.? → (?!<s>)[“<\w]/y;
+    const alone = [...RICH, PAGE].flatMap(s => [...s.matchAll(/<s>([^<]*)(?=<\/s>)/g)].filter(m => { RIGHT.lastIndex = m.index + m[0].length; return !RIGHT.test(s); }).map(m => straight(m[1] ?? '')));
+    /* the first stands straight after its right form, the second beside two */
+    expect(alone).toEqual(['So we stayed in, it was raining.', 'and but']);
+  });
+
+  it('closes every quotation mark it opens, one inside no other', () => {
+    for(const s of [...RICH, ...PLAIN, PAGE]) expect(textOf(s).replace(/[^“”]/g, ''), s.slice(0, 80)).toMatch(/^(“”)*$/);
   });
 
   it('writes curly quotes and apostrophes, one space between words and none at the ends', () => {

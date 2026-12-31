@@ -76,7 +76,7 @@ interface Shape {
   /** What the length of its line is taken as, so that its dashes close evenly: at full size, then small. */
   long: readonly [number, number];
   lines?: readonly string[];
-  /** Which of the lines the cross does not meet. */
+  /** Which of the lines the cross misses. */
   clear?: number;
   /** The middle of the house, for us. */
   house?: number;
@@ -91,12 +91,12 @@ const SHAPES: Readonly<Record<Part, Shape>> = {
   umbrella: { cls: 'th', d: 'M-17 33A17 17 0 0 1 17 33Q11.3 28 5.7 33Q0 28 -5.7 33Q-11.3 28 -17 33Z', long: [90, 50],
     lines: ['M0 16V12', 'M0 30V46A4 4 0 0 1 -8 46'] },
 };
-/** The cross over a denied part, cut out of it. Of the lines with the part only those it does not
-    meet are drawn: it would leave slivers of the others, which say nothing. */
-const CROSS = 'M-14 17L14 49M14 17L-14 49', CUT = 5;
+/** The cross over a denied part, cut out of it: low enough to leave the tube of the thermometer soon
+    and to pass over its bulb. Of the lines with a part only those it misses are drawn: a cut end says nothing. */
+const CROSS = 'M-16 21L16 45M16 21L-16 45', CUT = 6;
 
 /** What the thermometer has besides its shape: its scale, and a low column, or the empty glass over a full one. */
-const inThermometer = (state: State): string => path('ik-l', state === 'denied' ? 'M8 32H12' : 'M8 18H12M8 25H12M8 32H12', 2)
+const inThermometer = (state: State): string => path('ik-l', state === 'denied' ? 'M8 18H12M8 32H12' : 'M8 18H12M8 25H12M8 32H12', 2)
   + (state === 'stated' ? rect('sf', -1.5, 16.5, 3, 17.5, 1.5) : path('ik-l', 'M0 45V36', 3) + disc('ik', 0, 45, 4));
 
 /** A part at x and at a scale; `top` is where its own y 0 comes. A line is as thick as it is to be seen, whatever the scale. */
@@ -131,6 +131,8 @@ const FORK = 'M50 54V50Q50 42 38 42M50 50Q50 42 62 42';
 const arrow = (d: string): string => path('ik-l', d, 2.5, HEAD + mark('arrow'));
 const wall = (x: number, y: number, h: number): string => rect('ik', x, y, 3.5, h, 0, mark('wall'));
 const brokenWall = (x: number, y: number, h: number): string => openRect('ik-l', x, y, 7, h, 0, mark('broken-wall'));
+/** The top and the height of a wall in a scene: over the figure, and far enough over the fork's arms not to go on from its stem. */
+const WALL_TOP = 8, WALL = 20;
 const NOT_EQUAL = 'M50 29H70M50 37H70M56 44L64 22';
 
 const line = (d: string): string => path('ik-l', d, 2.5, mark('line'));
@@ -140,10 +142,10 @@ function linkSvg(link: Link, to: Part): string {
     case 'together': return line('M40 36H70');
     case 'on-top': return line('M40 44H55V28H70');
     case 'choice': return line(FORK);
-    case 'one': return line(FORK) + wall(48.25, 10, 24);
+    case 'one': return line(FORK) + wall(48.25, WALL_TOP, WALL);
     case 'leads': return arrow(LEADS_TO[to] ?? '');
     case 'degree': return `<path class="ik" d="M46 54H59V26Z"${mark('wedge')}/>` + rect('ik', 59, 20, 2.5, 36, 0, mark('upright')) + arrow('M61.5 42H81');
-    case 'against': return arrow('M46 18H77') + wall(80, 8, 20);
+    case 'against': return arrow('M46 18H77') + wall(80, WALL_TOP, WALL);
     case 'stops': return brokenWall(32.5, 27, 27) + arrow('M4 42H61');
     case 'differs': return line(NOT_EQUAL);
   }
@@ -178,10 +180,10 @@ const span = (e: Ends): string =>
   path('fr-l', `M${e.a} ${e.fl ? SPAN_Y : ROW_TOP.ours}${e.fl ? '' : `V${SPAN_Y}`}H${e.b}${e.fr ? '' : `V${ROW_TOP.ours}`}`, HAIR, mark('span')) + bothBroken('fr', e, SPAN_Y - HAIR / 2, HAIR);
 const label = (x: number, y: number, text: string, cls: string): string => `<text class="${cls}" x="${r2(x)}" y="${y}">${text}</text>`;
 
+/** What a row says of time, without the small part that says whose it is. */
 function row(r: Row, which: 'weather' | 'ours'): Piece[] {
   const cls = which === 'weather' ? 'ik' : 'th', y = ROW_TOP[which];
   return [
-    ...part(r.part, r.state, r.at, small(which === 'weather' ? HIGH : LOW), SMALL),
     ['bar', 'bar' in r ? bar(cls, r.bar, y, r.state) : disc(cls, r.ball, BALL_Y, RADIUS, mark('ball'))],
     ...('span' in r ? [['span', span(r.span)] as const] : []),
   ];
@@ -189,10 +191,15 @@ function row(r: Row, which: 'weather' | 'ours'): Piece[] {
 const nowLine = (x: number, top: number, foot: number): string => path('fr-l', `M${x} ${top}V${foot}`, HAIR, ' stroke-dasharray="2 3"' + mark('now'));
 /** A line of time from x a to b at y, its arrowhead 8 long. */
 const axis = (a: number, b: number, y: number): string => path('ax-l', `M${a} ${y}H${b - 7}`, HAIR, mark('axis')) + `<path class="ax" d="M${b} ${y}l-8 -4.5v9z"/>`;
-const timePieces = (m: TimeMarks): Piece[] => [
-  ['axis', axis(AXIS_FROM, AXIS_TO, AXIS) + (m.now === undefined ? '' : nowLine(m.now, 15, 55))],
-  ...(m.now === undefined ? [] : [['word', label(m.now, 11, 'now', 'lb lb-2')] as const]),
+/** The line, its two rows and now, which starts at `top`. */
+const linePieces = (m: TimeMarks, top: number): Piece[] => [
+  ['axis', axis(AXIS_FROM, AXIS_TO, AXIS) + (m.now === undefined ? '' : nowLine(m.now, top, 55))],
   ...row(m.weather, 'weather'), ...row(m.ours, 'ours'),
+];
+const timePieces = (m: TimeMarks): Piece[] => [
+  ...linePieces(m, 15),
+  ...(m.now === undefined ? [] : [['word', label(m.now, 11, 'now', 'lb lb-2')] as const]),
+  ...part(m.weather.part, m.weather.state, m.weather.at, small(HIGH), SMALL), ...part(m.ours.part, m.ours.state, m.ours.at, small(LOW), SMALL),
 ];
 
 /* ---------- a word at its part ---------- */
@@ -215,9 +222,16 @@ export function sceneSvg(s: Pick<Scene, 'words' | 'marks' | 'stop'>): string {
   const all: Piece[] = [
     ...(s.marks.k === 'link' ? linkPieces(s.marks) : timePieces(s.marks)),
     ...s.words.flatMap(w => wordPieces(w, s.marks)),
-    ...(s.stop ? [['word', disc('ik', 58, 72, 3, mark('stop'))] as const] : []),
+    ...(s.stop ? [['word', disc('ik', 48, 72, 3, mark('stop'))] as const] : []),
   ];
   return `<svg viewBox="0 0 ${WIDTH} ${HEIGHT}" aria-hidden="true">${painted(all)}</svg>`;
+}
+
+/** The line of time of a scene alone, for the map: its rows as they stand there, at the size they have
+    there, with no parts, no word and no name for now. */
+export function lineOfTimeSvg(m: Marks): string {
+  if(m.k !== 'time') throw new Error('conjunctions: a scene with a link has no line of time');
+  return `<svg width="114" height="30" viewBox="3 26 114 30" aria-hidden="true">${painted(linePieces(m, ROW_TOP.weather))}</svg>`;
 }
 
 /* ---------- the legend's icons ---------- */
@@ -236,13 +250,11 @@ const ICONS: Readonly<Record<IconId, string>> = {
   'broken-wall': brokenWall(15, 3, 24) + arrow('M2 15H37'),
   wedge: `<path class="ik" d="M10 26H28V8Z"/>` + rect('ik', 28, 3, 2.5, 25),
   differs: line('M13 11H33M13 19H33M19 26L27 4'),
-  time: axis(2, 44, 15) + rect('ik', 6, 3, 16, BAR, 2) + rect('th', 18, 17, 18, BAR, 2),
+  time: axis(2, 44, 15) + rect('ik', 6, 3, 16, BAR, 2) + rect('th', 16, 17, 16, BAR, 2),
   ball: disc('th', 23, 15, RADIUS),
   bar: bar('ik', { a: 4, b: 29, fr: true }, 10, 'stated'),
   span: path('fr-l', 'M14 8V24H42', HAIR) + disc('th', 30, 14, RADIUS),
   now: nowLine(23, 3, 27),
-  'open-bars': path('ax-l', 'M2 15H44', HAIR) + bar('ik', { a: 8, b: 38 }, 3, 'open') + bar('th', { a: 8, b: 38 }, 17, 'open'),
-  ready: path('ax-l', 'M2 15H44', HAIR) + bar('ik', { a: 24, b: 42 }, 3, 'open') + disc('th', 10, 22, RADIUS),
 };
 /** A mark as the legend and the map show it, 46 by 30, its words beside it. */
 export const iconSvg = (id: IconId): string => `<svg width="46" height="30" viewBox="0 0 46 30" aria-hidden="true">${ICONS[id]}</svg>`;

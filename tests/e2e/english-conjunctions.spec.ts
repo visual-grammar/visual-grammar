@@ -108,6 +108,27 @@ for (const [width, pairs, right] of [[320, 1], [390, 1], [600, 1], [660, 2], [76
   });
 }
 
+/* The mark of a wish stands beside its words where the column has room, and over them where it has not;
+   never some rows one way and some the other. In between, at 700, an engine shares the table's width in
+   its own way and either is right, but all rows alike. */
+for (const [width, place] of [[320, 'over'], [390, 'over'], [700, null], [1280, 'beside'], [1440, 'beside']] as const) {
+  test(`puts every mark of the map ${place ?? 'over or beside'} its words, in one column, at ${width} px`, async ({ page }) => {
+    await page.setViewportSize({ width, height: 900 });
+    await open(page, CONJUNCTIONS);
+    const rows = await page.locator('#map-table .wish').evaluateAll(els => els.map(e => {
+      const mark = e.querySelector('svg')?.getBoundingClientRect(), words = e.querySelector('span')?.getBoundingClientRect(), cell = e.closest('th')?.getBoundingClientRect();
+      if (!mark || !words || !cell) throw new Error('a wish has no mark or no words');
+      return { place: words.top >= mark.bottom ? 'over' : words.left >= mark.right ? 'beside' : 'neither', at: Math.round(words.left - cell.left), out: Math.max(mark.right, words.right) - cell.right, wide: mark.width };
+    }));
+    expect(rows).toHaveLength(19);
+    expect(rows[0]?.place).toMatch(place ?? /^(over|beside)$/);
+    expect(rows.map(r => r.place), 'all alike').toEqual(rows.map(() => rows[0]?.place));
+    expect(new Set(rows.map(r => r.at)).size, 'the words start in one column').toBe(1);
+    expect(Math.max(...rows.map(r => r.out))).toBeLessThanOrEqual(0);
+    expect(rows.map(r => r.wide), 'the last nine a line of time, at the size of a scene').toEqual([...Array<number>(10).fill(46), ...Array<number>(9).fill(114)]);
+  });
+}
+
 /* A browser scrolls to a focused word only when none of it shows, so most of it could stay cut off (1.4). */
 for (const width of [320, 390]) {
   test(`scrolls the map sideways in its panel, and shows a focused word whole, with its ring, at ${width} px`, async ({ page }) => {

@@ -4,9 +4,9 @@
    Pure functions: data in, a string out. The strings in the data are
    authored, constant HTML and are written as they are. page.ts puts
    each result into its place in conjunctions.html. */
-import { GROUPS, SAME_DRAWING, WORDS, captionHtml, linkName, says, statesHtml } from './data.ts';
+import { GROUPS, SAME_DRAWING, WORDS, captionHtml, linkName, says, statesLine } from './data.ts';
 import type { ADVERBS, Conjunction, FIRST, Figure, Key, Pair, Use, VARIETIES, Wish } from './data.ts';
-import { iconSvg, sceneSvg } from './draw.ts';
+import { iconSvg, lineOfTimeSvg, sceneSvg } from './draw.ts';
 import { scene } from './scenes.ts';
 import type { SceneId } from './scenes.ts';
 
@@ -23,7 +23,7 @@ export const firstHtml = (pairs: typeof FIRST): string => pairs.map(p => `
 
 /* ---------- the legend ---------- */
 export const keysHtml = (keys: readonly Key[]): string =>
-  keys.map(k => `<span>${iconSvg(k.icon)}<span><b>${k.name}</b> ${k.means}</span></span>`).join('');
+  keys.map(k => `<span>${iconSvg(k.icon)}<span><b>${k.name}</b> — ${k.means}</span></span>`).join('');
 export const legendHtml = (clusters: readonly { name: string; keys: readonly Key[] }[]): string => clusters.map(c => `
 <section class="cluster">
   <h3>${c.name}</h3>
@@ -45,7 +45,8 @@ export const thirtyHtml = (all: readonly Conjunction[]): string => GROUPS.map(g 
 /* ---------- the map by meaning ---------- */
 export function mapHtml(wishes: readonly Wish[], all: readonly Conjunction[]): string {
   const word = (id: SceneId): string => `<a href="#${id}"><b>${all.find(c => c.id === id)?.word ?? ''}</b></a>`;
-  const row = (w: Wish): string => `<tr><th scope="row">${iconSvg(w.icon)}${w.say}</th><td>${w.words.map(word).join('')}</td>`
+  const picture = (w: Wish): string => w.icon ? iconSvg(w.icon) : w.words.slice(0, 1).map(id => lineOfTimeSvg(scene(id).marks)).join('');
+  const row = (w: Wish): string => `<tr><th scope="row"><span class="wish">${picture(w)}<span>${w.say}</span></span></th><td>${w.words.map(word).join('')}</td>`
     + `<td class="too">${w.also.map(a => `<span>${a}</span>`).join('')}</td></tr>`;
   return `<thead><tr>${[WORDS.youWantToSay, WORDS.theWord, WORDS.also].map(h => `<th scope="col">${h}</th>`).join('')}</tr></thead>`
     + `<tbody>${wishes.map(row).join('')}</tbody>`;
@@ -71,7 +72,7 @@ export function cardHtml(c: Conjunction): string {
     <h4>${c.word}</h4>
     <p class="way"><span class="formula">${WORDS.way[c.way]}</span>${c.form ? ` ${c.form}` : ''}</p>
     <p class="sum">${c.says}</p>
-    <p class="states">${statesHtml(c)}</p>
+    <p class="states">${statesLine(c)}</p>
   </header>
   <div class="drawn">
     <ul class="scenes">${c.scenes.map(id => `<li>${told(id)}<span class="use">${linkName(id)}</span>${phrase(captionHtml(id))}</li>`).join('')}</ul>${c.drawn === undefined ? '' : `

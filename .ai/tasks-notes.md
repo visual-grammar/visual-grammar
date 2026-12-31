@@ -2528,8 +2528,11 @@ Ran on Windows: typecheck and lint clean; Vitest 29 files, 1343 passed,
 coverage 97.44/95.05/97.89/97.32; Playwright in three parts, 573
 passed, 38 skipped; no kept picture changed.
 
-Not shown: the worker registered at the public address under the new
-line, which is looked at after the deploy.
+After the deploy of `fa72b7f`, the same day, at the public address in
+Playwright's Chromium, Firefox and WebKit: the site's worker is
+registered, a page's `Worker` and a second service worker are refused,
+and no error is logged on load; in Chromium a page opened with the
+network off. Not shown: an installed app on a real device after it.
 
 ### 1.10 Quantity: the brief
 

@@ -3,9 +3,10 @@
    not the numbers it was made from: each path is followed, its line's width counted, and moved
    and scaled as its group says, so that what is held is what is drawn. */
 import { describe, expect, it } from 'vitest';
-import { CONJUNCTIONS, LEGEND, MAP } from '../../src/english/conjunctions/data.ts';
+import { CONJUNCTIONS, FIRST_KEYS, LEGEND, MAP } from '../../src/english/conjunctions/data.ts';
 import type { IconId } from '../../src/english/conjunctions/data.ts';
 import { AXIS, AXIS_FROM, AXIS_TO, BROKEN, HEIGHT, SMALL, WIDTH, iconSvg, sceneSvg } from '../../src/english/conjunctions/draw.ts';
+import { mapHtml } from '../../src/english/conjunctions/markup.ts';
 import { SCENE_IDS, sameAs, scene } from '../../src/english/conjunctions/scenes.ts';
 import type { Link, LinkMarks, SceneId, TimeMarks } from '../../src/english/conjunctions/scenes.ts';
 import { contrast, hex, over, rgba, type Rgb } from '../helpers/colour.ts';
@@ -244,16 +245,26 @@ describe('the state of a part', () => {
   it('is crossed over both parts of nor and neither … nor, ink over a cut in the surface\'s colour, and nowhere else', () => {
     expect(SCENE_IDS.filter(id => marked(id, 'cross').length)).toEqual(['nor', 'neither-nor']);
     const [cut, ink, cut2, ink2] = marked('nor', 'cross');
-    expect([cut, ink, cut2, ink2].map(e => [e?.at['class'], e?.half])).toEqual([['cut', 2.5], ['ik-l', 1.5], ['cut', 2.5], ['ik-l', 1.5]]);
+    expect([cut, ink, cut2, ink2].map(e => [e?.at['class'], e?.half])).toEqual([['cut', 3], ['ik-l', 1.5], ['cut', 3], ['ik-l', 1.5]]);
     expect(cut?.at['d']).toBe(ink?.at['d']);
   });
 
   it('leaves no sliver by the cross: each line drawn with a denied part is whole', () => {
     const [cold, , rain] = marked('nor', 'cross');
     const lines = [...marked('nor', 'cold denied'), ...marked('nor', 'rain denied')].filter(e => !(e.at['d'] ?? '').endsWith('Z') && e.tag === 'path' && e.at['d'] !== 'M0 45V36');
-    expect(lines).toHaveLength(2);
+    /* two ticks of the scale, in one path, and the middle line of the rain */
+    expect(lines.map(l => l.at['d'])).toEqual(['M8 18H12M8 32H12', 'M1 39.5L-2 49']);
     if(!cold || !rain) throw new Error('nor has no two crosses');
     for(const l of lines) expect(apart([l], [cold, rain]), l.at['d']).toBeGreaterThan(0.05);
+  });
+
+  it('is crossed over the bulb of the thermometer, not through it, so that the bulb can be seen', () => {
+    for(const id of ['nor', 'neither-nor'] as const){
+      const bulb = marked(id, 'cold denied').filter(e => e.tag === 'circle'), [cut] = marked(id, 'cross');
+      if(!cut) throw new Error(`${id} has no cross`);
+      expect(bulb, id).toHaveLength(1);
+      expect(apart([cut], bulb), id).toBeGreaterThanOrEqual(2);
+    }
   });
 
   it('keeps the house whole and the link whole, whatever the parts are', () => {
@@ -333,8 +344,10 @@ describe('the links', () => {
     expect(fork.at['d']).toBe(only('or', 'line').at['d']);
     expect((b.l + b.r) / 2).toBeCloseTo(50, 5);
     expect((wall.l + wall.r) / 2).toBe(50);
-    /* the wall stands over the point where the stem splits, 42 high at its middle */
-    expect(42 - wall.b).toBeGreaterThanOrEqual(8);
+    /* far enough over the arms, at y 42, not to continue the stem: a fork under a wall that nearly meets it is a Ψ */
+    expect(42 - wall.b).toBeGreaterThanOrEqual(14);
+    const other = boxOf([only('but', 'wall')]);
+    expect([wall.t, wall.b], 'the wall of against, at its height').toEqual([other.t, other.b]);
     expect(apart([fork], marked('or', 'in open', 'out open', 'house'))).toBeGreaterThanOrEqual(5);
   });
 
@@ -353,7 +366,11 @@ describe('the links', () => {
       const other = sameAs(id);
       if(other) expect(rest(id), id).toEqual(rest(other));
     }
-    expect(only('x.however', 'stop').points.length).toBeGreaterThan(0);
+    /* it closes the first part: nearer to it than to the word, whose bullet it is not */
+    const stop = boxOf([only('x.however', 'stop')]), [word] = drawing('x.however').filter(e => e.tag === 'text');
+    if(!word) throw new Error('x.however has no word');
+    expect(room(word).l - stop.r).toBeGreaterThanOrEqual(10);
+    expect(stop.l - boxOf(marked('x.however', 'rain stated')).r).toBeLessThan(room(word).l - stop.r);
     expect(SCENE_IDS.filter(id => marked(id, 'stop').length)).toEqual(['x.however']);
   });
 });
@@ -384,6 +401,13 @@ describe('a line of time', () => {
     }
   });
 
+  it.each(TIMES.map(id => [id] as const))('%s: every row ends before the arrowhead, which nothing covers or touches', id => {
+    const head = boxOf(drawing(id).filter(e => e.at['class'] === 'ax')), near = { ...head, l: head.l - 0.99 };
+    for(const e of drawing(id)) if(e.mark !== 'axis' && e.at['class'] !== 'ax') expect(overlap(e.tag === 'text' ? room(e) : boxOf([e]), near), e.mark || e.text).toBe(false);
+    /* a bar and its pieces; the ends of a span, a hairline under the rows, may go on under the head */
+    for(const e of marked(id, 'bar', 'piece')) if(e.at['class'] !== 'fr') expect(boxOf([e]).r, e.mark).toBeLessThanOrEqual(107);
+  });
+
   it('puts as soon as edge to edge, after far past the rain, before far short of it, and when on its start', () => {
     expect(ballOf('as-soon-as').l).toBeCloseTo(barOf('as-soon-as', false).r, 5);
     expect(ballOf('after').l - barOf('after', false).r).toBeGreaterThanOrEqual(20);
@@ -399,7 +423,8 @@ describe('a line of time', () => {
     expect(u('until').r, 'until').toBe(w('until').r);
     expect([u('as-long-as').l, u('as-long-as').r], 'as long as').toEqual([w('as-long-as').l, w('as-long-as').r]);
     expect([u('as').l, u('as').r], 'as').toEqual([w('as').l, w('as').r]);
-    expect(u('while').l > w('while').l && u('while').r < w('while').r, 'while: ours within the rain').toBe(true);
+    const mine = boxOf(marked('while', 'bar', 'piece').filter(e => boxOf([e]).t > AXIS));
+    expect(mine.l >= w('while').l && mine.r <= w('while').r, 'while: ours, with its broken ends, under the whole part of the rain').toBe(true);
     expect(w('when.2').l > u('when.2').l && w('when.2').l < u('when.2').r, 'when: the rain starts while we are out').toBe(true);
     const now = only('since', 'now').points[0]?.[0];
     expect([u('since').l, u('since').r], 'since: from the rain\'s start to now').toEqual([w('since').l, now]);
@@ -484,7 +509,7 @@ describe('a word in a drawing', () => {
   it('is the same picture for because and so, with the word at the other end', () => {
     const at = (id: SceneId): number => only(id, 'stem').points[0]?.[0] ?? NaN;
     for(const [l, r] of [['because', 'so'], ['although', 'but']] as const) expect(at(l), l).toBeLessThan(at(r) - 50);
-    expect([at('before'), at('after.2')]).toEqual([82, 46]);
+    expect([at('before'), at('after.2')]).toEqual([76, 46]);
   });
 
   it('stays inside the drawing with every other mark, in a font as wide as Linux\'s', () => {
@@ -511,15 +536,62 @@ describe('a word in a drawing', () => {
   });
 });
 
+/* ---------- the marks of the map ---------- */
+describe('the map\'s marks', () => {
+  /** The picture beside each wish, as the map writes it, by the row's first word. */
+  const pictures = mapHtml(MAP, CONJUNCTIONS).split('<th scope="row">').slice(1).map((row, i) => [MAP[i]?.words[0] ?? 'and', /<svg[\s\S]*?<\/svg>/.exec(row)?.[0] ?? ''] as const);
+  const NINE: SceneId[] = ['as-long-as', 'in-case', 'when', 'while', 'before', 'after', 'as-soon-as', 'until', 'since'];
+  const picture = (id: SceneId): string => pictures.find(p => p[0] === id)?.[1] ?? '';
+  /** The weather's bar and what we do, told by their colours and by their side of the line, not by what they are called. */
+  const rows = (id: SceneId): { weather: Box; ours: Box; open: boolean; now: number | undefined } => {
+    const es = elements(picture(id)).filter(e => e.mark !== 'piece'), line = es.find(e => e.at['class'] === 'ax-l')?.points[0]?.[1] ?? NaN;
+    const of = (cls: string): El[] => es.filter(e => (e.at['class'] ?? '').startsWith(cls) && (boxOf([e]).b < line) === (cls === 'ik'));
+    return { weather: boxOf(of('ik')), ours: boxOf(of('th')), open: of('ik').some(e => !!e.at['stroke-dasharray']), now: es.find(e => e.mark === 'now')?.points[0]?.[0] };
+  };
+
+  it('are nineteen, the last nine a line of time each', () => {
+    expect(pictures).toHaveLength(19);
+    expect(pictures.slice(10).map(p => p[0])).toEqual(NINE);
+    for(const id of NINE) expect(picture(id), id).toMatch(/^<svg width="114" height="30" viewBox="3 26 114 30" aria-hidden="true">.+<\/svg>$/);
+    for(const [id, svg] of pictures.slice(0, 10)) expect(svg, id).toMatch(/^<svg width="46" height="30" viewBox="0 0 46 30" aria-hidden="true">/);
+  });
+
+  /* what each word says of us and the weather, held in its own row: one picture for all nine was false of most */
+  const SAYS: Record<string, (r: ReturnType<typeof rows>) => boolean> = {
+    before: r => r.ours.r < r.weather.l, after: r => r.ours.l > r.weather.r, 'as-soon-as': r => r.ours.l === r.weather.r, when: r => (r.ours.l + r.ours.r) / 2 === r.weather.l,
+    while: r => r.ours.l > r.weather.l && r.ours.r < r.weather.r, until: r => r.ours.r === r.weather.r && r.ours.r - r.ours.l > 10, since: r => r.ours.l === r.weather.l && r.ours.r === r.now,
+    'as-long-as': r => r.open && r.ours.l === r.weather.l && r.ours.r === r.weather.r, 'in-case': r => r.open && r.ours.r < r.weather.l,
+  };
+  it.each(NINE.map(id => [id] as const))('%s: the row has us and the weather in the order of its own word', id => {
+    const r = rows(id);
+    expect(SAYS[id]?.(r), JSON.stringify(r)).toBe(true);
+  });
+
+  it('are the bars, ball, span and now of the word\'s scene, where they stand there, and nothing else', () => {
+    const plain = (es: readonly El[]): unknown[] => es.map(e => [e.tag, e.at['class'], e.mark, e.mark === 'now' ? [e.points[0]?.[0], boxOf([e]).b] : e.points]);
+    for(const id of NINE){
+      const all = elements(picture(id));
+      expect(plain(all), id).toEqual(plain(drawing(id).filter(e => ['axis', 'bar', 'piece', 'ball', 'span', 'now'].includes(e.mark) || e.at['class'] === 'ax')));
+      const b = boxOf(all);
+      expect(b.l >= 3 && b.r <= 117 && b.t >= 26 && b.b <= 56, `${id}, inside: ${JSON.stringify(b)}`).toBe(true);
+    }
+  });
+
+  it('are one picture for no two of the nine, and one arrow for reason, result, aim and one case', () => {
+    expect(new Set(NINE.map(picture)).size).toBe(9);
+    expect(new Set(pictures.slice(5, 9).map(p => p[1])).size).toBe(1);
+  });
+});
+
 /* ---------- the legend's icons ---------- */
 describe('the icons', () => {
-  const icons = [...new Set<IconId>([...LEGEND.flatMap(c => c.keys.map(k => k.icon)), ...MAP.map(w => w.icon)])];
+  const icons = [...new Set<IconId>(LEGEND.flatMap(c => c.keys.map(k => k.icon)))];
 
   it('are 46 by 30, hidden from screen readers, with no opacity, each its own but the full cloud, which is a cloud', () => {
-    expect(icons).toHaveLength(26);
+    expect(icons).toHaveLength(24);
     for(const i of icons) expect(iconSvg(i), i).toMatch(/^<svg width="46" height="30" viewBox="0 0 46 30" aria-hidden="true">.+<\/svg>$/);
     expect(iconSvg('stated')).toBe(iconSvg('rain'));
-    expect(new Set(icons.map(iconSvg)).size).toBe(25);
+    expect(new Set(icons.map(iconSvg)).size).toBe(23);
     expect(icons.map(iconSvg).join('')).not.toMatch(/opacity|NaN|undefined/);
   });
 
@@ -528,6 +600,16 @@ describe('the icons', () => {
       const b = boxOf(elements(iconSvg(i)).filter(e => e.tag !== 'text').flatMap(e => e.mark === 'arrow' ? withHead(e) : [e]));
       expect(b.l >= 0 && b.t >= 0 && b.r <= 46 && b.b <= 30, `${i}: ${JSON.stringify(b)}`).toBe(true);
     }
+  });
+
+  it('are each its own under the first drawing, where no two keys may be one picture', () => {
+    expect(FIRST_KEYS).toHaveLength(5);
+    expect(new Set(FIRST_KEYS.map(k => iconSvg(k.icon))).size).toBe(5);
+  });
+
+  it('keep the arrowhead of the line of time clear, as a scene does', () => {
+    const es = elements(iconSvg('time')), head = boxOf(es.filter(e => e.at['class'] === 'ax'));
+    for(const e of es.filter(e => /^(ik|th)/.test(e.at['class'] ?? ''))) expect(head.l - boxOf([e]).r).toBeGreaterThanOrEqual(1);
   });
 
   it('are in the colour their cluster names: us in ours, the weather in ink', () => {
