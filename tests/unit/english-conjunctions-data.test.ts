@@ -6,7 +6,7 @@ import { describe, expect, it } from 'vitest';
 import { ADVERBS, ADVERB_FIGURES, CONJUNCTIONS, FIRST, FIRST_KEYS, GROUPS, LEGEND, MAP, PAIRS, SAME_DRAWING, VARIETIES, WORDS, captionHtml, linkName, says, statesLine } from '../../src/english/conjunctions/data.ts';
 import type { Conjunction } from '../../src/english/conjunctions/data.ts';
 import { SCENE_IDS, sameAs, scene } from '../../src/english/conjunctions/scenes.ts';
-import type { SceneId } from '../../src/english/conjunctions/scenes.ts';
+import type { Ends, Row, SceneId, State, TimeMarks } from '../../src/english/conjunctions/scenes.ts';
 import { read } from '../helpers/repo.ts';
 
 const PAGE = read('src', 'english', 'conjunctions.html').replace(/\r\n/g, '\n');
@@ -34,12 +34,12 @@ function under(heading: string, md = BRIEF): string {
   const rest = md.slice(from + heading.length + 2), next = new RegExp(`^#{1,${level}} `, 'm').exec(rest);
   return next ? rest.slice(0, next.index) : rest;
 }
-/** The rows of the n-th table in a piece of the brief, each cell as plain text, without its head. */
-function table(md: string, n = 0): string[][] {
+/** The rows of the n-th table in a piece of the brief, each cell as plain text, or as `asText` has it, without its head. */
+function table(md: string, n = 0, asText: (cell: string) => string = plain): string[][] {
   const tables = [...md.matchAll(/(?:^\|.*\|$\n?)+/gm)].map(m => m[0]);
   const lines = (tables[n] ?? '').trim().split('\n').slice(2);
   if(!lines.length) throw new Error(`no table ${n} there`);
-  return lines.map(l => l.replace(/^\||\|$/g, '').split(/(?<!\\)\|/).map(plain));
+  return lines.map(l => l.replace(/^\||\|$/g, '').split(/(?<!\\)\|/).map(asText));
 }
 const cell = (row: readonly string[], i: number): string => row[i] ?? '';
 /** The exact replacements of the brief's language review. Where the brief's body tells the same in other
@@ -192,6 +192,95 @@ describe('the thirty', () => {
 });
 
 /* ---------- the scenes ---------- */
+/* The drawings' two tables, column by column: what the data has of a scene is written back as the
+   table writes it, so that a part, a state or a number changed in one place alone fails here. */
+describe('every scene as the drawings\' tables have it', () => {
+  const written = (s: string): string => straight(s.replace(/[`★]/g, ''));
+  const LINK_ROWS = [0, 1].map(n => table(under('### Link scenes', DRAWINGS), n, written)), TIME_ROWS = table(under('### Time scenes', DRAWINGS), 0, written);
+  const ROWS = [...LINK_ROWS.flat(), ...TIME_ROWS];
+  const rowOf = (id: string): string[] => ROWS.find(r => cell(r, 0) === id) ?? [];
+  /** The scene a row only points to: "As `and`". */
+  const pointsTo = (id: SceneId): string | undefined => /^As (\S+)$/.exec(cell(rowOf(id), 1))?.[1];
+  /** A cell of a scene's marks: its own row's, or that of the scene it is drawn as. */
+  const marksCell = (id: SceneId, i: number): string => cell(rowOf(pointsTo(id) ?? id), i);
+  const LINKS = SCENE_IDS.filter(id => scene(id).marks.k === 'link'), TIMES = SCENE_IDS.filter(id => scene(id).marks.k === 'time');
+  const timeOf = (id: SceneId): TimeMarks => { const m = scene(id).marks; if(m.k !== 'time') throw new Error(`${id} is a link`); return m; };
+
+  const STATE: Readonly<Record<State, string>> = { stated: '', open: ' ?', denied: ' ×' };
+  const ends = (e: Ends): string => `${e.a} ${e.b}${e.fl || e.fr ? ' ' : ''}${e.fl ? '<' : ''}${e.fr ? '>' : ''}`;
+  const lasts = (r: Row): string => ('bar' in r ? ends(r.bar) : `ball ${r.ball}`);
+  const ours = (r: Row): string => ('bar' in r ? `bar${STATE[r.state]} ${ends(r.bar)}` : `${r.span ? `span ${ends(r.span)}; ` : ''}ball${STATE[r.state]} ${r.ball}`);
+  /** Every scene of a table in one column, from the data and from the document. */
+  const column = (ids: readonly SceneId[], data: (id: SceneId) => string, doc: (id: SceneId) => string): void => {
+    const all = (of: (id: SceneId) => string): Record<string, string> => Object.fromEntries(ids.map(id => [id, of(id)]));
+    expect(all(data)).toEqual(all(doc));
+  };
+
+  it('are the 42 of the tables, in their order, a line of time where the table is one, and as another where it says so', () => {
+    expect(ROWS.map(r => cell(r, 0))).toEqual(SCENE_IDS);
+    expect(LINK_ROWS.flat().map(r => cell(r, 0))).toEqual(LINKS);
+    expect([LINKS.length, TIMES.length]).toEqual([27, 15]);
+    for(const id of SCENE_IDS){
+      const other = pointsTo(id);
+      expect(sameAs(id), id).toBe(other);
+      if(other === undefined) continue;
+      expect(scene(id).marks, id).toBe(scene(other as SceneId).marks);
+      expect(rowOf(id).slice(2, LINKS.includes(id) ? 4 : 5).join(''), `${id}: its row has no marks of its own`).toBe('');
+    }
+  });
+
+  it.each([['L', 'l', 1], ['R', 'r', 3]] as const)('have the part and the state of column %s', (_, end, i) => {
+    column(LINKS, id => { const m = scene(id).marks; return m.k === 'link' ? `${m[end][0]}${STATE[m[end][1]]}` : 'no link'; }, id => marksCell(id, i));
+  });
+
+  it('have the link of its column', () => {
+    column(LINKS, id => { const m = scene(id).marks; return m.k === 'link' ? m.link : 'no link'; }, id => marksCell(id, 2));
+  });
+
+  it.each([['L', 'l', 4], ['R', 'r', 5]] as const)('have the word at %s', (_, end, i) => {
+    column(LINKS, id => scene(id).words.map(w => ('row' in w ? `${w.text} on a row` : w.end === end ? w.text : '')).join(''), id => cell(rowOf(id), i));
+  });
+
+  it('have the weather\'s part, its state, its numbers and its broken ends', () => {
+    column(TIMES, id => { const { weather: w } = timeOf(id); return `${w.part}${STATE[w.state]} ${lasts(w)}`; }, id => marksCell(id, 1).replace(/; now \d+$/, ''));
+  });
+
+  it('have now where the table has it', () => {
+    column(TIMES, id => String(timeOf(id).now), id => String(/; now (\d+)$/.exec(marksCell(id, 1))?.[1]));
+    expect(timeOf('since').now).toBe(90);
+  });
+
+  it('have the weather\'s small part at its number', () => {
+    column(TIMES, id => String(timeOf(id).weather.at), id => marksCell(id, 2));
+  });
+
+  it('have our bar, ball and span, its state, its numbers and its broken ends', () => {
+    column(TIMES, id => ours(timeOf(id).ours), id => marksCell(id, 3));
+  });
+
+  it('have us in, out or with the umbrella, our state, and our small part at its number', () => {
+    column(TIMES, id => { const { ours: o } = timeOf(id); return `${o.part}${STATE[o.state]} ${o.at}`; }, id => marksCell(id, 4));
+  });
+
+  it('have the word, its row, its stem and its side', () => {
+    column(TIMES, id => scene(id).words.map(w => ('row' in w ? `${w.text}: ${w.row}, ${w.x}, ${w.side}` : `${w.text} at an end`)).join('; '), id => cell(rowOf(id), 5));
+  });
+
+  it('have the caption, to the letter', () => {
+    column(SCENE_IDS, id => straight(scene(id).caption), id => cell(rowOf(id), 6));
+  });
+
+  it('say what the table says, to the letter', () => {
+    const doc = (id: string): string => { const s = cell(rowOf(id), 7), other = /^As (\S+)$/.exec(s)?.[1]; return other === undefined ? s : doc(other); };
+    column(TIMES, id => straight(scene(id).says ?? ''), doc);
+  });
+
+  it('have our small part under its ball, but 12 left of it in the three that leave room for the stem', () => {
+    const left = Object.fromEntries(TIMES.flatMap(id => { const o = timeOf(id).ours; return 'ball' in o ? [[id, o.ball - o.at]] : []; }));
+    expect(left).toEqual({ when: 0, before: 12, 'before.2': 12, after: 0, 'after.2': 12, 'as-soon-as': 0, once: 0, 'in-case': 0, 'x.by-the-time': 0 });
+  });
+});
+
 describe('the scenes', () => {
   it('take their marks from a scene that is there and has its own, where they have none', () => {
     const SHARED: [SceneId, SceneId][] = [['both-and', 'and'], ['neither-nor', 'nor'], ['yet', 'but'], ['although', 'but'], ['though', 'but'], ['even-though', 'but'], ['so', 'because'],

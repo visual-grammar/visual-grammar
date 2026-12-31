@@ -447,6 +447,26 @@ describe('a line of time', () => {
     for(const id of ['before', 'before.2', 'after.2'] as const) expect([spanOf(id).closed, barOf(id, false).l - spanOf(id).r], `${id}: 8 short of it`).toEqual(['r', 8]);
   });
 
+  it('stands us, house and all, under our ball, but 12 left of it before the rain starts', () => {
+    const BALLS = TIMES.filter(id => marked(id, 'ball').length);
+    const LEFT: SceneId[] = ['before', 'before.2', 'after.2'];
+    expect(BALLS).toHaveLength(9);
+    for(const id of BALLS){
+      const { ours } = timeOf(id), b = boxOf(marked(id, partMark([ours.part, ours.state]), 'house'));
+      expect(Math.abs(ballOf(id).x - (b.l + b.r) / 2 - (LEFT.includes(id) ? 12 : 0)), id).toBeLessThan(0.1);
+    }
+  });
+
+  it('names now, once, over its own line, and in no other scene', () => {
+    const named = (id: SceneId): El[] => drawing(id).filter(e => e.tag === 'text' && e.text === 'now');
+    expect(SCENE_IDS.filter(id => named(id).length)).toEqual(['since']);
+    expect(named('since')).toHaveLength(1);
+    const line = boxOf([only('since', 'now')]), word = boxOf(named('since')), wide = named('since').map(room)[0];
+    expect(word.l, 'at the line').toBeCloseTo((line.l + line.r) / 2, 5);
+    expect(((wide?.l ?? NaN) + (wide?.r ?? NaN)) / 2, 'in the middle over it').toBeCloseTo(90, 5);
+    expect(line.t - (wide?.b ?? NaN), 'clear of it').toBeGreaterThan(1);
+  });
+
   it('breaks an end that is not stated into two pieces, 6 and 4 long after gaps of 3 and 4, at the bar\'s height', () => {
     expect(BROKEN).toEqual([[3, 6], [4, 4]]);
     const ends = (id: SceneId): string => [timeOf(id).weather, timeOf(id).ours].map(r => { const e = 'bar' in r ? r.bar : undefined; return e ? `${e.fl ? '<' : ''}${e.fr ? '>' : ''}` : 'o'; }).join(' ');
