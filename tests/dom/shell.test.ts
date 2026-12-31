@@ -303,16 +303,15 @@ describe('a topic page, wide', () => {
     };
 
     const opened = fresh('open', 1700);
-    expect(planned(opened).map(p => [q(p, '.label').textContent, q(p, '.tag').textContent])).toEqual([
-      ['Quantity', 'planned'], ['Conjunctions', 'planned']]);
+    expect(planned(opened).map(p => [q(p, '.label').textContent, q(p, '.tag').textContent])).toEqual([['Quantity', 'planned']]);
     expect(planned(opened).flatMap(p => [shown(p), shown(q(p, '.label')), shown(q(p, '.tag'))]).every(Boolean), 'open').toBe(true);
 
     const compact = fresh('compact', 1700);
     /* still in the document, as the counts of the language page hold, but not drawn */
-    expect(planned(compact)).toHaveLength(2);
-    expect(planned(compact).map(shown), 'compact').toEqual([false, false]);
-    /* what opens a page is drawn: the overview, the tenses and the prepositions, and the button that opens the pane again */
-    expect(all(compact, '.left nav a.item').map(shown)).toEqual([true, true, true]);
+    expect(planned(compact)).toHaveLength(1);
+    expect(planned(compact).map(shown), 'compact').toEqual([false]);
+    /* what opens a page is drawn: the overview and the three topics that are ready, and the button that opens the pane again */
+    expect(all(compact, '.left nav a.item').map(shown)).toEqual([true, true, true, true]);
     expect(shown(q(compact, '.left .fold'))).toBe(true);
     /* and nothing it hides could take the focus */
     expect(planned(compact).every(p => p.tabIndex < 0 && !p.querySelector('a, button, [tabindex]'))).toBe(true);

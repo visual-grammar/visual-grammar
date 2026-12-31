@@ -59,7 +59,7 @@ export const SITE: Site = {
   languages: [
     {
       code: 'en', name: 'English', native: 'English', path: 'english/',
-      blurb: 'Tenses and prepositions are drawn. Quantity and conjunctions are next.',
+      blurb: 'Tenses, prepositions and conjunctions are drawn. Quantity is next.',
       topics: [
         { id: 'tenses', title: 'Tenses', href: 'english/tenses.html',
           desc: 'Twelve verb forms on one timeline: when the action starts, when it ends, and how each tense looks at it.' },
@@ -67,7 +67,7 @@ export const SITE: Site = {
           desc: 'In, on, at and the rest — place, movement and time as pictures.' },
         { id: 'quantity', title: 'Quantity',
           desc: 'Some, any, much, many, few, little — how much and how many.' },
-        { id: 'conjunctions', title: 'Conjunctions',
+        { id: 'conjunctions', title: 'Conjunctions', href: 'english/conjunctions.html',
           desc: 'And, but, because, although — how words and clauses join.' }
       ]
     },

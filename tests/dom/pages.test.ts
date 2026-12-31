@@ -50,7 +50,7 @@ describe('the home page', () => {
     expect([name.textContent, name.getAttribute('lang'), name.getAttribute('dir')]).toEqual(['العربية', 'ar', 'auto']);
     expect(ar.querySelector('h3 a')?.getAttribute('href')).toBe('https://site.test/arabic/index.html');
     expect(ar.querySelector('.meta')?.textContent).toBe('Arabic · 4 topics planned');
-    expect(cards[0]!.querySelector('.meta')?.textContent).toBe('2 of 4 topics ready');
+    expect(cards[0]!.querySelector('.meta')?.textContent).toBe('3 of 4 topics ready');
   });
 
   it('links a topic that exists and marks the others as planned', () => {
@@ -58,9 +58,11 @@ describe('the home page', () => {
     const en = app.querySelector('.lang-card')!;
     const lines = [...en.querySelectorAll('.tlist li')];
     expect(lines).toHaveLength(4);
-    expect(lines.slice(0, 2).map(li => li.querySelector('a')?.getAttribute('href'))).toEqual(['https://site.test/english/tenses.html', 'https://site.test/english/prepositions.html']);
-    expect(lines.slice(0, 2).some(li => li.className === 'planned' || li.querySelector('.tag'))).toBe(false);
-    expect(lines.slice(2).every(li => li.className === 'planned' && !li.querySelector('a') && li.querySelector('.tag')?.textContent === 'planned')).toBe(true);
+    const ready = lines.filter(li => li.querySelector('a')), planned = lines.filter(li => !li.querySelector('a'));
+    expect(ready.map(li => li.querySelector('a')?.getAttribute('href'))).toEqual(['tenses', 'prepositions', 'conjunctions'].map(t => `https://site.test/english/${t}.html`));
+    expect(ready.some(li => li.className === 'planned' || li.querySelector('.tag'))).toBe(false);
+    /* Quantity, the third of the four */
+    expect(planned.map(li => [lines.indexOf(li), li.className, li.querySelector('.tag')?.textContent])).toEqual([[2, 'planned', 'planned']]);
   });
 
   it('labels each section for a screen reader', () => {
@@ -183,17 +185,17 @@ describe('a language page', () => {
 
   it('says how much is ready', () => {
     renderLanguage(app, SITE.languages[0]!, tools);
-    expect(texts('h2')).toEqual(['Topics · 2 of 4 topics ready']);
+    expect(texts('h2')).toEqual(['Topics · 3 of 4 topics ready']);
   });
 
   it('makes a ready topic one link and a planned topic no link', () => {
     renderLanguage(app, SITE.languages[0]!, tools);
     const cards = [...app.querySelectorAll('.card.topic')];
-    expect(cards.map(c => c.tagName)).toEqual(['A', 'A', 'DIV', 'DIV']);
-    expect(cards.slice(0, 2).map(c => c.getAttribute('href'))).toEqual(['https://site.test/english/tenses.html', 'https://site.test/english/prepositions.html']);
-    expect(cards.slice(0, 2).map(c => c.querySelector('.more')?.textContent)).toEqual(['Open →', 'Open →']);
-    expect(cards.slice(2).map(c => c.className)).toEqual(['card topic planned', 'card topic planned']);
-    expect(cards.slice(2).map(c => c.querySelector('.tag')?.textContent)).toEqual(['Planned', 'Planned']);
+    expect(cards.map(c => c.tagName)).toEqual(['A', 'A', 'DIV', 'A']);
+    const ready = cards.filter(c => c.tagName === 'A'), planned = cards.filter(c => c.tagName === 'DIV');
+    expect(ready.map(c => c.getAttribute('href'))).toEqual(['tenses', 'prepositions', 'conjunctions'].map(t => `https://site.test/english/${t}.html`));
+    expect(ready.map(c => c.querySelector('.more')?.textContent)).toEqual(['Open →', 'Open →', 'Open →']);
+    expect(planned.map(c => [c.className, c.querySelector('.tag')?.textContent])).toEqual([['card topic planned', 'Planned']]);
     expect(cards.every(c => c.querySelector('h3') && c.querySelector('p') && c.querySelector('.badge'))).toBe(true);
   });
 

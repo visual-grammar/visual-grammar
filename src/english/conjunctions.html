@@ -1,0 +1,295 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self'; style-src 'self' 'unsafe-inline'; img-src 'self'; connect-src 'self'; worker-src 'self'; manifest-src 'self'; object-src 'none'; base-uri 'none'; form-action 'none'; frame-src 'none'">
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>English Conjunctions — A Visual Guide</title>
+<meta name="description" content="Thirty English conjunctions, each drawn in one scene: what link it makes, whether each part is so, how the sentence is built, and the words it is confused with.">
+<link rel="stylesheet" href="../assets/topic.css">
+<style>
+.sub b,.sum b,.way b{color:var(--ink)}
+
+/* ---------- the drawings: a full shape, the line that frees a cross, a word beside its stem ---------- */
+.ik-l.full{fill:var(--ink)}
+.th-l.full{fill:var(--thing)}
+.cut{fill:none;stroke:var(--surface)}
+[data-mark="cross"]{stroke-linecap:round}
+.lb-s{text-anchor:start}
+.lb-e{text-anchor:end}
+
+/* ---------- the first drawing: six pairs ---------- */
+.first{container-type:inline-size}
+.first > ul{display:grid;grid-template-columns:minmax(0,1fr);gap:28px;padding:20px}
+@container (min-width:580px){.first > ul{grid-template-columns:repeat(2,minmax(0,1fr))}}
+@container (min-width:860px){.first > ul{grid-template-columns:repeat(3,minmax(0,1fr))}}
+.two{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px}
+.first .phrase{font-size:13px;color:var(--ink-2);margin-top:4px}
+.first .phrase b{color:var(--ink)}
+.one{border-top:1px solid var(--grid);margin-top:8px;padding-top:6px;font-size:13px;font-weight:650}
+
+/* ---------- legend ---------- */
+.keys{gap:8px 22px;line-height:1.4}
+.keys > span{gap:8px}
+
+/* ---------- the map ---------- */
+th,td{padding:10px 8px}
+.mx th:first-child{padding-left:20px;min-width:170px}
+.mx th svg{display:block;margin-bottom:4px}
+.mx td{min-width:100px}
+.mx td a{padding:2px 6px;margin-left:-6px}
+.mx .too{min-width:180px;color:var(--ink-2)}
+.too span{display:block;padding:2px 0}
+.mx .too a{display:inline;padding:0;margin:0;text-decoration:underline;color:var(--ink);font-weight:650}
+.too b,.foot b{color:var(--ink)}
+
+/* ---------- the cards ---------- */
+.group{scroll-margin-top:20px}
+.card h4{font-size:22px;line-height:1.3;letter-spacing:-.01em;margin-top:6px}
+.card h5{font-size:11.5px;letter-spacing:.08em;text-transform:uppercase;font-weight:650;color:var(--ink-2);margin-bottom:5px}
+.way{font-size:14.5px;color:var(--ink-2);margin-top:8px}
+.way .formula{margin:0 4px 0 0;color:var(--ink)}
+.states{font-size:13px;color:var(--ink-2);margin-top:8px}
+.card .scene,.note .scene{max-width:220px}
+.card .scenes{grid-template-columns:repeat(auto-fill,minmax(min(100%,180px),1fr))}
+.drawn p{font-size:14px;color:var(--ink-2);margin-top:8px}
+
+/* ---------- notes ---------- */
+.point{display:block}
+.points p + p{margin-top:6px}
+.note > .lines:first-child{margin-top:-5px}
+.note > .lines:first-child li:first-child{border-top:0}
+
+@media (max-width:420px){
+  .first > ul{padding:14px 10px}
+  .keys{padding:12px 14px}
+  .mx th:first-child{padding-left:12px}
+  .foot{padding:12px 14px}
+  .card{padding:14px}
+}
+
+@media print{
+  .first > ul > li,.mx tr{break-inside:avoid}
+  .group-h,h2,h3,.sub{break-after:avoid}
+  .cards{grid-template-columns:repeat(2,minmax(0,1fr));gap:14px}
+}
+</style>
+<!-- site shell: adds the left pane and remembers the theme -->
+<script src="../assets/shell.js" data-lang="en" data-topic="conjunctions"></script>
+</head>
+<body>
+
+<svg width="0" height="0" style="position:absolute" aria-hidden="true"><defs>
+  <!-- the arrowhead, 8 by 8, whose tip lies 3 past the end of its line -->
+  <marker id="arr-link" viewBox="0 0 8 8" refX="5" refY="4" markerWidth="8" markerHeight="8" markerUnits="userSpaceOnUse" orient="auto"><path class="ik" d="M0 0L8 4L0 8z"/></marker>
+</defs></svg>
+
+<main id="top">
+
+<!-- ======================= THE IDEA ======================= -->
+<header class="hero">
+  <h1>English conjunctions, drawn</h1>
+  <p class="lead">A conjunction joins two parts. It says what the link is, and whether each part is so, is not so, or is still open.</p>
+  <noscript><p class="sub">This page draws its pictures and fills its cards with JavaScript. Without it, only the headings and the notes are here.</p></noscript>
+</header>
+<div class="panel first">
+  <ul id="first-pairs"></ul>
+  <div class="keys" id="first-keys"></div>
+</div>
+
+<!-- ======================= THE THIRTY ======================= -->
+<section class="block" id="thirty">
+  <h2>Thirty conjunctions at a glance</h2>
+  <p class="sub"><b>The two parts.</b> In “It was raining, <b>so</b> we stayed in”, the parts are the rain and our staying in. The word always stands with one of them: <b>so</b> stands with the staying in, <b>because</b> would stand with the rain.</p>
+  <p class="sub">One scene is kept through all thirty captions: <b>the weather</b> and <b>us</b>. It rains or it is dry; we are in or we are out. Only the link changes. Choose a word to go to its card.</p>
+  <div class="panel" id="legend"></div>
+  <div class="panel glance" id="tiles"></div>
+</section>
+
+<!-- ======================= THE MAP ======================= -->
+<section class="block" id="map">
+  <h2>The map: what do you want to say?</h2>
+  <div class="panel">
+    <div class="scroll"><table class="mx" id="map-table"></table></div>
+    <div class="foot">Whether a part is so does as much work as the link. <b>Because</b> and <b>if</b> have the same link, “leads to”; with <b>because</b> both parts are so, with <b>if</b> both are open. <b>So that</b> leads from something that is so to something open, an aim. That is why a few marks can draw thirty words.</div>
+  </div>
+</section>
+
+<!-- ======================= HOW IT IS BUILT ======================= -->
+<section class="block" id="build">
+  <h2>How the sentence is built</h2>
+  <p class="sub">A <b>clause</b> is a group of words with its own subject and verb: it was raining. A <b>main clause</b> can stand alone as a sentence. A <b>subordinate clause</b> cannot: <b>because</b> it was raining waits for the rest.</p>
+  <p class="sub">There are three ways to join. Each card names its way with the word.</p>
+  <div class="notes">
+    <div class="note">
+      <h3>Between</h3>
+      <ul class="lines">
+        <li><strong class="point">The usual name</strong> Coordinating conjunction</li>
+        <li><strong class="point">Words</strong> and, or, nor, but, yet, so</li>
+        <li><strong class="point">What it does</strong> Joins two equals: two words, two phrases or two clauses</li>
+        <li><strong class="point">Can a part stand alone?</strong> Yes, if it is a clause</li>
+        <li><strong class="point">Order</strong> The word stands between the parts. Its clause cannot move to the front</li>
+        <li><strong class="point">Comma</strong> Before the word, when it joins two main clauses that each have a subject; often left out when they are short</li>
+      </ul>
+    </div>
+    <div class="note">
+      <h3>Either order</h3>
+      <ul class="lines">
+        <li><strong class="point">The usual name</strong> Subordinating conjunction</li>
+        <li><strong class="point">Words</strong> because, although, if, when and the rest</li>
+        <li><strong class="point">What it does</strong> Makes its clause part of another sentence</li>
+        <li><strong class="point">Can a part stand alone?</strong> Only the main clause</li>
+        <li><strong class="point">Order</strong> Its clause comes second or first</li>
+        <li><strong class="point">Comma</strong> After the first clause, when the subordinate one comes first. As a rule none when it comes second</li>
+      </ul>
+    </div>
+    <div class="note">
+      <h3>Double</h3>
+      <ul class="lines">
+        <li><strong class="point">The usual name</strong> Correlative conjunction</li>
+        <li><strong class="point">Words</strong> both … and, either … or, neither … nor, not only … but also</li>
+        <li><strong class="point">What it does</strong> One word before each part</li>
+        <li><strong class="point">Can a part stand alone?</strong> The parts are seldom clauses</li>
+        <li><strong class="point">Order</strong> Fixed</li>
+        <li><strong class="point">Comma</strong> None as a rule</li>
+      </ul>
+    </div>
+    <div class="note wide">
+      <ul class="lines">
+        <li>Between: It was raining, <b>so</b> we stayed in. <s>So we stayed in, it was raining.</s></li>
+        <li>Either order: We stayed in <b>because</b> it was raining. <b>Because</b> it was raining, we stayed in.</li>
+        <li>With <b>and</b>, <b>or</b> and <b>but</b>, a subject that is the same is not repeated, and with <b>and</b> and <b>or</b> there is then no comma: We stayed in <b>and</b> watched a film.</li>
+        <li>Double: the parts are of the same kind, two nouns, two verbs, two phrases. <s>She both speaks Arabic and Greek.</s> → She speaks <b>both</b> Arabic <b>and</b> Greek. In speech the first word often comes early; careful writing puts it straight before the first part.</li>
+        <li><b>Whereas</b>, and <b>while</b> for a difference, take a comma in either place.</li>
+        <li>A list takes <b>and</b> or <b>or</b> once, before the last item: bread, eggs <b>and</b> milk. For the comma there, see <a href="#varieties">British and American English</a>.</li>
+        <li>Some words do not use the whole freedom of their type: <b>so that</b>, <b>so … that</b> and, as a rule, <b>in case</b> come second; <b>as</b> for a reason usually comes first.</li>
+      </ul>
+    </div>
+  </div>
+</section>
+
+<!-- ======================= EACH ======================= -->
+<section class="block" id="each">
+  <h2>Each conjunction</h2>
+  <p class="sub"><b>Will</b> is not used after most words of time and condition: see <a href="#breaks">Where the pattern breaks</a>. A card carries only its wrong form.</p>
+  <div id="cards"></div>
+</section>
+
+<!-- ======================= PAIRS ======================= -->
+<section class="block" id="pairs">
+  <h2>Words that are often confused</h2>
+  <p class="sub">Most examples stay in the scene, so that the word is what changes.</p>
+  <div class="notes" id="sets"></div>
+</section>
+
+<!-- ======================= LINKING ADVERBS ======================= -->
+<section class="block" id="adverbs">
+  <h2>However, therefore: linking adverbs</h2>
+  <p class="sub"><b>However</b>, <b>therefore</b> and words like them say how two sentences are linked, but they do not join them. Each part stays a sentence.</p>
+  <div class="notes">
+    <div class="note wide">
+      <ul class="scenes figures" id="adverb-figures"></ul>
+      <p>The large dot is the full stop: two sentences, and the same link.</p>
+    </div>
+    <div class="note wide points" id="adverb-points"></div>
+    <div class="note wide">
+      <h3>What differs</h3>
+      <ul class="lines">
+        <li><strong class="point">The stop</strong> Between the parts there is a full stop or a semicolon, not only a comma. A comma alone is called a <b>comma splice</b>: <s>The road was closed, however we got there on time.</s> → The road was closed. <b>However</b>, we got there on time. → The road was closed, <b>but</b> we got there on time.</li>
+        <li><strong class="point">The place</strong> A linking adverb can move inside its sentence: We got there on time, <b>however</b>. A conjunction cannot.</li>
+        <li><strong class="point">The comma after it</strong> Usual after <b>however</b>, <b>moreover</b>, <b>nevertheless</b> and <b>otherwise</b> at the start; <b>therefore</b> in the middle has none: We <b>therefore</b> went by train.</li>
+        <li><strong class="point">The register</strong> Most are words of writing. Speech has the conjunction, or <b>though</b> at the end. <b>Otherwise</b> and <b>meanwhile</b> are everyday words; the other four are more formal.</li>
+        <li><b>However</b> before an adjective or an adverb means “no matter how”, and then it does join: <b>However</b> hard it rains, we’ll go out.</li>
+      </ul>
+    </div>
+  </div>
+</section>
+
+<!-- ======================= WHERE THE PATTERN BREAKS ======================= -->
+<section class="block" id="breaks">
+  <h2>Where the pattern breaks</h2>
+  <div class="notes">
+    <div class="note wide">
+      <h3>The present for the future</h3>
+      <p>After <b>when</b>, <b>while</b>, <b>as</b>, <b>before</b>, <b>after</b>, <b>until</b>, <b>as soon as</b>, <b>once</b> and <b>if</b>, <b>unless</b>, <b>as long as</b>, <b>in case</b>, the present is used for the future: <s>We’ll go out when it will stop raining.</s> → We’ll go out <b>when</b> it <b>stops</b> raining. The present perfect says that the thing is complete first: I’ll call you <b>when</b> I<b>’ve finished</b>. <b>Will</b> is right:</p>
+      <ul class="lines">
+        <li>in the main clause: we<b>’ll</b> go out;</li>
+        <li>after <b>because</b>, <b>although</b>, <b>whereas</b>, <b>so</b>: Take a coat, <b>because</b> it<b>’ll</b> be cold. After <b>so that</b>, <b>will</b> and the present are both used;</li>
+        <li>when <b>when</b> or <b>if</b> begins a question inside a sentence: I don’t know <b>when</b> it <b>will</b> stop.</li>
+        <li>when <b>will</b> means “be willing”, in a polite request: <b>If</b> you<b>’ll</b> wait here, I’ll fetch her.</li>
+      </ul>
+    </div>
+    <div class="note">
+      <h3>One link, one conjunction</h3>
+      <p>Some languages mark both parts; English marks one. <s>Although it was raining, but we went out.</s> <s>Because it was raining, so we stayed in.</s> <s>If it rains, so we’ll stay in.</s> Take away one of the two. <b>Although …, still …</b> and <b>if …, then …</b> are right, since <b>still</b> and <b>then</b> are adverbs; so are <b>and so</b>, <b>and yet</b>.</p>
+    </div>
+    <div class="note">
+      <h3>The word order turns</h3>
+      <p>With the auxiliary verb before the subject as in a question, after a negative word that opens the clause: <b>nor</b> did he write; <b>Neither</b> can I; <b>Not only</b> did she win …; and, formal, <b>Not until</b> it stopped raining did we go out, <b>No sooner</b> had we sat down <b>than</b> … <s>Not only she won</s> → <b>Not only</b> did she win.</p>
+    </div>
+    <div class="note">
+      <h3>Which verb after two nouns</h3>
+      <p><b>Both … and</b> takes a plural verb. After <b>either … or</b>, <b>neither … nor</b> and <b>not only … but also</b>, the verb goes with the nearer noun: <b>Either</b> Tom <b>or</b> his sisters <b>have</b> the key. <b>Either</b> his sisters <b>or</b> Tom <b>has</b> the key. With two singular nouns after <b>neither … nor</b>, the singular is the choice of careful writing and the plural is common in speech: <b>Neither</b> Anna <b>nor</b> Tom <b>was</b> there, <b>were</b> there.</p>
+    </div>
+    <div class="note">
+      <h3>Not … because</h3>
+      <p>Can be read in two ways. I didn’t take the job <b>because</b> it was easy: I took it, for another reason; or I did not take it, and this is why. A comma before <b>because</b> leaves only the second reading; It wasn’t <b>because</b> it was easy that I took the job leaves only the first.</p>
+    </div>
+    <div class="note">
+      <h3>And, But, So or Because first in a sentence</h3>
+      <p>Is good English, and has been for centuries: <b>But</b> we went out anyway. Some teachers forbid it; the works consulted here do not.</p>
+    </div>
+    <div class="note">
+      <h3>Half a sentence</h3>
+      <p>In careful writing a subordinate clause does not stand alone: <s>We stayed in. Because it was raining.</s> → We stayed in <b>because</b> it was raining. As an answer, in speech and in messages it does: <b>Because</b> it was raining.</p>
+    </div>
+    <div class="note">
+      <h3>Words left out</h3>
+      <p>After <b>when</b>, <b>while</b>, <b>if</b>, <b>unless</b>, <b>until</b>, <b>once</b>, <b>although</b> and <b>though</b>, the subject and <b>be</b> may go: <b>while</b> driving, <b>if</b> possible, <b>once</b> opened, <b>although</b> tired. Not after <b>because</b>: <s>because tired</s> → <b>because</b> I was tired. The subject left out is that of the main clause: <s>While driving to work, a dog ran out.</s> → <b>While</b> I was driving to work, a dog ran out.</p>
+    </div>
+    <div class="note">
+      <h3>An if that is not a condition</h3>
+      <p><b>If</b> you’re hungry, there’s some soup. The soup is there in any case; the <b>if</b> says why I mention it.</p>
+    </div>
+    <div class="note">
+      <h3>If and a past form</h3>
+      <p><b>If</b> it rained, we’d stay in is about now or the future. The past form says that it is unlikely or not so; the word <b>if</b> does not (the unreal past of the <a href="tenses.html">tenses page</a>). With <b>be</b>, careful writing has <b>if</b> it <b>weren’t</b> raining; <b>if</b> it <b>wasn’t</b> raining is common in speech.</p>
+    </div>
+  </div>
+</section>
+
+<!-- ======================= VARIETIES ======================= -->
+<section class="block" id="varieties">
+  <h2>British and American English</h2>
+  <p class="sub">Neither variety is wrong.</p>
+  <div class="notes"><div class="note wide points" id="variety-points"></div></div>
+</section>
+
+<!-- ======================= NOTE ======================= -->
+<section class="block" id="note">
+  <h2>A note on terms, and what is left out</h2>
+  <div class="notes">
+    <div class="note">
+      <h3>The terms</h3>
+      <ul class="lines">
+        <li><b>Conjunction</b>: a word that joins two parts and says how they are linked. Two or three words that work as one count too: <b>as soon as</b>.</li>
+        <li><b>Before</b>, <b>after</b>, <b>until</b> and <b>since</b> are called conjunctions before a clause and prepositions before a noun, as in dictionaries. Some modern grammars call them prepositions in both places, and <b>because</b>, <b>although</b> and <b>if</b> as well.</li>
+        <li><b>So</b> and <b>yet</b> are counted as coordinating. They are half adverbs: <b>and so</b> and <b>and yet</b> are possible, <s>and but</s> is not.</li>
+        <li><b>Both</b>, <b>either</b>, <b>neither</b> and <b>not only</b> are called parts of conjunctions; some grammars treat them as words that only mark the first part. <b>So … that</b> is a pattern more than a conjunction, and has a card because readers look for it.</li>
+      </ul>
+    </div>
+    <div class="note">
+      <h3>What is left out</h3>
+      <ul class="lines">
+        <li><b>Who</b>, <b>which</b> and <b>that</b> also join clauses (the man <b>who</b> called; I think <b>that</b> she’s right). They build a clause into a noun or a verb, and do not say how two facts are linked. They are not drawn here.</li>
+        <li>Thirty is a choice. Lists differ on how many there are.</li>
+      </ul>
+    </div>
+  </div>
+</section>
+
+</main>
+
+<script src="conjunctions.js"></script>
+</body>
+</html>
